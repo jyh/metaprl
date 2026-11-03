@@ -273,6 +273,18 @@ interactive triple_step 'e1 :
    sequent { <H> >- triple{'P; 'e1; 'Q} } -->
    sequent { <H> >- triple{'P; 'e; 'Q} }
 
+(* THE GENERAL STEP: a non-terminal e whose step, from any store P's piece is part of, lands where the run continues
+ * correctly at the same frame, has the triple.  The four small axioms are its instances (the step may read or change
+ * the store). *)
+interactive triple_gstep :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- is_terminal{'e} = bfalse in bool } -->
+   sequent { <H>; sf: Store; s: Store; s0: Store; holds{'P; 's}; st_union{'s0; 's; 'sf}; store_ok{'s0} >-
+      exst c1: BTerm{0} * Store. (l2step{('e, 's0)} = inl{'c1} in (BTerm{0} * Store) + unit & trun{'c1; 'sf; 'Q}) } -->
+   sequent { <H> >- triple{'P; 'e; 'Q} }
+
 (* THE if RULES (the guard is a closed atom, so its value is fixed): the taken branch's triple is the if's. *)
 interactive triple_if_t 'v :
    [wf] sequent { <H> >- 'P in Assn } -->
@@ -310,3 +322,68 @@ interactive triple_app 'f 'v 'e3 :
    sequent { <H> >- app_val{'f; 'v} = inl{'e3} in BTerm{0} + unit } -->
    sequent { <H> >- triple{'P; 'e3; 'Q} } -->
    sequent { <H> >- triple{'P; e_app{'a1; 'a2}; 'Q} }
+
+(* THE SMALL AXIOMS (continuation form: an operation is always let-bound by e_eff), each an instance of triple_gstep. *)
+
+(* A key of either side of a disjoint union is the union's, with the same value. *)
+interactive ljoin_l 'l1 'l2 :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l1; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{'l; 'a} = inl{'v} in int + unit }
+
+interactive ljoin_r 'l1 'l2 :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l2; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{'l; 'a} = inl{'v} in int + unit }
+
+(* Inside [0, n), the bounds test is true. *)
+interactive range0_t :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- 0 <= 'x } -->
+   sequent { <H> >- 'x < 'n } -->
+   sequent { <H> >- band{le_bool{0; 'x}; lt_bool{'x; 'n}} = btrue in bool }
+
+(* The load step, at a store where the region p is live with length n and the cell p+i holds v. *)
+interactive step_load 'n 'v :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- lget{st_h{'s}; 'p +@ 'i} = inl{'v} in int + unit } -->
+   sequent { <H> >- l2step{(e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{venc{'i}; args_nil}}; x. 'e['x]}, 's)} =
+      inl{('e[venc{'v}], 's)} in (BTerm{0} * Store) + unit }
+
+(* THE load AXIOM: with the cell p+i holding v and the region's length n live (0 <= i < n), load returns v and the store
+ * is unchanged; the frame R rides along. *)
+interactive triple_load 'n 'v :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{venc{'i}; args_nil}}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- triple{star{pto{'p +@ 'i; 'v}; star{rpiece{'p; 'n}; 'R}}; 'e[venc{'v}]; 'Q} } -->
+   sequent { <H> >- triple{star{pto{'p +@ 'i; 'v}; star{rpiece{'p; 'n}; 'R}};
+      e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{venc{'i}; args_nil}}; x. 'e['x]}; 'Q} }

@@ -18,6 +18,14 @@
  * valuetype_bterm.  PER: a member of BTerm is a binder bind{x.t} = inl{lambda}
  * or a node mk_term{op; st} = inr{pair} (Itt_hoas_base), each a canonical
  * form, so every member halts and equal members are equal canonical forms.
+ * BTerm is DEFINED as a union type, Union n:nat. BT{n} with BT{n+1} =
+ * Img{dom{BT{n}}; x. mk{x}} (Itt_hoas_bterm), and itt_bar excludes "anything
+ * defined from" top, intersections or bar types.  BTerm is defined from none of
+ * them: a member of the union is a member of some BT{n}, a member of an image
+ * is computationally a value mk{x}, and mk{x} is a bind or a node; so the PER
+ * relates only terms that evaluate to inl{lambda} or inr{pair}, as the
+ * valuetype rules require.  The union's own PER (the transitive closure of
+ * its members' PERs) adds no term that is not already a member of some BT{n}.
  * Needed because bar_subtype (a total member is a partial one) asks for
  * valuetype{T}, and itt_bar's valuetype rules cover type, int, unit, void,
  * prod, union, fun and equal only.  Stated for BTerm and not for its depth

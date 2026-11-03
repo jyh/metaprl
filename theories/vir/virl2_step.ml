@@ -91,3 +91,59 @@ define unfold_is_fault : is_fault{'c} <-->
    band{bnot{is_terminal{fst{'c}}}; decide{l2step{'c}; c1. bfalse; x. btrue}}
 
 define unfold_reach : reach{'c; 'c1} <--> (exst n: nat. l2iter{'n; 'c} = inl{'c1} in (BTerm * Store) + unit)
+
+(* The rules, one equation each (OBJECT-L2 s3). *)
+interactive_rw step2_ret {| reduce |} : l2step{(e_ret{'a}, 's)} <--> inr{it}
+
+interactive_rw step2_let_ret {| reduce |} :
+   l2step{(e_let{'ty; e_ret{'a}; x. 'e2['x]}, 's)} <-->
+   decide{aeval2{'a}; v. inl{(subst{bind{x. 'e2['x]}; 'v}, 's)}; x. inr{it}}
+
+interactive_rw step2_let_let {| reduce |} :
+   l2step{(e_let{'ty; e_let{'ty1; 'e1; y. 'e3['y]}; x. 'e2['x]}, 's)} <-->
+   decide{l2step{(e_let{'ty1; 'e1; y. 'e3['y]}, 's)}; c1. inl{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})}; x. inr{it}}
+
+interactive_rw step2_let_app {| reduce |} :
+   l2step{(e_let{'ty; e_app{'a1; 'a2}; x. 'e2['x]}, 's)} <-->
+   decide{l2step{(e_app{'a1; 'a2}, 's)}; c1. inl{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})}; x. inr{it}}
+
+interactive_rw step2_let_if {| reduce |} :
+   l2step{(e_let{'ty; e_if{'a; 'e1; 'e3}; x. 'e2['x]}, 's)} <-->
+   decide{l2step{(e_if{'a; 'e1; 'e3}, 's)}; c1. inl{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})}; x. inr{it}}
+
+interactive_rw step2_let_eff {| reduce |} :
+   l2step{(e_let{'ty; e_eff{'ty1; 'o; 'al; y. 'e3['y]}; x. 'e2['x]}, 's)} <-->
+   decide{l2step{(e_eff{'ty1; 'o; 'al; y. 'e3['y]}, 's)}; c1. inl{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})}; x. inr{it}}
+
+interactive_rw step2_app {| reduce |} :
+   l2step{(e_app{'a1; 'a2}, 's)} <-->
+   decide{aeval2{'a1}; f. decide{aeval2{'a2}; v. decide{app_val{'f; 'v}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}}; x. inr{it}}
+
+interactive_rw step2_if {| reduce |} :
+   l2step{(e_if{'a; 'e1; 'e2}, 's)} <-->
+   decide{aeval2{'a}; v. ifthenelse{is_true{'v}; inl{('e1, 's)}; ifthenelse{is_false{'v}; inl{('e2, 's)}; inr{it}}}; x. inr{it}}
+
+interactive_rw step2_eff {| reduce |} :
+   ('o in Operator) -->
+   l2step{(e_eff{'ty; 'o; 'al; x. 'e['x]}, 's)} <-->
+   decide{argev{'al}; vs. decide{effop{'o; 'vs; 's}; rs. inl{(subst{bind{x. 'e['x]}; fst{'rs}}, snd{'rs})}; x. inr{it}}; x. inr{it}}
+
+(* aeval2 on each atom form. *)
+interactive_rw aeval2_unit {| reduce |} : aeval2{a_unit} <--> inl{a_unit}
+interactive_rw aeval2_capv {| reduce |} : aeval2{capv{'p}} <--> inl{capv{'p}}
+interactive_rw aeval2_true {| reduce |} : aeval2{a_true} <--> aeval{a_true}
+interactive_rw aeval2_false {| reduce |} : aeval2{a_false} <--> aeval{a_false}
+interactive_rw aeval2_num_z {| reduce |} : aeval2{num_z} <--> aeval{num_z}
+interactive_rw aeval2_num_b0 {| reduce |} : aeval2{num_b0{'n}} <--> aeval{num_b0{'n}}
+interactive_rw aeval2_num_b1 {| reduce |} : aeval2{num_b1{'n}} <--> aeval{num_b1{'n}}
+interactive_rw aeval2_num_neg {| reduce |} : aeval2{num_neg{'n}} <--> aeval{num_neg{'n}}
+interactive_rw aeval2_lam {| reduce |} : aeval2{a_lam{'ty; x. 'e['x]}} <--> aeval{a_lam{'ty; x. 'e['x]}}
+interactive_rw aeval2_fix {| reduce |} : aeval2{a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}} <--> aeval{a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}}
+interactive_rw aeval2_prim {| reduce |} : aeval2{a_prim{'p; 'al}} <--> aeval{a_prim{'p; 'al}}
+
+(* The argument list. *)
+interactive_rw argev_nil {| reduce |} : argev{args_nil} <--> inl{nil}
+interactive_rw argev_cons {| reduce |} :
+   argev{args_cons{'a; 'r}} <--> decide{aeval2{'a}; v. decide{argev{'r}; vs. inl{'v :: 'vs}; x. inr{it}}; x. inr{it}}
+
+interactive_rw is_terminal2_eff {| reduce |} : ('o in Operator) --> is_terminal{e_eff{'ty; 'o; 'al; x. 'e['x]}} <--> bfalse

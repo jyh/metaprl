@@ -17,3 +17,6 @@ declare l2run{'n; 'c}
 declare l2t1
 declare l2t2
 declare l2t3
+declare l1of{'vs; a. 'F['a]}
+declare l2of{'vs; a, b. 'F['a; 'b]}
+declare l3of{'vs; a, b, c. 'F['a; 'b; 'c]}

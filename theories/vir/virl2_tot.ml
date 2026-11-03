@@ -28,3 +28,10 @@ interactive aeval2_0_wf :
 interactive capbase_wf {| intro [] |} :
    [wf] sequent { <H> >- 'c in BTerm } -->
    sequent { <H> >- capbase{'c} in int + unit }
+
+(* One O2 operation on closed argument values returns a closed value and a store. *)
+interactive effop0_wf :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- effop{'o; 'vs; 's} in (BTerm{0} * Store) + unit }

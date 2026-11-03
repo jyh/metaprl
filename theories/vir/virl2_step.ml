@@ -44,23 +44,26 @@ define unfold_argev : argev{'al} <-->
          decide{aeval2{hd{'st}}; v. decide{'f hd{tl{'st}}; vs. inl{'v :: 'vs}; x. inr{it}}; x. inr{it}};
       inr{it}}}}}} 'al
 
+(* Exact-arity matches on a list, total (by list_ind, never hd): [a] / [a; b] / [a; b; c], else inr. *)
+define unfold_l1of : l1of{'vs; a. 'F['a]} <--> list_ind{'vs; inr{it}; h, t, r. list_ind{'t; 'F['h]; h2, t2, r2. inr{it}}}
+define unfold_l2of : l2of{'vs; a, b. 'F['a; 'b]} <--> list_ind{'vs; inr{it}; h, t, r. l1of{'t; b. 'F['h; 'b]}}
+define unfold_l3of : l3of{'vs; a, b, c. 'F['a; 'b; 'c]} <--> list_ind{'vs; inr{it}; h, t, r. l2of{'t; b, c. 'F['h; 'b; 'c]}}
+
 (* One O2 operation on its argument values: inl (the result value, the new store), or inr. *)
 define unfold_effop : effop{'o; 'vs; 's} <-->
    ifthenelse{is_same_op{'o; alloc_op};
-      ifthenelse{beq_int{length{'vs}; 1}; ifthenelse{is_num{hd{'vs}};
-         decide{st_alloc{vdec{hd{'vs}}; 's}; r. inl{(capv{fst{'r}}, snd{'r})}; x. inr{it}}; inr{it}}; inr{it}};
+      l1of{'vs; n. ifthenelse{is_num{'n};
+         decide{st_alloc{vdec{'n}; 's}; r. inl{(capv{fst{'r}}, snd{'r})}; x. inr{it}}; inr{it}}};
    ifthenelse{is_same_op{'o; load_op};
-      ifthenelse{beq_int{length{'vs}; 2}; ifthenelse{is_num{hd{tl{'vs}}};
-         decide{capbase{hd{'vs}}; p. decide{st_load{'p; vdec{hd{tl{'vs}}}; 's}; r. inl{(venc{fst{'r}}, snd{'r})}; x. inr{it}};
-            x. inr{it}}; inr{it}}; inr{it}};
+      l2of{'vs; c, i. ifthenelse{is_num{'i};
+         decide{capbase{'c}; p. decide{st_load{'p; vdec{'i}; 's}; r. inl{(venc{fst{'r}}, snd{'r})}; x. inr{it}}; x. inr{it}};
+         inr{it}}};
    ifthenelse{is_same_op{'o; store_op};
-      ifthenelse{beq_int{length{'vs}; 3}; ifthenelse{band{is_num{hd{tl{'vs}}}; is_num{hd{tl{tl{'vs}}}}};
-         decide{capbase{hd{'vs}}; p.
-            decide{st_store{'p; vdec{hd{tl{'vs}}}; vdec{hd{tl{tl{'vs}}}}; 's}; r. inl{(capv{fst{'r}}, snd{'r})}; x. inr{it}};
-            x. inr{it}}; inr{it}}; inr{it}};
+      l3of{'vs; c, i, v. ifthenelse{band{is_num{'i}; is_num{'v}};
+         decide{capbase{'c}; p. decide{st_store{'p; vdec{'i}; vdec{'v}; 's}; r. inl{(capv{fst{'r}}, snd{'r})}; x. inr{it}};
+            x. inr{it}}; inr{it}}};
    ifthenelse{is_same_op{'o; free_op};
-      ifthenelse{beq_int{length{'vs}; 1};
-         decide{capbase{hd{'vs}}; p. decide{st_free{'p; 's}; r. inl{(a_unit, snd{'r})}; x. inr{it}}; x. inr{it}}; inr{it}};
+      l1of{'vs; c. decide{capbase{'c}; p. decide{st_free{'p; 's}; r. inl{(a_unit, snd{'r})}; x. inr{it}}; x. inr{it}}};
    inr{it}}}}}
 
 define unfold_l2step : l2step{'c} <-->

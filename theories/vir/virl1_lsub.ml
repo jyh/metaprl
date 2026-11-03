@@ -58,6 +58,23 @@ interactive wkL_all :
 define unfold_fwdL : fwdL{'c} <--> all k: nat. all s: list{L1Lang{sig1}}. (all_list{'s; x. bdepth{'x} = 0 in int} =>
    (length{'s} +@ 'k = bdepth{'c} in int => substl{'c; 's} in L1Lang{sig1}))
 
+interactive lang0_list :
+   [wf] sequent { <H> >- 's in list{L1Lang{sig1}} } -->
+   sequent { <H> >- all_list{'s; x. bdepth{'x} = 0 in int} } -->
+   sequent { <H> >- 's in list{BTerm{0}} }
+
+interactive fwdL_use2 'k 'j 'd :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   [wf] sequent { <H> >- 'd in int } -->
+   [wf] sequent { <H> >- 's in list{L1Lang{sig1}} } -->
+   sequent { <H> >- fwdL{'c} } -->
+   sequent { <H> >- all_list{'s; x. bdepth{'x} = 0 in int} } -->
+   sequent { <H> >- length{'s} +@ 'k = 'd in int } -->
+   sequent { <H> >- 'd +@ 'j = bdepth{'c} in int } -->
+   sequent { <H> >- substl{'c; 's} in L1Lang{sig1} }
+
 interactive fwdL_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->

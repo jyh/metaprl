@@ -114,6 +114,66 @@ interactive kid2 'X :
    sequent { <H> >- 3 <= length{shape{'X}} } -->
    sequent { <H> >- hd{tl{tl{'st}}} in L1Lang{sig1} & (0 +@ nth{shape{'X}; 2} = bdepth{hd{tl{tl{'st}}}} in int & tyok{hd{tl{tl{'st}}}} = btrue in bool) }
 
+(* VALUES: the forms aeval returns are closed tyok members of the language. *)
+interactive vl_num_z :
+   sequent { <H> >- num_z in L1Lang{sig1} }
+
+interactive vl_a_true :
+   sequent { <H> >- a_true in L1Lang{sig1} }
+
+interactive vl_a_false :
+   sequent { <H> >- a_false in L1Lang{sig1} }
+
+interactive vl_num_b0 :
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   sequent { <H> >- 'n in L1Lang{sig1} } -->
+   sequent { <H> >- num_b0{'n} in L1Lang{sig1} }
+
+interactive vl_num_b1 :
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   sequent { <H> >- 'n in L1Lang{sig1} } -->
+   sequent { <H> >- num_b1{'n} in L1Lang{sig1} }
+
+interactive vl_num_neg :
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   sequent { <H> >- 'n in L1Lang{sig1} } -->
+   sequent { <H> >- num_neg{'n} in L1Lang{sig1} }
+
+interactive tyok_neg_intro :
+   [wf] sequent { <H> >- 'n in BTerm } -->
+   sequent { <H> >- tyok{'n} = btrue in bool } -->
+   sequent { <H> >- tyok{num_neg{'n}} = btrue in bool }
+
+interactive tyok_true :
+   sequent { <H> >- tyok{a_true} = btrue in bool }
+
+interactive tyok_false :
+   sequent { <H> >- tyok{a_false} = btrue in bool }
+
+interactive vencn_lang :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- vencn{'n} in L1Lang{sig1} }
+
+interactive vencn_tyok :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- tyok{vencn{'n}} = btrue in bool }
+
+interactive venc_lang :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- venc{'i} in L1Lang{sig1} }
+
+interactive venc_tyok :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- tyok{venc{'i}} = btrue in bool }
+
+interactive vbool_lang :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- vbool{'b} in L1Lang{sig1} }
+
+interactive vbool_tyok :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- tyok{vbool{'b}} = btrue in bool }
+
 (* THE STEP INVARIANT, with the type: e1 is a closed tyok member of the language that the checker types tau. *)
 define unfold_inv1 : inv1{'e1; 'tau} <-->
    ('e1 in L1Lang{sig1} & (bdepth{'e1} = 0 in int & (tyok{'e1} = btrue in bool & tc{btrue; 'e1} = inl{'tau} in BTerm{0} + unit)))

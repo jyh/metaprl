@@ -17,3 +17,5 @@ MPFILES[] =
     virl1_syntax
     virl1_eval
     virl1_step
+    itt_bar_bterm
+    virl1_den

@@ -19,3 +19,9 @@ declare lfiltn{'e; 'l}
 declare argl{'al}
 declare tc2m{'m; 'n; 'dl; 't}
 declare tc2{'n; 'dl; 'e}
+declare l2p1
+declare l2p2
+declare l2n1
+declare l2n2
+declare l2n3
+declare l2p3

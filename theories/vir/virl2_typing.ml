@@ -26,7 +26,7 @@ open Basic_tactics
 
 declare l2_cvar{'k}
 define unfold_cvar_op : cvar_op <--> operator[(l2_cvar{it}):op]
-define unfold_a_cvar : a_cvar{'k} <--> mk_term{cvar_op; vencn{'k} :: nil}
+define unfold_a_cvar : a_cvar{'k} <--> mk_term{cvar_op; venc{'k} :: nil}
 define unfold_cvar_name : cvar_name{'c} <-->
    dest_bterm{'c; l, r. inr{it}; d, op, st.
       ifthenelse{is_same_op{'op; cvar_op}; ifthenelse{is_num{hd{'st}}; inl{vdec{hd{'st}}}; inr{it}}; inr{it}}}
@@ -153,3 +153,179 @@ define unfold_tc2m : tc2m{'m; 'n; 'dl; 't} <-->
       inr{it}}}}}}}}}}}}}}} 'm 'n 'dl 't
 
 define unfold_tc2 : tc2{'n; 'dl; 'e} <--> tc2m{btrue; 'n; 'dl; 'e}
+
+(* Typing tests (OBJECT-L2 s4 on five programs). l2p1: alloc, store 7, load, free, ret the int — typed int.
+ * l2p2 returns the capability — typed cap.  REJECTED: l2n1 leaks its region (ret with Delta non-empty); l2n2 frees
+ * twice (l2p3, freeing once, is typed int); l2n3 loads through c after store consumed it (the rebinding c2 is the live name). *)
+define unfold_l2p1 : l2p1 <-->
+   e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_cap; store_op; args_cons{'c; args_cons{lit0; args_cons{lit7; args_nil}}}; c2.
+   e_eff{ty_int; load_op; args_cons{'c2; args_cons{lit0; args_nil}}; v.
+   e_eff{ty_unit; free_op; args_cons{'c2; args_nil}; u. e_ret{'v}}}}}
+define unfold_l2p2 : l2p2 <--> e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c. e_ret{'c}}
+define unfold_l2p3 : l2p3 <-->
+   e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_unit; free_op; args_cons{'c; args_nil}; u. e_ret{lit0}}}
+define unfold_l2n1 : l2n1 <--> e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c. e_ret{lit0}}
+define unfold_l2n2 : l2n2 <-->
+   e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_unit; free_op; args_cons{'c; args_nil}; u.
+   e_eff{ty_unit; free_op; args_cons{'c; args_nil}; u2. e_ret{lit0}}}}
+define unfold_l2n3 : l2n3 <-->
+   e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_cap; store_op; args_cons{'c; args_cons{lit0; args_cons{lit7; args_nil}}}; c2.
+   e_eff{ty_int; load_op; args_cons{'c; args_cons{lit0; args_nil}}; v.
+   e_eff{ty_unit; free_op; args_cons{'c2; args_nil}; u. e_ret{'v}}}}}
+
+(* Type equality and the cap-free test, one equation per form. *)
+interactive_rw ty_eq2_int_int {| reduce |} : ty_eq2{ty_int; ty_int} <--> btrue
+interactive_rw ty_eq2_int_bool {| reduce |} : ty_eq2{ty_int; ty_bool} <--> bfalse
+interactive_rw ty_eq2_int_unit {| reduce |} : ty_eq2{ty_int; ty_unit} <--> bfalse
+interactive_rw ty_eq2_int_cap {| reduce |} : ty_eq2{ty_int; ty_cap} <--> bfalse
+interactive_rw ty_eq2_int_arrow {| reduce |} : ty_eq2{ty_int; ty_arrow{'a; 'b}} <--> bfalse
+interactive_rw ty_eq2_arrow_int {| reduce |} : ty_eq2{ty_arrow{'a; 'b}; ty_int} <--> bfalse
+interactive_rw ty_eq2_bool_int {| reduce |} : ty_eq2{ty_bool; ty_int} <--> bfalse
+interactive_rw ty_eq2_bool_bool {| reduce |} : ty_eq2{ty_bool; ty_bool} <--> btrue
+interactive_rw ty_eq2_bool_unit {| reduce |} : ty_eq2{ty_bool; ty_unit} <--> bfalse
+interactive_rw ty_eq2_bool_cap {| reduce |} : ty_eq2{ty_bool; ty_cap} <--> bfalse
+interactive_rw ty_eq2_bool_arrow {| reduce |} : ty_eq2{ty_bool; ty_arrow{'a; 'b}} <--> bfalse
+interactive_rw ty_eq2_arrow_bool {| reduce |} : ty_eq2{ty_arrow{'a; 'b}; ty_bool} <--> bfalse
+interactive_rw ty_eq2_unit_int {| reduce |} : ty_eq2{ty_unit; ty_int} <--> bfalse
+interactive_rw ty_eq2_unit_bool {| reduce |} : ty_eq2{ty_unit; ty_bool} <--> bfalse
+interactive_rw ty_eq2_unit_unit {| reduce |} : ty_eq2{ty_unit; ty_unit} <--> btrue
+interactive_rw ty_eq2_unit_cap {| reduce |} : ty_eq2{ty_unit; ty_cap} <--> bfalse
+interactive_rw ty_eq2_unit_arrow {| reduce |} : ty_eq2{ty_unit; ty_arrow{'a; 'b}} <--> bfalse
+interactive_rw ty_eq2_arrow_unit {| reduce |} : ty_eq2{ty_arrow{'a; 'b}; ty_unit} <--> bfalse
+interactive_rw ty_eq2_cap_int {| reduce |} : ty_eq2{ty_cap; ty_int} <--> bfalse
+interactive_rw ty_eq2_cap_bool {| reduce |} : ty_eq2{ty_cap; ty_bool} <--> bfalse
+interactive_rw ty_eq2_cap_unit {| reduce |} : ty_eq2{ty_cap; ty_unit} <--> bfalse
+interactive_rw ty_eq2_cap_cap {| reduce |} : ty_eq2{ty_cap; ty_cap} <--> btrue
+interactive_rw ty_eq2_cap_arrow {| reduce |} : ty_eq2{ty_cap; ty_arrow{'a; 'b}} <--> bfalse
+interactive_rw ty_eq2_arrow_cap {| reduce |} : ty_eq2{ty_arrow{'a; 'b}; ty_cap} <--> bfalse
+interactive_rw ty_eq2_arrow_arrow {| reduce |} :
+   ty_eq2{ty_arrow{'a; 'b}; ty_arrow{'c; 'd}} <--> band{ty_eq2{'a; 'c}; ty_eq2{'b; 'd}}
+interactive_rw no_cap_int {| reduce |} : no_cap{ty_int} <--> btrue
+interactive_rw no_cap_bool {| reduce |} : no_cap{ty_bool} <--> btrue
+interactive_rw no_cap_unit {| reduce |} : no_cap{ty_unit} <--> btrue
+interactive_rw no_cap_cap {| reduce |} : no_cap{ty_cap} <--> bfalse
+interactive_rw no_cap_arrow {| reduce |} : no_cap{ty_arrow{'a; 'b}} <--> band{no_cap{'a}; no_cap{'b}}
+interactive_rw tc_arrow2_arrow {| reduce |} : tc_arrow2{ty_arrow{'a; 'b}; 't} <--> ifthenelse{ty_eq2{'a; 't}; inl{'b}; inr{it}}
+
+(* A capability placeholder's name; every other atom form has none. *)
+interactive_rw cvar_name_cvar {| reduce |} : ('k in nat) --> cvar_name{a_cvar{'k}} <--> inl{'k}
+interactive_rw cvar_name_tvar {| reduce |} : cvar_name{a_tvar{'ty}} <--> inr{it}
+interactive_rw cvar_name_num_z {| reduce |} : cvar_name{num_z} <--> inr{it}
+interactive_rw cvar_name_num_b0 {| reduce |} : cvar_name{num_b0{'m}} <--> inr{it}
+interactive_rw cvar_name_num_b1 {| reduce |} : cvar_name{num_b1{'m}} <--> inr{it}
+interactive_rw cvar_name_num_neg {| reduce |} : cvar_name{num_neg{'m}} <--> inr{it}
+interactive_rw cvar_name_true {| reduce |} : cvar_name{a_true} <--> inr{it}
+interactive_rw cvar_name_false {| reduce |} : cvar_name{a_false} <--> inr{it}
+interactive_rw cvar_name_unit {| reduce |} : cvar_name{a_unit} <--> inr{it}
+interactive_rw cvar_name_lam {| reduce |} : cvar_name{a_lam{'ty; x. 'e['x]}} <--> inr{it}
+interactive_rw cvar_name_fix {| reduce |} : cvar_name{a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}} <--> inr{it}
+interactive_rw cvar_name_prim {| reduce |} : ('p in Operator) --> cvar_name{a_prim{'p; 'al}} <--> inr{it}
+
+interactive_rw argl_nil {| reduce |} : argl{args_nil} <--> inl{nil}
+interactive_rw argl_cons {| reduce |} : argl{args_cons{'a; 'r}} <--> decide{argl{'r}; xs. inl{'a :: 'xs}; x. inr{it}}
+
+(* The checker, one equation per form (OBJECT-L2 s4). *)
+interactive_rw tc2_def {| reduce |} : tc2{'n; 'dl; 'e} <--> tc2m{btrue; 'n; 'dl; 'e}
+
+interactive_rw tc2_ret {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_ret{'a}} <-->
+   decide{cvar_name{'a};
+      k. ifthenelse{band{beq_int{length{'dl}; 1}; beq_int{hd{'dl}; 'k}}; inl{ty_cap}; inr{it}};
+      x. ifthenelse{beq_int{length{'dl}; 0}; tc2m{bfalse; 'n; nil; 'a}; inr{it}}}
+
+interactive_rw tc2_let {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_let{'ty; 'e1; x. 'e2['x]}} <-->
+   decide{tc2m{btrue; 'n +@ 1; lfilt{'e1; 'dl}; 'e1}; t1.
+      ifthenelse{ty_eq2{'t1; 'ty};
+         ifthenelse{ty_eq2{'t1; ty_cap};
+            tc2m{btrue; 'n +@ 1; append{lfiltn{'e1; 'dl}; 'n :: nil}; subst{bind{x. 'e2['x]}; a_cvar{'n}}};
+            tc2m{btrue; 'n +@ 1; lfiltn{'e1; 'dl}; subst{bind{x. 'e2['x]}; a_tvar{'ty}}}};
+         inr{it}}; x. inr{it}}
+
+interactive_rw tc2_app {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_app{'a1; 'a2}} <-->
+   ifthenelse{beq_int{length{'dl}; 0};
+      decide{tc2m{bfalse; 'n; nil; 'a1}; tfun. decide{tc2m{bfalse; 'n; nil; 'a2}; targ.
+         tc_arrow2{'tfun; 'targ}; x. inr{it}}; x. inr{it}}; inr{it}}
+
+interactive_rw tc2_if {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_if{'a; 'e1; 'e2}} <-->
+   decide{tc2m{bfalse; 'n; nil; 'a}; tb. decide{tc2m{btrue; 'n; 'dl; 'e1}; t1. decide{tc2m{btrue; 'n; 'dl; 'e2}; t2.
+      ifthenelse{band{ty_eq2{'tb; ty_bool}; ty_eq2{'t1; 't2}}; inl{'t1}; inr{it}}; x. inr{it}}; x. inr{it}}; x. inr{it}}
+
+interactive_rw tc2_alloc {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_eff{'ty; alloc_op; 'al; x. 'e['x]}} <-->
+   decide{argl{'al}; xs.
+      ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_cap}};
+         decide{tc2m{bfalse; 'n; nil; hd{'xs}}; targ0. ifthenelse{ty_eq2{'targ0; ty_int};
+            tc2m{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{bind{x. 'e['x]}; a_cvar{'n}}}; inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}}
+
+interactive_rw tc2_load {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_eff{'ty; load_op; 'al; x. 'e['x]}} <-->
+   decide{argl{'al}; xs.
+      ifthenelse{band{beq_int{length{'xs}; 2}; ty_eq2{'ty; ty_int}};
+         decide{cvar_name{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
+            decide{tc2m{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. ifthenelse{ty_eq2{'tidx; ty_int};
+               tc2m{btrue; 'n +@ 1; 'dl; subst{bind{x. 'e['x]}; a_tvar{ty_int}}}; inr{it}}; x. inr{it}};
+            inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}}
+
+interactive_rw tc2_store {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_eff{'ty; store_op; 'al; x. 'e['x]}} <-->
+   decide{argl{'al}; xs.
+      ifthenelse{band{beq_int{length{'xs}; 3}; ty_eq2{'ty; ty_cap}};
+         decide{cvar_name{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
+            decide{tc2m{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. decide{tc2m{bfalse; 'n; nil; hd{tl{tl{'xs}}}}; tval.
+               ifthenelse{band{ty_eq2{'tidx; ty_int}; ty_eq2{'tval; ty_int}};
+                  tc2m{btrue; 'n +@ 1; append{lrem{'k; 'dl}; 'n :: nil}; subst{bind{x. 'e['x]}; a_cvar{'n}}}; inr{it}};
+               x. inr{it}}; x. inr{it}};
+            inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}}
+
+interactive_rw tc2_free {| reduce |} :
+   tc2m{btrue; 'n; 'dl; e_eff{'ty; free_op; 'al; x. 'e['x]}} <-->
+   decide{argl{'al}; xs.
+      ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_unit}};
+         decide{cvar_name{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
+            tc2m{btrue; 'n +@ 1; lrem{'k; 'dl}; subst{bind{x. 'e['x]}; a_tvar{ty_unit}}}; inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}}
+
+interactive_rw tc2_tvar {| reduce |} : tc2m{bfalse; 'n; 'dl; a_tvar{'ty}} <--> inl{'ty}
+interactive_rw tc2_num_z {| reduce |} : tc2m{bfalse; 'n; 'dl; num_z} <--> inl{ty_int}
+interactive_rw tc2_num_b0 {| reduce |} : tc2m{bfalse; 'n; 'dl; num_b0{'m}} <--> inl{ty_int}
+interactive_rw tc2_num_b1 {| reduce |} : tc2m{bfalse; 'n; 'dl; num_b1{'m}} <--> inl{ty_int}
+interactive_rw tc2_num_neg {| reduce |} : tc2m{bfalse; 'n; 'dl; num_neg{'m}} <--> inl{ty_int}
+interactive_rw tc2_true {| reduce |} : tc2m{bfalse; 'n; 'dl; a_true} <--> inl{ty_bool}
+interactive_rw tc2_false {| reduce |} : tc2m{bfalse; 'n; 'dl; a_false} <--> inl{ty_bool}
+interactive_rw tc2_unit {| reduce |} : tc2m{bfalse; 'n; 'dl; a_unit} <--> inl{ty_unit}
+interactive_rw tc2_cvar {| reduce |} : tc2m{bfalse; 'n; 'dl; a_cvar{'k}} <--> inr{it}
+interactive_rw tc2_lam {| reduce |} :
+   tc2m{bfalse; 'n; 'dl; a_lam{'ty; x. 'e['x]}} <-->
+   ifthenelse{no_cap{'ty};
+      decide{tc2m{btrue; 'n; nil; subst{bind{x. 'e['x]}; a_tvar{'ty}}}; t2.
+         ifthenelse{no_cap{'t2}; inl{ty_arrow{'ty; 't2}}; inr{it}}; x. inr{it}}; inr{it}}
+interactive_rw tc2_fix {| reduce |} :
+   tc2m{bfalse; 'n; 'dl; a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}} <-->
+   ifthenelse{band{no_cap{'ty1}; no_cap{'ty2}};
+      decide{tc2m{btrue; 'n; nil; subst{subst{bind{f. bind{x. 'e['f; 'x]}}; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}}; t2.
+         ifthenelse{ty_eq2{'t2; 'ty2}; inl{ty_arrow{'ty1; 'ty2}}; inr{it}}; x. inr{it}}; inr{it}}
+interactive_rw tc2_prim2 {| reduce |} :
+   ('p in Operator) -->
+   tc2m{bfalse; 'n; 'dl; a_prim{'p; args_cons{'a1; args_cons{'a2; args_nil}}}} <-->
+   decide{tc2m{bfalse; 'n; nil; 'a1}; t1. decide{tc2m{bfalse; 'n; nil; 'a2}; t2. pty{'p; 't1; 't2}; x. inr{it}}; x. inr{it}}
+interactive_rw tc2_prim1 {| reduce |} :
+   ('p in Operator) -->
+   tc2m{bfalse; 'n; 'dl; a_prim{'p; args_cons{'a1; args_nil}}} <-->
+   decide{tc2m{bfalse; 'n; nil; 'a1}; t1. pty1{'p; 't1}; x. inr{it}}
+
+interactive_rw l2p1_ty : tc2{0; nil; l2p1} <--> inl{ty_int}
+interactive_rw l2p2_ty : tc2{0; nil; l2p2} <--> inl{ty_cap}
+interactive_rw l2p3_ty : tc2{0; nil; l2p3} <--> inl{ty_int}
+interactive_rw l2n1_ty : tc2{0; nil; l2n1} <--> inr{it}
+interactive_rw l2n2_ty : tc2{0; nil; l2n2} <--> inr{it}
+interactive_rw l2n3_ty : tc2{0; nil; l2n3} <--> inr{it}

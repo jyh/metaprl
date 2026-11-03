@@ -14,9 +14,9 @@ T	t	o2
 B	b	t
 T	t2	o1 b
 B	b2	t2
-P	p6	Number 2216
-P	p7	Number 2237
-O	o9	location p6 p7
+P	p3	Number 2443
+P	p4	Number 2464
+O	o4	location p3 p4
 NSummary!parent	parent	parent Summary
 O	o5	parent
 P	p5	String itt_bar_bterm
@@ -871,16 +871,16 @@ T	t321	o b22 b320
 B	b321	t321
 T	t322	o5 b8 b321
 B	b322	t322
-T	t9	o9 b322
-B	b9	t9
-P	p13	Number 2239
-P	p16	Number 2257
-O	o17	location p13 p16
+T	t4	o4 b322
+B	b4	t4
+P	p18	Number 2466
+P	p19	Number 2484
+O	o19	location p18 p19
 NSummary!summary_item	summary_item	summary_item Summary
 O	o325	summary_item
 NOcaml!str_open	str_open	str_open Ocaml
-P	p17	Number 2244
-O	o18	str_open p17 p16
+P	p37	Number 2471
+O	o37	str_open p37 p19
 NOcaml!string	string	string Ocaml
 P	p326	String Basic_tactics
 O	o327	string p326
@@ -888,15 +888,15 @@ T	t327	o327
 B	b327	t327
 T	t328	o11 b327 b17
 B	b328	t328
-T	t23	o18 b328
-B	b23	t23
-T	t24	o325 b23
-B	b24	t24
-T	t27	o17 b24
-B	b27	t27
-P	p35	Number 2259
-P	p36	Number 2778
-O	o36	location p35 p36
+T	t42	o37 b328
+B	b42	t42
+T	t45	o325 b42
+B	b45	t45
+T	t49	o19 b45
+B	b49	t49
+P	p67	Number 2486
+P	p68	Number 3035
+O	o68	location p67 p68
 NSummary!rule	rule	rule Summary
 P	p333	String bar_decide
 O	o333	rule p333
@@ -989,6 +989,10 @@ T	t363	o361 b362
 B	b363	t363
 T	t364	o353 b355 b357 b363
 H	h364	u t364
+NItt_bar!halts	halts	halts Itt_bar
+O	o69	halts
+T	t88	o69 b357
+H	h88	v t88
 T	t365	o354 b349
 B	b365	t365
 Vb1	b1	b1\\ H\\ t362
@@ -996,12 +1000,12 @@ B	b366	b1
 Vb2	b2366	b2\\ H\\ t362
 B	b367	b2366
 T	t367	o353 b365 b366 b367
-S	s367	t342\\ h h361 h364\\ t367
-B	b368	s367
-T	t368	o341 b368
-B	b369	t368
-T	t369	o352 b369
-B	b370	t369
+S	s88	t342\\ h h361 h364 h88\\ t367
+B	b88	s88
+T	t90	o341 b88
+B	b90	t90
+T	t91	o352 b90
+B	b91	t91
 H	h370	c B
 NItt_union!inr	inr	inr Itt_union
 O	o370	inr
@@ -1018,12 +1022,12 @@ B	b373	d1
 Vd2	d2	d2\\ H\\ t371
 B	b374	d2
 T	t374	o353 b365 b373 b374
-S	s374	t342\\ h h370 h373\\ t374
-B	b375	s374
-T	t375	o341 b375
-B	b376	t375
-T	t376	o352 b376
-B	b377	t376
+S	s91	t342\\ h h370 h373 h88\\ t374
+B	b92	s91
+T	t92	o341 b92
+B	b97	t92
+T	t97	o352 b97
+B	b98	t97
 NItt_union!decide	decide	decide Itt_union
 O	o377	decide
 B	b378	b1 a
@@ -1039,18 +1043,18 @@ S	s383	t342\\ h\\ t383
 B	b384	s383
 T	t384	o341 b384
 B	b385	t384
-T	t385	o339 b377 b385
-B	b386	t385
-T	t386	o339 b370 b386
-B	b387	t386
-T	t387	o339 b361 b387
-B	b388	t387
-T	t388	o339 b352 b388
-B	b389	t388
-T	t389	o339 b348 b389
-B	b390	t389
-T	t390	o339 b345 b390
-B	b391	t390
+T	t98	o339 b98 b385
+B	b100	t98
+T	t100	o339 b91 b100
+B	b101	t100
+T	t101	o339 b361 b101
+B	b103	t101
+T	t103	o339 b352 b103
+B	b156	t103
+T	t161	o339 b348 b156
+B	b161	t161
+T	t162	o339 b345 b161
+B	b162	t162
 NSummary!prim	prim	prim Summary
 O	o391	prim
 NBase_trivial	Base_trivial	Base_trivial NIL
@@ -1061,13 +1065,13 @@ S	s392	t342\\ h\\ t392
 B	b392	s392
 T	t393	o391 b392
 B	b393	t393
-T	t394	o333 b339 b391 b393 b7
-B	b394	t394
-T	t41	o36 b394
-B	b41	t41
-P	p46	Number 2780
-P	p47	Number 2864
-O	o47	location p46 p47
+T	t170	o333 b339 b162 b393 b7
+B	b170	t170
+T	t172	o68 b170
+B	b172	t172
+P	p176	Number 3037
+P	p177	Number 3121
+O	o177	location p176 p177
 P	p397	String valuetype_bterm
 O	o397	rule p397
 NItt_bar!valuetype	valuetype	valuetype Itt_bar
@@ -1083,35 +1087,35 @@ B	b400	s400
 T	t401	o341 b400
 B	b401	t401
 NSummary!resource_defs	resource_defs	resource_defs Summary
-P	p58	Number 2804
-P	p59	Number 2812
-O	o59	resource_defs p58 p59 p141
+P	p178	Number 3061
+P	p179	Number 3069
+O	o179	resource_defs p178 p179 p141
 NSummary!public	public	public Summary
 O	o403	public
 T	t403	o403
 B	b403	t403
 NOcaml!uid	uid	uid Ocaml
-P	p66	Number 2810
-O	o66	uid p66 p59
+P	p183	Number 3067
+O	o183	uid p183 p179
 P	p404	String []
 O	o405	uid p404
 T	t405	o405
 B	b405	t405
-T	t70	o66 b405
-B	b70	t70
-T	t74	o b70 b7
-B	b74	t74
-T	t75	o59 b403 b74
-B	b75	t75
-T	t77	o b75 b7
-B	b77	t77
-T	t83	o397 b7 b401 b393 b77
-B	b83	t83
-T	t87	o47 b83
-B	b87	t87
-P	p95	Number 2949
-P	p105	Number 3164
-O	o105	location p95 p105
+T	t185	o183 b405
+B	b185	t185
+T	t186	o b185 b7
+B	b186	t186
+T	t191	o179 b403 b186
+B	b191	t191
+T	t192	o b191 b7
+B	b192	t192
+T	t195	o397 b7 b401 b393 b192
+B	b195	t195
+T	t199	o177 b195
+B	b199	t199
+P	p204	Number 3206
+P	p205	Number 3421
+O	o205	location p204 p205
 P	p412	String bar_mono
 O	o412	rule p412
 VT1	T1	T1\\ H\\
@@ -1228,16 +1232,16 @@ T	t451	o430 b450
 B	b451	t451
 T	t129	o412 b414 b128 b451 b7
 B	b129	t129
-T	t138	o105 b129
-B	b138	t138
-T	t142	o b138 b7
-B	b142	t142
-T	t143	o b87 b142
-B	b143	t143
-T	t145	o b41 b143
-B	b145	t145
-T	t153	o b27 b145
-B	b153	t153
-T	t155	o b9 b153
-B	b155	t155
-T	t156	o b2 b155
+T	t208	o205 b129
+B	b208	t208
+T	t212	o b208 b7
+B	b212	t212
+T	t213	o b199 b212
+B	b213	t213
+T	t216	o b172 b213
+B	b216	t216
+T	t220	o b49 b216
+B	b220	t220
+T	t221	o b4 b220
+B	b221	t221
+T	t223	o b2 b221

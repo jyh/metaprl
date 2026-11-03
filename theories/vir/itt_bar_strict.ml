@@ -12,7 +12,9 @@
  * both are inl (or both inr) of equal members, and the decides reduce to the
  * branches, equal in bar{C} by the premises (functionality in a, resp. c).
  * The branch premises carry x1's value as a hypothesis, as unionElimination
- * does.  This is the strictness that application already has in itt_bar
+ * does, and halts{x1}: a branch is reached only after x1 has evaluated, and
+ * halts{x1} is a type there because x1 is in bar{A + B} (halts_univ).  It is
+ * what lets a branch use bar_elim on x1 (the let clause of den substitutes x1).  This is the strictness that application already has in itt_bar
  * (bar_apply, strict in its head), for the sum eliminator.
  *
  * valuetype_bterm.  PER: a member of BTerm is a binder bind{x.t} = inl{lambda}
@@ -40,8 +42,8 @@ prim bar_decide 'A 'B :
    [wf] sequent { <H> >- "type"{'B} } -->
    [wf] sequent { <H> >- "type"{'C} } -->
    [main] sequent { <H> >- 'x1 = 'x2 in bar{'A + 'B} } -->
-   [main] sequent { <H>; a: 'A; u: 'x1 = inl{'a} in 'A + 'B >- 'b1['a] = 'b2['a] in bar{'C} } -->
-   [main] sequent { <H>; c: 'B; u: 'x1 = inr{'c} in 'A + 'B >- 'd1['c] = 'd2['c] in bar{'C} } -->
+   [main] sequent { <H>; a: 'A; u: 'x1 = inl{'a} in 'A + 'B; v: halts{'x1} >- 'b1['a] = 'b2['a] in bar{'C} } -->
+   [main] sequent { <H>; c: 'B; u: 'x1 = inr{'c} in 'A + 'B; v: halts{'x1} >- 'd1['c] = 'd2['c] in bar{'C} } -->
    sequent { <H> >- decide{'x1; a. 'b1['a]; c. 'd1['c]} = decide{'x2; a. 'b2['a]; c. 'd2['c]} in bar{'C} }
    = it
 

@@ -112,3 +112,106 @@ interactive den_fix_wf :
 interactive den_wf :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- den{'e} in bar{BTerm{0}} }
+
+(* SOUNDNESS against the small-step semantics (OBJECT-L1 s6): a step preserves the meaning.  The motive is an
+   EQUALITY in bar{BTerm{0}} (a type by den_wf), never a ~, which is a type only when it holds; so it rests on
+   den_wf and is uncounted with it.  Each case is computation: both sides reduce to the same meaning. *)
+
+(* Forcing a closed term is the identity on the continuation (BTerm is sqsimple, so a closed term is ~ a node). *)
+interactive wdt_val :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- weak_dest_terms{'v; 'A; y. 'A} ~ 'A }
+
+(* Equal closed terms have equal meanings (BTerm is sqsimple). *)
+interactive eq_den :
+   sequent { <H> >- 'a = 'e in BTerm{0} } -->
+   sequent { <H> >- den{'a} = den{'e} in bar{BTerm{0}} }
+
+(* A two-way step result, mapped through the meaning. *)
+interactive ite2_den :
+   [wf] sequent { <H> >- 'b1 in bool } -->
+   [wf] sequent { <H> >- 'b2 in bool } -->
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- ifthenelse{'b1; inl{'a1}; ifthenelse{'b2; inl{'a2}; inr{it}}} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- ifthenelse{'b1; den{'a1}; ifthenelse{'b2; den{'a2}; l1bot}} = den{'e1} in bar{BTerm{0}} }
+
+(* Selecting a branch of the meaning by a boolean the context decides (no quote of the boolean needed). *)
+interactive ite_den_true :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{'b} } -->
+   sequent { <H> >- 'a1 = 'e1 in BTerm{0} } -->
+   sequent { <H> >- ifthenelse{'b; den{'a1}; 'X} = den{'e1} in bar{BTerm{0}} }
+
+interactive ite_den_false :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{bnot{'b}} } -->
+   sequent { <H> >- 'X = den{'e1} in bar{BTerm{0}} } -->
+   sequent { <H> >- ifthenelse{'b; 'Y; 'X} = den{'e1} in bar{BTerm{0}} }
+
+define unfold_soundP : soundP{'e} <-->
+   (bdepth{'e} = 0 in int => (tyok{'e} = btrue in bool => all tau: BTerm{0}. (tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit =>
+      all e1: BTerm{0}. (l1step{'e} = inl{'e1} in BTerm{0} + unit => den{'e} = den{'e1} in bar{BTerm{0}}))))
+
+interactive sound_let 'st 'tau :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. soundP{'c}} } -->
+   sequent { <H> >- tyok{mk_bterm{0; let_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; let_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- l1step{mk_bterm{0; let_op; 'st}} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- den{mk_bterm{0; let_op; 'st}} = den{'e1} in bar{BTerm{0}} }
+
+interactive sound_app 'st 'tau :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. soundP{'c}} } -->
+   sequent { <H> >- tyok{mk_bterm{0; app_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; app_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- l1step{mk_bterm{0; app_op; 'st}} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- den{mk_bterm{0; app_op; 'st}} = den{'e1} in bar{BTerm{0}} }
+
+interactive sound_if 'st 'tau :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. soundP{'c}} } -->
+   sequent { <H> >- tyok{mk_bterm{0; if_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; if_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- l1step{mk_bterm{0; if_op; 'st}} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- den{mk_bterm{0; if_op; 'st}} = den{'e1} in bar{BTerm{0}} }
+
+interactive sound_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- soundP{var{'l; 'r}} }
+
+interactive sound_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in SubOp{sig_ops{sig1}} } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. soundP{'c}} } -->
+   sequent { <H> >- soundP{mk_bterm{'d; 'op; 'st}} }
+
+interactive sound_all :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   sequent { <H> >- soundP{'e} }
+
+(* OBJECT-L1 s6, SOUNDNESS of the small-step semantics against the denotation: a step of a closed typed program
+   preserves its meaning. *)
+interactive den_sound 'e 'tau :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- l1step{'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- den{'e} = den{'e1} in bar{BTerm{0}} }

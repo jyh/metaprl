@@ -109,6 +109,22 @@ interactive tyterm_substl :
    sequent { <H> >- length{'s2} = bdepth{'c} in int } -->
    sequent { <H> >- substl{'c; 's1} ~ substl{'c; 's2} }
 
+(* ty_eq's equations on nodes. *)
+interactive_rw ty_eq_mk_var :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   ('l in nat) --> ('r in nat) -->
+   ty_eq{mk_bterm{'d; 'op; 'st}; var{'l; 'r}} <--> bfalse
+
+interactive_rw ty_eq_mk_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   ('d2 in nat) --> ('op2 in Operator) --> ('st2 in list{BTerm}) --> compatible_shapes{'d2; shape{'op2}; 'st2} -->
+   ty_eq{mk_bterm{'d; 'op; 'st}; mk_bterm{'d2; 'op2; 'st2}} <-->
+      ifthenelse{is_same_op{'op; int_op}; is_same_op{'op2; int_op};
+      ifthenelse{is_same_op{'op; bool_op}; is_same_op{'op2; bool_op};
+      ifthenelse{is_same_op{'op; arrow_op};
+         band{is_same_op{'op2; arrow_op}; band{ty_eq{hd{'st}; hd{'st2}}; ty_eq{hd{tl{'st}}; hd{tl{'st2}}}}};
+      bfalse}}}
+
 (* ty_eq is sound on closed type terms. *)
 interactive ty_eq_sound :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->

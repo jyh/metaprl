@@ -17,3 +17,16 @@ interactive interp0_wf {| intro [] |} :
 interactive aeval0_wf :
    [wf] sequent { <H> >- 't in BTerm{0} } -->
    sequent { <H> >- aeval{'t} in BTerm{0} + unit }
+
+(* subst_wf at a stated depth: the form the step function's cases need. *)
+interactive subst_wf_eq 'n :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 'n +@ 1 in int } -->
+   sequent { <H> >- subst{'e; 't} in BTerm{'n} }
+
+interactive app_val0_wf :
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- app_val{'f; 'v} in BTerm{0} + unit }

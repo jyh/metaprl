@@ -15,3 +15,4 @@ MPFILES[] =
     virl1_vars
     virl1_sig
     virl1_syntax
+    virl1_eval

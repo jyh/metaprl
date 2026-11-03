@@ -47,3 +47,36 @@ interactive texp_wf {| intro [] |} :
 (* The motive of the fixpoint induction is admissible. *)
 interactive dsem_adm :
    sequent { <H> >- adm{x: texp -> bar{vty{tyof{'x}}}} }
+
+interactive vty_sub {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- vty{'t} subtype BTerm }
+
+(* A value of type t is a partial value of type t. *)
+interactive vty_bar :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- 'v in vty{'t} } -->
+   sequent { <H> >- 'v in bar{vty{'t}} }
+
+(* Divergence has every type. *)
+interactive tbot_bar :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- l1bot in bar{vty{'t}} }
+
+(* An atom the checker types at t denotes a partial value of type t (the ret clause's body). *)
+interactive atom_vty 'a :
+   [wf] sequent { <H> >- 'a in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- bdepth{'a} = 0 in int } -->
+   sequent { <H> >- tyok{'a} = btrue in bool } -->
+   sequent { <H> >- tc{bfalse; 'a} = inl{'t} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{aeval{'a}; v. 'v; x. l1bot} in bar{vty{'t}} }
+
+(* Phi's clauses at their types (premises as the sound_X rules). *)
+interactive tphi_ret 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; ret_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; ret_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; v. 'v; x. l1bot} in bar{vty{'tau}} }

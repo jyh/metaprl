@@ -476,3 +476,17 @@ interactive triple_store 'n 'w :
    sequent { <H> >- triple{star{pto{'p +@ 'i; 'v}; star{rpiece{'p; 'n}; 'R}}; 'e[capv{'p}]; 'Q} } -->
    sequent { <H> >- triple{star{pto{'p +@ 'i; 'w}; star{rpiece{'p; 'n}; 'R}};
       e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{venc{'i}; args_cons{venc{'v}; args_nil}}}; x. 'e['x]}; 'Q} }
+
+(* The cells assertion, one equation per form, and its footprint: exactly the heap keys [p, p+n), and no regions. *)
+interactive_rw cells_zero {| reduce |} : cells{'p; 0} <--> emp
+interactive_rw cells_succ : ('n in nat) --> cells{'p; 'n +@ 1} <--> star{aex{int; v. pto{'p +@ (('n +@ 1) -@ 1); 'v}}; cells{'p; 'n}}
+
+interactive cells_dom :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holds{cells{'p; 'n}; 's} } -->
+   sequent { <H> >-
+      (all a: int. all w: int. (lget{st_h{'s}; 'a} = inl{'w} in int + unit => ('p <= 'a & 'a < 'p +@ 'n))) &
+      (all a: int. ('p <= 'a => 'a < 'p +@ 'n => exst w: int. lget{st_h{'s}; 'a} = inl{'w} in int + unit)) &
+      (all q: int. lget{st_r{'s}; 'q} = inr{it} in int + unit) }

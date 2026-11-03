@@ -1,0 +1,14 @@
+(* O95 VIR L2, the MetaPRL arm: the small-step semantics on configurations (OBJECT-L2 s3; DECLARATIONS D2). *)
+extends Virl2_store
+extends Virl1_step
+
+declare capv{'p}
+declare a_unit
+declare capbase{'c}
+declare aeval2{'t}
+declare argev{'al}
+declare effop{'o; 'vs; 's}
+declare l2step{'c}
+declare l2iter{'n; 'c}
+declare is_fault{'c}
+declare reach{'c; 'c1}

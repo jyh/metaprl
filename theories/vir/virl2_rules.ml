@@ -543,3 +543,17 @@ interactive triple_free 'n :
    [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
    sequent { <H> >- triple{'R; 'e[a_unit]; 'Q} } -->
    sequent { <H> >- triple{star{region{'p; 'n}; 'R}; e_eff{'ty; free_op; args_cons{capv{'p}; args_nil}; x. 'e['x]}; 'Q} }
+
+(* A fresh key consed on is the disjoint union of its singleton and the rest. *)
+interactive ljoin_cons1 :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   [wf] sequent { <H> >- 't in Heap } -->
+   sequent { <H> >- lget{'t; 'k} = inr{it} in int + unit } -->
+   sequent { <H> >- ljoin{('k, 'w) :: 't; ('k, 'w) :: nil; 't} }
+
+(* The n zero cells at p satisfy cells{p; n} (alloc's new region, heap half). *)
+interactive cells_zeros :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- holds{cells{'p; 'n}; (zeros{'p; 'n}, nil)} }

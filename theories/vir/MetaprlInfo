@@ -41,3 +41,4 @@ MPFILES[] =
     virl2_store
     virl2_step
     virl2_typing
+    virl2_assert

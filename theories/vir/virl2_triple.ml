@@ -96,3 +96,11 @@ interactive triple_i_wf {| intro [] |} :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
    sequent { <H> >- triple_i{'P; 'e; 'Q} Type }
+
+(* The run from a terminal configuration stays there: the first lemma every structural rule uses. *)
+interactive iter_terminal :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- is_terminal{'e} = btrue in bool } -->
+   sequent { <H> >- l2iter{'n; ('e, 's)} = inl{('e, 's)} in (BTerm{0} * Store) + unit }

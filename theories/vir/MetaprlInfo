@@ -39,6 +39,7 @@ MPFILES[] =
     virl1_dsem
     virl2_sig
     virl2_store
+    virl2_stok
     virl2_step
     virl2_typing
     virl2_assert

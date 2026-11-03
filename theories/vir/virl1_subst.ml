@@ -88,6 +88,17 @@ interactive tyok_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- tyok{'t} in bool }
 
+(* Lists of a known length, written out. *)
+interactive len0_nil :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 0 in int } -->
+   sequent { <H> >- 'l ~ nil }
+
+interactive len2_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 2 in int } -->
+   sequent { <H> >- 'l ~ cons{hd{'l}; cons{hd{tl{'l}}; nil}} }
+
 (* A type term's instance does not depend on what is substituted for its outer binders. *)
 interactive tyterm_substl :
    [wf] sequent { <H> >- 'c in BTerm } -->

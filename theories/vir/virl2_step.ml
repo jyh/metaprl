@@ -25,9 +25,11 @@ open Basic_tactics
 (* The runtime capability <p> (one child: the numeral for p), the unit constant, and a capability's base. *)
 define unfold_capv : capv{'p} <--> mk_term{capv_op; venc{'p} :: nil}
 define unfold_a_unit : a_unit <--> mk_term{unit_val_op; nil}
+(* (by list_ind on the children, not hd, so it is total on BTerm with no shape argument) *)
 define unfold_capbase : capbase{'c} <-->
    dest_bterm{'c; l, r. inr{it}; d, op, st.
-      ifthenelse{is_same_op{'op; capv_op}; ifthenelse{is_num{hd{'st}}; inl{vdec{hd{'st}}}; inr{it}}; inr{it}}}
+      ifthenelse{is_same_op{'op; capv_op};
+         list_ind{'st; inr{it}; h, t, r. ifthenelse{is_num{'h}; inl{vdec{'h}}; inr{it}}}; inr{it}}}
 
 define unfold_aeval2 : aeval2{'t} <-->
    dest_bterm{'t; l, r. inr{it}; d, op, st.

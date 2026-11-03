@@ -125,3 +125,15 @@ interactive interp_sound2 't1 't2 :
    sequent { <H> >- pty{'p; 't1; 't2} = inl{'tau} in BTerm{0} + unit } -->
    sequent { <H> >- exst v: BTerm{0}. (interp{'p; 'v1; 'v2} = inl{'v} in BTerm{0} + unit &
       tc{bfalse; 'v} = inl{'tau} in BTerm{0} + unit & is_val{'v} = btrue in bool) }
+
+(* The unary operator (not), as aeval applies it: interp{p; v1; v1}. *)
+interactive interp_sound1 't1 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- is_val{'v1} = btrue in bool } -->
+   sequent { <H> >- tc{bfalse; 'v1} = inl{'t1} in BTerm{0} + unit } -->
+   sequent { <H> >- pty1{'p; 't1} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- exst v: BTerm{0}. (interp{'p; 'v1; 'v1} = inl{'v} in BTerm{0} + unit &
+      tc{bfalse; 'v} = inl{'tau} in BTerm{0} + unit & is_val{'v} = btrue in bool) }

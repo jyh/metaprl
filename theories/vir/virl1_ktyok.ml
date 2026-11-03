@@ -41,6 +41,33 @@ interactive substl_var_hi :
    sequent { <H> >- all s: list. ('l < length{'s} => (length{'s} <= 'l +@ 'r +@ 1 =>
       substl{var{'l; 'r}; 's} ~ bind{('l +@ 'r +@ 1) -@ length{'s}; nth{'s; 'l}})) }
 
+(* Instantiating some of the outer binders by closed terms. *)
+interactive substl_part_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => substl{'x; 's} in BTerm{bdepth{'x} -@ length{'s}}) }
+
+interactive substl_tokp_wf :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- substl{'x; map{y. a_tvar{'y}; 'tau}} in BTerm }
+
+interactive substl_tokp_wf2 'k :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- length{'tau} +@ 'k = bdepth{'x} in int } -->
+   sequent { <H> >- substl{'x; map{y. a_tvar{'y}; 'tau}} in BTerm }
+
+(* A token under outer binders is neither a type term nor a node. *)
+interactive_rw is_tyterm_bindn_tok :
+   ('n in nat) -->
+   is_tyterm{bind{'n; a_tvar{'ty}}} <--> bfalse
+
+interactive_rw is_node_bindn_tok :
+   ('n in nat) -->
+   is_node{bind{'n; a_tvar{'ty}}} <--> bfalse
+
 (* A conjunction, and a guarded check, keep an implication between their parts. *)
 interactive band_imp :
    [wf] sequent { <H> >- 'a1 in bool } -->
@@ -119,13 +146,76 @@ interactive revK_var :
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- revK{var{'l; 'r}} }
 
-interactive revK_mk :
+(* PARTIAL instantiation: the first |tau| outer binders take tokens, k stay.  A node's binder
+   children are instantiated this way (|tau| = the node's depth, k = the child's shape), so the
+   induction for tyok needs these motives; the full forms above are their k = 0 case. *)
+define unfold_revTp : revTp{'c} <--> all k: nat. all tau: list{BTerm{0}}. (length{'tau} +@ 'k = bdepth{'c} in int => (is_tyterm{substl{'c; map{y. a_tvar{'y}; 'tau}}} = btrue in bool => is_tyterm{'c} = btrue in bool))
+
+define unfold_revNp : revNp{'c} <--> all k: nat. all tau: list{BTerm{0}}. (length{'tau} +@ 'k = bdepth{'c} in int => (is_node{substl{'c; map{y. a_tvar{'y}; 'tau}}} = btrue in bool => is_node{'c} = btrue in bool))
+
+define unfold_revKp : revKp{'c} <--> all k: nat. all tau: list{BTerm{0}}. (length{'tau} +@ 'k = bdepth{'c} in int => (tyok{substl{'c; map{y. a_tvar{'y}; 'tau}}} = btrue in bool => tyok{'c} = btrue in bool))
+
+interactive revTp_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- revTp{var{'l; 'r}} }
+
+interactive revTp_mk :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 'op in Operator } -->
    [wf] sequent { <H> >- 'st in list{BTerm} } -->
    sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
-   sequent { <H> >- all_list{'st; c. revK{'c}} } -->
-   sequent { <H> >- revK{mk_bterm{'d; 'op; 'st}} }
+   sequent { <H> >- all_list{'st; c. revTp{'c}} } -->
+   sequent { <H> >- revTp{mk_bterm{'d; 'op; 'st}} }
+
+interactive is_tyterm_revp :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- revTp{'c} }
+
+interactive is_node_revp :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- revNp{'c} }
+
+interactive is_tyterm_usep 'k :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   sequent { <H> >- length{'tau} +@ 'k = bdepth{'c} in int } -->
+   sequent { <H> >- is_tyterm{substl{'c; map{y. a_tvar{'y}; 'tau}}} = btrue in bool => is_tyterm{'c} = btrue in bool }
+
+interactive is_node_usep 'k :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   sequent { <H> >- length{'tau} +@ 'k = bdepth{'c} in int } -->
+   sequent { <H> >- is_node{substl{'c; map{y. a_tvar{'y}; 'tau}}} = btrue in bool => is_node{'c} = btrue in bool }
+
+interactive typos_revp 'd 'k :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- 'd = length{'tau} +@ 'k in int } -->
+   sequent { <H> >- typos{'op; map{x. substl{'x; map{y. a_tvar{'y}; 'tau}}; 'st}} = btrue in bool => typos{'op; 'st} = btrue in bool }
+
+interactive revKp_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- revKp{var{'l; 'r}} }
+
+interactive revKp_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. revKp{'c}} } -->
+   sequent { <H> >- revKp{mk_bterm{'d; 'op; 'st}} }
+
+interactive tyok_revp :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- revKp{'c} }
 
 interactive tyok_rev :
    [wf] sequent { <H> >- 'c in BTerm } -->

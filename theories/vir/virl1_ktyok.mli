@@ -3,3 +3,6 @@ extends Virl1_tsub
 
 declare revT{'c}
 declare revK{'c}
+declare revTp{'c}
+declare revNp{'c}
+declare revKp{'c}

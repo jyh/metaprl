@@ -1120,6 +1120,9 @@ T	t409	o404 b408
 B	b409	t409
 T	t410	o403 b409
 B	b410	t410
+P	p6	Number 386
+P	p7	Number 510
+O	o9	location p6 p7
 P	p410	Number 0
 O	o410	location p410 p410
 NSummary!rule	rule	rule Summary
@@ -1127,6 +1130,7 @@ P	p411	String is_bool_wf
 O	o411	rule p411
 NSummary!meta_implies	meta_implies	meta_implies Summary
 O	o412	meta_implies
+NSummary!meta_labeled	meta_labeled	meta_labeled Summary
 NSummary!meta_theorem	meta_theorem	meta_theorem Summary
 O	o413	meta_theorem
 NBase_rewrite	Base_rewrite	Base_rewrite NIL
@@ -1164,8 +1168,6 @@ S	s421	t414\\ h\\ t421
 B	b422	s421
 T	t422	o413 b422
 B	b423	t422
-T	t423	o412 b419 b423
-B	b424	t423
 NSummary!interactive	interactive	interactive Summary
 O	o424	interactive
 NSummary!ext_rule	ext_rule	ext_rule Summary
@@ -1259,10 +1261,6 @@ T	t454	o448 b449 b453
 B	b454	t454
 T	t455	o b454 b7
 B	b455	t455
-T	t456	o411 b7 b424 b447 b455
-B	b456	t456
-T	t457	o410 b456
-B	b457	t457
 P	p457	String is_fun_wf
 O	o457	rule p457
 NVirl1_den	Virl1_den	Virl1_den NIL
@@ -1275,8 +1273,6 @@ S	s459	t414\\ h\\ t459
 B	b459	s459
 T	t460	o413 b459
 B	b460	t460
-T	t461	o412 b419 b460
-B	b461	t461
 P	p461	String "(rw (higherC unfold_is_fun thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)"
 O	o461	ext_rule p461
 T	t462	o429 b459 b429
@@ -1302,10 +1298,6 @@ T	t470	o467 b449 b469
 B	b470	t470
 T	t471	o b470 b7
 B	b471	t471
-T	t472	o457 b7 b461 b466 b471
-B	b472	t472
-T	t473	o410 b472
-B	b473	t473
 P	p473	String is_val_wf
 O	o473	rule p473
 NVirl1_den!is_val	is_val	is_val Virl1_den
@@ -1317,8 +1309,6 @@ S	s475	t414\\ h\\ t475
 B	b475	s475
 T	t476	o413 b475
 B	b476	t476
-T	t477	o412 b419 b476
-B	b477	t477
 P	p477	String "(rw (higherC unfold_is_val) 0 thenT autoT)"
 O	o477	ext_rule p477
 T	t478	o429 b475 b429
@@ -1344,10 +1334,6 @@ T	t486	o483 b449 b485
 B	b486	t486
 T	t487	o b486 b7
 B	b487	t487
-T	t488	o473 b7 b477 b482 b487
-B	b488	t488
-T	t489	o410 b488
-B	b489	t489
 P	p489	String ty_arrow_bt
 O	o489	rule p489
 NItt_int_base	Itt_int_base	Itt_int_base NIL
@@ -1381,10 +1367,6 @@ S	s499	t414\\ h\\ t499
 B	b500	s499
 T	t500	o413 b500
 B	b501	t500
-T	t501	o412 b498 b501
-B	b502	t501
-T	t502	o412 b494 b502
-B	b503	t502
 P	p503	String "(rw (higherC unfold_ty_arrow thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)"
 O	o503	ext_rule p503
 T	t503	o b497 b7
@@ -1414,10 +1396,6 @@ T	t514	o511 b449 b513
 B	b514	t514
 T	t515	o b514 b7
 B	b515	t515
-T	t516	o489 b7 b503 b510 b515
-B	b516	t516
-T	t517	o410 b516
-B	b517	t517
 P	p517	Number 973
 P	p518	Number 1088
 O	o518	location p517 p518
@@ -1499,8 +1477,6 @@ S	s543	t414\\ h\\ t543
 B	b543	s543
 T	t544	o413 b543
 B	b544	t544
-T	t545	o412 b541 b544
-B	b545	t545
 P	p545	String "(rw (higherC unfold_is_arrow_ty thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)"
 O	o545	ext_rule p545
 T	t546	o b540 b7
@@ -1527,10 +1503,6 @@ T	t555	o552 b449 b554
 B	b555	t555
 T	t556	o b555 b7
 B	b556	t556
-T	t557	o538 b7 b545 b551 b556
-B	b557	t557
-T	t558	o410 b557
-B	b558	t558
 P	p558	Number 1367
 P	p559	Number 1690
 O	o559	location p558 p559
@@ -1656,10 +1628,6 @@ S	s603	t414\\ h\\ t603
 B	b604	s603
 T	t604	o413 b604
 B	b605	t604
-T	t605	o412 b602 b605
-B	b606	t605
-T	t606	o412 b419 b606
-B	b607	t606
 P	p607	String "(rw (higherC unfold_canonQ) 0 thenT autoT)"
 O	o607	ext_rule p607
 T	t607	o b601 b7
@@ -1689,10 +1657,6 @@ T	t618	o615 b449 b617
 B	b618	t618
 T	t619	o b618 b7
 B	b619	t619
-T	t620	o599 b7 b607 b614 b619
-B	b620	t620
-T	t621	o410 b620
-B	b621	t621
 P	p621	String subst2_closed
 O	o621	rule p621
 Ve	e	e\\ H\\
@@ -1748,12 +1712,6 @@ T	t638	o413 b638
 B	b639	t638
 T	t639	o412 b635 b639
 B	b640	t639
-T	t640	o412 b630 b640
-B	b641	t640
-T	t641	o412 b627 b641
-B	b642	t641
-T	t642	o412 b624 b642
-B	b643	t642
 P	p643	String "((assertT << subst{'e; 't1} in BTerm{1} >> thenAT (subst_wf_eq << 1 >> thenT tryT (completeT autoT) thenT tryT (completeT (assumT 4 thenT omegaT thenT autoT)))) thenMT (rw (higherC unfold_BTerm2) (-1) thenT dT (-1)) thenMT (subst_wf_eq << 0 >> thenT tryT (completeT autoT) thenT tryT (completeT (omegaT thenT autoT))))"
 O	o643	ext_rule p643
 P	p644	String ""
@@ -1776,10 +1734,6 @@ T	t651	o643 b426 b650 b7 b7
 B	b651	t651
 T	t652	o424 b651
 B	b652	t652
-T	t653	o621 b7 b643 b652 b7
-B	b653	t653
-T	t654	o410 b653
-B	b654	t654
 P	p654	String tc_canon_aux
 O	o654	rule p654
 P	p655	Var v
@@ -2189,6 +2143,93 @@ B	b806	t806
 P	p806	String "(ifthenelse_equality thenLT [tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)); idT; ifthenelse_equality thenLT [tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)); idT; ifthenelse_equality thenLT [tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)); idT; ifthenelse_equality thenLT [tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)); idT; ifthenelse_equality thenLT [tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)); idT; ifthenelse_equality thenLT [tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT)); idT; idT]]]]]])"
 O	o806	ext_rule p806
 P	p807	String wf
+O	o17	meta_labeled p807
+T	t23	o17 b419
+B	b23	t23
+T	t24	o412 b23 b423
+B	b24	t24
+T	t27	o411 b7 b24 b447 b455
+B	b27	t27
+T	t28	o9 b27
+B	b28	t28
+P	p35	Number 512
+P	p36	Number 634
+O	o36	location p35 p36
+T	t41	o412 b23 b460
+B	b41	t41
+T	t42	o457 b7 b41 b466 b471
+B	b42	t42
+T	t45	o36 b42
+B	b45	t45
+P	p46	Number 636
+P	p47	Number 758
+O	o47	location p46 p47
+T	t49	o412 b23 b476
+B	b49	t49
+T	t50	o473 b7 b49 b482 b487
+B	b50	t50
+T	t53	o47 b50
+B	b53	t53
+P	p58	Number 760
+P	p59	Number 940
+O	o59	location p58 p59
+T	t61	o17 b494
+B	b61	t61
+T	t62	o17 b498
+B	b62	t62
+T	t64	o412 b62 b501
+B	b64	t64
+T	t70	o412 b61 b64
+B	b70	t70
+T	t74	o489 b7 b70 b510 b515
+B	b74	t74
+T	t75	o59 b74
+B	b75	t75
+P	p79	Number 1090
+P	p80	Number 1222
+O	o80	location p79 p80
+T	t83	o17 b541
+B	b83	t83
+T	t87	o412 b83 b544
+B	b87	t87
+T	t88	o538 b7 b87 b551 b556
+B	b88	t88
+T	t90	o80 b88
+B	b90	t90
+P	p92	Number 1692
+P	p93	Number 1868
+O	o93	location p92 p93
+T	t98	o17 b602
+B	b98	t98
+T	t99	o412 b98 b605
+B	b99	t99
+T	t101	o412 b23 b99
+B	b101	t101
+T	t102	o599 b7 b101 b614 b619
+B	b102	t102
+T	t103	o93 b102
+B	b103	t103
+P	p106	Number 1937
+P	p116	Number 2210
+O	o116	location p106 p116
+T	t119	o17 b624
+B	b119	t119
+T	t120	o17 b627
+B	b120	t120
+T	t132	o17 b630
+B	b132	t132
+T	t136	o412 b132 b640
+B	b136	t136
+T	t137	o412 b120 b136
+B	b137	t137
+T	t139	o412 b119 b137
+B	b139	t139
+T	t140	o621 b7 b139 b652 b7
+B	b140	t140
+T	t149	o116 b140
+B	b149	t149
+P	p151	Number 2366
+O	o151	location p151 p228
 O	o807	tactic_arg p807
 NItt_bool!assert	assert	assert Itt_bool
 O	o808	assert
@@ -2394,14 +2435,161 @@ T	t895	o673 b426 b711 b894 b7
 B	b895	t895
 T	t896	o b895 b7
 B	b896	t896
-T	t897	o666 b426 b673 b896 b7
-B	b897	t897
-T	t898	o424 b897
-B	b898	t898
-T	t899	o654 b7 b666 b898 b7
-B	b899	t899
-T	t900	o410 b899
-B	b900	t900
+T	t153	o b434 b7
+B	b153	t153
+T	t154	o b437 b153
+B	b154	t154
+T	t156	o b440 b154
+B	b156	t156
+T	t164	o428 b670 b156
+B	b164	t164
+T	t166	o428 b689 b156
+B	b166	t166
+T	t167	o428 b707 b156
+B	b167	t167
+T	t172	o b167 b7
+B	b172	t172
+T	t182	o b166 b172
+B	b182	t182
+T	t183	o427 b164 b182
+B	b183	t183
+T	t191	o427 b166 b7
+B	b191	t191
+T	t192	o711 b426 b191 b7 b7
+B	b192	t192
+T	t200	o644 b707 b156
+B	b200	t200
+T	t201	o428 b795 b156
+B	b201	t201
+T	t209	o b201 b7
+B	b209	t209
+T	t210	o427 b200 b209
+B	b210	t210
+T	t218	o428 b803 b156
+B	b218	t218
+T	t220	o b218 b7
+B	b220	t220
+T	t222	o427 b201 b220
+B	b222	t222
+T	t229	o807 b810 b156
+B	b229	t229
+T	t233	o807 b816 b156
+B	b233	t233
+T	t241	o807 b822 b156
+B	b241	t241
+T	t242	o807 b828 b156
+B	b242	t242
+T	t250	o807 b834 b156
+B	b250	t250
+T	t251	o807 b840 b156
+B	b251	t251
+T	t256	o807 b845 b156
+B	b256	t256
+T	t257	o b256 b7
+B	b257	t257
+T	t260	o b251 b257
+B	b260	t260
+T	t264	o b250 b260
+B	b264	t264
+T	t265	o b242 b264
+B	b265	t265
+T	t273	o b241 b265
+B	b273	t273
+T	t275	o b233 b273
+B	b275	t275
+T	t284	o b229 b275
+B	b284	t284
+T	t285	o427 b218 b284
+B	b285	t285
+T	t288	o644 b810 b156
+B	b288	t288
+T	t292	o427 b288 b7
+B	b292	t292
+T	t293	o854 b426 b292 b7 b7
+B	b293	t293
+T	t295	o427 b233 b7
+B	b295	t295
+T	t302	o857 b426 b295 b7 b7
+B	b302	t302
+T	t307	o427 b241 b7
+B	b307	t307
+T	t308	o857 b426 b307 b7 b7
+B	b308	t308
+T	t311	o644 b828 b156
+B	b311	t311
+T	t315	o427 b311 b7
+B	b315	t315
+T	t320	o861 b426 b315 b7 b7
+B	b320	t320
+T	t321	o644 b834 b156
+B	b321	t321
+T	t323	o427 b321 b7
+B	b323	t323
+T	t324	o864 b426 b323 b7 b7
+B	b324	t324
+T	t326	o644 b840 b156
+B	b326	t326
+T	t334	o427 b326 b7
+B	b334	t334
+T	t336	o867 b426 b334 b7 b7
+B	b336	t336
+T	t342	o870 b873 b156
+B	b342	t342
+T	t345	o b342 b7
+B	b345	t345
+T	t346	o427 b256 b345
+B	b346	t346
+T	t354	o427 b342 b7
+B	b354	t354
+T	t355	o876 b426 b354 b7 b7
+B	b355	t355
+T	t358	o b355 b7
+B	b358	t358
+T	t362	o666 b426 b346 b358 b7
+B	b362	t362
+T	t363	o b362 b7
+B	b363	t363
+T	t366	o b336 b363
+B	b366	t366
+T	t403	o b324 b366
+B	b403	t403
+T	t404	o b320 b403
+B	b404	t404
+T	t405	o b308 b404
+B	b405	t405
+T	t411	o b302 b405
+B	b411	t411
+T	t412	o b293 b411
+B	b412	t412
+T	t413	o806 b426 b285 b412 b7
+B	b413	t413
+T	t415	o b413 b7
+B	b415	t415
+T	t424	o798 b426 b222 b415 b7
+B	b425	t424
+T	t425	o b425 b7
+B	b427	t425
+T	t427	o713 b426 b210 b427 b7
+B	b428	t427
+T	t428	o b428 b7
+B	b431	t428
+T	t431	o b192 b431
+B	b448	t431
+T	t448	o673 b426 b183 b448 b7
+B	b450	t448
+T	t450	o b450 b7
+B	b467	t450
+T	t467	o666 b426 b673 b896 b467
+B	b483	t467
+T	t483	o424 b483
+B	b511	t483
+T	t511	o654 b7 b666 b511 b7
+B	b518	t511
+T	t518	o151 b518
+B	b519	t518
+P	p519	Number 2692
+P	p520	Number 3040
+O	o523	location p519 p520
 P	p900	String val_int
 O	o900	rule p900
 NSummary!term_param	term_param	term_param Summary
@@ -2415,11 +2603,15 @@ S	s903	t414\\ h\\ t903
 B	b903	s903
 T	t904	o413 b903
 B	b904	t904
+T	t529	o17 b904
+B	b529	t529
 T	t905	o415 b491 b539 b539
 S	s905	t414\\ h\\ t905
 B	b905	s905
 T	t906	o413 b905
 B	b906	t906
+T	t531	o17 b906
+B	b531	t531
 T	t907	o415 b420 b474 b577
 S	s907	t414\\ h\\ t907
 B	b907	s907
@@ -2454,10 +2646,10 @@ T	t920	o412 b912 b919
 B	b920	t920
 T	t921	o412 b908 b920
 B	b921	t921
-T	t922	o412 b906 b921
-B	b922	t922
-T	t923	o412 b904 b922
-B	b923	t923
+T	t552	o412 b531 b921
+B	b552	t552
+T	t559	o412 b529 b552
+B	b559	t559
 P	p923	String "(assumT 3 thenT assumT 4 thenT assumT 5 thenT (assertT << all v: BTerm{0}. (is_val{'v} = btrue in bool => tc{bfalse; 'v} in { x: BTerm{0} + unit | canonQ{'v; 'x} }) >> thenAT tc_canon_aux) thenMT (instHypT [<< 'v >>] (-1) thenT tryT (completeT autoT)) thenMT (dT (-1) thenLT [tryT (completeT (nthHypT 2)); dT (-1) thenT (assertT << squash{is_num{'v} = btrue in bool} >> thenLT [rw (higherC unfold_canonQ) (-1) thenT dT (-1) thenT instHypT [<< 't >>] (-1) thenT tryT (completeT autoT); tryT (completeT autoT)])]))"
 O	o923	ext_rule p923
 T	t924	o b914 b7
@@ -2480,10 +2672,13 @@ T	t932	o923 b426 b931 b7 b7
 B	b932	t932
 T	t933	o424 b932
 B	b933	t933
-T	t934	o900 b902 b923 b933 b7
-B	b934	t934
-T	t935	o410 b934
-B	b935	t935
+T	t560	o900 b902 b559 b933 b7
+B	b566	t560
+T	t566	o523 b566
+B	b567	t566
+P	p567	Number 3042
+P	p568	Number 3393
+O	o572	location p567 p568
 P	p935	String val_bool
 O	o935	rule p935
 T	t936	o574 b539 b582
@@ -2504,10 +2699,10 @@ T	t942	o412 b912 b941
 B	b942	t942
 T	t943	o412 b908 b942
 B	b943	t943
-T	t944	o412 b906 b943
-B	b944	t944
-T	t945	o412 b904 b944
-B	b945	t945
+T	t574	o412 b531 b943
+B	b574	t574
+T	t614	o412 b529 b574
+B	b615	t614
 P	p945	String "(assumT 3 thenT assumT 4 thenT assumT 5 thenT (assertT << all v: BTerm{0}. (is_val{'v} = btrue in bool => tc{bfalse; 'v} in { x: BTerm{0} + unit | canonQ{'v; 'x} }) >> thenAT tc_canon_aux) thenMT (instHypT [<< 'v >>] (-1) thenT tryT (completeT autoT)) thenMT (dT (-1) thenLT [tryT (completeT (nthHypT 2)); dT (-1) thenT (assertT << squash{is_bool{'v} = btrue in bool} >> thenLT [rw (higherC unfold_canonQ) (-1) thenT dT (-1) thenT instHypT [<< 't >>] (-1) thenT tryT (completeT autoT); tryT (completeT autoT)])]))"
 O	o945	ext_rule p945
 T	t946	o b937 b7
@@ -2530,10 +2725,13 @@ T	t954	o945 b426 b953 b7 b7
 B	b954	t954
 T	t955	o424 b954
 B	b955	t955
-T	t956	o935 b902 b945 b955 b7
-B	b956	t956
-T	t957	o410 b956
-B	b957	t957
+T	t615	o935 b902 b615 b955 b7
+B	b674	t615
+T	t675	o572 b674
+B	b676	t675
+P	p678	Number 3395
+P	p679	Number 3741
+O	o679	location p678 p679
 P	p957	String val_fun
 O	o957	rule p957
 T	t958	o415 b420 b542 b577
@@ -2552,10 +2750,10 @@ T	t963	o412 b912 b962
 B	b963	t963
 T	t964	o412 b908 b963
 B	b964	t964
-T	t965	o412 b906 b964
-B	b965	t965
-T	t966	o412 b904 b965
-B	b966	t966
+T	t757	o412 b531 b964
+B	b807	t757
+T	t807	o412 b529 b807
+B	b808	t807
 P	p966	String "(assumT 3 thenT assumT 4 thenT assumT 5 thenT (assertT << all v: BTerm{0}. (is_val{'v} = btrue in bool => tc{bfalse; 'v} in { x: BTerm{0} + unit | canonQ{'v; 'x} }) >> thenAT tc_canon_aux) thenMT (instHypT [<< 'v >>] (-1) thenT tryT (completeT autoT)) thenMT (dT (-1) thenLT [tryT (completeT (nthHypT 2)); dT (-1) thenT (assertT << squash{is_fun{'v} = btrue in bool} >> thenLT [rw (higherC unfold_canonQ) (-1) thenT dT (-1) thenT instHypT [<< 't >>] (-1) thenT tryT (completeT autoT); tryT (completeT autoT)])]))"
 O	o966	ext_rule p966
 T	t967	o b958 b7
@@ -2578,38 +2776,185 @@ T	t975	o966 b426 b974 b7 b7
 B	b975	t975
 T	t976	o424 b975
 B	b976	t976
-T	t977	o957 b902 b966 b976 b7
-B	b977	t977
-T	t978	o410 b977
-B	b978	t978
-T	t979	o b978 b7
-B	b979	t979
-T	t980	o b957 b979
-B	b980	t980
-T	t981	o b935 b980
-B	b981	t981
-T	t982	o b900 b981
-B	b982	t982
-T	t983	o b654 b982
-B	b983	t983
-T	t984	o b621 b983
-B	b984	t984
-T	t985	o b599 b984
-B	b985	t985
-T	t986	o b558 b985
-B	b986	t986
-T	t987	o b538 b986
-B	b987	t987
-T	t988	o b517 b987
-B	b988	t988
-T	t989	o b489 b988
-B	b989	t989
-T	t990	o b473 b989
-B	b990	t990
-T	t991	o b457 b990
-B	b991	t991
-T	t992	o b410 b991
-B	b992	t992
-T	t993	o b402 b992
-B	b993	t993
-T	t994	o b2 b993
+T	t995	o957 b902 b808 b976 b7
+B	b995	t995
+T	t996	o679 b995
+B	b996	t996
+P	p996	String tc_isnum
+O	o996	rule p996
+T	t997	o415 b570 b909 b722
+S	s997	t414\\ h\\ t997
+B	b997	s997
+T	t998	o413 b997
+B	b998	t998
+T	t999	o412 b918 b998
+B	b999	t999
+T	t1000	o412 b904 b999
+B	b1000	t1000
+P	p1000	String "(assumT 2 thenT (assertT << all v: BTerm{0}. (is_num{'v} = btrue in bool => tc{bfalse; 'v} = inl{ty_int} in BTerm{0} + unit) >> thenLT [idT; instHypT [<< 'v >>] (-1) thenT tryT (completeT autoT) thenT tryT (completeT (dT (-1) thenT autoT))]))"
+O	o1000	ext_rule p1000
+T	t1001	o b917 b7
+B	b1001	t1001
+T	t1002	o b903 b1001
+B	b1002	t1002
+T	t1003	o429 b997 b1002
+B	b1003	t1003
+T	t1004	o428 b1003 b443
+B	b1004	t1004
+H	h1004	x t917
+T	t1005	o578 b655
+B	b1005	t1005
+T	t1006	o415 b420 b1005 b577
+B	b1006	t1006
+T	t1007	o415 b570 b662 b722
+B	b1007	t1007
+T	t1008	o567 b1006 b1007
+B	b1008	t1008 v
+T	t1009	o566 b491 b1008
+S	s1009	t414\\ h h1004\\ t1009
+B	b1009	s1009
+T	t1010	o429 b1009 b1002
+B	b1010	t1010
+T	t1011	o870 b1010 b443
+B	b1011	t1011
+T	t1012	o b1011 b7
+B	b1012	t1012
+T	t1013	o427 b1004 b1012
+B	b1013	t1013
+P	p1013	String "(dT 0 thenT tryT (completeT autoT) thenT rw (higherC unfold_BTerm2) (-1) thenT dT (-1) thenT bterm_elim3 (-2) thenT dT 0 thenT tryT (completeT autoT) thenT rw (higherC unfold_is_num thenC reduceC) (-1) thenT tryT (completeT autoT))"
+O	o1013	ext_rule p1013
+T	t1014	o415 b420 b721 b577
+H	h1014	x1 t1014
+T	t1015	o415 b570 b705 b722
+S	s1015	t414\\ h h1004 h690 h691 h692 h696 h700 h1014\\ t1015
+B	b1015	s1015
+T	t1016	o429 b1015 b1002
+B	b1016	t1016
+T	t1017	o428 b1016 b443
+B	b1017	t1017
+T	t1018	o b1017 b7
+B	b1018	t1018
+T	t1019	o427 b1011 b1018
+B	b1019	t1019
+P	p1019	String "((rw (higherC unfold_tc thenC higherC reduce_fix thenC reduceC) 0 thenAT tryT (completeT autoT)) thenMT (splitITE 0 thenLT [tryT (completeT (rw (sweepDnC unfold_tvar_op) 0 thenT autoT)); (assertT << 'op = tvar_op in Operator >> thenAT (is_same_op_rev_eq thenT tryT (completeT autoT) thenT tryT (completeT (rw (sweepDnC unfold_tvar_op) 0 thenT autoT)) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT hypSubstT (-1) 8 thenMT rw (sweepDnC unfold_tvar_op thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op thenC reduceC) 8 thenT tryT (completeT autoT); hypSubstT 8 0 thenT rw reduceC 0 thenT tryT (completeT autoT)]))"
+O	o1019	ext_rule p1019
+T	t1020	o644 b1016 b443
+B	b1020	t1020
+T	t1021	o427 b1020 b7
+B	b1021	t1021
+T	t1022	o1019 b426 b1021 b7 b7
+B	b1022	t1022
+T	t1023	o b1022 b7
+B	b1023	t1023
+T	t1024	o1013 b426 b1019 b1023 b7
+B	b1024	t1024
+T	t1025	o b1024 b7
+B	b1025	t1025
+T	t1026	o1000 b426 b1013 b1025 b7
+B	b1026	t1026
+T	t1027	o424 b1026
+B	b1027	t1027
+T	t1028	o996 b7 b1000 b1027 b7
+B	b1028	t1028
+T	t1029	o410 b1028
+B	b1029	t1029
+P	p1029	String tc_vbool
+O	o1029	rule p1029
+T	t1030	o415 b420 b496 b496
+S	s1030	t414\\ h\\ t1030
+B	b1030	s1030
+T	t1031	o413 b1030
+B	b1031	t1031
+NVirl1_eval!vbool	vbool	vbool Virl1_eval
+O	o1031	vbool
+T	t1032	o1031 b496
+B	b1032	t1032
+T	t1033	o660 b661 b1032
+B	b1033	t1033
+T	t1034	o415 b570 b1033 b728
+S	s1034	t414\\ h\\ t1034
+B	b1034	s1034
+T	t1035	o413 b1034
+B	b1035	t1035
+T	t1036	o412 b1031 b1035
+B	b1036	t1036
+P	p1036	String "(assumT 1 thenT rw (higherC unfold_vbool) 0 thenT splitITE 0 thenT rw reduceC 0 thenT tryT (completeT autoT))"
+O	o1036	ext_rule p1036
+T	t1037	o b1030 b7
+B	b1037	t1037
+T	t1038	o429 b1034 b1037
+B	b1038	t1038
+T	t1039	o428 b1038 b443
+B	b1039	t1039
+T	t1040	o427 b1039 b7
+B	b1040	t1040
+T	t1041	o1036 b426 b1040 b7 b7
+B	b1041	t1041
+T	t1042	o424 b1041
+B	b1042	t1042
+T	t1043	o1029 b7 b1036 b1042 b7
+B	b1043	t1043
+T	t1044	o410 b1043
+B	b1044	t1044
+P	p1044	String is_val_vbool
+O	o1044	rule p1044
+T	t1045	o474 b1032
+B	b1045	t1045
+T	t1046	o415 b420 b1045 b577
+S	s1046	t414\\ h\\ t1046
+B	b1046	s1046
+T	t1047	o413 b1046
+B	b1047	t1047
+T	t1048	o412 b1031 b1047
+B	b1048	t1048
+T	t1049	o429 b1046 b1037
+B	b1049	t1049
+T	t1050	o428 b1049 b443
+B	b1050	t1050
+T	t1051	o427 b1050 b7
+B	b1051	t1051
+T	t1052	o1036 b426 b1051 b7 b7
+B	b1052	t1052
+T	t1053	o424 b1052
+B	b1053	t1053
+T	t1054	o1044 b7 b1048 b1053 b7
+B	b1054	t1054
+T	t1055	o410 b1054
+B	b1055	t1055
+T	t1056	o b1055 b7
+B	b1056	t1056
+T	t1057	o b1044 b1056
+B	b1057	t1057
+T	t1058	o b1029 b1057
+B	b1058	t1058
+T	t1059	o b996 b1058
+B	b1059	t1059
+T	t1060	o b676 b1059
+B	b1060	t1060
+T	t1061	o b567 b1060
+B	b1061	t1061
+T	t1062	o b519 b1061
+B	b1062	t1062
+T	t1063	o b149 b1062
+B	b1063	t1063
+T	t1064	o b103 b1063
+B	b1064	t1064
+T	t1065	o b599 b1064
+B	b1065	t1065
+T	t1066	o b90 b1065
+B	b1066	t1066
+T	t1067	o b538 b1066
+B	b1067	t1067
+T	t1068	o b75 b1067
+B	b1068	t1068
+T	t1069	o b53 b1068
+B	b1069	t1069
+T	t1070	o b45 b1069
+B	b1070	t1070
+T	t1071	o b28 b1070
+B	b1071	t1071
+T	t1072	o b410 b1071
+B	b1072	t1072
+T	t1073	o b402 b1072
+B	b1073	t1073
+T	t1074	o b2 b1073

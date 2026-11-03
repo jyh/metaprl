@@ -85,3 +85,17 @@ interactive val_fun 't :
    sequent { <H> >- tc{bfalse; 'v} = inl{'t} in BTerm{0} + unit } -->
    sequent { <H> >- is_arrow_ty{'t} = btrue in bool } -->
    sequent { <H> >- is_fun{'v} = btrue in bool }
+
+(* The checker on interp's results: a numeral is int-typed, a boolean bool-typed. *)
+interactive tc_isnum :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- is_num{'v} = btrue in bool } -->
+   sequent { <H> >- tc{bfalse; 'v} = inl{ty_int} in BTerm{0} + unit }
+
+interactive tc_vbool :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- tc{bfalse; vbool{'b}} = inl{ty_bool} in BTerm{0} + unit }
+
+interactive is_val_vbool :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- is_val{vbool{'b}} = btrue in bool }

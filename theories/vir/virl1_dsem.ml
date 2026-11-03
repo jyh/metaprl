@@ -72,6 +72,30 @@ interactive atom_vty 'a :
    sequent { <H> >- tc{bfalse; 'a} = inl{'t} in BTerm{0} + unit } -->
    sequent { <H> >- decide{aeval{'a}; v. 'v; x. l1bot} in bar{vty{'t}} }
 
+(* What a value of type t carries. *)
+interactive vty_elim 't :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- 'v in vty{'t} } -->
+   sequent { <H> >- 'v in L1Lang{sig1} & (bdepth{'v} = 0 in int & (is_val{'v} = btrue in bool &
+      (tyok{'v} = btrue in bool & tc{bfalse; 'v} = inl{'t} in BTerm{0} + unit))) }
+
+(* The type the checker gives, when it gives one. *)
+interactive tyof_sq :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'t} in BTerm{0} + unit } -->
+   sequent { <H> >- tyof{'e} ~ 't }
+
+(* The partial meaning, applied to a closed tyok term the checker types at t. *)
+interactive tapp 't :
+   [wf] sequent { <H> >- 'E in bar{x: texp -> bar{vty{tyof{'x}}}} } -->
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'t} in BTerm{0} + unit } -->
+   sequent { <H> >- 'E 'e in bar{vty{'t}} }
+
 (* Phi's clauses at their types (premises as the sound_X rules). *)
 interactive tphi_ret 'st :
    [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->

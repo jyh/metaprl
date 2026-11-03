@@ -49,3 +49,28 @@ interactive ty_eq_eq :
    [wf] sequent { <H> >- 'b in BTerm{0} } -->
    sequent { <H> >- ty_eq{'a; 'b} = btrue in bool } -->
    sequent { <H> >- 'a = 'b in BTerm{0} }
+
+(* Inverting the checker's and the step function's decide: an inl result came from an inl. *)
+interactive dec_inv 'R :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H>; t: BTerm{0} >- 'F['t] in BTerm{0} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- exst t: BTerm{0}. ('x = inl{'t} in BTerm{0} + unit & 'F['t] = inl{'R} in BTerm{0} + unit) }
+
+(* The step function on a node, one unrolling (the form the cases read). *)
+interactive_rw l1step_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   l1step{mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_same_op{'op; let_op};
+      dest_bterm{hd{tl{'st}}; l1, r1. inr{it}; d1, op1, st1.
+         ifthenelse{is_same_op{'op1; ret_op};
+            decide{aeval{hd{'st1}}; v. inl{subst{hd{tl{tl{'st}}}; 'v}}; x. inr{it}};
+            decide{l1step{hd{tl{'st}}}; e1. inl{mk_term{let_op; hd{'st} :: 'e1 :: hd{tl{tl{'st}}} :: nil}}; x. inr{it}}}};
+   ifthenelse{is_same_op{'op; app_op};
+      decide{aeval{hd{'st}}; f. decide{aeval{hd{tl{'st}}}; v. app_val{'f; 'v}; x. inr{it}}; x. inr{it}};
+   ifthenelse{is_same_op{'op; if_op};
+      decide{aeval{hd{'st}}; v.
+         ifthenelse{is_true{'v}; inl{hd{tl{'st}}};
+         ifthenelse{is_false{'v}; inl{hd{tl{tl{'st}}}}; inr{it}}}; x. inr{it}};
+   inr{it}}}}

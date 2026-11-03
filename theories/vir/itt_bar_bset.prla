@@ -4,19 +4,19 @@ NPerv!xcons	xcons	xcons Perv
 O	o	xcons
 NSummary	Summary	Summary NIL
 NSummary!location	location	location Summary
-P	p	Number 99
-P	p1	Number 123
-O	o1	location p p1
+P	p6	Number 112
+P	p7	Number 136
+O	o9	location p6 p7
 NSummary!id	id	id Summary
 P	p2	Number 481591491
 O	o2	id p2
 T	t	o2
 B	b	t
-T	t2	o1 b
-B	b2	t2
-P	p3	Number 1777
-P	p4	Number 1799
-O	o4	location p3 p4
+T	t9	o9 b
+B	b9	t9
+P	p13	Number 2165
+P	p16	Number 2187
+O	o17	location p13 p16
 NSummary!parent	parent	parent Summary
 O	o5	parent
 P	p5	String itt_bar_strict
@@ -871,16 +871,16 @@ T	t321	o b22 b320
 B	b321	t321
 T	t322	o5 b8 b321
 B	b322	t322
-T	t323	o4 b322
-B	b323	t323
-P	p323	Number 1801
-P	p324	Number 1819
-O	o324	location p323 p324
+T	t23	o17 b322
+B	b23	t23
+P	p35	Number 2189
+P	p36	Number 2207
+O	o36	location p35 p36
 NSummary!summary_item	summary_item	summary_item Summary
 O	o325	summary_item
 NOcaml!str_open	str_open	str_open Ocaml
-P	p325	Number 1806
-O	o326	str_open p325 p324
+P	p37	Number 2194
+O	o37	str_open p37 p36
 NOcaml!string	string	string Ocaml
 P	p326	String Basic_tactics
 O	o327	string p326
@@ -888,16 +888,18 @@ T	t327	o327
 B	b327	t327
 T	t328	o11 b327 b17
 B	b328	t328
-T	t329	o326 b328
-B	b329	t329
-T	t330	o325 b329
-B	b330	t330
-T	t331	o324 b330
-B	b331	t331
-P	p331	Number 1821
-P	p332	Number 1969
-O	o332	location p331 p332
+T	t41	o37 b328
+B	b41	t41
+T	t42	o325 b41
+B	b42	t42
+T	t45	o36 b42
+B	b45	t45
+P	p46	Number 2209
+P	p47	Number 2441
+O	o47	location p46 p47
 NSummary!rule	rule	rule Summary
+P	p58	String adm_bterm_sub
+O	o58	rule p58
 P	p333	String adm_bterm_set
 O	o333	rule p333
 NSummary!meta_implies	meta_implies	meta_implies Summary
@@ -920,6 +922,18 @@ H	h338	x t338
 NItt_equal	Itt_equal	Itt_equal NIL
 NItt_equal!type	type	type Itt_equal
 O	o339	type
+VT	T	T\\ H\\
+B	b61	T
+T	t61	o339 b61
+S	s61	t337\\ h\\ t61
+B	b62	s61
+T	t62	o336 b62
+B	b64	t62
+T	t64	o335 b64
+B	b70	t64
+NItt_subtype	Itt_subtype	Itt_subtype NIL
+NItt_subtype!subtype	subtype	subtype Itt_subtype
+O	o72	subtype
 Nvar	var	var NIL
 P	p339	Var x
 O	o340	var p339
@@ -931,8 +945,6 @@ S	s	t337\\ h h338\\ t341
 B	b341	s
 T	t342	o336 b341
 B	b342	t342
-T	t343	o335 b342
-B	b343	t343
 NItt_bar	Itt_bar	Itt_bar NIL
 NItt_bar!adm	adm	adm Itt_bar
 O	o343	adm
@@ -940,7 +952,34 @@ NItt_set	Itt_set	Itt_set NIL
 NItt_set!set	set	set Itt_set
 O	o344	set
 B	b344	t338
+T	t74	o72 b61 b344
+S	s74	t337\\ h\\ t74
+B	b74	s74
+T	t75	o336 b74
+B	b75	t75
+T	t77	o335 b75
+B	b77	t77
+H	h77	x T
+S	s77	t337\\ h h77\\ t341
+B	b83	s77
+T	t83	o336 b83
+B	b87	t83
+T	t87	o335 b87
+B	b88	t87
 B	b345	P x
+T	t88	o344 b61 b345
+B	b90	t88
+T	t90	o343 b90
+S	s90	t337\\ h\\ t90
+B	b91	s90
+T	t91	o336 b91
+B	b92	t91
+T	t92	o334 b88 b92
+B	b97	t92
+T	t97	o334 b77 b97
+B	b98	t97
+T	t98	o334 b70 b98
+B	b100	t98
 T	t345	o344 b344 b345
 B	b346	t345
 T	t346	o343 b346
@@ -948,8 +987,6 @@ S	s346	t337\\ h\\ t346
 B	b347	s346
 T	t347	o336 b347
 B	b348	t347
-T	t348	o334 b343 b348
-B	b349	t348
 NSummary!prim	prim	prim Summary
 O	o349	prim
 NBase_trivial	Base_trivial	Base_trivial NIL
@@ -961,34 +998,36 @@ B	b350	s350
 T	t351	o349 b350
 B	b351	t351
 NSummary!resource_defs	resource_defs	resource_defs Summary
-P	p351	Number 1843
-P	p352	Number 1851
-O	o352	resource_defs p351 p352 p141
+P	p105	Number 2231
+P	p106	Number 2239
+O	o106	resource_defs p105 p106 p141
 NSummary!public	public	public Summary
 O	o353	public
 T	t353	o353
 B	b353	t353
 NOcaml!uid	uid	uid Ocaml
-P	p353	Number 1849
-O	o354	uid p353 p352
+P	p112	Number 2237
+O	o112	uid p112 p106
 P	p354	String []
 O	o355	uid p354
 T	t355	o355
 B	b355	t355
-T	t356	o354 b355
-B	b356	t356
-T	t357	o b356 b7
-B	b357	t357
-T	t358	o352 b353 b357
-B	b358	t358
-T	t359	o b358 b7
-B	b359	t359
-T	t360	o333 b7 b349 b351 b359
-B	b360	t360
-T	t361	o332 b360
-B	b361	t361
+T	t121	o112 b355
+B	b121	t121
+T	t125	o b121 b7
+B	b125	t125
+T	t126	o106 b353 b125
+B	b126	t126
+T	t128	o b126 b7
+B	b128	t128
+T	t129	o58 b7 b100 b351 b128
+B	b129	t129
+T	t138	o47 b129
+B	b138	t138
 P	p361	Number 0
 O	o361	location p361 p361
+T	t142	o334 b342 b348
+B	b142	t142
 P	p362	String adm_bterm_depth2
 O	o362	rule p362
 NItt_equal!equal	equal	equal Itt_equal
@@ -1012,11 +1051,11 @@ S	s368	t337\\ h\\ t368
 B	b369	s368
 T	t369	o336 b369
 B	b370	t369
-T	t370	o334 b367 b370
-B	b371	t370
 NSummary!interactive	interactive	interactive Summary
 O	o371	interactive
 NSummary!ext_rule	ext_rule	ext_rule Summary
+P	p147	String "(adm_bterm_sub thenT tryT (completeT autoT))"
+O	o147	ext_rule p147
 P	p371	String "(rw (higherC Itt_hoas_bterm.unfold_BTerm2) 0 thenT adm_bterm_set thenT tryT (completeT autoT))"
 O	o372	ext_rule p371
 NSummary!status_incomplete	status_incomplete	status_incomplete Summary
@@ -1030,6 +1069,10 @@ P	p374	String main
 O	o375	tactic_arg p374
 NSummary!msequent	msequent	msequent Summary
 O	o376	msequent
+T	t153	o b341 b7
+B	b153	t153
+T	t155	o376 b347 b153
+B	b155	t155
 T	t376	o b366 b7
 B	b376	t376
 T	t377	o376 b369 b376
@@ -1064,6 +1107,25 @@ T	t385	o b384 b7
 B	b385	t385
 T	t386	o b381 b385
 B	b386	t386
+T	t156	o375 b155 b386
+B	b156	t156
+T	t161	o374 b156 b7
+B	b161	t161
+T	t162	o147 b373 b161 b7 b7
+B	b162	t162
+T	t170	o371 b162
+B	b170	t170
+T	t172	o333 b7 b142 b170 b7
+B	b172	t172
+T	t174	o361 b172
+B	b174	t174
+P	p176	Number 2696
+P	p177	Number 2804
+O	o177	location p176 p177
+T	t181	o335 b367
+B	b181	t181
+T	t185	o334 b181 b370
+B	b185	t185
 T	t387	o375 b377 b386
 B	b387	t387
 T	t388	o374 b387 b7
@@ -1072,16 +1134,18 @@ T	t389	o372 b373 b388 b7 b7
 B	b389	t389
 T	t390	o371 b389
 B	b390	t390
-T	t391	o362 b7 b371 b390 b7
-B	b391	t391
-T	t392	o361 b391
-B	b392	t392
-T	t393	o b392 b7
-B	b393	t393
-T	t394	o b361 b393
-B	b394	t394
-T	t395	o b331 b394
-B	b395	t395
-T	t396	o b323 b395
-B	b396	t396
-T	t397	o b2 b396
+T	t186	o362 b7 b185 b390 b7
+B	b186	t186
+T	t191	o177 b186
+B	b191	t191
+T	t192	o b191 b7
+B	b192	t192
+T	t195	o b174 b192
+B	b195	t195
+T	t199	o b138 b195
+B	b199	t199
+T	t200	o b45 b199
+B	b200	t200
+T	t202	o b23 b200
+B	b202	t202
+T	t208	o b9 b202

@@ -3,8 +3,9 @@
  * SEMANTIC TYPE SOUNDNESS.  A closed, well-formed term of type tau denotes a
  * partial value of type tau: den{e} in bar{vty{tau}}.  By fix_intro at the
  * dependent type x: texp -> bar{vty{tyof{x}}}; its side condition is
- * adm_fun + adm_bar + adm{vty{t}}, and vty{t} is a predicate subset of BTerm,
- * so this module is the first consumer of adm_bterm_set (itt_bar_bset),
+ * adm_fun + adm_bar + adm{vty{t}}, and vty{t} is a predicate subset of
+ * L1Lang{sig1}, a subtype of BTerm,
+ * so this module is the first consumer of adm_bterm_sub (itt_bar_bset),
  * UNCOUNTED until a non-author refuter pass reads that rule.
  * The subsets are conditional conjunctions (cand) so each conjunct is a type
  * under the ones before it: tc{_; v} is typed only on BTerm{0}.
@@ -16,7 +17,7 @@ open Basic_tactics
 
 (* The closed values of type t. *)
 define unfold_vty : vty{'t} <-->
-   { v: BTerm | "cand"{bdepth{'v} = 0 in int; "cand"{is_val{'v} = btrue in bool;
+   { v: L1Lang{sig1} | "cand"{bdepth{'v} = 0 in int; "cand"{is_val{'v} = btrue in bool;
        "cand"{tyok{'v} = btrue in bool; tc{bfalse; 'v} = inl{'t} in BTerm{0} + unit}}} }
 
 (* The type the checker gives a closed term (any default where it fails). *)
@@ -24,14 +25,14 @@ define unfold_tyof : tyof{'e} <--> decide{tc{btrue; 'e}; t. 't; u. ty_int}
 
 (* The closed, well-formed, typed terms. *)
 define unfold_texp : texp <-->
-   { e: BTerm | "cand"{bdepth{'e} = 0 in int; "cand"{tyok{'e} = btrue in bool;
+   { e: L1Lang{sig1} | "cand"{bdepth{'e} = 0 in int; "cand"{tyok{'e} = btrue in bool;
        tc{btrue; 'e} = inl{tyof{'e}} in BTerm{0} + unit}} }
 
 interactive vty_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm{0} } -->
    sequent { <H> >- "type"{vty{'t}} }
 
-(* The first consumer of adm_bterm_set. *)
+(* The first consumer of adm_bterm_sub. *)
 interactive vty_adm {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm{0} } -->
    sequent { <H> >- adm{vty{'t}} }

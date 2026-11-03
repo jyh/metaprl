@@ -44,3 +44,51 @@ interactive argev0_aux :
 interactive argev0_wf :
    [wf] sequent { <H> >- 'al in BTerm{0} } -->
    sequent { <H> >- argev{'al} in list{BTerm{0}} + unit }
+
+(* The step's clauses on closed parts, as lemmas (the shape of virl1_tot3's l1step_app0 / l1step_if0). *)
+interactive l2step_app0 :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- decide{aeval2{'a}; f. decide{aeval2{'b}; v.
+      decide{app_val{'f; 'v}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
+interactive l2step_if0 :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- decide{aeval2{'a}; v.
+      ifthenelse{is_true{'v}; inl{('e1, 's)}; ifthenelse{is_false{'v}; inl{('e2, 's)}; inr{it}}}; x. inr{it}}
+      in (BTerm{0} * Store) + unit }
+
+interactive l2step_ret0 'k :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- bdepth{'e} = 'k +@ 1 in nat } -->
+   sequent { <H> >- 'k = 0 in nat } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- decide{aeval2{'a}; v. inl{(subst{'e; 'v}, 's)}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
+interactive l2step_eff0 'k :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- bdepth{'e} = 'k +@ 1 in nat } -->
+   sequent { <H> >- 'k = 0 in nat } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- decide{argev{'al}; vs. decide{effop{'o; 'vs; 's}; rs. inl{(subst{'e; fst{'rs}}, snd{'rs})}; x. inr{it}};
+      x. inr{it}} in (BTerm{0} * Store) + unit }
+
+(* l2step recurses on a direct child (the bound expression of a let), with the same store: one-level induction,
+   the store quantified inside the motive. *)
+interactive l2step0_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all s: Store. l2step{('t, 's)} in (BTerm{0} * Store) + unit }
+
+interactive l2step0_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{('e, 's)} in (BTerm{0} * Store) + unit }

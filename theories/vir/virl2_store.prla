@@ -1605,7 +1605,9 @@ T	t602	o598 b7 b307 b601
 B	b602	t602
 T	t603	o597 b602
 B	b603	t603
-O	o603	location p304 p304
+P	p6	Number 3960
+P	p7	Number 4025
+O	o9	location p6 p7
 NSummary!rule	rule	rule Summary
 P	p603	String heap_wf
 O	o604	rule p603
@@ -1699,8 +1701,11 @@ T	t634	o b633 b7
 B	b634	t634
 T	t635	o604 b7 b608 b627 b634
 B	b635	t635
-T	t636	o603 b635
-B	b636	t636
+T	t9	o9 b635
+B	b9	t9
+P	p13	Number 4026
+P	p16	Number 4093
+O	o17	location p13 p16
 P	p636	String store_wf
 O	o636	rule p636
 T	t637	o607 b320
@@ -1733,12 +1738,18 @@ T	t648	o b647 b7
 B	b648	t648
 T	t649	o636 b7 b638 b643 b648
 B	b649	t649
-T	t650	o603 b649
-B	b650	t650
+T	t23	o17 b649
+B	b23	t23
+P	p35	Number 4095
+P	p36	Number 4213
+O	o36	location p35 p36
 P	p650	String st_h_wf
 O	o650	rule p650
 NSummary!meta_implies	meta_implies	meta_implies Summary
 O	o651	meta_implies
+NSummary!meta_labeled	meta_labeled	meta_labeled Summary
+P	p37	String wf
+O	o37	meta_labeled p37
 Vs	s651	s\\ H\\
 B	b651	s651
 T	t651	o524 b320 b651 b651
@@ -1746,6 +1757,8 @@ S	s652	t606\\ h606\\ t651
 B	b652	s652
 T	t652	o605 b652
 B	b653	t652
+T	t41	o37 b653
+B	b41	t41
 T	t653	o327 b651
 B	b654	t653
 T	t654	o524 b307 b654 b654
@@ -1753,8 +1766,8 @@ S	s654	t606\\ h606\\ t654
 B	b655	s654
 T	t655	o605 b655
 B	b656	t655
-T	t656	o651 b653 b656
-B	b657	t656
+T	t42	o651 b41 b656
+B	b42	t42
 P	p657	String "(assumT 1 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 2) thenT rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free orelseC unfold_kdist orelseC unfold_store_ok orelseC unfoldFst orelseC unfoldSnd orelseC unfold_prod))) 0 thenT (spreadEquality_simple << w: list{y: int * int} * list{y: int * int} >> thenT tryT (completeT autoT)))"
 O	o657	ext_rule p657
 T	t657	o b652 b7
@@ -1782,10 +1795,13 @@ T	t667	o664 b315 b666
 B	b667	t667
 T	t668	o b667 b7
 B	b668	t668
-T	t669	o650 b7 b657 b663 b668
-B	b669	t669
-T	t670	o603 b669
-B	b670	t670
+T	t45	o650 b7 b42 b663 b668
+B	b45	t45
+T	t49	o36 b45
+B	b49	t49
+P	p58	Number 4215
+P	p59	Number 4333
+O	o59	location p58 p59
 P	p670	String st_r_wf
 O	o670	rule p670
 T	t671	o338 b651
@@ -1795,8 +1811,8 @@ S	s672	t606\\ h606\\ t672
 B	b672	s672
 T	t673	o605 b672
 B	b673	t673
-T	t674	o651 b653 b673
-B	b674	t674
+T	t61	o651 b41 b673
+B	b61	t61
 T	t675	o613 b672 b658
 B	b675	t675
 T	t676	o612 b675 b623
@@ -1820,10 +1836,12 @@ T	t683	o680 b315 b682
 B	b683	t683
 T	t684	o b683 b7
 B	b684	t684
-T	t685	o670 b7 b674 b679 b684
-B	b685	t685
-T	t686	o603 b685
-B	b686	t686
+T	t62	o670 b7 b61 b679 b684
+B	b62	t62
+T	t64	o59 b62
+B	b64	t64
+P	p66	Number 4503
+O	o66	location p197 p66
 P	p686	String lget_wf
 O	o686	rule p686
 Vl	l686	l\\ H\\
@@ -1833,6 +1851,8 @@ S	s687	t606\\ h606\\ t687
 B	b688	s687
 T	t688	o605 b688
 B	b689	t688
+T	t70	o37 b689
+B	b70	t70
 Va	a689	a\\ H\\
 B	b690	a689
 T	t690	o524 b312 b690 b690
@@ -1840,6 +1860,8 @@ S	s690	t606\\ h606\\ t690
 B	b691	s690
 T	t691	o605 b691
 B	b692	t691
+T	t74	o37 b692
+B	b74	t74
 T	t692	o346 b687 b690
 B	b693	t692
 T	t693	o524 b527 b693 b693
@@ -1847,12 +1869,12 @@ S	s693	t606\\ h606\\ t693
 B	b694	s693
 T	t694	o605 b694
 B	b695	t694
-T	t695	o651 b692 b695
-B	b696	t695
-T	t696	o651 b689 b696
-B	b697	t696
-NSummary!ext_goal	ext_goal	ext_goal Summary
-O	o697	ext_goal
+T	t75	o651 b74 b695
+B	b75	t75
+T	t77	o651 b70 b75
+B	b77	t77
+P	p79	String "(assumT 1 thenT assumT 2 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 2) thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 3) thenT rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free orelseC unfold_kdist orelseC unfold_store_ok orelseC unfoldFst orelseC unfoldSnd orelseC unfold_prod))) 0 thenT list_indEquality << Perv!bind{l. int + unit} >> << list{y: int * int} >> thenT tryT (completeT autoT))"
+O	o79	ext_rule p79
 T	t697	o b691 b7
 B	b698	t697
 T	t698	o b688 b698
@@ -1861,10 +1883,12 @@ T	t699	o613 b694 b699
 B	b700	t699
 T	t700	o612 b700 b623
 B	b701	t700
-T	t701	o697 b701
-B	b702	t701
-T	t702	o608 b702
-B	b703	t702
+T	t83	o611 b701 b7
+B	b83	t83
+T	t87	o79 b610 b83 b7 b7
+B	b87	t87
+T	t88	o608 b87
+B	b88	t88
 P	p703	Number 4366
 O	o703	resource_defs p212 p703 p86
 P	p704	Number 4364
@@ -1877,10 +1901,13 @@ T	t706	o703 b315 b705
 B	b706	t706
 T	t707	o b706 b7
 B	b707	t707
-T	t708	o686 b7 b697 b703 b707
-B	b708	t708
-T	t709	o603 b708
-B	b709	t709
+T	t90	o686 b7 b77 b88 b707
+B	b90	t90
+T	t98	o66 b90
+B	b98	t98
+P	p104	Number 4505
+P	p110	Number 4712
+O	o110	location p104 p110
 P	p709	String lset_wf
 O	o709	rule p709
 Vv	v709	v\\ H\\
@@ -1890,6 +1917,8 @@ S	s710	t606\\ h606\\ t710
 B	b711	s710
 T	t711	o605 b711
 B	b712	t711
+T	t115	o37 b712
+B	b115	t115
 T	t712	o369 b687 b690 b710
 B	b713	t712
 T	t713	o524 b307 b713 b713
@@ -1897,12 +1926,14 @@ S	s713	t606\\ h606\\ t713
 B	b714	s713
 T	t714	o605 b714
 B	b715	t714
-T	t715	o651 b712 b715
-B	b716	t715
-T	t716	o651 b692 b716
-B	b717	t716
-T	t717	o651 b689 b717
-B	b718	t717
+T	t117	o651 b115 b715
+B	b117	t117
+T	t119	o651 b74 b117
+B	b119	t119
+T	t126	o651 b70 b119
+B	b126	t126
+P	p128	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 2) thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 3) thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 4) thenT rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free orelseC unfold_kdist orelseC unfold_store_ok orelseC unfoldFst orelseC unfoldSnd orelseC unfold_prod))) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; list_indEquality << Perv!bind{l. int + unit} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. list{y: int * int}} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. int} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. univ[1:l]} >> << list{y: int * int} >> thenT tryT (completeT autoT); spreadEquality_simple << w: int * int >> thenT tryT (completeT autoT)]))"
+O	o128	ext_rule p128
 T	t718	o b711 b7
 B	b719	t718
 T	t719	o b691 b719
@@ -1913,10 +1944,12 @@ T	t721	o613 b714 b721
 B	b722	t721
 T	t722	o612 b722 b623
 B	b723	t722
-T	t723	o697 b723
-B	b724	t723
-T	t724	o608 b724
-B	b725	t724
+T	t130	o611 b723 b7
+B	b130	t130
+T	t131	o128 b610 b130 b7 b7
+B	b131	t131
+T	t136	o608 b131
+B	b136	t136
 P	p725	Number 4528
 P	p726	Number 4536
 O	o726	resource_defs p725 p726 p86
@@ -1930,10 +1963,13 @@ T	t729	o726 b315 b728
 B	b729	t729
 T	t730	o b729 b7
 B	b730	t730
-T	t731	o709 b7 b718 b725 b730
-B	b731	t731
-T	t732	o603 b731
-B	b732	t732
+T	t137	o709 b7 b126 b136 b730
+B	b137	t137
+T	t140	o110 b137
+B	b140	t140
+P	p142	Number 4714
+P	p148	Number 4876
+O	o148	location p142 p148
 P	p732	String ldel_wf
 O	o732	rule p732
 T	t733	o386 b687 b690
@@ -1943,18 +1979,22 @@ S	s734	t606\\ h606\\ t734
 B	b734	s734
 T	t735	o605 b734
 B	b735	t735
-T	t736	o651 b692 b735
-B	b736	t736
-T	t737	o651 b689 b736
-B	b737	t737
+T	t152	o651 b74 b735
+B	b152	t152
+T	t156	o651 b70 b152
+B	b156	t156
+P	p162	String "(assumT 1 thenT assumT 2 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 2) thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 3) thenT rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free orelseC unfold_kdist orelseC unfold_store_ok orelseC unfoldFst orelseC unfoldSnd orelseC unfold_prod))) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; list_indEquality << Perv!bind{l. int + unit} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. list{y: int * int}} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. int} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. univ[1:l]} >> << list{y: int * int} >> thenT tryT (completeT autoT); spreadEquality_simple << w: int * int >> thenT tryT (completeT autoT)]))"
+O	o162	ext_rule p162
 T	t738	o613 b734 b699
 B	b738	t738
 T	t739	o612 b738 b623
 B	b739	t739
-T	t740	o697 b739
-B	b740	t740
-T	t741	o608 b740
-B	b741	t741
+T	t164	o611 b739 b7
+B	b164	t164
+T	t165	o162 b610 b164 b7 b7
+B	b165	t165
+T	t167	o608 b165
+B	b167	t167
 P	p741	Number 4737
 P	p742	Number 4745
 O	o742	resource_defs p741 p742 p86
@@ -1968,10 +2008,13 @@ T	t745	o742 b315 b744
 B	b745	t745
 T	t746	o b745 b7
 B	b746	t746
-T	t747	o732 b7 b737 b741 b746
-B	b747	t747
-T	t748	o603 b747
-B	b748	t748
+T	t168	o732 b7 b156 b167 b746
+B	b168	t168
+T	t176	o148 b168
+B	b176	t176
+P	p180	Number 4878
+P	p181	Number 5087
+O	o181	location p180 p181
 P	p748	String hfree_wf
 O	o748	rule p748
 Vh	h748	h\\ H\\
@@ -1981,6 +2024,8 @@ S	s749	t606\\ h606\\ t749
 B	b750	s749
 T	t750	o605 b750
 B	b751	t750
+T	t183	o37 b751
+B	b183	t183
 Vp	p751	p\\ H\\
 B	b752	p751
 T	t752	o524 b312 b752 b752
@@ -1988,6 +2033,8 @@ S	s752	t606\\ h606\\ t752
 B	b753	s752
 T	t753	o605 b753
 B	b754	t753
+T	t184	o37 b754
+B	b184	t184
 Vn	n754	n\\ H\\
 B	b755	n754
 T	t755	o524 b312 b755 b755
@@ -1995,6 +2042,8 @@ S	s755	t606\\ h606\\ t755
 B	b756	s755
 T	t756	o605 b756
 B	b757	t756
+T	t187	o37 b757
+B	b187	t187
 T	t757	o395 b749 b752 b755
 B	b758	t757
 T	t758	o524 b307 b758 b758
@@ -2002,12 +2051,12 @@ S	s758	t606\\ h606\\ t758
 B	b759	s758
 T	t759	o605 b759
 B	b760	t759
-T	t760	o651 b757 b760
-B	b761	t760
-T	t761	o651 b754 b761
-B	b762	t761
-T	t762	o651 b751 b762
-B	b763	t762
+T	t191	o651 b187 b760
+B	b191	t191
+T	t196	o651 b184 b191
+B	b196	t196
+T	t197	o651 b183 b196
+B	b197	t197
 T	t763	o b756 b7
 B	b764	t763
 T	t764	o b753 b764
@@ -2018,10 +2067,12 @@ T	t766	o613 b759 b766
 B	b767	t766
 T	t767	o612 b767 b623
 B	b768	t767
-T	t768	o697 b768
-B	b769	t768
-T	t769	o608 b769
-B	b770	t769
+T	t199	o611 b768 b7
+B	b199	t199
+T	t200	o128 b610 b199 b7 b7
+B	b200	t200
+T	t202	o608 b200
+B	b202	t202
 P	p770	Number 4902
 P	p771	Number 4910
 O	o771	resource_defs p770 p771 p86
@@ -2035,10 +2086,13 @@ T	t774	o771 b315 b773
 B	b774	t774
 T	t775	o b774 b7
 B	b775	t775
-T	t776	o748 b7 b763 b770 b775
-B	b776	t776
-T	t777	o603 b776
-B	b777	t777
+T	t203	o748 b7 b197 b202 b775
+B	b203	t203
+T	t212	o181 b203
+B	b212	t212
+P	p217	Number 5089
+P	p218	Number 5205
+O	o218	location p217 p218
 P	p777	String rend_wf
 O	o777	rule p777
 Vr	r777	r\\ H\\
@@ -2048,6 +2102,8 @@ S	s778	t606\\ h606\\ t778
 B	b779	s778
 T	t779	o605 b779
 B	b780	t779
+T	t220	o37 b780
+B	b220	t220
 T	t780	o416 b778
 B	b781	t780
 T	t781	o524 b312 b781 b781
@@ -2055,18 +2111,22 @@ S	s781	t606\\ h606\\ t781
 B	b782	s781
 T	t782	o605 b782
 B	b783	t782
-T	t783	o651 b780 b783
-B	b784	t783
+T	t221	o651 b220 b783
+B	b221	t221
+P	p230	String "(assumT 1 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 2) thenT rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free orelseC unfold_kdist orelseC unfold_store_ok orelseC unfoldFst orelseC unfoldSnd orelseC unfold_prod))) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; list_indEquality << Perv!bind{l. int + unit} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. list{y: int * int}} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. int} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. univ[1:l]} >> << list{y: int * int} >> thenT tryT (completeT autoT); spreadEquality_simple << w: int * int >> thenT tryT (completeT autoT)]))"
+O	o230	ext_rule p230
 T	t784	o b779 b7
 B	b785	t784
 T	t785	o613 b782 b785
 B	b786	t785
 T	t786	o612 b786 b623
 B	b787	t786
-T	t787	o697 b787
-B	b788	t787
-T	t788	o608 b788
-B	b789	t788
+T	t233	o611 b787 b7
+B	b233	t233
+T	t234	o230 b610 b233 b7 b7
+B	b234	t234
+T	t237	o608 b234
+B	b237	t237
 P	p789	Number 5112
 P	p790	Number 5120
 O	o790	resource_defs p789 p790 p86
@@ -2080,10 +2140,13 @@ T	t793	o790 b315 b792
 B	b793	t793
 T	t794	o b793 b7
 B	b794	t794
-T	t795	o777 b7 b784 b789 b794
-B	b795	t795
-T	t796	o603 b795
-B	b796	t796
+T	t241	o777 b7 b221 b237 b794
+B	b241	t241
+T	t242	o218 b241
+B	b242	t242
+P	p247	Number 5207
+P	p248	Number 5370
+O	o248	location p247 p248
 P	p796	String zeros_wf
 O	o796	rule p796
 NItt_nat!nat	nat	nat Itt_nat
@@ -2095,6 +2158,8 @@ S	s798	t606\\ h606\\ t798
 B	b798	s798
 T	t799	o605 b798
 B	b799	t799
+T	t272	o37 b799
+B	b272	t272
 T	t800	o429 b752 b755
 B	b800	t800
 T	t801	o524 b307 b800 b800
@@ -2102,10 +2167,12 @@ S	s801	t606\\ h606\\ t801
 B	b801	s801
 T	t802	o605 b801
 B	b802	t802
-T	t803	o651 b799 b802
-B	b803	t803
-T	t804	o651 b754 b803
-B	b804	t804
+T	t285	o651 b272 b802
+B	b285	t285
+T	t290	o651 b184 b285
+B	b290	t290
+P	p292	String "(assumT 1 thenT assumT 2 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 2) thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 3) thenT rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free orelseC unfold_kdist orelseC unfold_store_ok orelseC unfoldFst orelseC unfoldSnd orelseC unfold_prod))) 0 thenT indEquality << Perv!bind{z. list{y: int * int}} >> thenT tryT (completeT autoT))"
+O	o292	ext_rule p292
 T	t805	o b798 b7
 B	b805	t805
 T	t806	o b753 b805
@@ -2114,10 +2181,12 @@ T	t807	o613 b801 b806
 B	b807	t807
 T	t808	o612 b807 b623
 B	b808	t808
-T	t809	o697 b808
-B	b809	t809
-T	t810	o608 b809
-B	b810	t810
+T	t295	o611 b808 b7
+B	b295	t295
+T	t296	o292 b610 b295 b7 b7
+B	b296	t296
+T	t297	o608 b296
+B	b297	t297
 P	p810	Number 5231
 P	p811	Number 5239
 O	o811	resource_defs p810 p811 p86
@@ -2131,10 +2200,13 @@ T	t814	o811 b315 b813
 B	b814	t814
 T	t815	o b814 b7
 B	b815	t815
-T	t816	o796 b7 b804 b810 b815
-B	b816	t816
-T	t817	o603 b816
-B	b817	t817
+T	t303	o796 b7 b290 b297 b815
+B	b303	t303
+T	t304	o248 b303
+B	b304	t304
+P	p305	Number 5372
+P	p306	Number 5578
+O	o313	location p305 p306
 P	p817	String inb_wf
 O	o817	rule p817
 Vi	i817	i\\ H\\
@@ -2144,6 +2216,8 @@ S	s818	t606\\ h606\\ t818
 B	b819	s818
 T	t819	o605 b819
 B	b820	t819
+T	t319	o37 b820
+B	b319	t319
 NItt_bool!bool	bool	bool Itt_bool
 O	o820	bool
 T	t820	o820
@@ -2155,12 +2229,14 @@ S	s822	t606\\ h606\\ t822
 B	b823	s822
 T	t823	o605 b823
 B	b824	t823
-T	t824	o651 b820 b824
-B	b825	t824
-T	t825	o651 b754 b825
-B	b826	t825
-T	t826	o651 b653 b826
-B	b827	t826
+T	t326	o651 b319 b824
+B	b326	t326
+T	t332	o651 b184 b326
+B	b337	t332
+T	t337	o651 b41 b337
+B	b345	t337
+P	p346	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (sweepDnC unfold_inb) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; rw (sweepDnC (foldC << Heap >> unfold_Heap)) 0 thenT dT 0 thenT tryT (completeT autoT); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenT tryT (completeT autoT); decideEquality << Perv!bind{z. (int * Store) + unit} >> << int + unit >> thenT tryT (completeT autoT); dT 0 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 0) thenT tryT (completeT autoT)]))"
+O	o347	ext_rule p346
 T	t827	o b819 b7
 B	b828	t827
 T	t828	o b753 b828
@@ -2171,10 +2247,12 @@ T	t830	o613 b823 b830
 B	b831	t830
 T	t831	o612 b831 b623
 B	b832	t831
-T	t832	o697 b832
-B	b833	t832
-T	t833	o608 b833
-B	b834	t833
+T	t351	o611 b832 b7
+B	b352	t351
+T	t352	o347 b610 b352 b7 b7
+B	b353	t352
+T	t353	o608 b353
+B	b356	t353
 P	p834	Number 5394
 P	p835	Number 5402
 O	o835	resource_defs p834 p835 p86
@@ -2188,10 +2266,13 @@ T	t838	o835 b315 b837
 B	b838	t838
 T	t839	o b838 b7
 B	b839	t839
-T	t840	o817 b7 b827 b834 b839
-B	b840	t840
-T	t841	o603 b840
-B	b841	t841
+T	t356	o817 b7 b345 b356 b839
+B	b368	t356
+T	t368	o313 b368
+B	b375	t368
+P	p375	Number 5580
+P	p377	Number 5767
+O	o378	location p375 p377
 P	p841	String st_alloc_wf
 O	o841	rule p841
 T	t842	o311 b312 b320
@@ -2205,20 +2286,24 @@ S	s845	t606\\ h606\\ t845
 B	b845	s845
 T	t846	o605 b845
 B	b846	t846
-T	t847	o651 b653 b846
-B	b847	t847
-T	t848	o651 b757 b847
-B	b848	t848
+T	t385	o651 b41 b846
+B	b385	t385
+T	t394	o651 b187 b385
+B	b394	t394
+P	p396	String "(assumT 1 thenT assumT 2 thenT rw (sweepDnC unfold_st_alloc) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; rw (sweepDnC unfold_Store) 0 thenT dT 0 thenT tryT (completeT autoT); rw (sweepDnC (foldC << Heap >> unfold_Heap)) 0 thenT dT 0 thenT tryT (completeT autoT); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenT tryT (completeT autoT); decideEquality << Perv!bind{z. (int * Store) + unit} >> << int + unit >> thenT tryT (completeT autoT); rw (sweepDnC unfold_Heap) 0 thenT dT 0 thenT tryT (completeT autoT); dT 0 thenT tryT (completeT autoT)]))"
+O	o396	ext_rule p396
 T	t849	o b756 b658
 B	b849	t849
 T	t850	o613 b845 b849
 B	b850	t850
 T	t851	o612 b850 b623
 B	b851	t851
-T	t852	o697 b851
-B	b852	t852
-T	t853	o608 b852
-B	b853	t853
+T	t396	o611 b851 b7
+B	b401	t396
+T	t401	o396 b610 b401 b7 b7
+B	b402	t401
+T	t402	o608 b402
+B	b415	t402
 P	p853	Number 5607
 P	p854	Number 5615
 O	o854	resource_defs p853 p854 p86
@@ -2232,10 +2317,13 @@ T	t857	o854 b315 b856
 B	b857	t857
 T	t858	o b857 b7
 B	b858	t858
-T	t859	o841 b7 b848 b853 b858
-B	b859	t859
-T	t860	o603 b859
-B	b860	t860
+T	t415	o841 b7 b394 b415 b858
+B	b428	t415
+T	t428	o378 b428
+B	b432	t428
+P	p432	Number 5769
+P	p435	Number 5999
+O	o436	location p432 p435
 P	p860	String st_load_wf
 O	o860	rule p860
 T	t861	o478 b752 b818 b651
@@ -2245,12 +2333,14 @@ S	s862	t606\\ h606\\ t862
 B	b862	s862
 T	t863	o605 b862
 B	b863	t863
-T	t864	o651 b653 b863
-B	b864	t864
-T	t865	o651 b820 b864
-B	b865	t865
-T	t866	o651 b754 b865
-B	b866	t866
+T	t445	o651 b41 b863
+B	b445	t445
+T	t449	o651 b319 b445
+B	b460	t449
+T	t460	o651 b184 b460
+B	b477	t460
+P	p478	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (sweepDnC unfold_st_load) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; rw (sweepDnC (foldC << Heap >> unfold_Heap)) 0 thenT dT 0 thenT tryT (completeT autoT); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenT tryT (completeT autoT); decideEquality << Perv!bind{z. (int * Store) + unit} >> << int + unit >> thenT tryT (completeT autoT); dT 0 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 0) thenT tryT (completeT autoT)]))"
+O	o479	ext_rule p478
 T	t867	o b819 b658
 B	b867	t867
 T	t868	o b753 b867
@@ -2259,10 +2349,12 @@ T	t869	o613 b862 b868
 B	b869	t869
 T	t870	o612 b869 b623
 B	b870	t870
-T	t871	o697 b870
-B	b871	t871
-T	t872	o608 b871
-B	b872	t872
+T	t491	o611 b870 b7
+B	b492	t491
+T	t492	o479 b610 b492 b7 b7
+B	b505	t492
+T	t505	o608 b505
+B	b518	t505
 P	p872	Number 5795
 P	p873	Number 5803
 O	o873	resource_defs p872 p873 p86
@@ -2276,10 +2368,13 @@ T	t876	o873 b315 b875
 B	b876	t876
 T	t877	o b876 b7
 B	b877	t877
-T	t878	o860 b7 b866 b872 b877
-B	b878	t878
-T	t879	o603 b878
-B	b879	t879
+T	t518	o860 b7 b477 b518 b877
+B	b523	t518
+T	t523	o436 b523
+B	b524	t523
+P	p524	Number 6001
+P	p525	Number 6278
+O	o527	location p524 p525
 P	p879	String st_store_wf
 O	o879	rule p879
 T	t880	o493 b752 b818 b710 b651
@@ -2289,14 +2384,16 @@ S	s881	t606\\ h606\\ t881
 B	b881	s881
 T	t882	o605 b881
 B	b882	t882
-T	t883	o651 b653 b882
-B	b883	t883
-T	t884	o651 b712 b883
-B	b884	t884
-T	t885	o651 b820 b884
-B	b885	t885
-T	t886	o651 b754 b885
-B	b886	t886
+T	t535	o651 b41 b882
+B	b535	t535
+T	t541	o651 b115 b535
+B	b541	t541
+T	t568	o651 b319 b541
+B	b568	t568
+T	t589	o651 b184 b568
+B	b589	t589
+P	p592	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT rw (sweepDnC unfold_st_store) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; rw (sweepDnC unfold_Store) 0 thenT dT 0 thenT tryT (completeT autoT); rw (sweepDnC (foldC << Heap >> unfold_Heap)) 0 thenT dT 0 thenT tryT (completeT autoT); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenT tryT (completeT autoT); decideEquality << Perv!bind{z. (int * Store) + unit} >> << int + unit >> thenT tryT (completeT autoT); dT 0 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 0) thenT tryT (completeT autoT)]))"
+O	o593	ext_rule p592
 T	t887	o b711 b658
 B	b887	t887
 T	t888	o b819 b887
@@ -2307,10 +2404,12 @@ T	t890	o613 b881 b889
 B	b890	t890
 T	t891	o612 b890 b623
 B	b891	t891
-T	t892	o697 b891
-B	b892	t892
-T	t893	o608 b892
-B	b893	t893
+T	t597	o611 b891 b7
+B	b597	t597
+T	t598	o593 b610 b597 b7 b7
+B	b598	t598
+T	t604	o608 b598
+B	b604	t604
 P	p893	Number 6028
 P	p894	Number 6036
 O	o894	resource_defs p893 p894 p86
@@ -2324,10 +2423,13 @@ T	t897	o894 b315 b896
 B	b897	t897
 T	t898	o b897 b7
 B	b898	t898
-T	t899	o879 b7 b886 b893 b898
-B	b899	t899
-T	t900	o603 b899
-B	b900	t900
+T	t605	o879 b7 b589 b604 b898
+B	b605	t605
+T	t609	o527 b605
+B	b609	t609
+P	p609	Number 6280
+P	p610	Number 6465
+O	o617	location p609 p610
 P	p900	String st_free_wf
 O	o900	rule p900
 T	t901	o506 b752 b651
@@ -2337,20 +2439,24 @@ S	s902	t606\\ h606\\ t902
 B	b902	s902
 T	t903	o605 b902
 B	b903	t903
-T	t904	o651 b653 b903
-B	b904	t904
-T	t905	o651 b754 b904
-B	b905	t905
+T	t628	o651 b41 b903
+B	b628	t628
+T	t629	o651 b184 b628
+B	b629	t629
+P	p631	String "(assumT 1 thenT assumT 2 thenT rw (sweepDnC unfold_st_free) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; rw (sweepDnC unfold_Store) 0 thenT dT 0 thenT tryT (completeT autoT); rw (sweepDnC (foldC << Heap >> unfold_Heap)) 0 thenT dT 0 thenT tryT (completeT autoT); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenT tryT (completeT autoT); decideEquality << Perv!bind{z. (int * Store) + unit} >> << int + unit >> thenT tryT (completeT autoT); dT 0 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 0) thenT tryT (completeT autoT)]))"
+O	o631	ext_rule p631
 T	t906	o b753 b658
 B	b906	t906
 T	t907	o613 b902 b906
 B	b907	t907
 T	t908	o612 b907 b623
 B	b908	t908
-T	t909	o697 b908
-B	b909	t909
-T	t910	o608 b909
-B	b910	t910
+T	t644	o611 b908 b7
+B	b644	t644
+T	t663	o631 b610 b644 b7 b7
+B	b664	t663
+T	t664	o608 b664
+B	b680	t664
 P	p910	Number 6306
 P	p911	Number 6314
 O	o911	resource_defs p910 p911 p86
@@ -2364,10 +2470,13 @@ T	t914	o911 b315 b913
 B	b914	t914
 T	t915	o b914 b7
 B	b915	t915
-T	t916	o900 b7 b905 b910 b915
-B	b916	t916
-T	t917	o603 b916
-B	b917	t917
+T	t680	o900 b7 b629 b680 b915
+B	b726	t680
+T	t726	o617 b726
+B	b742	t726
+P	p744	Number 6467
+P	p745	Number 6583
+O	o745	location p744 p745
 P	p917	String kdist_wf
 O	o917	rule p917
 T	t918	o519 b687
@@ -2377,18 +2486,22 @@ S	s919	t606\\ h606\\ t919
 B	b919	s919
 T	t920	o605 b919
 B	b920	t920
-T	t921	o651 b689 b920
-B	b921	t921
+T	t751	o651 b70 b920
+B	b771	t751
+P	p773	String "(assumT 1 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 2) thenT rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free orelseC unfold_kdist orelseC unfold_store_ok orelseC unfoldFst orelseC unfoldSnd orelseC unfold_prod))) 0 thenT univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; list_indEquality << Perv!bind{l. int + unit} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. list{y: int * int}} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. int} >> << list{y: int * int} >> thenT tryT (completeT autoT); list_indEquality << Perv!bind{l. univ[1:l]} >> << list{y: int * int} >> thenT tryT (completeT autoT); spreadEquality_simple << w: int * int >> thenT tryT (completeT autoT); dT 0 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_prod))) 0) thenT tryT (completeT autoT)]))"
+O	o773	ext_rule p773
 T	t922	o b688 b7
 B	b922	t922
 T	t923	o613 b919 b922
 B	b923	t923
 T	t924	o612 b923 b623
 B	b924	t924
-T	t925	o697 b924
-B	b925	t925
-T	t926	o608 b925
-B	b926	t926
+T	t789	o611 b924 b7
+B	b790	t789
+T	t790	o773 b610 b790 b7 b7
+B	b811	t790
+T	t811	o608 b811
+B	b835	t811
 P	p926	Number 6491
 P	p927	Number 6499
 O	o927	resource_defs p926 p927 p86
@@ -2402,10 +2515,13 @@ T	t930	o927 b315 b929
 B	b930	t930
 T	t931	o b930 b7
 B	b931	t931
-T	t932	o917 b7 b921 b926 b931
-B	b932	t932
-T	t933	o603 b932
-B	b933	t933
+T	t835	o917 b7 b771 b835 b931
+B	b854	t835
+T	t854	o745 b854
+B	b873	t854
+P	p875	Number 6585
+P	p876	Number 6708
+O	o876	location p875 p876
 P	p933	String store_ok_wf
 O	o933	rule p933
 T	t934	o536 b651
@@ -2415,16 +2531,20 @@ S	s935	t606\\ h606\\ t935
 B	b935	s935
 T	t936	o605 b935
 B	b936	t936
-T	t937	o651 b653 b936
-B	b937	t937
+T	t894	o651 b41 b936
+B	b894	t894
+P	p896	String "(assumT 1 thenT rw (sweepDnC unfold_store_ok) 0 thenT tryT (completeT autoT) thenT repeatT (firstT [completeT autoT; rw (sweepDnC (foldC << Heap >> unfold_Heap)) 0 thenT dT 0 thenT tryT (completeT autoT); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenT tryT (completeT autoT); decideEquality << Perv!bind{z. (int * Store) + unit} >> << int + unit >> thenT tryT (completeT autoT); dT 0 thenT tryT (rw (repeatC (sweepDnC (unfold_Heap orelseC unfold_Store orelseC unfold_prod))) 0) thenT tryT (completeT autoT)]))"
+O	o896	ext_rule p896
 T	t938	o613 b935 b658
 B	b938	t938
 T	t939	o612 b938 b623
 B	b939	t939
-T	t940	o697 b939
-B	b940	t940
-T	t941	o608 b940
-B	b941	t941
+T	t911	o611 b939 b7
+B	b911	t911
+T	t927	o896 b610 b911 b7 b7
+B	b927	t927
+T	t942	o608 b927
+B	b942	t942
 P	p941	Number 6612
 P	p942	Number 6620
 O	o942	resource_defs p941 p942 p86
@@ -2438,90 +2558,90 @@ T	t945	o942 b315 b944
 B	b945	t945
 T	t946	o b945 b7
 B	b946	t946
-T	t947	o933 b7 b937 b941 b946
-B	b947	t947
-T	t948	o603 b947
-B	b948	t948
-T	t949	o b948 b7
-B	b949	t949
-T	t950	o b933 b949
-B	b950	t950
-T	t951	o b917 b950
-B	b951	t951
-T	t952	o b900 b951
-B	b952	t952
-T	t953	o b879 b952
-B	b953	t953
-T	t954	o b860 b953
-B	b954	t954
-T	t955	o b841 b954
-B	b955	t955
-T	t956	o b817 b955
-B	b956	t956
-T	t957	o b796 b956
-B	b957	t957
-T	t958	o b777 b957
-B	b958	t958
-T	t959	o b748 b958
-B	b959	t959
-T	t960	o b732 b959
-B	b960	t960
-T	t961	o b709 b960
-B	b961	t961
-T	t962	o b686 b961
-B	b962	t962
-T	t963	o b670 b962
-B	b963	t963
-T	t964	o b650 b963
-B	b964	t964
-T	t965	o b636 b964
-B	b965	t965
-T	t966	o b603 b965
-B	b966	t966
-T	t967	o b596 b966
-B	b967	t967
-T	t968	o b588 b967
-B	b968	t968
-T	t969	o b534 b968
-B	b969	t969
-T	t970	o b517 b969
-B	b970	t970
-T	t971	o b504 b970
-B	b971	t971
-T	t972	o b491 b971
-B	b972	t972
-T	t973	o b476 b972
-B	b973	t973
-T	t974	o b459 b973
-B	b974	t974
-T	t975	o b444 b974
-B	b975	t975
-T	t976	o b427 b975
-B	b976	t976
-T	t977	o b414 b976
-B	b977	t977
-T	t978	o b393 b977
-B	b978	t978
-T	t979	o b384 b978
-B	b979	t979
-T	t980	o b367 b979
-B	b980	t980
-T	t981	o b344 b980
-B	b981	t981
-T	t982	o b336 b981
-B	b982	t982
-T	t983	o b325 b982
-B	b983	t983
-T	t984	o b318 b983
-B	b984	t984
-T	t985	o b302 b984
-B	b985	t985
-T	t986	o b294 b985
-B	b986	t986
-T	t987	o b289 b986
-B	b987	t987
-T	t988	o b284 b987
-B	b988	t988
-T	t989	o b271 b988
-B	b989	t989
-T	t990	o b2 b989
+T	t991	o933 b7 b894 b942 b946
+B	b991	t991
+T	t992	o876 b991
+B	b992	t992
+T	t993	o b992 b7
+B	b993	t993
+T	t994	o b873 b993
+B	b994	t994
+T	t995	o b742 b994
+B	b995	t995
+T	t996	o b609 b995
+B	b996	t996
+T	t997	o b524 b996
+B	b997	t997
+T	t998	o b432 b997
+B	b998	t998
+T	t999	o b375 b998
+B	b999	t999
+T	t1000	o b304 b999
+B	b1000	t1000
+T	t1001	o b242 b1000
+B	b1001	t1001
+T	t1002	o b212 b1001
+B	b1002	t1002
+T	t1003	o b176 b1002
+B	b1003	t1003
+T	t1004	o b140 b1003
+B	b1004	t1004
+T	t1005	o b98 b1004
+B	b1005	t1005
+T	t1006	o b64 b1005
+B	b1006	t1006
+T	t1007	o b49 b1006
+B	b1007	t1007
+T	t1008	o b23 b1007
+B	b1008	t1008
+T	t1009	o b9 b1008
+B	b1009	t1009
+T	t1010	o b603 b1009
+B	b1010	t1010
+T	t1011	o b596 b1010
+B	b1011	t1011
+T	t1012	o b588 b1011
+B	b1012	t1012
+T	t1013	o b534 b1012
+B	b1013	t1013
+T	t1014	o b517 b1013
+B	b1014	t1014
+T	t1015	o b504 b1014
+B	b1015	t1015
+T	t1016	o b491 b1015
+B	b1016	t1016
+T	t1017	o b476 b1016
+B	b1017	t1017
+T	t1018	o b459 b1017
+B	b1018	t1018
+T	t1019	o b444 b1018
+B	b1019	t1019
+T	t1020	o b427 b1019
+B	b1020	t1020
+T	t1021	o b414 b1020
+B	b1021	t1021
+T	t1022	o b393 b1021
+B	b1022	t1022
+T	t1023	o b384 b1022
+B	b1023	t1023
+T	t1024	o b367 b1023
+B	b1024	t1024
+T	t1025	o b344 b1024
+B	b1025	t1025
+T	t1026	o b336 b1025
+B	b1026	t1026
+T	t1027	o b325 b1026
+B	b1027	t1027
+T	t1028	o b318 b1027
+B	b1028	t1028
+T	t1029	o b302 b1028
+B	b1029	t1029
+T	t1030	o b294 b1029
+B	b1030	t1030
+T	t1031	o b289 b1030
+B	b1031	t1031
+T	t1032	o b284 b1031
+B	b1032	t1032
+T	t1033	o b271 b1032
+B	b1033	t1033
+T	t1034	o b2 b1033

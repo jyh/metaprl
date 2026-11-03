@@ -8,6 +8,39 @@ extends Virl1_tsub
 
 open Basic_tactics
 
+(* Index arithmetic inside a variable. *)
+interactive var_arith 'a :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'b in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- 'a = 'b in int } -->
+   sequent { <H> >- var{'a; 'r} ~ var{'b; 'r} }
+
+interactive bind_arith :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'b in nat } -->
+   sequent { <H> >- 'a = 'b in int } -->
+   sequent { <H> >- bind{'a; 't} ~ bind{'b; 't} }
+
+interactive subst_var_pos :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- 'l >= 1 } -->
+   sequent { <H> >- subst{var{'l; 'r}; 'u} ~ var{'l -@ 1; 'r} }
+
+(* Instantiating fewer outer binders than a variable's depth: it keeps a variable, or becomes the
+   entry under the binders that remain (substl_var_aux is the full case). *)
+interactive substl_var_lo :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- all s: list. (length{'s} <= 'l => substl{var{'l; 'r}; 's} ~ var{'l -@ length{'s}; 'r}) }
+
+interactive substl_var_hi :
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   sequent { <H> >- all s: list. ('l < length{'s} => (length{'s} <= 'l +@ 'r +@ 1 =>
+      substl{var{'l; 'r}; 's} ~ bind{('l +@ 'r +@ 1) -@ length{'s}; nth{'s; 'l}})) }
+
 (* A conjunction, and a guarded check, keep an implication between their parts. *)
 interactive band_imp :
    [wf] sequent { <H> >- 'a1 in bool } -->

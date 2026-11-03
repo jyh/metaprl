@@ -80,6 +80,16 @@ interactive op_kids 'd 'op 'X :
    sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
    sequent { <H> >- length{shape{'X}} = length{'st} in int }
 
+interactive kid_depth 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   [wf] sequent { <H> >- 'k in Index{shape{'X}} } -->
+   sequent { <H> >- 'd +@ nth{shape{'X}; 'k} = bdepth{nth{'st; 'k}} in int }
+
 (* Type equality is a boolean on all terms (it recurses on the two arrow components). *)
 interactive ty_eq_aux :
    [wf] sequent { <H> >- 't1 in BTerm } -->
@@ -192,14 +202,113 @@ interactive tcP_inst2 :
    sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
    sequent { <H> >- tc{'m; subst{subst{substl{'c; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty1}}; a_tvar{'ty2}}} in BTerm{0} + unit }
 
-(* A node, given the motive on its children, grandchildren and great-grandchildren
-   (the prim case reaches a great-grandchild: a_prim{p; args_cons{a1; args_cons{a2; nil}}}). *)
+(* Closed instances by tokens, as an intro rule for the branch goals. *)
+interactive substl_tok0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- bdepth{'x} = length{'tau} in int } -->
+   sequent { <H> >- substl{'x; map{y. a_tvar{'y}; 'tau}} in BTerm{0} }
+
+(* The checker's branches, each over abstract children. *)
+interactive tc_let_case :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; 'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- tc{btrue; subst{'b; a_tvar{'ty}}} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{tc{btrue; 'e1}; t1. ifthenelse{ty_eq{'t1; 'ty}; tc{btrue; subst{'b; a_tvar{'ty}}}; inr{it}}; x. inr{it}} in BTerm{0} + unit }
+
+interactive tc_app_case :
+   sequent { <H> >- tc{bfalse; 'a1} in BTerm{0} + unit } -->
+   sequent { <H> >- tc{bfalse; 'a2} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{tc{bfalse; 'a1}; tfun. decide{tc{bfalse; 'a2}; targ. tc_arrow{'tfun; 'targ}; x. inr{it}}; x. inr{it}} in BTerm{0} + unit }
+
+interactive tc_if_case :
+   sequent { <H> >- tc{bfalse; 'a} in BTerm{0} + unit } -->
+   sequent { <H> >- tc{btrue; 'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- tc{btrue; 'e2} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{tc{bfalse; 'a}; tb. decide{tc{btrue; 'e1}; t1. decide{tc{btrue; 'e2}; t2.
+      ifthenelse{band{ty_eq{'tb; ty_bool}; ty_eq{'t1; 't2}}; inl{'t1}; inr{it}}; x. inr{it}}; x. inr{it}}; x. inr{it}} in BTerm{0} + unit }
+
+interactive tc_lam_case :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; subst{'b; a_tvar{'ty}}} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{tc{btrue; subst{'b; a_tvar{'ty}}}; t2. inl{ty_arrow{'ty; 't2}}; x. inr{it}} in BTerm{0} + unit }
+
+interactive tc_fix_case :
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{tc{btrue; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}}; t2.
+      ifthenelse{ty_eq{'t2; 'ty2}; inl{ty_arrow{'ty1; 'ty2}}; inr{it}}; x. inr{it}} in BTerm{0} + unit }
+
+(* The prim branch checks the argument list and its tail by dest_bterm, so the motive
+   also carries those two bodies for every term: the case analysis then always lands on
+   the induction's own variable, and the induction needs children only. *)
+define unfold_restP : restP{'t} <-->
+   all tau: list{BTerm{0}}. (length{'tau} = bdepth{'t} in int =>
+      all p: Operator. all t1: BTerm{0}.
+         dest_bterm{substl{'t; map{y. a_tvar{'y}; 'tau}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc{bfalse; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} in BTerm{0} + unit)
+
+define unfold_argsP : argsP{'t} <-->
+   all tau: list{BTerm{0}}. (length{'tau} = bdepth{'t} in int =>
+      all p: Operator.
+         dest_bterm{substl{'t; map{y. a_tvar{'y}; 'tau}}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc{bfalse; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc{bfalse; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} in BTerm{0} + unit)
+
+interactive restP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- restP{var{'l; 'r}} }
+
+interactive argsP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- argsP{var{'l; 'r}} }
+
+interactive restP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. tcP{'c}} } -->
+   sequent { <H> >- restP{mk_bterm{'d; 'op; 'st}} }
+
+interactive argsP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. tcP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. restP{'c}} } -->
+   sequent { <H> >- argsP{mk_bterm{'d; 'op; 'st}} }
+
+(* A node, given the three motives on its children. *)
 interactive tcP_mk :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 'op in Operator } -->
    [wf] sequent { <H> >- 'st in list{BTerm} } -->
    sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
    sequent { <H> >- all_list{'st; c. tcP{'c}} } -->
-   sequent { <H> >- all_list{'st; c. all_list{kids{'c}; g. tcP{'g}}} } -->
-   sequent { <H> >- all_list{'st; c. all_list{kids{'c}; g. all_list{kids{'g}; h. tcP{'h}}}} } -->
+   sequent { <H> >- all_list{'st; c. argsP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. restP{'c}} } -->
    sequent { <H> >- tcP{mk_bterm{'d; 'op; 'st}} }
+
+(* The induction. *)
+interactive tc_tait :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- tcP{'t} & restP{'t} & argsP{'t} }
+
+(* A4: the checker is total on closed terms. *)
+interactive tc0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- tc{'m; 'e} in BTerm{0} + unit }

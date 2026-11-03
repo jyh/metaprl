@@ -58,3 +58,31 @@ interactive interp_wf {| intro [] |} :
    [wf] sequent { <H> >- 'v1 in BTerm } -->
    [wf] sequent { <H> >- 'v2 in BTerm } -->
    sequent { <H> >- interp{'p; 'v1; 'v2} in BTerm + unit }
+
+(* aeval recurses into a great-grandchild (an argument of the argument list's tail),
+   so its totality is proved for a term, its children and its grandchildren at once. *)
+define unfold_kids : kids{'t} <--> dest_bterm{'t; l, r. nil; d, op, st. 'st}
+
+interactive kids_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- kids{'t} in list{BTerm} }
+
+interactive_rw kids_var :
+   ('l in nat) --> ('r in nat) -->
+   kids{var{'l; 'r}} <--> nil
+
+interactive_rw kids_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) -->
+   compatible_shapes{'d; shape{'op}; 'st} -->
+   kids{mk_bterm{'d; 'op; 'st}} <--> 'st
+
+interactive aeval_wf3 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- aeval{'t} in BTerm + unit &
+      all_list{kids{'t}; c. aeval{'c} in BTerm + unit} &
+      all_list{kids{'t}; c. all_list{kids{'c}; g. aeval{'g} in BTerm + unit}} }
+
+(* Not an intro rule here: autoT would use it inside aeval_wf3's own proof. *)
+interactive aeval_wf :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- aeval{'t} in BTerm + unit }

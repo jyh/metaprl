@@ -28,10 +28,15 @@ define unfold_typos : typos{'o; 's} <-->
    ifthenelse{is_same_op{'o; let_op}; is_tyterm{hd{'s}};
    btrue}}}
 
-(* Every type position in the term holds a type term. *)
+(* Every type position in the term holds a type term.  The check reaches a node's first three
+   children (guarded by the list's length): no operator that tc recurses into has more (let,
+   if and fix have three).  A fourth child (eff's body) is not checked, and tc gives inr on eff. *)
 define unfold_tyok : tyok{'t} <-->
    fix{q. lambda{t. dest_bterm{'t; l, r. btrue; d, o, s.
-      band{typos{'o; 's}; list_ind{'s; btrue; h, tl, rest. band{'q 'h; 'rest}}}}}} 't
+      band{typos{'o; 's};
+      band{ifthenelse{lt_bool{0; length{'s}}; 'q hd{'s}; btrue};
+      band{ifthenelse{lt_bool{1; length{'s}}; 'q hd{tl{'s}}; btrue};
+           ifthenelse{lt_bool{2; length{'s}}; 'q hd{tl{tl{'s}}}; btrue}}}}}}} 't
 
 (* One equation per form. *)
 interactive_rw is_tyterm_var :
@@ -52,7 +57,11 @@ interactive_rw tyok_var :
 
 interactive_rw tyok_mk :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
-   tyok{mk_bterm{'d; 'op; 'st}} <--> band{typos{'op; 'st}; list_ind{'st; btrue; h, tl, rest. band{tyok{'h}; 'rest}}}
+   tyok{mk_bterm{'d; 'op; 'st}} <-->
+      band{typos{'op; 'st};
+      band{ifthenelse{lt_bool{0; length{'st}}; tyok{hd{'st}}; btrue};
+      band{ifthenelse{lt_bool{1; length{'st}}; tyok{hd{tl{'st}}}; btrue};
+           ifthenelse{lt_bool{2; length{'st}}; tyok{hd{tl{tl{'st}}}}; btrue}}}}
 
 (* Both are booleans on every term (by induction in the _aux forms, which carry no intro tag,
    so autoT cannot borrow the rule inside its own proof). *)

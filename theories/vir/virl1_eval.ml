@@ -66,6 +66,10 @@ define unfold_interp : interp{'p; 'v1; 'v2} <-->
 (* <a>: a literal, a boolean, a lambda or a fix is its own value; p(a1[, a2])
    evaluates its arguments (the argument list is args_cons/args_nil) and
    applies interp; a variable or any other form is undefined. *)
+(* The prim branch checks that its argument node is args_cons and its rest node
+   args_nil or args_cons (2026-11-02 19:4x): without the checks, a_prim{p; args_nil}
+   (a member of L1Lang) reached hd{nil} = undefined and was STUCK, so the function
+   was not total on BTerm.  Every malformed atom now gives inr. *)
 define unfold_aeval : aeval{'t} <-->
    fix{ev. lambda{t. dest_bterm{'t; l, r. inr{it}; d, op, st.
       ifthenelse{is_num_op{'op}; inl{'t};
@@ -76,11 +80,13 @@ define unfold_aeval : aeval{'t} <-->
       ifthenelse{is_same_op{'op; prim_op};
          dest_bterm{hd{'st}; l1, r1. inr{it}; d1, p, st1.
          dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, c1, as1.
+            ifthenelse{is_same_op{'c1; cons_op};
             decide{'ev hd{'as1}; v1.
                dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
                   ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1};
-                     decide{'ev hd{'as2}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}}};
-               x. inr{it}}}};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{'ev hd{'as2}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}}; inr{it}}}};
       inr{it}}}}}}}}}} 't
 
 (* The decoder's equations. *)

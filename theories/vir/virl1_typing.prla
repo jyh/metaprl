@@ -1569,9 +1569,9 @@ T	t575	o425 b413 b568 b575
 B	b576	t575
 T	t576	o563 b576
 B	b577	t576
-P	p577	Number 2432
-P	p578	Number 4449
-O	o578	location p577 p578
+P	p6	Number 2747
+P	p7	Number 4888
+O	o9	location p6 p7
 NVirl1_typing!tc	tc	tc Virl1_typing
 O	o579	tc
 Vm	m	m\\ \\
@@ -1786,6 +1786,16 @@ B	b660	t659
 T	t660	o462 b586 b660
 B	b661	t660
 B	b662	t524 l1 r1
+P	p13	Var c1
+O	o17	var p13
+T	t23	o17
+B	b23	t23
+NVirl1_sig!cons_op	cons_op	cons_op Virl1_sig
+O	o23	cons_op
+T	t24	o23
+B	b24	t24
+T	t27	o462 b23 b24
+B	b27	t27
 P	p662	Var as1
 O	o662	var p662
 T	t662	o662
@@ -1815,6 +1825,8 @@ T	t671	o671
 B	b672	t671
 T	t672	o553 b672 b458
 B	b673	t672
+T	t28	o462 b669 b24
+B	b28	t28
 P	p673	Var as2
 O	o673	var p673
 T	t673	o673
@@ -1827,49 +1839,55 @@ T	t676	o504 b672 b458 b460
 B	b677	t676 t2
 T	t677	o595 b676 b677 b608
 B	b678	t677
-T	t678	o461 b671 b673 b678
-B	b679	t678 d3 c2 as2
-T	t679	o457 b667 b668 b679
-B	b680	t679 t1
-T	t680	o595 b665 b680 b608
-B	b681	t680 d2 c1 as1
-T	t681	o457 b599 b569 b681
-B	b682	t681 d1 p st1
-T	t682	o457 b592 b662 b682
-B	b683	t682
-T	t683	o461 b661 b683 b524
-B	b684	t683
-T	t684	o461 b650 b659 b684
-B	b685	t684
-T	t685	o461 b643 b648 b685
-B	b686	t685
-T	t686	o461 b641 b535 b686
-B	b687	t686
-T	t687	o461 b636 b522 b687
-B	b688	t687
-T	t688	o461 b634 b635 b688
-B	b689	t688
-T	t689	o461 b585 b633 b689
-B	b690	t689 d op st
-T	t690	o457 b583 b584 b690
-B	b691	t690 t
-T	t691	o456 b691
-B	b692	t691 m
-T	t692	o456 b692
-B	b693	t692 c
-T	t693	o455 b693
-B	b694	t693
-T	t694	o454 b694 b579
-B	b695	t694
-T	t695	o454 b695 b428
-B	b696	t695
-T	t696	o582 b696 b7 b431
-B	b697	t696
-T	t697	o425 b413 b582 b697
-B	b698	t697
-T	t698	o578 b698
-B	b699	t698
-O	o699	location p412 p412
+T	t32	o461 b28 b678 b524
+B	b32	t32
+T	t41	o461 b671 b673 b32
+B	b41	t41 d3 c2 as2
+T	t42	o457 b667 b668 b41
+B	b42	t42 t1
+T	t45	o595 b665 b42 b608
+B	b45	t45
+T	t49	o461 b27 b45 b524
+B	b49	t49 d2 c1 as1
+T	t50	o457 b599 b569 b49
+B	b50	t50 d1 p st1
+T	t53	o457 b592 b662 b50
+B	b53	t53
+T	t54	o461 b661 b53 b524
+B	b54	t54
+T	t61	o461 b650 b659 b54
+B	b61	t61
+T	t62	o461 b643 b648 b61
+B	b62	t62
+T	t64	o461 b641 b535 b62
+B	b64	t64
+T	t70	o461 b636 b522 b64
+B	b70	t70
+T	t74	o461 b634 b635 b70
+B	b74	t74
+T	t75	o461 b585 b633 b74
+B	b75	t75 d op st
+T	t77	o457 b583 b584 b75
+B	b77	t77 t
+T	t83	o456 b77
+B	b83	t83 m
+T	t87	o456 b83
+B	b87	t87 c
+T	t88	o455 b87
+B	b88	t88
+T	t90	o454 b88 b579
+B	b90	t90
+T	t98	o454 b90 b428
+B	b98	t98
+T	t99	o582 b98 b7 b431
+B	b99	t99
+T	t101	o425 b413 b582 b99
+B	b101	t101
+T	t102	o9 b101
+B	b102	t102
+P	p106	Number 4919
+P	p116	Number 4995
+O	o116	location p106 p116
 NSummary!rewrite	rewrite	rewrite Summary
 P	p699	String ty_eq_int_int
 O	o700	rewrite p699
@@ -1953,17 +1971,20 @@ B	b725	t725
 T	t726	o701 b725
 B	b726	t726
 NSummary!resource_defs	resource_defs	resource_defs Summary
-P	p726	Number 4512
-P	p727	Number 4518
-O	o727	resource_defs p726 p727 p255
-T	t727	o727 b431 b7
-B	b727	t727
-T	t728	o b727 b7
-B	b728	t728
-T	t729	o700 b700 b596 b726 b728
-B	b729	t729
-T	t730	o699 b729
-B	b730	t730
+P	p117	Number 4951
+P	p123	Number 4957
+O	o123	resource_defs p117 p123 p255
+T	t132	o123 b431 b7
+B	b132	t132
+T	t136	o b132 b7
+B	b136	t136
+T	t137	o700 b700 b596 b726 b136
+B	b137	t137
+T	t139	o116 b137
+B	b139	t139
+P	p144	Number 4996
+P	p145	Number 5076
+O	o145	location p144 p145
 P	p730	String ty_eq_bool_bool
 O	o730	rewrite p730
 T	t731	o448 b534 b534
@@ -1981,17 +2002,20 @@ T	t736	o702 b703 b735 b7 b7
 B	b736	t736
 T	t737	o701 b736
 B	b737	t737
-P	p737	Number 4591
-P	p738	Number 4597
-O	o738	resource_defs p737 p738 p255
-T	t738	o738 b431 b7
-B	b738	t738
-T	t739	o b738 b7
-B	b739	t739
-T	t740	o730 b731 b596 b737 b739
-B	b740	t740
-T	t741	o699 b740
-B	b741	t741
+P	p146	Number 5030
+P	p147	Number 5036
+O	o147	resource_defs p146 p147 p255
+T	t149	o147 b431 b7
+B	b149	t149
+T	t153	o b149 b7
+B	b153	t153
+T	t154	o730 b731 b596 b737 b153
+B	b154	t154
+T	t156	o145 b154
+B	b156	t156
+P	p158	Number 5077
+P	p159	Number 5156
+O	o159	location p158 p159
 P	p741	String ty_eq_int_bool
 O	o741	rewrite p741
 T	t742	o448 b518 b534
@@ -2009,17 +2033,20 @@ T	t747	o702 b703 b746 b7 b7
 B	b747	t747
 T	t748	o701 b747
 B	b748	t748
-P	p748	Number 4671
-P	p749	Number 4677
-O	o749	resource_defs p748 p749 p255
-T	t749	o749 b431 b7
-B	b749	t749
-T	t750	o b749 b7
-B	b750	t750
-T	t751	o741 b742 b489 b748 b750
-B	b751	t751
-T	t752	o699 b751
-B	b752	t752
+P	p160	Number 5110
+P	p170	Number 5116
+O	o170	resource_defs p160 p170 p255
+T	t172	o170 b431 b7
+B	b172	t172
+T	t182	o b172 b7
+B	b182	t182
+T	t183	o741 b742 b489 b748 b182
+B	b183	t183
+T	t191	o159 b183
+B	b191	t191
+P	p195	Number 5157
+P	p196	Number 5236
+O	o196	location p195 p196
 P	p752	String ty_eq_bool_int
 O	o752	rewrite p752
 T	t753	o448 b534 b518
@@ -2037,17 +2064,20 @@ T	t758	o702 b703 b757 b7 b7
 B	b758	t758
 T	t759	o701 b758
 B	b759	t759
-P	p759	Number 4751
-P	p760	Number 4757
-O	o760	resource_defs p759 p760 p255
-T	t760	o760 b431 b7
-B	b760	t760
-T	t761	o b760 b7
-B	b761	t761
-T	t762	o752 b753 b489 b759 b761
-B	b762	t762
-T	t763	o699 b762
-B	b763	t763
+P	p204	Number 5190
+P	p205	Number 5196
+O	o205	resource_defs p204 p205 p255
+T	t209	o205 b431 b7
+B	b209	t209
+T	t210	o b209 b7
+B	b210	t210
+T	t218	o752 b753 b489 b759 b210
+B	b218	t218
+T	t220	o196 b218
+B	b220	t220
+P	p224	Number 5237
+P	p225	Number 5326
+O	o225	location p224 p225
 P	p763	String ty_eq_int_arrow
 O	o763	rewrite p763
 Va	a	a\\ \\
@@ -2079,17 +2109,17 @@ T	t777	o702 b703 b777 b7 b7
 B	b778	t777
 T	t778	o701 b778
 B	b779	t778
-P	p779	Number 4832
-P	p780	Number 4838
-O	o780	resource_defs p779 p780 p255
-T	t780	o780 b431 b7
-B	b780	t780
-T	t781	o b780 b7
-B	b781	t781
-T	t782	o763 b768 b489 b779 b781
-B	b782	t782
-T	t783	o699 b782
-B	b783	t783
+P	p226	Number 5271
+P	p227	Number 5277
+O	o227	resource_defs p226 p227 p255
+T	t229	o227 b431 b7
+B	b229	t229
+T	t233	o b229 b7
+B	b233	t233
+T	t241	o763 b768 b489 b779 b233
+B	b241	t241
+T	t242	o225 b241
+B	b242	t242
 P	p783	String ty_eq_bool_arrow
 O	o783	rewrite p783
 T	t784	o448 b534 b767
@@ -2109,17 +2139,6 @@ T	t790	o702 b703 b789 b7 b7
 B	b790	t790
 T	t791	o701 b790
 B	b791	t791
-P	p791	Number 4923
-P	p792	Number 4929
-O	o792	resource_defs p791 p792 p255
-T	t792	o792 b431 b7
-B	b792	t792
-T	t793	o b792 b7
-B	b793	t793
-T	t794	o783 b784 b489 b791 b793
-B	b794	t794
-T	t795	o699 b794
-B	b795	t795
 P	p795	String ty_eq_arrow_int
 O	o795	rewrite p795
 T	t796	o448 b767 b518
@@ -2139,17 +2158,6 @@ T	t802	o702 b703 b801 b7 b7
 B	b802	t802
 T	t803	o701 b802
 B	b803	t803
-P	p803	Number 5014
-P	p804	Number 5020
-O	o804	resource_defs p803 p804 p255
-T	t804	o804 b431 b7
-B	b804	t804
-T	t805	o b804 b7
-B	b805	t805
-T	t806	o795 b796 b489 b803 b805
-B	b806	t806
-T	t807	o699 b806
-B	b807	t807
 P	p807	String ty_eq_arrow_bool
 O	o807	rewrite p807
 T	t808	o448 b767 b534
@@ -2169,17 +2177,6 @@ T	t814	o702 b703 b813 b7 b7
 B	b814	t814
 T	t815	o701 b814
 B	b815	t815
-P	p815	Number 5105
-P	p816	Number 5111
-O	o816	resource_defs p815 p816 p255
-T	t816	o816 b431 b7
-B	b816	t816
-T	t817	o b816 b7
-B	b817	t817
-T	t818	o807 b808 b489 b815 b817
-B	b818	t818
-T	t819	o699 b818
-B	b819	t819
 P	p819	String ty_eq_arrow_arrow
 O	o819	rewrite p819
 Vc	c	c\\ \\
@@ -2223,17 +2220,6 @@ T	t837	o702 b703 b837 b7 b7
 B	b838	t837
 T	t838	o701 b838
 B	b839	t838
-P	p839	Number 5198
-P	p840	Number 5204
-O	o840	resource_defs p839 p840 p255
-T	t840	o840 b431 b7
-B	b840	t840
-T	t841	o b840 b7
-B	b841	t841
-T	t842	o819 b823 b826 b839 b841
-B	b842	t842
-T	t843	o699 b842
-B	b843	t843
 P	p843	String tc_ret
 O	o843	rewrite p843
 NVirl1_syntax!e_ret	e_ret	e_ret Virl1_syntax
@@ -2265,17 +2251,79 @@ T	t854	o846 b703 b853 b7 b7
 B	b854	t854
 T	t855	o701 b854
 B	b855	t855
-P	p855	Number 5321
 P	p856	Number 5327
-O	o856	resource_defs p855 p856 p255
-T	t856	o856 b431 b7
-B	b856	t856
-T	t857	o b856 b7
-B	b857	t857
-T	t858	o843 b845 b846 b855 b857
-B	b858	t858
-T	t859	o699 b858
-B	b859	t859
+P	p245	Number 5418
+O	o245	location p856 p245
+P	p246	Number 5362
+P	p262	Number 5368
+O	o262	resource_defs p246 p262 p255
+T	t264	o262 b431 b7
+B	b264	t264
+T	t265	o b264 b7
+B	b265	t265
+T	t273	o783 b784 b489 b791 b265
+B	b273	t273
+T	t275	o245 b273
+B	b275	t275
+P	p276	Number 5419
+P	p277	Number 5508
+O	o277	location p276 p277
+P	p278	Number 5453
+P	p279	Number 5459
+O	o279	resource_defs p278 p279 p255
+T	t284	o279 b431 b7
+B	b284	t284
+T	t285	o b284 b7
+B	b285	t285
+T	t288	o795 b796 b489 b803 b285
+B	b288	t288
+T	t292	o277 b288
+B	b292	t292
+P	p298	Number 5509
+P	p299	Number 5600
+O	o299	location p298 p299
+P	p300	Number 5544
+P	p305	Number 5550
+O	o305	resource_defs p300 p305 p255
+T	t307	o305 b431 b7
+B	b307	t307
+T	t308	o b307 b7
+B	b308	t308
+T	t311	o807 b808 b489 b815 b308
+B	b311	t311
+T	t315	o299 b311
+B	b315	t315
+P	p329	Number 5601
+P	p330	Number 5733
+O	o330	location p329 p330
+P	p331	Number 5637
+P	p332	Number 5643
+O	o332	resource_defs p331 p332 p255
+T	t334	o332 b431 b7
+B	b334	t334
+T	t336	o b334 b7
+B	b336	t336
+T	t342	o819 b823 b826 b839 b336
+B	b342	t342
+T	t345	o330 b342
+B	b345	t345
+P	p351	Number 5735
+P	p352	Number 5812
+O	o352	location p351 p352
+P	p360	Number 5760
+P	p368	Number 5766
+O	o368	resource_defs p360 p368 p255
+T	t403	o368 b431 b7
+B	b403	t403
+T	t404	o b403 b7
+B	b404	t404
+T	t405	o843 b845 b846 b855 b404
+B	b405	t405
+T	t411	o352 b405
+B	b411	t411
+P	p413	Number 5813
+P	p414	Number 6025
+O	o416	location p413 p414
 P	p859	String tc_let
 O	o859	rewrite p859
 NVirl1_syntax!e_let	e_let	e_let Virl1_syntax
@@ -2346,17 +2394,20 @@ T	t887	o846 b703 b887 b7 b7
 B	b888	t887
 T	t888	o701 b888
 B	b889	t888
-P	p889	Number 5399
-P	p890	Number 5405
-O	o890	resource_defs p889 p890 p255
-T	t890	o890 b431 b7
-B	b890	t890
-T	t891	o b890 b7
-B	b891	t891
-T	t892	o859 b863 b870 b889 b891
-B	b892	t892
-T	t893	o699 b892
-B	b893	t893
+P	p416	Number 5838
+P	p417	Number 5844
+O	o419	resource_defs p416 p417 p255
+T	t424	o419 b431 b7
+B	b424	t424
+T	t425	o b424 b7
+B	b425	t425
+T	t435	o859 b863 b870 b889 b425
+B	b435	t435
+T	t439	o416 b435
+B	b439	t439
+P	p439	Number 6026
+P	p440	Number 6209
+O	o442	location p439 p440
 P	p893	String tc_app
 O	o893	rewrite p893
 NVirl1_syntax!e_app	e_app	e_app Virl1_syntax
@@ -2406,17 +2457,20 @@ T	t913	o846 b703 b913 b7 b7
 B	b914	t913
 T	t914	o701 b914
 B	b915	t914
-P	p915	Number 5612
-P	p916	Number 5618
-O	o916	resource_defs p915 p916 p255
-T	t916	o916 b431 b7
-B	b916	t916
-T	t917	o b916 b7
-B	b917	t917
-T	t918	o893 b897 b901 b915 b917
-B	b918	t918
-T	t919	o699 b918
-B	b919	t919
+P	p442	Number 6051
+P	p443	Number 6057
+O	o443	resource_defs p442 p443 p255
+T	t447	o443 b431 b7
+B	b447	t447
+T	t448	o b447 b7
+B	b454	t448
+T	t454	o893 b897 b901 b915 b454
+B	b455	t454
+T	t455	o442 b455
+B	b456	t455
+P	p456	Number 6210
+P	p458	Number 6486
+O	o466	location p456 p458
 P	p919	String tc_if
 O	o919	rewrite p919
 NVirl1_syntax!e_if	e_if	e_if Virl1_syntax
@@ -2462,17 +2516,20 @@ T	t937	o846 b703 b937 b7 b7
 B	b938	t937
 T	t938	o701 b938
 B	b939	t938
-P	p939	Number 5795
-P	p940	Number 5801
-O	o940	resource_defs p939 p940 p255
-T	t940	o940 b431 b7
-B	b940	t940
-T	t941	o b940 b7
-B	b941	t941
-T	t942	o919 b922 b926 b939 b941
-B	b942	t942
-T	t943	o699 b942
-B	b943	t943
+P	p466	Number 6234
+P	p467	Number 6240
+O	o468	resource_defs p466 p467 p255
+T	t502	o468 b431 b7
+B	b503	t502
+T	t503	o b503 b7
+B	b509	t503
+T	t509	o919 b922 b926 b939 b509
+B	b552	t509
+T	t552	o466 b552
+B	b563	t552
+P	p564	Number 6487
+P	p565	Number 6562
+O	o565	location p564 p565
 P	p943	String tc_tvar
 O	o943	rewrite p943
 T	t944	o579 b489 b436
@@ -2496,17 +2553,20 @@ T	t952	o846 b703 b951 b7 b7
 B	b952	t952
 T	t953	o701 b952
 B	b953	t953
-P	p953	Number 6074
-P	p954	Number 6080
-O	o954	resource_defs p953 p954 p255
-T	t954	o954 b431 b7
-B	b954	t954
-T	t955	o b954 b7
-B	b955	t955
-T	t956	o943 b944 b945 b953 b955
-B	b956	t956
-T	t957	o699 b956
-B	b957	t957
+P	p566	Number 6513
+P	p567	Number 6519
+O	o567	resource_defs p566 p567 p255
+T	t568	o567 b431 b7
+B	b578	t568
+T	t578	o b578 b7
+B	b701	t578
+T	t701	o943 b944 b945 b953 b701
+B	b702	t701
+T	t702	o565 b702
+B	b704	t702
+P	p705	Number 6563
+P	p706	Number 6636
+O	o712	location p705 p706
 P	p957	String tc_num_z
 O	o957	rewrite p957
 NVirl1_syntax!num_z	num_z	num_z Virl1_syntax
@@ -2528,17 +2588,20 @@ T	t964	o846 b703 b963 b7 b7
 B	b964	t964
 T	t965	o701 b964
 B	b965	t965
-P	p965	Number 6151
-P	p966	Number 6157
-O	o966	resource_defs p965 p966 p255
-T	t966	o966 b431 b7
-B	b966	t966
-T	t967	o b966 b7
-B	b967	t967
-T	t968	o957 b959 b522 b965 b967
-B	b968	t968
-T	t969	o699 b968
-B	b969	t969
+P	p712	Number 6590
+P	p714	Number 6596
+O	o714	resource_defs p712 p714 p255
+T	t764	o714 b431 b7
+B	b1112	t764
+T	t1112	o b1112 b7
+B	b1116	t1112
+T	t1116	o957 b959 b522 b965 b1116
+B	b1300	t1116
+T	t1301	o712 b1300
+B	b1301	t1301
+P	p1301	Number 6637
+P	p1302	Number 6716
+O	o1302	location p1301 p1302
 P	p969	String tc_num_b0
 O	o969	rewrite p969
 NVirl1_syntax!num_b0	num_b0	num_b0 Virl1_syntax
@@ -2568,17 +2631,20 @@ T	t979	o846 b703 b979 b7 b7
 B	b980	t979
 T	t980	o701 b980
 B	b981	t980
-P	p981	Number 6226
-P	p982	Number 6232
-O	o982	resource_defs p981 p982 p255
-T	t982	o982 b431 b7
-B	b982	t982
-T	t983	o b982 b7
-B	b983	t983
-T	t984	o969 b972 b522 b981 b983
-B	b984	t984
-T	t985	o699 b984
-B	b985	t985
+P	p1303	Number 6665
+P	p1304	Number 6671
+O	o1304	resource_defs p1303 p1304 p255
+T	t1304	o1304 b431 b7
+B	b1304	t1304
+T	t1305	o b1304 b7
+B	b1305	t1305
+T	t1306	o969 b972 b522 b981 b1305
+B	b1306	t1306
+T	t1307	o1302 b1306
+B	b1307	t1307
+P	p1307	Number 6717
+P	p1308	Number 6796
+O	o1308	location p1307 p1308
 P	p985	String tc_num_b1
 O	o985	rewrite p985
 NVirl1_syntax!num_b1	num_b1	num_b1 Virl1_syntax
@@ -2604,17 +2670,20 @@ T	t994	o846 b703 b993 b7 b7
 B	b994	t994
 T	t995	o701 b994
 B	b995	t995
-P	p995	Number 6306
-P	p996	Number 6312
-O	o996	resource_defs p995 p996 p255
-T	t996	o996 b431 b7
-B	b996	t996
-T	t997	o b996 b7
-B	b997	t997
-T	t998	o985 b987 b522 b995 b997
-B	b998	t998
-T	t999	o699 b998
-B	b999	t999
+P	p1309	Number 6745
+P	p1310	Number 6751
+O	o1310	resource_defs p1309 p1310 p255
+T	t1310	o1310 b431 b7
+B	b1310	t1310
+T	t1311	o b1310 b7
+B	b1311	t1311
+T	t1312	o985 b987 b522 b995 b1311
+B	b1312	t1312
+T	t1313	o1308 b1312
+B	b1313	t1313
+P	p1313	Number 6797
+P	p1314	Number 6878
+O	o1314	location p1313 p1314
 P	p999	String tc_num_neg
 O	o999	rewrite p999
 NVirl1_syntax!num_neg	num_neg	num_neg Virl1_syntax
@@ -2640,17 +2709,20 @@ T	t1008	o846 b703 b1007 b7 b7
 B	b1008	t1008
 T	t1009	o701 b1008
 B	b1009	t1009
-P	p1009	Number 6387
-P	p1010	Number 6393
-O	o1010	resource_defs p1009 p1010 p255
-T	t1010	o1010 b431 b7
-B	b1010	t1010
-T	t1011	o b1010 b7
-B	b1011	t1011
-T	t1012	o999 b1001 b522 b1009 b1011
-B	b1012	t1012
-T	t1013	o699 b1012
-B	b1013	t1013
+P	p1315	Number 6826
+P	p1316	Number 6832
+O	o1316	resource_defs p1315 p1316 p255
+T	t1316	o1316 b431 b7
+B	b1316	t1316
+T	t1317	o b1316 b7
+B	b1317	t1317
+T	t1318	o999 b1001 b522 b1009 b1317
+B	b1318	t1318
+T	t1319	o1314 b1318
+B	b1319	t1319
+P	p1319	Number 6879
+P	p1320	Number 6953
+O	o1320	location p1319 p1320
 P	p1013	String tc_true
 O	o1013	rewrite p1013
 NVirl1_syntax!a_true	a_true	a_true Virl1_syntax
@@ -2672,17 +2744,20 @@ T	t1020	o846 b703 b1019 b7 b7
 B	b1020	t1020
 T	t1021	o701 b1020
 B	b1021	t1021
-P	p1021	Number 6466
-P	p1022	Number 6472
-O	o1022	resource_defs p1021 p1022 p255
-T	t1022	o1022 b431 b7
-B	b1022	t1022
-T	t1023	o b1022 b7
-B	b1023	t1023
-T	t1024	o1013 b1015 b535 b1021 b1023
-B	b1024	t1024
-T	t1025	o699 b1024
-B	b1025	t1025
+P	p1321	Number 6905
+P	p1322	Number 6911
+O	o1322	resource_defs p1321 p1322 p255
+T	t1322	o1322 b431 b7
+B	b1322	t1322
+T	t1323	o b1322 b7
+B	b1323	t1323
+T	t1324	o1013 b1015 b535 b1021 b1323
+B	b1324	t1324
+T	t1325	o1320 b1324
+B	b1325	t1325
+P	p1325	Number 6954
+P	p1326	Number 7030
+O	o1326	location p1325 p1326
 P	p1025	String tc_false
 O	o1025	rewrite p1025
 NVirl1_syntax!a_false	a_false	a_false Virl1_syntax
@@ -2704,17 +2779,20 @@ T	t1032	o846 b703 b1031 b7 b7
 B	b1032	t1032
 T	t1033	o701 b1032
 B	b1033	t1033
-P	p1033	Number 6542
-P	p1034	Number 6548
-O	o1034	resource_defs p1033 p1034 p255
-T	t1034	o1034 b431 b7
-B	b1034	t1034
-T	t1035	o b1034 b7
-B	b1035	t1035
-T	t1036	o1025 b1027 b535 b1033 b1035
-B	b1036	t1036
-T	t1037	o699 b1036
-B	b1037	t1037
+P	p1327	Number 6981
+P	p1328	Number 6987
+O	o1328	resource_defs p1327 p1328 p255
+T	t1328	o1328 b431 b7
+B	b1328	t1328
+T	t1329	o b1328 b7
+B	b1329	t1329
+T	t1330	o1025 b1027 b535 b1033 b1329
+B	b1330	t1330
+T	t1331	o1326 b1330
+B	b1331	t1331
+P	p1331	Number 7031
+P	p1332	Number 7208
+O	o1332	location p1331 p1332
 P	p1037	String tc_lam
 O	o1037	rewrite p1037
 NVirl1_syntax!a_lam	a_lam	a_lam Virl1_syntax
@@ -2768,17 +2846,20 @@ T	t1059	o846 b703 b1059 b7 b7
 B	b1060	t1059
 T	t1060	o701 b1060
 B	b1061	t1060
-P	p1061	Number 6617
-P	p1062	Number 6623
-O	o1062	resource_defs p1061 p1062 p255
-T	t1062	o1062 b431 b7
-B	b1062	t1062
-T	t1063	o b1062 b7
-B	b1063	t1063
-T	t1064	o1037 b1040 b1046 b1061 b1063
-B	b1064	t1064
-T	t1065	o699 b1064
-B	b1065	t1065
+P	p1333	Number 7056
+P	p1334	Number 7062
+O	o1334	resource_defs p1333 p1334 p255
+T	t1334	o1334 b431 b7
+B	b1334	t1334
+T	t1335	o b1334 b7
+B	b1335	t1335
+T	t1336	o1037 b1040 b1046 b1061 b1335
+B	b1336	t1336
+T	t1337	o1332 b1336
+B	b1337	t1337
+P	p1337	Number 7209
+P	p1338	Number 7498
+O	o1338	location p1337 p1338
 P	p1065	String tc_fix
 O	o1065	rewrite p1065
 NVirl1_syntax!a_fix	a_fix	a_fix Virl1_syntax
@@ -2869,17 +2950,20 @@ T	t1105	o846 b703 b1105 b7 b7
 B	b1106	t1105
 T	t1106	o701 b1106
 B	b1107	t1106
-P	p1107	Number 6795
-P	p1108	Number 6801
-O	o1108	resource_defs p1107 p1108 p255
-T	t1108	o1108 b431 b7
-B	b1108	t1108
-T	t1109	o b1108 b7
-B	b1109	t1109
-T	t1110	o1065 b1070 b1083 b1107 b1109
-B	b1110	t1110
-T	t1111	o699 b1110
-B	b1111	t1111
+P	p1339	Number 7234
+P	p1340	Number 7240
+O	o1340	resource_defs p1339 p1340 p255
+T	t1340	o1340 b431 b7
+B	b1340	t1340
+T	t1341	o b1340 b7
+B	b1341	t1341
+T	t1342	o1065 b1070 b1083 b1107 b1341
+B	b1342	t1342
+T	t1343	o1338 b1342
+B	b1343	t1343
+P	p1343	Number 7499
+P	p1344	Number 7737
+O	o1344	location p1343 p1344
 NSummary!cond_rewrite	cond_rewrite	cond_rewrite Summary
 P	p1111	String tc_prim2
 O	o1111	cond_rewrite p1111
@@ -2950,17 +3034,20 @@ T	t1138	o846 b703 b1138 b7 b7
 B	b1139	t1138
 T	t1139	o701 b1139
 B	b1140	t1139
-P	p1140	Number 7087
-P	p1141	Number 7093
-O	o1141	resource_defs p1140 p1141 p255
-T	t1141	o1141 b431 b7
-B	b1141	t1141
-T	t1142	o b1141 b7
-B	b1142	t1142
-T	t1143	o1111 b7 b1115 b1121 b1124 b1140 b1142
-B	b1143	t1143
-T	t1144	o699 b1143
-B	b1144	t1144
+P	p1345	Number 7526
+P	p1346	Number 7532
+O	o1346	resource_defs p1345 p1346 p255
+T	t1346	o1346 b431 b7
+B	b1346	t1346
+T	t1347	o b1346 b7
+B	b1347	t1347
+T	t1348	o1111 b7 b1115 b1121 b1124 b1140 b1347
+B	b1348	t1348
+T	t1349	o1344 b1348
+B	b1349	t1349
+P	p1349	Number 7738
+P	p1350	Number 7915
+O	o1350	location p1349 p1350
 P	p1144	String tc_prim1
 O	o1144	cond_rewrite p1144
 T	t1145	o1116 b894 b1117
@@ -2996,17 +3083,20 @@ T	t1159	o846 b703 b1158 b7 b7
 B	b1159	t1159
 T	t1160	o701 b1159
 B	b1160	t1160
-P	p1160	Number 7326
-P	p1161	Number 7332
-O	o1161	resource_defs p1160 p1161 p255
-T	t1161	o1161 b431 b7
-B	b1161	t1161
-T	t1162	o b1161 b7
-B	b1162	t1162
-T	t1163	o1144 b7 b1115 b1147 b1149 b1160 b1162
-B	b1163	t1163
-T	t1164	o699 b1163
-B	b1164	t1164
+P	p1351	Number 7765
+P	p1352	Number 7771
+O	o1352	resource_defs p1351 p1352 p255
+T	t1352	o1352 b431 b7
+B	b1352	t1352
+T	t1353	o b1352 b7
+B	b1353	t1353
+T	t1354	o1144 b7 b1115 b1147 b1149 b1160 b1353
+B	b1354	t1354
+T	t1355	o1350 b1354
+B	b1355	t1355
+P	p1355	Number 7916
+P	p1356	Number 8040
+O	o1356	location p1355 p1356
 P	p1164	String tc_arrow_arrow
 O	o1164	rewrite p1164
 T	t1165	o564 b767 b428
@@ -3042,17 +3132,20 @@ T	t1178	o1168 b703 b1177 b7 b7
 B	b1178	t1178
 T	t1179	o701 b1178
 B	b1179	t1179
-P	p1179	Number 7510
-P	p1180	Number 7516
-O	o1180	resource_defs p1179 p1180 p255
-T	t1180	o1180 b431 b7
-B	b1180	t1180
-T	t1181	o b1180 b7
-B	b1181	t1181
-T	t1182	o1164 b1165 b1168 b1179 b1181
-B	b1182	t1182
-T	t1183	o699 b1182
-B	b1183	t1183
+P	p1357	Number 7949
+P	p1358	Number 7955
+O	o1358	resource_defs p1357 p1358 p255
+T	t1358	o1358 b431 b7
+B	b1358	t1358
+T	t1359	o b1358 b7
+B	b1359	t1359
+T	t1360	o1164 b1165 b1168 b1179 b1359
+B	b1360	t1360
+T	t1361	o1356 b1360
+B	b1361	t1361
+P	p1361	Number 8041
+P	p1362	Number 8117
+O	o1362	location p1361 p1362
 P	p1183	String tc_arrow_int
 O	o1183	rewrite p1183
 T	t1184	o564 b518 b428
@@ -3072,17 +3165,20 @@ T	t1190	o1168 b703 b1189 b7 b7
 B	b1190	t1190
 T	t1191	o701 b1190
 B	b1191	t1191
-P	p1191	Number 7633
-P	p1192	Number 7639
-O	o1192	resource_defs p1191 p1192 p255
-T	t1192	o1192 b431 b7
-B	b1192	t1192
-T	t1193	o b1192 b7
-B	b1193	t1193
-T	t1194	o1183 b1184 b524 b1191 b1193
-B	b1194	t1194
-T	t1195	o699 b1194
-B	b1195	t1195
+P	p1363	Number 8072
+P	p1364	Number 8078
+O	o1364	resource_defs p1363 p1364 p255
+T	t1364	o1364 b431 b7
+B	b1364	t1364
+T	t1365	o b1364 b7
+B	b1365	t1365
+T	t1366	o1183 b1184 b524 b1191 b1365
+B	b1366	t1366
+T	t1367	o1362 b1366
+B	b1367	t1367
+P	p1367	Number 8118
+P	p1368	Number 8196
+O	o1368	location p1367 p1368
 P	p1195	String tc_arrow_bool
 O	o1195	rewrite p1195
 T	t1196	o564 b534 b428
@@ -3102,17 +3198,20 @@ T	t1202	o1168 b703 b1201 b7 b7
 B	b1202	t1202
 T	t1203	o701 b1202
 B	b1203	t1203
-P	p1203	Number 7711
-P	p1204	Number 7717
-O	o1204	resource_defs p1203 p1204 p255
-T	t1204	o1204 b431 b7
-B	b1204	t1204
-T	t1205	o b1204 b7
-B	b1205	t1205
-T	t1206	o1195 b1196 b524 b1203 b1205
-B	b1206	t1206
-T	t1207	o699 b1206
-B	b1207	t1207
+P	p1369	Number 8150
+P	p1370	Number 8156
+O	o1370	resource_defs p1369 p1370 p255
+T	t1370	o1370 b431 b7
+B	b1370	t1370
+T	t1371	o b1370 b7
+B	b1371	t1371
+T	t1372	o1195 b1196 b524 b1203 b1371
+B	b1372	t1372
+T	t1373	o1368 b1372
+B	b1373	t1373
+P	p1373	Number 8231
+P	p1374	Number 8284
+O	o1374	location p1373 p1374
 P	p1207	String ty_k1
 O	o1207	rewrite p1207
 NVirl1_syntax!k1	k1	k1 Virl1_syntax
@@ -3138,8 +3237,11 @@ T	t1215	o701 b1214
 B	b1215	t1215
 T	t1216	o1207 b1209 b522 b1215 b7
 B	b1216	t1216
-T	t1217	o699 b1216
-B	b1217	t1217
+T	t1374	o1374 b1216
+B	b1374	t1374
+P	p1375	Number 8285
+P	p1376	Number 8338
+O	o1376	location p1375 p1376
 P	p1217	String ty_k2
 O	o1217	rewrite p1217
 NVirl1_syntax!k2	k2	k2 Virl1_syntax
@@ -3165,8 +3267,11 @@ T	t1225	o701 b1224
 B	b1225	t1225
 T	t1226	o1217 b1219 b522 b1225 b7
 B	b1226	t1226
-T	t1227	o699 b1226
-B	b1227	t1227
+T	t1376	o1376 b1226
+B	b1376	t1376
+P	p1377	Number 8339
+P	p1378	Number 8392
+O	o1378	location p1377 p1378
 P	p1227	String ty_k3
 O	o1227	rewrite p1227
 NVirl1_syntax!k3	k3	k3 Virl1_syntax
@@ -3192,8 +3297,11 @@ T	t1235	o701 b1234
 B	b1235	t1235
 T	t1236	o1227 b1229 b522 b1235 b7
 B	b1236	t1236
-T	t1237	o699 b1236
-B	b1237	t1237
+T	t1378	o1378 b1236
+B	b1378	t1378
+P	p1379	Number 8393
+P	p1380	Number 8446
+O	o1380	location p1379 p1380
 P	p1237	String ty_k4
 O	o1237	rewrite p1237
 NVirl1_syntax!k4	k4	k4 Virl1_syntax
@@ -3219,8 +3327,11 @@ T	t1245	o701 b1244
 B	b1245	t1245
 T	t1246	o1237 b1239 b522 b1245 b7
 B	b1246	t1246
-T	t1247	o699 b1246
-B	b1247	t1247
+T	t1380	o1380 b1246
+B	b1380	t1380
+P	p1381	Number 8447
+P	p1382	Number 8500
+O	o1382	location p1381 p1382
 P	p1247	String ty_k5
 O	o1247	rewrite p1247
 NVirl1_syntax!k5	k5	k5 Virl1_syntax
@@ -3246,90 +3357,90 @@ T	t1255	o701 b1254
 B	b1255	t1255
 T	t1256	o1247 b1249 b522 b1255 b7
 B	b1256	t1256
-T	t1257	o699 b1256
-B	b1257	t1257
-T	t1258	o b1257 b7
-B	b1258	t1258
-T	t1259	o b1247 b1258
-B	b1259	t1259
-T	t1260	o b1237 b1259
-B	b1260	t1260
-T	t1261	o b1227 b1260
-B	b1261	t1261
-T	t1262	o b1217 b1261
-B	b1262	t1262
-T	t1263	o b1207 b1262
-B	b1263	t1263
-T	t1264	o b1195 b1263
-B	b1264	t1264
-T	t1265	o b1183 b1264
-B	b1265	t1265
-T	t1266	o b1164 b1265
-B	b1266	t1266
-T	t1267	o b1144 b1266
-B	b1267	t1267
-T	t1268	o b1111 b1267
-B	b1268	t1268
-T	t1269	o b1065 b1268
-B	b1269	t1269
-T	t1270	o b1037 b1269
-B	b1270	t1270
-T	t1271	o b1025 b1270
-B	b1271	t1271
-T	t1272	o b1013 b1271
-B	b1272	t1272
-T	t1273	o b999 b1272
-B	b1273	t1273
-T	t1274	o b985 b1273
-B	b1274	t1274
-T	t1275	o b969 b1274
-B	b1275	t1275
-T	t1276	o b957 b1275
-B	b1276	t1276
-T	t1277	o b943 b1276
-B	b1277	t1277
-T	t1278	o b919 b1277
-B	b1278	t1278
-T	t1279	o b893 b1278
-B	b1279	t1279
-T	t1280	o b859 b1279
-B	b1280	t1280
-T	t1281	o b843 b1280
-B	b1281	t1281
-T	t1282	o b819 b1281
-B	b1282	t1282
-T	t1283	o b807 b1282
-B	b1283	t1283
-T	t1284	o b795 b1283
-B	b1284	t1284
-T	t1285	o b783 b1284
-B	b1285	t1285
-T	t1286	o b763 b1285
-B	b1286	t1286
-T	t1287	o b752 b1286
-B	b1287	t1287
-T	t1288	o b741 b1287
-B	b1288	t1288
-T	t1289	o b730 b1288
-B	b1289	t1289
-T	t1290	o b699 b1289
-B	b1290	t1290
-T	t1291	o b577 b1290
-B	b1291	t1291
-T	t1292	o b562 b1291
-B	b1292	t1292
-T	t1293	o b551 b1292
-B	b1293	t1293
-T	t1294	o b502 b1293
-B	b1294	t1294
-T	t1295	o b446 b1294
-B	b1295	t1295
-T	t1296	o b434 b1295
-B	b1296	t1296
-T	t1297	o b423 b1296
-B	b1297	t1297
-T	t1298	o b410 b1297
-B	b1298	t1298
-T	t1299	o b402 b1298
-B	b1299	t1299
-T	t1300	o b2 b1299
+T	t1382	o1382 b1256
+B	b1382	t1382
+T	t1383	o b1382 b7
+B	b1383	t1383
+T	t1384	o b1380 b1383
+B	b1384	t1384
+T	t1385	o b1378 b1384
+B	b1385	t1385
+T	t1386	o b1376 b1385
+B	b1386	t1386
+T	t1387	o b1374 b1386
+B	b1387	t1387
+T	t1388	o b1373 b1387
+B	b1388	t1388
+T	t1389	o b1367 b1388
+B	b1389	t1389
+T	t1390	o b1361 b1389
+B	b1390	t1390
+T	t1391	o b1355 b1390
+B	b1391	t1391
+T	t1392	o b1349 b1391
+B	b1392	t1392
+T	t1393	o b1343 b1392
+B	b1393	t1393
+T	t1394	o b1337 b1393
+B	b1394	t1394
+T	t1395	o b1331 b1394
+B	b1395	t1395
+T	t1396	o b1325 b1395
+B	b1396	t1396
+T	t1397	o b1319 b1396
+B	b1397	t1397
+T	t1398	o b1313 b1397
+B	b1398	t1398
+T	t1399	o b1307 b1398
+B	b1399	t1399
+T	t1400	o b1301 b1399
+B	b1400	t1400
+T	t1401	o b704 b1400
+B	b1401	t1401
+T	t1402	o b563 b1401
+B	b1402	t1402
+T	t1403	o b456 b1402
+B	b1403	t1403
+T	t1404	o b439 b1403
+B	b1404	t1404
+T	t1405	o b411 b1404
+B	b1405	t1405
+T	t1406	o b345 b1405
+B	b1406	t1406
+T	t1407	o b315 b1406
+B	b1407	t1407
+T	t1408	o b292 b1407
+B	b1408	t1408
+T	t1409	o b275 b1408
+B	b1409	t1409
+T	t1410	o b242 b1409
+B	b1410	t1410
+T	t1411	o b220 b1410
+B	b1411	t1411
+T	t1412	o b191 b1411
+B	b1412	t1412
+T	t1413	o b156 b1412
+B	b1413	t1413
+T	t1414	o b139 b1413
+B	b1414	t1414
+T	t1415	o b102 b1414
+B	b1415	t1415
+T	t1416	o b577 b1415
+B	b1416	t1416
+T	t1417	o b562 b1416
+B	b1417	t1417
+T	t1418	o b551 b1417
+B	b1418	t1418
+T	t1419	o b502 b1418
+B	b1419	t1419
+T	t1420	o b446 b1419
+B	b1420	t1420
+T	t1421	o b434 b1420
+B	b1421	t1421
+T	t1422	o b423 b1421
+B	b1422	t1422
+T	t1423	o b410 b1422
+B	b1423	t1423
+T	t1424	o b402 b1423
+B	b1424	t1424
+T	t1425	o b2 b1424

@@ -47,6 +47,10 @@ define unfold_tc_arrow : tc_arrow{'tfun; 'targ} <-->
       ifthenelse{band{is_same_op{'o2; arrow_op}; ty_eq{hd{'s2}; 'targ}}; inl{hd{tl{'s2}}}; inr{it}}}
 
 (* The checker. *)
+(* The prim branch checks that its argument node is args_cons and its rest node
+   args_nil or args_cons (2026-11-02 19:4x): without the checks, a_prim{p; args_nil}
+   (a member of L1Lang) reached hd{nil} = undefined and was STUCK, so the function
+   was not total on BTerm.  Every malformed atom now gives inr. *)
 define unfold_tc : tc{'m; 't} <-->
    fix{c. lambda{m. lambda{t. dest_bterm{'t; l, r. inr{it}; d, op, st.
    ifthenelse{'m;
@@ -75,11 +79,13 @@ define unfold_tc : tc{'m; 't} <-->
       ifthenelse{is_same_op{'op; prim_op};
          dest_bterm{hd{'st}; l1, r1. inr{it}; d1, p, st1.
          dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, c1, as1.
+            ifthenelse{is_same_op{'c1; cons_op};
             decide{'c bfalse hd{'as1}; t1.
                dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
                   ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
-                     decide{'c bfalse hd{'as2}; t2. pty{'p; 't1; 't2}; x. inr{it}}}};
-               x. inr{it}}}};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{'c bfalse hd{'as2}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}}; inr{it}}}};
       inr{it}}}}}}}}}}}} 'm 't
 
 (* One equation per form. *)

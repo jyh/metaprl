@@ -8,12 +8,12 @@ P	p	Number 73
 P	p6	Number 164
 O	o9	location p p6
 NSummary!id	id	id Summary
-P	p13	Number 1548321490
-O	o17	id p13
-T	t23	o17
-B	b23	t23
-T	t24	o9 b23
-B	b24	t24
+P	p1	Number 1548321490
+O	o1	id p1
+T	t	o1
+B	b	t
+T	t1	o9 b
+B	b1	t1
 P	p35	Number 726
 P	p36	Number 743
 O	o36	location p35 p36
@@ -1252,6 +1252,9 @@ T	t451	o412 b413 b442 b450
 B	b451	t451
 T	t132	o124 b451
 B	b132	t132
+P	p2	Number 1026
+P	p3	Number 1074
+O	o3	location p2 p3
 NSummary!rewrite	rewrite453	rewrite Summary
 P	p454	String phi_k2
 O	o454	rewrite453 p454
@@ -1331,7 +1334,6 @@ S	s503	t470\\ h\\ t503
 B	b503	s503
 T	t504	o469 b503
 B	b504	t504
-O	o506	location p412 p412
 NSummary!interactive	interactive	interactive Summary
 O	o508	interactive
 NSummary!ext_rule	ext_rule	ext_rule Summary
@@ -1411,8 +1413,9 @@ T	t156	o508 b156
 B	b164	t156
 T	t164	o454 b455 b456 b164 b7
 B	b166	t164
-T	t166	o506 b166
-B	b167	t166
+T	t3	o3 b166
+B	b3	t3
+O	o4	location p241 p209
 P	p170	String "(rw (sweepDnC (unfold_den orelseC unfold_denfix)) 0 thenT autoT)"
 O	o170	ext_rule p170
 Ve	e170	e\\ H\\
@@ -1436,8 +1439,11 @@ T	t209	o508 b209
 B	b210	t209
 T	t210	o461 b463 b464 b210 b7
 B	b218	t210
-T	t218	o506 b218
-B	b220	t218
+T	t4	o4 b218
+B	b4	t4
+P	p4	Number 1128
+P	p7	Number 1201
+O	o18	location p4 p7
 P	p224	String "(rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT autoT)"
 O	o224	ext_rule p224
 T	t229	o513 b471 b7
@@ -1465,8 +1471,11 @@ T	t285	o b284 b7
 B	b285	t285
 T	t288	o468 b7 b472 b250 b285
 B	b288	t288
-T	t292	o506 b288
-B	b292	t292
+T	t27	o18 b288
+B	b27	t27
+P	p37	Number 1203
+P	p38	Number 1274
+O	o38	location p37 p38
 P	p298	String "(rw (sweepDnC unfold_k2dom) 0 thenT autoT)"
 O	o298	ext_rule p298
 T	t302	o513 b484 b7
@@ -1494,8 +1503,11 @@ T	t345	o b342 b7
 B	b345	t345
 T	t346	o483 b7 b485 b315 b345
 B	b346	t346
-T	t354	o506 b346
-B	b354	t354
+T	t42	o38 b346
+B	b42	t42
+P	p59	Number 1366
+P	p66	Number 1432
+O	o66	location p59 p66
 P	p360	String "(rw (sweepDnC unfold_denfix) 0 thenT fix_intro thenLT [autoT; rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT autoT; bar_intro thenLT [autoT; nthHypT (-1); nthHypT (-1); rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT dT 0 thenLT [singleton_wf; dT (-1) thenT rw (higherC phi_k2) 0 thenT bar_intro thenLT [autoT; nthHypT (-1); nthHypT (-1); assertT << 'E in k2ty >> thenLT [bar_elim << k2ty >> thenLT [nthHypT (-3); halts_apply << k2 >> thenT nthHypT (-1)]; bar_elim << void >> thenLT [rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) (-1) thenT applyEquality << singleton{k2} -> bar{void} >> thenT autoT; nthHypT (-2)]]]]]])"
 O	o360	ext_rule p360
 T	t362	o513 b494 b7
@@ -1510,8 +1522,11 @@ T	t404	o508 b403
 B	b404	t404
 T	t405	o493 b7 b495 b404 b7
 B	b405	t405
-T	t411	o506 b405
-B	b411	t411
+T	t74	o66 b405
+B	b74	t74
+P	p81	Number 1506
+P	p85	Number 1573
+O	o85	location p81 p85
 P	p413	String den_k2_bar
 O	o423	rule p413
 B	b429	t435
@@ -1534,8 +1549,11 @@ T	t453	o508 b445
 B	b453	t453
 T	t459	o423 b7 b433 b453 b7
 B	b460	t459
-T	t460	o506 b460
-B	b461	t460
+T	t90	o85 b460
+B	b90	t90
+P	p94	Number 1632
+P	p117	Number 1701
+O	o117	location p94 p117
 P	p462	String "(dT 0 thenLT [halts_type << void >> thenLT [autoT; den_k2_bar]; rw (sweepDnC unfold_false) 0 thenT introduction << den{k2} >> thenT bar_elim << void >> thenLT [den_k2_bar; nthHypT (-1)]])"
 O	o463	ext_rule p462
 T	t466	o513 b503 b7
@@ -1550,32 +1568,32 @@ T	t473	o508 b470
 B	b473	t473
 T	t474	o499 b7 b504 b473 b7
 B	b474	t474
-T	t482	o506 b474
-B	b482	t482
-T	t483	o b482 b7
-B	b483	t483
-T	t492	o b461 b483
-B	b492	t492
-T	t498	o b411 b492
-B	b498	t498
-T	t499	o b354 b498
-B	b499	t499
-T	t500	o b292 b499
-B	b500	t500
-T	t508	o b220 b500
-B	b509	t508
-T	t509	o b167 b509
-B	b511	t509
-T	t511	o b132 b511
-B	b512	t511
-T	t512	o b119 b512
-B	b514	t512
-T	t514	o b102 b514
-B	b515	t514
-T	t515	o b88 b515
-B	b546	t515
-T	t547	o b70 b546
-B	b547	t547
-T	t548	o b41 b547
-B	b548	t548
-T	t549	o b24 b548
+T	t120	o117 b474
+B	b120	t120
+T	t167	o b120 b7
+B	b222	t167
+T	t222	o b90 b222
+B	b251	t222
+T	t251	o b74 b251
+B	b256	t251
+T	t256	o b42 b256
+B	b257	t256
+T	t257	o b27 b257
+B	b260	t257
+T	t260	o b4 b260
+B	b264	t260
+T	t264	o b3 b264
+B	b265	t264
+T	t265	o b132 b265
+B	b293	t265
+T	t293	o b119 b293
+B	b295	t293
+T	t295	o b102 b295
+B	b320	t295
+T	t320	o b88 b320
+B	b321	t320
+T	t321	o b70 b321
+B	b323	t321
+T	t323	o b41 b323
+B	b324	t323
+T	t324	o b1 b324

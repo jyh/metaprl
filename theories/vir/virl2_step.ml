@@ -106,6 +106,12 @@ define unfold_l2t1 : l2t1 <-->
    e_eff{ty_int; load_op; args_cons{'c2; args_cons{lit0; args_nil}}; v.
    e_eff{ty_int; free_op; args_cons{'c2; args_nil}; u. e_ret{'v}}}}}
 
+(* Two FAULT traces: a load one past the region's end, and alloc(0) (L2-E2); each run is stuck, so it returns inr. *)
+define unfold_l2t2 : l2t2 <-->
+   e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_int; load_op; args_cons{'c; args_cons{lit1; args_nil}}; v. e_ret{'v}}}
+define unfold_l2t3 : l2t3 <--> e_eff{ty_int; alloc_op; args_cons{lit0; args_nil}; c. e_ret{lit0}}
+
 (* The rules, one equation each (OBJECT-L2 s3). *)
 interactive_rw step2_ret {| reduce |} : l2step{(e_ret{'a}, 's)} <--> inr{it}
 
@@ -168,3 +174,5 @@ interactive_rw argev_cons {| reduce |} :
 interactive_rw is_terminal2_eff {| reduce |} : ('o in Operator) --> is_terminal{e_eff{'ty; 'o; 'al; x. 'e['x]}} <--> bfalse
 
 interactive_rw l2t1_run : l2run{6; (l2t1, st0)} <--> inl{venc{7}}
+interactive_rw l2t2_run : l2run{6; (l2t2, st0)} <--> inr{it}
+interactive_rw l2t3_run : l2run{6; (l2t3, st0)} <--> inr{it}

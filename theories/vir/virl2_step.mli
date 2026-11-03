@@ -15,3 +15,5 @@ declare reach{'c; 'c1}
 declare st0
 declare l2run{'n; 'c}
 declare l2t1
+declare l2t2
+declare l2t3

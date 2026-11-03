@@ -5,15 +5,15 @@ O	o	xcons
 NSummary	Summary	Summary NIL
 NSummary!location	location	location Summary
 P	p	Number 111
-P	p6	Number 402
-O	o9	location p p6
+P	p1	Number 428
+O	o1	location p p1
 NSummary!id	id	id Summary
-P	p13	Number 2142991436
-O	o17	id p13
-T	t23	o17
-B	b23	t23
-T	t24	o9 b23
-B	b24	t24
+P	p6	Number 1325417102
+O	o9	id p6
+T	t9	o9
+B	b9	t9
+T	t10	o1 b9
+B	b10	t10
 P	p3	Number 1416
 P	p4	Number 1435
 O	o4	location p3 p4
@@ -2061,7 +2061,6 @@ T	t100	o432 b98 b98 b7 b7 b436
 B	b100	t100
 P	p104	String unfold_l2t1
 O	o104	term_def p104
-O	o746	location p430 p430
 NSummary!rewrite	rewrite	rewrite Summary
 P	p746	String step2_ret
 O	o747	rewrite p746
@@ -3008,286 +3007,334 @@ T	t169	o430 b431 b100 b168
 B	b169	t169
 T	t177	o93 b169
 B	b177	t177
-P	p181	Number 6365
-P	p182	Number 6441
-O	o182	location p181 p182
-P	p190	Number 6393
-P	p207	Number 6399
-O	o207	resource_defs p190 p207 p135
-T	t213	o207 b447 b7
-B	b213	t213
-T	t215	o b213 b7
-B	b215	t215
-T	t221	o747 b751 b477 b781 b215
-B	b221	t221
-T	t222	o182 b221
-B	b222	t222
-P	p231	Number 6443
-P	p232	Number 6619
-O	o232	location p231 p232
-P	p240	Number 6475
-P	p248	Number 6481
-O	o248	resource_defs p240 p248 p135
-T	t273	o248 b447 b7
-B	b273	t273
-T	t276	o b273 b7
-B	b276	t276
-T	t277	o785 b790 b796 b813 b276
-B	b277	t277
-T	t279	o232 b277
-B	b279	t279
-P	p281	Number 6621
-P	p282	Number 6860
-O	o282	location p281 p282
-P	p283	Number 6653
-P	p302	Number 6659
-O	o302	resource_defs p283 p302 p135
-T	t304	o302 b447 b7
-B	b304	t304
-T	t315	o b304 b7
-B	b315	t315
-T	t319	o817 b824 b830 b849 b315
-B	b319	t319
-T	t320	o282 b319
-B	b320	t320
-P	p327	Number 6862
-P	p328	Number 7075
-O	o328	location p327 p328
-P	p329	Number 6894
-P	p330	Number 6900
-O	o330	resource_defs p329 p330 p135
-T	t332	o330 b447 b7
-B	b332	t332
-T	t336	o b332 b7
-B	b336	t336
-T	t346	o853 b859 b862 b877 b336
-B	b346	t346
-T	t347	o328 b346
-B	b347	t347
-P	p350	Number 7077
-P	p351	Number 7295
-O	o351	location p350 p351
-P	p353	Number 7108
-P	p359	Number 7114
-O	o359	resource_defs p353 p359 p135
-T	t364	o359 b447 b7
-B	b364	t364
-T	t372	o b364 b7
-B	b372	t372
-T	t380	o881 b886 b889 b903 b372
-B	b380	t380
-T	t381	o351 b380
-B	b381	t381
-P	p384	Number 7297
-P	p385	Number 7544
-O	o385	location p384 p385
-P	p393	Number 7329
-P	p394	Number 7335
-O	o394	resource_defs p393 p394 p135
-T	t422	o394 b447 b7
-B	b422	t422
-T	t423	o b422 b7
-B	b423	t423
-T	t429	o907 b911 b914 b929 b423
-B	b429	t429
-T	t430	o385 b429
-B	b430	t430
-P	p431	Number 7546
-P	p432	Number 7754
-O	o434	location p431 p432
-P	p434	Number 7574
-P	p435	Number 7580
-O	o437	resource_defs p434 p435 p135
-T	t440	o437 b447 b7
-B	b440	t440
-T	t442	o b440 b7
-B	b442	t442
-T	t451	o933 b861 b940 b953 b442
-B	b451	t451
-T	t459	o434 b451
-B	b459	t459
-P	p460	Number 7756
-P	p461	Number 7964
-O	o461	location p460 p461
-P	p462	Number 7783
-P	p464	Number 7789
-O	o473	resource_defs p462 p464 p135
-T	t483	o473 b447 b7
-B	b497	t483
-T	t497	o b497 b7
-B	b502	t497
-T	t502	o957 b961 b968 b985 b502
-B	b503	t502
-T	t503	o461 b503
-B	b504	t503
-P	p506	Number 7966
-P	p507	Number 8215
-O	o508	location p506 p507
-P	p508	Number 7994
-P	p509	Number 8000
-O	o510	resource_defs p508 p509 p135
-T	t532	o510 b447 b7
-B	b533	t532
-T	t533	o b533 b7
-B	b534	t533
-T	t534	o989 b7 b992 b996 b1003 b1023 b534
-B	b552	t534
-T	t552	o508 b552
-B	b609	t552
-P	p610	Number 8249
-P	p611	Number 8322
-O	o611	location p610 p611
-P	p614	Number 8279
-P	p615	Number 8285
-O	o616	resource_defs p614 p615 p135
-T	t667	o616 b447 b7
-B	b695	t667
-T	t695	o b695 b7
-B	b710	t695
-T	t710	o1027 b1028 b1029 b1035 b710
-B	b724	t710
-T	t724	o611 b724
-B	b729	t724
-P	p729	Number 8323
-P	p730	Number 8400
-O	o737	location p729 p730
-P	p737	Number 8353
-P	p739	Number 8359
-O	o739	resource_defs p737 p739 p135
-T	t747	o739 b447 b7
-B	b747	t747
-T	t751	o b747 b7
-B	b752	t751
-T	t752	o1039 b1040 b1041 b1051 b752
-B	b754	t752
-T	t754	o737 b754
-B	b755	t754
-P	p755	Number 8401
-P	p756	Number 8476
-O	o759	location p755 p756
-P	p759	Number 8431
-P	p760	Number 8437
-O	o760	resource_defs p759 p760 p135
-T	t764	o760 b447 b7
-B	b765	t764
-T	t765	o b765 b7
-B	b1279	t765
-T	t1280	o1055 b1057 b1058 b1064 b1279
-B	b1280	t1280
-T	t1281	o759 b1280
-B	b1281	t1281
-P	p1281	Number 8477
-P	p1282	Number 8555
-O	o1282	location p1281 p1282
-P	p1283	Number 8508
-P	p1284	Number 8514
-O	o1284	resource_defs p1283 p1284 p135
-T	t1284	o1284 b447 b7
-B	b1284	t1284
-T	t1285	o b1284 b7
-B	b1285	t1285
-T	t1286	o1068 b1070 b1071 b1077 b1285
-B	b1286	t1286
-T	t1287	o1282 b1286
-B	b1287	t1287
-P	p1287	Number 8556
-P	p1288	Number 8630
-O	o1288	location p1287 p1288
-P	p1289	Number 8587
-P	p1290	Number 8593
-O	o1290	resource_defs p1289 p1290 p135
-T	t1290	o1290 b447 b7
-B	b1290	t1290
-T	t1291	o b1290 b7
-B	b1291	t1291
-T	t1292	o1081 b1083 b1084 b1090 b1291
-B	b1292	t1292
-T	t1293	o1288 b1292
-B	b1293	t1293
-P	p1293	Number 8631
-P	p1294	Number 8716
-O	o1294	location p1293 p1294
-P	p1295	Number 8663
-P	p1296	Number 8669
-O	o1296	resource_defs p1295 p1296 p135
-T	t1296	o1296 b447 b7
-B	b1296	t1296
-T	t1297	o b1296 b7
-B	b1297	t1297
-T	t1298	o1094 b1096 b1097 b1107 b1297
-B	b1298	t1298
-T	t1299	o1294 b1298
-B	b1299	t1299
-P	p1299	Number 8717
-P	p1300	Number 8802
-O	o1300	location p1299 p1300
-P	p1301	Number 8749
-P	p1302	Number 8755
-O	o1302	resource_defs p1301 p1302 p135
-T	t1302	o1302 b447 b7
-B	b1302	t1302
-T	t1303	o b1302 b7
-B	b1303	t1303
-T	t1304	o1111 b1113 b1114 b1123 b1303
-B	b1304	t1304
-T	t1305	o1300 b1304
-B	b1305	t1305
-P	p1305	Number 8803
-P	p1306	Number 8891
-O	o1306	location p1305 p1306
-P	p1307	Number 8836
-P	p1308	Number 8842
-O	o1308	resource_defs p1307 p1308 p135
-T	t1308	o1308 b447 b7
-B	b1308	t1308
-T	t1309	o b1308 b7
-B	b1309	t1309
-T	t1310	o1127 b1129 b1130 b1139 b1309
-B	b1310	t1310
-T	t1311	o1306 b1310
-B	b1311	t1311
-P	p1311	Number 8892
-P	p1312	Number 8996
-O	o1312	location p1311 p1312
-P	p1313	Number 8921
-P	p1314	Number 8927
-O	o1314	resource_defs p1313 p1314 p135
-T	t1314	o1314 b447 b7
-B	b1314	t1314
-T	t1315	o b1314 b7
-B	b1315	t1315
-T	t1316	o1143 b1145 b1146 b1155 b1315
-B	b1316	t1316
-T	t1317	o1312 b1316
-B	b1317	t1317
-P	p1317	Number 8997
-P	p1318	Number 9129
-O	o1318	location p1317 p1318
-P	p1319	Number 9026
-P	p1320	Number 9032
-O	o1320	resource_defs p1319 p1320 p135
-T	t1320	o1320 b447 b7
-B	b1320	t1320
-T	t1321	o b1320 b7
-B	b1321	t1321
-T	t1322	o1159 b1163 b1164 b1175 b1321
-B	b1322	t1322
-T	t1323	o1318 b1322
-B	b1323	t1323
-P	p1323	Number 9130
-P	p1324	Number 9223
-O	o1324	location p1323 p1324
-P	p1325	Number 9160
-P	p1326	Number 9166
-O	o1326	resource_defs p1325 p1326 p135
-T	t1326	o1326 b447 b7
-B	b1326	t1326
-T	t1327	o b1326 b7
-B	b1327	t1327
-T	t1328	o1179 b1181 b1182 b1191 b1327
-B	b1328	t1328
-T	t1329	o1324 b1328
-B	b1329	t1329
+P	p7	Number 6432
+P	p16	Number 6602
+O	o18	location p7 p16
+NVirl2_step!l2t2	l2t2	l2t2 Virl2_step
+O	o19	l2t2
+T	t27	o19
+B	b27	t27
+T	t28	o432 b27 b27 b7 b7 b436
+B	b28	t28
+P	p37	String unfold_l2t2
+O	o38	term_def p37
+T	t45	o1208 b506 b117
+B	b45	t45
+B	b90	t157 v
+T	t90	o908 b106 b562 b45 b90
+B	b101	t90 c
+T	t101	o908 b106 b543 b117 b101
+B	b107	t101
+T	t107	o38 b107 b7 b447
+B	b137	t107
+T	t137	o430 b431 b28 b137
+B	b140	t137
+T	t140	o18 b140
+B	b179	t140
+P	p208	Number 6603
+P	p209	Number 6700
+O	o209	location p208 p209
+NVirl2_step!l2t3	l2t3	l2t3 Virl2_step
+O	o210	l2t3
+T	t225	o210
+B	b225	t225
+T	t226	o432 b225 b225 b7 b7 b436
+B	b226	t226
+P	p249	String unfold_l2t3
+O	o249	term_def p249
+T	t287	o748 b119
+B	b287	t287 c
+T	t288	o908 b106 b543 b145 b287
+B	b288	t288
+T	t290	o249 b288 b7 b447
+B	b290	t290
+T	t291	o430 b431 b226 b290
+B	b291	t291
+T	t295	o209 b291
+B	b295	t295
+P	p307	Number 6753
+P	p308	Number 6829
+O	o308	location p307 p308
+P	p309	Number 6781
+P	p310	Number 6787
+O	o310	resource_defs p309 p310 p135
+T	t322	o310 b447 b7
+B	b322	t322
+T	t323	o b322 b7
+B	b323	t323
+T	t355	o747 b751 b477 b781 b323
+B	b355	t355
+T	t356	o308 b355
+B	b356	t356
+P	p360	Number 6831
+P	p366	Number 7007
+O	o367	location p360 p366
+P	p367	Number 6863
+P	p368	Number 6869
+O	o368	resource_defs p367 p368 p135
+T	t389	o368 b447 b7
+B	b389	t389
+T	t390	o b389 b7
+B	b390	t390
+T	t432	o785 b790 b796 b813 b390
+B	b432	t432
+T	t435	o367 b432
+B	b464	t435
+P	p465	Number 7009
+P	p466	Number 7248
+O	o476	location p465 p466
+P	p476	Number 7041
+P	p477	Number 7047
+O	o477	resource_defs p476 p477 p135
+T	t501	o477 b447 b7
+B	b613	t501
+T	t613	o b613 b7
+B	b731	t613
+T	t731	o817 b824 b830 b849 b731
+B	b732	t731
+T	t732	o476 b732
+B	b733	t732
+P	p733	Number 7250
+P	p734	Number 7463
+O	o740	location p733 p734
+P	p740	Number 7282
+P	p741	Number 7288
+O	o741	resource_defs p740 p741 p135
+T	t755	o741 b447 b7
+B	b756	t755
+T	t756	o b756 b7
+B	b757	t756
+T	t759	o853 b859 b862 b877 b757
+B	b782	t759
+T	t782	o740 b782
+B	b783	t782
+P	p783	Number 7465
+P	p784	Number 7683
+O	o784	location p783 p784
+P	p787	Number 7496
+P	p788	Number 7502
+O	o788	resource_defs p787 p788 p135
+T	t797	o788 b447 b7
+B	b814	t797
+T	t814	o b814 b7
+B	b815	t814
+T	t815	o881 b886 b889 b903 b815
+B	b816	t815
+T	t816	o784 b816
+B	b817	t816
+P	p818	Number 7685
+P	p820	Number 7932
+O	o820	location p818 p820
+P	p821	Number 7717
+P	p822	Number 7723
+O	o822	resource_defs p821 p822 p135
+T	t830	o822 b447 b7
+B	b850	t830
+T	t850	o b850 b7
+B	b851	t850
+T	t851	o907 b911 b914 b929 b851
+B	b852	t851
+T	t852	o820 b852
+B	b853	t852
+P	p854	Number 7934
+P	p855	Number 8142
+O	o855	location p854 p855
+P	p856	Number 7962
+P	p857	Number 7968
+O	o857	resource_defs p856 p857 p135
+T	t862	o857 b447 b7
+B	b878	t862
+T	t878	o b878 b7
+B	b879	t878
+T	t879	o933 b861 b940 b953 b879
+B	b880	t879
+T	t880	o855 b880
+B	b881	t880
+P	p882	Number 8144
+P	p883	Number 8352
+O	o883	location p882 p883
+P	p884	Number 8171
+P	p885	Number 8177
+O	o885	resource_defs p884 p885 p135
+T	t889	o885 b447 b7
+B	b904	t889
+T	t904	o b904 b7
+B	b905	t904
+T	t905	o957 b961 b968 b985 b905
+B	b906	t905
+T	t906	o883 b906
+B	b907	t906
+P	p908	Number 8354
+P	p909	Number 8603
+O	o909	location p908 p909
+P	p910	Number 8382
+P	p911	Number 8388
+O	o911	resource_defs p910 p911 p135
+T	t915	o911 b447 b7
+B	b930	t915
+T	t930	o b930 b7
+B	b931	t930
+T	t931	o989 b7 b992 b996 b1003 b1023 b931
+B	b932	t931
+T	t932	o909 b932
+B	b933	t932
+P	p934	Number 8637
+P	p935	Number 8710
+O	o935	location p934 p935
+P	p936	Number 8667
+P	p937	Number 8673
+O	o937	resource_defs p936 p937 p135
+T	t954	o937 b447 b7
+B	b954	t954
+T	t955	o b954 b7
+B	b955	t955
+T	t956	o1027 b1028 b1029 b1035 b955
+B	b956	t956
+T	t957	o935 b956
+B	b957	t957
+P	p958	Number 8711
+P	p959	Number 8788
+O	o959	location p958 p959
+P	p960	Number 8741
+P	p961	Number 8747
+O	o961	resource_defs p960 p961 p135
+T	t968	o961 b447 b7
+B	b986	t968
+T	t986	o b986 b7
+B	b987	t986
+T	t987	o1039 b1040 b1041 b1051 b987
+B	b988	t987
+T	t988	o959 b988
+B	b989	t988
+P	p990	Number 8789
+P	p991	Number 8864
+O	o991	location p990 p991
+P	p992	Number 8819
+P	p993	Number 8825
+O	o993	resource_defs p992 p993 p135
+T	t1003	o993 b447 b7
+B	b1024	t1003
+T	t1024	o b1024 b7
+B	b1025	t1024
+T	t1025	o1055 b1057 b1058 b1064 b1025
+B	b1026	t1025
+T	t1026	o991 b1026
+B	b1027	t1026
+P	p1028	Number 8865
+P	p1030	Number 8943
+O	o1030	location p1028 p1030
+P	p1031	Number 8896
+P	p1032	Number 8902
+O	o1032	resource_defs p1031 p1032 p135
+T	t1036	o1032 b447 b7
+B	b1036	t1036
+T	t1037	o b1036 b7
+B	b1037	t1037
+T	t1038	o1068 b1070 b1071 b1077 b1037
+B	b1038	t1038
+T	t1039	o1030 b1038
+B	b1039	t1039
+P	p1040	Number 8944
+P	p1042	Number 9018
+O	o1042	location p1040 p1042
+P	p1043	Number 8975
+P	p1044	Number 8981
+O	o1044	resource_defs p1043 p1044 p135
+T	t1051	o1044 b447 b7
+B	b1052	t1051
+T	t1052	o b1052 b7
+B	b1053	t1052
+T	t1053	o1081 b1083 b1084 b1090 b1053
+B	b1054	t1053
+T	t1054	o1042 b1054
+B	b1055	t1054
+P	p1056	Number 9019
+P	p1057	Number 9104
+O	o1057	location p1056 p1057
+P	p1058	Number 9051
+P	p1059	Number 9057
+O	o1059	resource_defs p1058 p1059 p135
+T	t1065	o1059 b447 b7
+B	b1065	t1065
+T	t1066	o b1065 b7
+B	b1066	t1066
+T	t1067	o1094 b1096 b1097 b1107 b1066
+B	b1067	t1067
+T	t1068	o1057 b1067
+B	b1068	t1068
+P	p1069	Number 9105
+P	p1070	Number 9190
+O	o1070	location p1069 p1070
+P	p1071	Number 9137
+P	p1072	Number 9143
+O	o1072	resource_defs p1071 p1072 p135
+T	t1078	o1072 b447 b7
+B	b1078	t1078
+T	t1079	o b1078 b7
+B	b1079	t1079
+T	t1080	o1111 b1113 b1114 b1123 b1079
+B	b1080	t1080
+T	t1081	o1070 b1080
+B	b1081	t1081
+P	p1082	Number 9191
+P	p1083	Number 9279
+O	o1083	location p1082 p1083
+P	p1084	Number 9224
+P	p1085	Number 9230
+O	o1085	resource_defs p1084 p1085 p135
+T	t1091	o1085 b447 b7
+B	b1091	t1091
+T	t1092	o b1091 b7
+B	b1092	t1092
+T	t1093	o1127 b1129 b1130 b1139 b1092
+B	b1093	t1093
+T	t1094	o1083 b1093
+B	b1094	t1094
+P	p1095	Number 9280
+P	p1096	Number 9384
+O	o1096	location p1095 p1096
+P	p1097	Number 9309
+P	p1098	Number 9315
+O	o1098	resource_defs p1097 p1098 p135
+T	t1107	o1098 b447 b7
+B	b1108	t1107
+T	t1108	o b1108 b7
+B	b1109	t1108
+T	t1109	o1143 b1145 b1146 b1155 b1109
+B	b1110	t1109
+T	t1110	o1096 b1110
+B	b1111	t1110
+P	p1112	Number 9385
+P	p1113	Number 9517
+O	o1113	location p1112 p1113
+P	p1114	Number 9414
+P	p1115	Number 9420
+O	o1115	resource_defs p1114 p1115 p135
+T	t1124	o1115 b447 b7
+B	b1124	t1124
+T	t1125	o b1124 b7
+B	b1125	t1125
+T	t1126	o1159 b1163 b1164 b1175 b1125
+B	b1126	t1126
+T	t1127	o1113 b1126
+B	b1127	t1127
+P	p1128	Number 9518
+P	p1129	Number 9611
+O	o1129	location p1128 p1129
+P	p1130	Number 9548
+P	p1131	Number 9554
+O	o1131	resource_defs p1130 p1131 p135
+T	t1140	o1131 b447 b7
+B	b1140	t1140
+T	t1141	o b1140 b7
+B	b1141	t1141
+T	t1142	o1179 b1181 b1182 b1191 b1141
+B	b1142	t1142
+T	t1143	o1129 b1142
+B	b1143	t1143
+P	p1144	Number 9720
+P	p1145	Number 9803
+O	o1145	location p1144 p1145
 P	p1329	String aeval2_vencn
 O	o1329	cond_rewrite p1329
 T	t1330	o731 b730 b696 b696
@@ -3330,8 +3377,9 @@ T	t1345	o751 b1344
 B	b1345	t1345
 T	t1346	o1329 b7 b1331 b1333 b1334 b1345 b7
 B	b1346	t1346
-T	t1347	o746 b1346
-B	b1347	t1347
+T	t1156	o1145 b1346
+B	b1156	t1156
+P	p1156	Number 9804
 P	p1347	String aeval2_venc
 O	o1347	cond_rewrite p1347
 NItt_int_base!int	int	int Itt_int_base
@@ -3378,17 +3426,6 @@ T	t1364	o1354 b753 b1364 b7 b7
 B	b1365	t1364
 T	t1365	o751 b1365
 B	b1366	t1365
-P	p1366	Number 9446
-P	p1367	Number 9452
-O	o1367	resource_defs p1366 p1367 p135
-T	t1367	o1367 b447 b7
-B	b1367	t1367
-T	t1368	o b1367 b7
-B	b1368	t1368
-T	t1369	o1347 b7 b1351 b1353 b1354 b1366 b1368
-B	b1369	t1369
-T	t1370	o746 b1369
-B	b1370	t1370
 P	p1370	String capbase_capv
 O	o1370	cond_rewrite p1370
 T	t1371	o731 b1348 b433 b433
@@ -3423,34 +3460,6 @@ T	t1383	o1374 b753 b1382 b7 b7
 B	b1383	t1383
 T	t1384	o751 b1383
 B	b1384	t1384
-P	p1384	Number 9541
-P	p1385	Number 9547
-O	o1385	resource_defs p1384 p1385 p135
-T	t1385	o1385 b447 b7
-B	b1385	t1385
-T	t1386	o b1385 b7
-B	b1386	t1386
-T	t1387	o1370 b7 b1372 b1373 b1374 b1384 b1386
-B	b1387	t1387
-T	t1388	o746 b1387
-B	b1388	t1388
-P	p1388	Number 9626
-P	p1389	Number 9695
-O	o1389	location p1388 p1389
-P	p1390	Number 9654
-P	p1391	Number 9660
-O	o1391	resource_defs p1390 p1391 p135
-T	t1391	o1391 b447 b7
-B	b1391	t1391
-T	t1392	o b1391 b7
-B	b1392	t1392
-T	t1393	o1195 b1197 b509 b1203 b1392
-B	b1393	t1393
-T	t1394	o1389 b1393
-B	b1394	t1394
-P	p1394	Number 9696
-P	p1395	Number 9854
-O	o1395	location p1394 p1395
 Vr	r	r\\ \\
 B	b1208	r
 T	t1208	o1208 b748 b1208
@@ -3488,20 +3497,6 @@ T	t1223	o1197 b753 b1223 b7 b7
 B	b1224	t1223
 T	t1224	o751 b1224
 B	b1225	t1224
-P	p1396	Number 9725
-P	p1397	Number 9731
-O	o1397	resource_defs p1396 p1397 p135
-T	t1397	o1397 b447 b7
-B	b1397	t1397
-T	t1398	o b1397 b7
-B	b1398	t1398
-T	t1399	o1207 b1210 b1213 b1225 b1398
-B	b1399	t1399
-T	t1400	o1395 b1399
-B	b1400	t1400
-P	p1400	Number 9856
-P	p1401	Number 9979
-O	o1401	location p1400 p1401
 P	p1229	String is_terminal2_eff
 O	o1229	cond_rewrite p1229
 T	t1230	o701 b994
@@ -3524,17 +3519,78 @@ T	t1236	o1231 b753 b1236 b7 b7
 B	b1237	t1236
 T	t1237	o751 b1237
 B	b1238	t1237
-P	p1402	Number 9891
 P	p1403	Number 9897
-O	o1403	resource_defs p1402 p1403 p135
-T	t1403	o1403 b447 b7
-B	b1403	t1403
-T	t1404	o b1403 b7
-B	b1404	t1404
-T	t1405	o1229 b7 b992 b1230 b1231 b1238 b1404
-B	b1405	t1405
-T	t1406	o1401 b1405
-B	b1406	t1406
+O	o1156	location p1156 p1403
+P	p1157	Number 9834
+P	p1158	Number 9840
+O	o1158	resource_defs p1157 p1158 p135
+T	t1158	o1158 b447 b7
+B	b1158	t1158
+T	t1159	o b1158 b7
+B	b1159	t1159
+T	t1160	o1347 b7 b1351 b1353 b1354 b1366 b1159
+B	b1176	t1160
+T	t1176	o1156 b1176
+B	b1177	t1176
+P	p1177	Number 9898
+P	p1178	Number 9987
+O	o1178	location p1177 p1178
+P	p1180	Number 9929
+P	p1181	Number 9935
+O	o1181	resource_defs p1180 p1181 p135
+T	t1192	o1181 b447 b7
+B	b1192	t1192
+T	t1193	o b1192 b7
+B	b1193	t1193
+T	t1194	o1370 b7 b1372 b1373 b1374 b1384 b1193
+B	b1194	t1194
+T	t1195	o1178 b1194
+B	b1195	t1195
+P	p1196	Number 10014
+P	p1198	Number 10083
+O	o1198	location p1196 p1198
+P	p1199	Number 10042
+P	p1200	Number 10048
+O	o1200	resource_defs p1199 p1200 p135
+T	t1204	o1200 b447 b7
+B	b1204	t1204
+T	t1205	o b1204 b7
+B	b1205	t1205
+T	t1206	o1195 b1197 b509 b1203 b1205
+B	b1206	t1206
+T	t1207	o1198 b1206
+B	b1207	t1207
+P	p1208	Number 10084
+P	p1209	Number 10242
+O	o1209	location p1208 p1209
+P	p1210	Number 10113
+P	p1211	Number 10119
+O	o1211	resource_defs p1210 p1211 p135
+T	t1213	o1211 b447 b7
+B	b1226	t1213
+T	t1226	o b1226 b7
+B	b1227	t1226
+T	t1227	o1207 b1210 b1213 b1225 b1227
+B	b1228	t1227
+T	t1228	o1209 b1228
+B	b1229	t1228
+P	p1230	Number 10244
+P	p1232	Number 10367
+O	o1232	location p1230 p1232
+P	p1233	Number 10279
+P	p1234	Number 10285
+O	o1234	resource_defs p1233 p1234 p135
+T	t1238	o1234 b447 b7
+B	b1239	t1238
+T	t1239	o b1239 b7
+B	b1240	t1239
+T	t1240	o1229 b7 b992 b1230 b1231 b1238 b1240
+B	b1241	t1240
+T	t1241	o1232 b1241
+B	b1242	t1241
+P	p1242	Number 10369
+P	p1243	Number 10434
+O	o1243	location p1242 p1243
 P	p1406	String l2t1_run
 O	o1406	rewrite p1406
 P	p1407	Number 6
@@ -3570,92 +3626,156 @@ T	t1418	o751 b1417
 B	b1418	t1418
 T	t1419	o1406 b1409 b1412 b1418 b7
 B	b1419	t1419
-T	t1420	o746 b1419
-B	b1420	t1420
-T	t1421	o b1420 b7
-B	b1421	t1421
-T	t1422	o b1406 b1421
-B	b1422	t1422
-T	t1423	o b1400 b1422
-B	b1423	t1423
-T	t1424	o b1394 b1423
-B	b1424	t1424
-T	t1425	o b1388 b1424
-B	b1425	t1425
-T	t1426	o b1370 b1425
-B	b1426	t1426
-T	t1427	o b1347 b1426
-B	b1427	t1427
-T	t1428	o b1329 b1427
-B	b1428	t1428
-T	t1429	o b1323 b1428
-B	b1429	t1429
-T	t1430	o b1317 b1429
-B	b1430	t1430
-T	t1431	o b1311 b1430
-B	b1431	t1431
-T	t1432	o b1305 b1431
-B	b1432	t1432
-T	t1433	o b1299 b1432
-B	b1433	t1433
-T	t1434	o b1293 b1433
-B	b1434	t1434
-T	t1435	o b1287 b1434
-B	b1435	t1435
-T	t1436	o b1281 b1435
-B	b1436	t1436
-T	t1437	o b755 b1436
-B	b1437	t1437
-T	t1438	o b729 b1437
-B	b1438	t1438
-T	t1439	o b609 b1438
-B	b1439	t1439
-T	t1440	o b504 b1439
-B	b1440	t1440
-T	t1441	o b459 b1440
-B	b1441	t1441
-T	t1442	o b430 b1441
-B	b1442	t1442
-T	t1443	o b381 b1442
-B	b1443	t1443
-T	t1444	o b347 b1443
-B	b1444	t1444
-T	t1445	o b320 b1444
-B	b1445	t1445
-T	t1446	o b279 b1445
-B	b1446	t1446
-T	t1447	o b222 b1446
-B	b1447	t1447
-T	t1448	o b177 b1447
-B	b1448	t1448
-T	t1449	o b88 b1448
-B	b1449	t1449
-T	t1450	o b54 b1449
-B	b1450	t1450
-T	t1451	o b746 b1450
-B	b1451	t1451
-T	t1452	o b723 b1451
-B	b1452	t1452
-T	t1453	o b709 b1452
-B	b1453	t1453
-T	t1454	o b694 b1453
-B	b1454	t1454
-T	t1455	o b608 b1454
-B	b1455	t1455
-T	t1456	o b532 b1455
-B	b1456	t1456
-T	t1457	o b496 b1456
-B	b1457	t1457
-T	t1458	o b483 b1457
-B	b1458	t1458
-T	t1459	o b458 b1458
-B	b1459	t1459
-T	t1460	o b450 b1459
-B	b1460	t1460
-T	t1461	o b428 b1460
-B	b1461	t1461
-T	t1462	o b421 b1461
-B	b1462	t1462
-T	t1463	o b272 b1462
-B	b1463	t1463
-T	t1464	o b24 b1463
+T	t1243	o1243 b1419
+B	b1243	t1243
+P	p13	Number 10435
+P	p17	Number 10495
+O	o17	location p13 p17
+P	p1244	String l2t2_run
+O	o1244	rewrite p1244
+T	t1244	o551 b27 b41
+B	b1244	t1244
+T	t1245	o61 b1407 b1244
+B	b1245	t1245
+P	p18	String "(rw (sweepDnC (unfold_l2t2 orelseC unfold_l2run orelseC unfold_l2iter orelseC unfold_st0)) 0 thenT rw (repeatC (sweepDnC (unfold_lit0 orelseC unfold_lit1 orelseC unfold_lit2 orelseC unfold_lit3 orelseC unfold_lit7))) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (sweepDnC unfold_e_ret thenC reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool) thenC reduceC) 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool)) 0 thenT autoT)))"
+O	o20	ext_rule p18
+T	t1246	o758 b1245 b477
+S	s1246	t757\\ h\\ t1246
+B	b1246	s1246
+T	t1247	o756 b1246 b7
+B	b1247	t1247
+T	t1248	o755 b1247 b777
+B	b1248	t1248
+T	t1249	o754 b1248 b7
+B	b1249	t1249
+T	t23	o20 b753 b1249 b7 b7
+B	b23	t23
+T	t24	o751 b23
+B	b24	t24
+T	t32	o1244 b1245 b477 b24 b7
+B	b32	t32
+T	t179	o17 b32
+B	b184	t179
+P	p190	Number 10496
+P	p207	Number 10556
+O	o207	location p190 p207
+P	p1253	String l2t3_run
+O	o1253	rewrite p1253
+T	t1254	o551 b225 b41
+B	b1254	t1254
+T	t1255	o61 b1407 b1254
+B	b1255	t1255
+P	p210	String "(rw (sweepDnC (unfold_l2t3 orelseC unfold_l2run orelseC unfold_l2iter orelseC unfold_st0)) 0 thenT rw (repeatC (sweepDnC (unfold_lit0 orelseC unfold_lit1 orelseC unfold_lit2 orelseC unfold_lit3 orelseC unfold_lit7))) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool orelseC (unfold_ge_bool thenC addrC [1] reduceC thenC reduceC) orelseC unfold_effop orelseC unfold_st_h orelseC unfold_st_r orelseC unfold_lget orelseC unfold_lset orelseC unfold_ldel orelseC unfold_hfree orelseC unfold_rend orelseC unfold_zeros orelseC unfold_inb orelseC unfold_st_alloc orelseC unfold_st_load orelseC unfold_st_store orelseC unfold_st_free) thenC reduceC) 0 thenT rw (sweepDnC unfold_e_ret thenC reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool) thenC reduceC) 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_interp orelseC unfold_int2 orelseC unfold_bool2 orelseC unfold_vbool)) 0 thenT autoT)))"
+O	o211	ext_rule p210
+T	t1256	o758 b1255 b477
+S	s1256	t757\\ h\\ t1256
+B	b1256	s1256
+T	t1257	o756 b1256 b7
+B	b1257	t1257
+T	t1258	o755 b1257 b777
+B	b1258	t1258
+T	t1259	o754 b1258 b7
+B	b1259	t1259
+T	t213	o211 b753 b1259 b7 b7
+B	b213	t213
+T	t215	o751 b213
+B	b215	t215
+T	t221	o1253 b1255 b477 b215 b7
+B	b221	t221
+T	t222	o207 b221
+B	b222	t222
+T	t234	o b222 b7
+B	b234	t234
+T	t235	o b184 b234
+B	b235	t235
+T	t238	o b1243 b235
+B	b238	t238
+T	t242	o b1242 b238
+B	b242	t242
+T	t243	o b1229 b242
+B	b243	t243
+T	t246	o b1207 b243
+B	b246	t246
+T	t273	o b1195 b246
+B	b273	t273
+T	t276	o b1177 b273
+B	b276	t276
+T	t277	o b1156 b276
+B	b277	t277
+T	t279	o b1143 b277
+B	b279	t279
+T	t296	o b1127 b279
+B	b296	t296
+T	t298	o b1111 b296
+B	b298	t298
+T	t299	o b1094 b298
+B	b299	t299
+T	t304	o b1081 b299
+B	b304	t304
+T	t315	o b1068 b304
+B	b315	t315
+T	t319	o b1055 b315
+B	b319	t319
+T	t320	o b1039 b319
+B	b320	t320
+T	t332	o b1027 b320
+B	b332	t332
+T	t336	o b989 b332
+B	b336	t336
+T	t346	o b957 b336
+B	b346	t346
+T	t347	o b933 b346
+B	b347	t347
+T	t364	o b907 b347
+B	b364	t364
+T	t372	o b881 b364
+B	b372	t372
+T	t380	o b853 b372
+B	b380	t380
+T	t381	o b817 b380
+B	b381	t381
+T	t422	o b783 b381
+B	b422	t422
+T	t423	o b733 b422
+B	b423	t423
+T	t429	o b464 b423
+B	b429	t429
+T	t430	o b356 b429
+B	b430	t430
+T	t440	o b295 b430
+B	b440	t440
+T	t442	o b179 b440
+B	b442	t442
+T	t451	o b177 b442
+B	b451	t451
+T	t459	o b88 b451
+B	b459	t459
+T	t463	o b54 b459
+B	b465	t463
+T	t465	o b746 b465
+B	b468	t465
+T	t468	o b723 b468
+B	b471	t468
+T	t471	o b709 b471
+B	b497	t471
+T	t497	o b694 b497
+B	b502	t497
+T	t502	o b608 b502
+B	b503	t502
+T	t503	o b532 b503
+B	b504	t503
+T	t504	o b496 b504
+B	b533	t504
+T	t533	o b483 b533
+B	b534	t533
+T	t534	o b458 b534
+B	b552	t534
+T	t552	o b450 b552
+B	b609	t552
+T	t609	o b428 b609
+B	b695	t609
+T	t695	o b421 b695
+B	b710	t695
+T	t710	o b272 b710
+B	b724	t710
+T	t724	o b10 b724

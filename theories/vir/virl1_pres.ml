@@ -435,3 +435,130 @@ interactive preservation 'e :
    sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
    sequent { <H> >- l1step{'e} = inl{'e1} in BTerm{0} + unit } -->
    sequent { <H> >- inv1{'e1; 'tau} }
+
+(* PROGRESS (OBJECT-L1 s5).  "e steps" is the boolean stepsB{e}: l1step{e} is an inl.  The motive's conclusion is
+   a boolean equation, so no exists sits in it; progress_ex at the end gives the exists form, witness named. *)
+define unfold_stepsB : stepsB{'e} <--> decide{l1step{'e}; x. btrue; y. bfalse}
+
+(* An atom of a type evaluates, and its value is NAMED (atom_sound with the exists eliminated by the rule). *)
+interactive atom_cases 'a 'tau :
+   [wf] sequent { <H> >- 'a in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- bdepth{'a} = 0 in int } -->
+   sequent { <H> >- tc{bfalse; 'a} = inl{'tau} in BTerm{0} + unit } -->
+   [main] sequent { <H>; av: BTerm{0}; aeval{'a} = inl{'av} in BTerm{0} + unit;
+      tc{bfalse; 'av} = inl{'tau} in BTerm{0} + unit; is_val{'av} = btrue in bool >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* The if and app steps end in a two-way test that returns inl on either branch. *)
+interactive ite2_inl :
+   [wf] sequent { <H> >- 'b1 in bool } -->
+   [wf] sequent { <H> >- 'b2 in bool } -->
+   sequent { <H> >- bor{'b1; 'b2} = btrue in bool } -->
+   sequent { <H> >- decide{ifthenelse{'b1; inl{'x1}; ifthenelse{'b2; inl{'x2}; inr{it}}}; x. btrue; y. bfalse} = btrue in bool }
+
+(* The let-step: an inner step that is an inl gives an outer inl. *)
+interactive dec_lift 'x :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   sequent { <H> >- decide{'x; a. btrue; b. bfalse} = btrue in bool } -->
+   sequent { <H> >- decide{decide{'x; a. inl{'F['a]}; b. inr{it}}; y. btrue; z. bfalse} = btrue in bool }
+
+(* The same, with the value named bv (two atoms in one context). *)
+interactive atom_cases_b 'a 'tau :
+   [wf] sequent { <H> >- 'a in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- bdepth{'a} = 0 in int } -->
+   sequent { <H> >- tc{bfalse; 'a} = inl{'tau} in BTerm{0} + unit } -->
+   [main] sequent { <H>; bv: BTerm{0}; aeval{'a} = inl{'bv} in BTerm{0} + unit;
+      tc{bfalse; 'bv} = inl{'tau} in BTerm{0} + unit; is_val{'bv} = btrue in bool >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* A function type the checker accepts is an arrow. *)
+interactive tc_arrow_arrow 'targ 'tau :
+   [wf] sequent { <H> >- 'tfun in BTerm{0} } -->
+   [wf] sequent { <H> >- 'targ in BTerm{0} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc_arrow{'tfun; 'targ} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- is_arrow_ty{'tfun} = btrue in bool }
+
+interactive is_terminal_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- is_terminal{'e} in bool }
+
+interactive stepsB_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- stepsB{'e} in bool }
+
+interactive bor_left :
+   [wf] sequent { <H> >- 'b2 in bool } -->
+   sequent { <H> >- 'b1 = btrue in bool } -->
+   sequent { <H> >- bor{'b1; 'b2} = btrue in bool }
+
+interactive bor_right :
+   [wf] sequent { <H> >- 'b1 in bool } -->
+   sequent { <H> >- 'b2 = btrue in bool } -->
+   sequent { <H> >- bor{'b1; 'b2} = btrue in bool }
+
+define unfold_progP : progP{'e} <-->
+   (bdepth{'e} = 0 in int => (tyok{'e} = btrue in bool => all tau: BTerm{0}. (tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit =>
+      bor{is_terminal{'e}; stepsB{'e}} = btrue in bool)))
+
+interactive prog_let 'st 'tau :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. progP{'c}} } -->
+   sequent { <H> >- tyok{mk_bterm{0; let_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; let_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- stepsB{mk_bterm{0; let_op; 'st}} = btrue in bool }
+
+interactive prog_app 'st 'tau :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; app_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; app_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- stepsB{mk_bterm{0; app_op; 'st}} = btrue in bool }
+
+interactive prog_if 'st 'tau :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; if_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; if_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- stepsB{mk_bterm{0; if_op; 'st}} = btrue in bool }
+
+interactive prog_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- progP{var{'l; 'r}} }
+
+interactive prog_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in SubOp{sig_ops{sig1}} } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. progP{'c}} } -->
+   sequent { <H> >- progP{mk_bterm{'d; 'op; 'st}} }
+
+interactive prog_all :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   sequent { <H> >- progP{'e} }
+
+(* OBJECT-L1 s5, PROGRESS: a closed tyok program the checker types is terminal or steps. *)
+interactive progress 'e 'tau :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- bor{is_terminal{'e}; stepsB{'e}} = btrue in bool }
+
+(* The same, with the step's result: terminal, or l1step{e} = inl{e1} for some closed e1. *)
+interactive progress_ex 'e 'tau :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- is_terminal{'e} = btrue in bool or (exst e1: BTerm{0}. l1step{'e} = inl{'e1} in BTerm{0} + unit) }

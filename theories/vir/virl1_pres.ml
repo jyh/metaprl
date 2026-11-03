@@ -249,6 +249,22 @@ interactive dec_cases 'x 'R bind{t. 'F['t]} :
    [main] sequent { <H>; du: BTerm{0}; 'x = inl{'du} in BTerm{0} + unit; 'F['du] = inl{'R} in BTerm{0} + unit >- 'C } -->
    sequent { <H> >- 'C }
 
+interactive dec_cases_w 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; dw: BTerm{0}; 'x = inl{'dw} in BTerm{0} + unit; 'F['dw] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* An atom's value has the atom's type (atom_sound without the exists). *)
+interactive atom_tc 'a 'tau :
+   [wf] sequent { <H> >- 'a in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'a} = 0 in int } -->
+   sequent { <H> >- tc{bfalse; 'a} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- aeval{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- tc{bfalse; 'v} = inl{'tau} in BTerm{0} + unit }
+
 (* The atom evaluator on a node, one unrolling. *)
 interactive_rw aeval_mk :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
@@ -312,6 +328,15 @@ interactive aeval_lang 'a :
    sequent { <H> >- tyok{'a} = btrue in bool } -->
    sequent { <H> >- aeval{'a} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- 'v in L1Lang{sig1} & tyok{'v} = btrue in bool }
+
+(* A node in the language has its children in the language. *)
+interactive node_lang 'nd 'nop :
+   [wf] sequent { <H> >- 'nd in nat } -->
+   [wf] sequent { <H> >- 'nop in Operator } -->
+   [wf] sequent { <H> >- 'nst in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'nd; shape{'nop}; 'nst} } -->
+   sequent { <H> >- mk_bterm{'nd; 'nop; 'nst} in L1Lang{sig1} } -->
+   sequent { <H> >- 'nst in list{L1Lang{sig1}} }
 
 (* THE STEP INVARIANT, with the type: e1 is a closed tyok member of the language that the checker types tau. *)
 define unfold_inv1 : inv1{'e1; 'tau} <-->

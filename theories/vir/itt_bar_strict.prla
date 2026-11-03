@@ -14,9 +14,9 @@ T	t	o2
 B	b	t
 T	t2	o1 b
 B	b2	t2
-P	p3	Number 2443
-P	p4	Number 2464
-O	o4	location p3 p4
+P	p6	Number 3556
+P	p7	Number 3577
+O	o9	location p6 p7
 NSummary!parent	parent	parent Summary
 O	o5	parent
 P	p5	String itt_bar_bterm
@@ -871,16 +871,16 @@ T	t321	o b22 b320
 B	b321	t321
 T	t322	o5 b8 b321
 B	b322	t322
-T	t4	o4 b322
-B	b4	t4
-P	p18	Number 2466
-P	p19	Number 2484
-O	o19	location p18 p19
+T	t9	o9 b322
+B	b9	t9
+P	p13	Number 3579
+P	p16	Number 3597
+O	o17	location p13 p16
 NSummary!summary_item	summary_item	summary_item Summary
 O	o325	summary_item
 NOcaml!str_open	str_open	str_open Ocaml
-P	p37	Number 2471
-O	o37	str_open p37 p19
+P	p17	Number 3584
+O	o18	str_open p17 p16
 NOcaml!string	string	string Ocaml
 P	p326	String Basic_tactics
 O	o327	string p326
@@ -888,32 +888,20 @@ T	t327	o327
 B	b327	t327
 T	t328	o11 b327 b17
 B	b328	t328
-T	t42	o37 b328
-B	b42	t42
-T	t45	o325 b42
-B	b45	t45
-T	t49	o19 b45
-B	b49	t49
-P	p67	Number 2486
-P	p68	Number 3035
-O	o68	location p67 p68
+T	t23	o18 b328
+B	b23	t23
+T	t24	o325 b23
+B	b24	t24
+T	t27	o17 b24
+B	b27	t27
+P	p35	Number 3599
+P	p36	Number 3985
+O	o36	location p35 p36
 NSummary!rule	rule	rule Summary
-P	p333	String bar_decide
-O	o333	rule p333
+P	p38	String bar_wdt
+O	o38	rule p38
 NSummary!term_param	term_param	term_param Summary
 O	o334	term_param
-VA	A	A\\ H\\
-B	b334	A
-T	t334	o334 b334
-B	b335	t334
-VB	B	B\\ H\\
-B	b336	B
-T	t336	o334 b336
-B	b337	t336
-T	t337	o b337 b7
-B	b338	t337
-T	t338	o b335 b338
-B	b339	t338
 NSummary!meta_implies	meta_implies	meta_implies Summary
 O	o339	meta_implies
 NSummary!meta_labeled	meta_labeled	meta_labeled Summary
@@ -929,20 +917,6 @@ C	h	H\\ \\
 NItt_equal	Itt_equal	Itt_equal NIL
 NItt_equal!type	type	type Itt_equal
 O	o343	type
-T	t343	o343 b334
-S	s	t342\\ h\\ t343
-B	b343	s
-T	t344	o341 b343
-B	b344	t344
-T	t345	o340 b344
-B	b345	t345
-T	t346	o343 b336
-S	s346	t342\\ h\\ t346
-B	b346	s346
-T	t347	o341 b346
-B	b347	t347
-T	t348	o340 b347
-B	b348	t348
 VC	C	C\\ H\\
 B	b349	C
 T	t349	o343 b349
@@ -959,102 +933,17 @@ O	o353	equal
 NItt_bar	Itt_bar	Itt_bar NIL
 NItt_bar!bar	bar	bar Itt_bar
 O	o354	bar
-NItt_union	Itt_union	Itt_union NIL
-NItt_union!union	union	union Itt_union
-O	o355	union
-T	t355	o355 b334 b336
-B	b355	t355
-T	t356	o354 b355
-B	b356	t356
 Vx1	x1	x1\\ H\\
 B	b357	x1
 Vx2	x2	x2\\ H\\
 B	b358	x2
-T	t358	o353 b356 b357 b358
-S	s358	t342\\ h\\ t358
-B	b359	s358
-T	t359	o341 b359
-B	b360	t359
-T	t360	o352 b360
-B	b361	t360
-H	h361	a A
-NItt_union!inl	inl	inl Itt_union
-O	o361	inl
 Nvar	var	var NIL
-P	p361	Var a
-O	o362	var p361
-T	t362	o362
-B	b362	t362
-T	t363	o361 b362
-B	b363	t363
-T	t364	o353 b355 b357 b363
-H	h364	u t364
 NItt_bar!halts	halts	halts Itt_bar
 O	o69	halts
 T	t88	o69 b357
 H	h88	v t88
 T	t365	o354 b349
 B	b365	t365
-Vb1	b1	b1\\ H\\ t362
-B	b366	b1
-Vb2	b2366	b2\\ H\\ t362
-B	b367	b2366
-T	t367	o353 b365 b366 b367
-S	s88	t342\\ h h361 h364 h88\\ t367
-B	b88	s88
-T	t90	o341 b88
-B	b90	t90
-T	t91	o352 b90
-B	b91	t91
-H	h370	c B
-NItt_union!inr	inr	inr Itt_union
-O	o370	inr
-P	p370	Var c
-O	o371	var p370
-T	t371	o371
-B	b371	t371
-T	t372	o370 b371
-B	b372	t372
-T	t373	o353 b355 b357 b372
-H	h373	u t373
-Vd1	d1	d1\\ H\\ t371
-B	b373	d1
-Vd2	d2	d2\\ H\\ t371
-B	b374	d2
-T	t374	o353 b365 b373 b374
-S	s91	t342\\ h h370 h373 h88\\ t374
-B	b92	s91
-T	t92	o341 b92
-B	b97	t92
-T	t97	o352 b97
-B	b98	t97
-NItt_union!decide	decide	decide Itt_union
-O	o377	decide
-B	b378	b1 a
-B	b379	d1 c
-T	t379	o377 b357 b378 b379
-B	b380	t379
-B	b381	b2366 a
-B	b382	d2 c
-T	t382	o377 b358 b381 b382
-B	b383	t382
-T	t383	o353 b365 b380 b383
-S	s383	t342\\ h\\ t383
-B	b384	s383
-T	t384	o341 b384
-B	b385	t384
-T	t98	o339 b98 b385
-B	b100	t98
-T	t100	o339 b91 b100
-B	b101	t100
-T	t101	o339 b361 b101
-B	b103	t101
-T	t103	o339 b352 b103
-B	b156	t103
-T	t161	o339 b348 b156
-B	b161	t161
-T	t162	o339 b345 b161
-B	b162	t162
 NSummary!prim	prim	prim Summary
 O	o391	prim
 NBase_trivial	Base_trivial	Base_trivial NIL
@@ -1065,13 +954,6 @@ S	s392	t342\\ h\\ t392
 B	b392	s392
 T	t393	o391 b392
 B	b393	t393
-T	t170	o333 b339 b162 b393 b7
-B	b170	t170
-T	t172	o68 b170
-B	b172	t172
-P	p176	Number 3037
-P	p177	Number 3121
-O	o177	location p176 p177
 P	p397	String valuetype_bterm
 O	o397	rule p397
 NItt_bar!valuetype	valuetype	valuetype Itt_bar
@@ -1081,41 +963,156 @@ NItt_hoas_bterm!BTerm	BTerm	BTerm Itt_hoas_bterm
 O	o399	BTerm
 T	t399	o399
 B	b399	t399
+T	t41	o354 b399
+B	b41	t41
+T	t50	o353 b41 b357 b358
+S	s50	t342\\ h\\ t50
+B	b50	s50
+T	t53	o341 b50
+B	b53	t53
+T	t54	o352 b53
+B	b54	t54
+Vb1	b155	b1\\ H\\
+B	b61	b155
+Vb2	b262	b2\\ H\\
+B	b62	b262
+T	t62	o353 b365 b61 b62
+S	s62	t342\\ h h88\\ t62
+B	b64	s62
+T	t64	o341 b64
+B	b70	t64
+T	t70	o352 b70
+B	b74	t70
+NItt_isect	Itt_isect	Itt_isect NIL
+NItt_isect!top	top	top Itt_isect
+O	o74	top
+T	t74	o74
+H	h74	l t74
+P	p79	Var l
+O	o79	var p79
+T	t83	o79
+Vc1	c1	c1\\ H\\ t83
+B	b83	c1
+Vc2	c2	c2\\ H\\ t83
+B	b87	c2
+T	t87	o353 b365 b83 b87
+S	s87	t342\\ h h74 h88\\ t87
+B	b138	s87
+T	t138	o341 b138
+B	b142	t138
+T	t142	o352 b142
+B	b143	t142
+NItt_hoas_base	Itt_hoas_base	Itt_hoas_base NIL
+NItt_hoas_base!weak_dest_terms	weak_dest_terms	weak_dest_terms Itt_hoas_base
+O	o147	weak_dest_terms
+B	b153	c1 l
+T	t153	o147 b357 b61 b153
+B	b174	t153
+B	b181	c2 l
+T	t181	o147 b358 b62 b181
+B	b200	t181
+T	t200	o353 b365 b174 b200
+S	s200	t342\\ h\\ t200
+B	b202	s200
+T	t202	o341 b202
+B	b223	t202
+T	t230	o339 b143 b223
+B	b230	t230
+T	t235	o339 b74 b230
+B	b235	t235
+T	t236	o339 b54 b235
+B	b236	t236
+T	t239	o339 b352 b236
+B	b239	t239
+T	t243	o38 b7 b239 b393 b7
+B	b243	t243
+T	t248	o36 b243
+B	b248	t248
+P	p257	Number 3987
+P	p258	Number 4071
+O	o258	location p257 p258
 T	t400	o398 b399
 S	s400	t342\\ h\\ t400
 B	b400	s400
 T	t401	o341 b400
 B	b401	t401
 NSummary!resource_defs	resource_defs	resource_defs Summary
-P	p178	Number 3061
-P	p179	Number 3069
-O	o179	resource_defs p178 p179 p141
+P	p259	Number 4011
+P	p260	Number 4019
+O	o260	resource_defs p259 p260 p141
 NSummary!public	public	public Summary
 O	o403	public
 T	t403	o403
 B	b403	t403
 NOcaml!uid	uid	uid Ocaml
-P	p183	Number 3067
-O	o183	uid p183 p179
+P	p267	Number 4017
+O	o267	uid p267 p260
 P	p404	String []
 O	o405	uid p404
 T	t405	o405
 B	b405	t405
-T	t185	o183 b405
-B	b185	t185
-T	t186	o b185 b7
-B	b186	t186
-T	t191	o179 b403 b186
-B	b191	t191
-T	t192	o b191 b7
-B	b192	t192
-T	t195	o397 b7 b401 b393 b192
-B	b195	t195
-T	t199	o177 b195
-B	b199	t199
-P	p204	Number 3206
-P	p205	Number 3421
-O	o205	location p204 p205
+T	t270	o267 b405
+B	b270	t270
+T	t271	o b270 b7
+B	b271	t271
+T	t274	o260 b403 b271
+B	b274	t274
+T	t275	o b274 b7
+B	b275	t275
+T	t283	o397 b7 b401 b393 b275
+B	b283	t283
+T	t284	o258 b283
+B	b284	t284
+P	p289	Number 4073
+P	p297	Number 4196
+O	o297	location p289 p297
+P	p298	String adm_bterm_depth
+O	o298	rule p298
+NItt_nat	Itt_nat	Itt_nat NIL
+NItt_nat!nat	nat	nat Itt_nat
+O	o299	nat
+T	t323	o299
+B	b323	t323
+Vn	n	n\\ H\\
+B	b324	n
+T	t324	o353 b323 b324 b324
+S	s324	t342\\ h\\ t324
+B	b325	s324
+T	t325	o341 b325
+B	b326	t325
+T	t326	o340 b326
+B	b329	t326
+NItt_bar!adm	adm	adm Itt_bar
+O	o329	adm
+T	t329	o399 b324
+B	b330	t329
+T	t330	o329 b330
+S	s330	t342\\ h\\ t330
+B	b331	s330
+T	t331	o341 b331
+B	b332	t331
+T	t332	o339 b329 b332
+B	b333	t332
+P	p334	Number 4097
+P	p335	Number 4105
+O	o335	resource_defs p334 p335 p141
+P	p336	Number 4103
+O	o336	uid p336 p335
+T	t339	o336 b405
+B	b340	t339
+T	t340	o b340 b7
+B	b341	t340
+T	t341	o335 b403 b341
+B	b342	t341
+T	t352	o b342 b7
+B	b353	t352
+T	t353	o298 b7 b333 b393 b353
+B	b354	t353
+T	t354	o297 b354
+B	b364	t354
+P	p364	Number 4281
+P	p365	Number 4496
+O	o365	location p364 p365
 P	p412	String bar_mono
 O	o412	rule p412
 VT1	T1	T1\\ H\\
@@ -1232,16 +1229,18 @@ T	t451	o430 b450
 B	b451	t451
 T	t129	o412 b414 b128 b451 b7
 B	b129	t129
-T	t208	o205 b129
-B	b208	t208
-T	t212	o b208 b7
-B	b212	t212
-T	t213	o b199 b212
-B	b213	t213
-T	t216	o b172 b213
-B	b216	t216
-T	t220	o b49 b216
-B	b220	t220
-T	t221	o b4 b220
-B	b221	t221
-T	t223	o b2 b221
+T	t366	o365 b129
+B	b368	t366
+T	t368	o b368 b7
+B	b369	t368
+T	t369	o b364 b369
+B	b370	t369
+T	t370	o b284 b370
+B	b375	t370
+T	t375	o b248 b375
+B	b376	t375
+T	t376	o b27 b376
+B	b377	t376
+T	t377	o b9 b377
+B	b386	t377
+T	t386	o b2 b386

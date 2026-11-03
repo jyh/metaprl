@@ -92,6 +92,20 @@ define unfold_is_fault : is_fault{'c} <-->
 
 define unfold_reach : reach{'c; 'c1} <--> (exst n: nat. l2iter{'n; 'c} = inl{'c1} in (BTerm * Store) + unit)
 
+(* The empty store, and the value an n-step run returns. *)
+define unfold_st0 : st0 <--> (nil, nil)
+define unfold_l2run : l2run{'n; 'c} <-->
+   decide{l2iter{'n; 'c}; c1. dest_bterm{fst{'c1}; l, r. inr{it}; d, op, st.
+      ifthenelse{is_same_op{'op; ret_op}; aeval2{hd{'st}}; inr{it}}}; x. inr{it}}
+
+(* A trace test pinning the four operations together (types are carried, not read, by the step):
+ *    c <- alloc(1); c2 <- store(c, 0, 7); v <- load(c2, 0); u <- free(c2); ret v      returns 7 from st0. *)
+define unfold_l2t1 : l2t1 <-->
+   e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_int; store_op; args_cons{'c; args_cons{lit0; args_cons{lit7; args_nil}}}; c2.
+   e_eff{ty_int; load_op; args_cons{'c2; args_cons{lit0; args_nil}}; v.
+   e_eff{ty_int; free_op; args_cons{'c2; args_nil}; u. e_ret{'v}}}}}
+
 (* The rules, one equation each (OBJECT-L2 s3). *)
 interactive_rw step2_ret {| reduce |} : l2step{(e_ret{'a}, 's)} <--> inr{it}
 
@@ -141,9 +155,16 @@ interactive_rw aeval2_lam {| reduce |} : aeval2{a_lam{'ty; x. 'e['x]}} <--> aeva
 interactive_rw aeval2_fix {| reduce |} : aeval2{a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}} <--> aeval{a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}}
 interactive_rw aeval2_prim {| reduce |} : aeval2{a_prim{'p; 'al}} <--> aeval{a_prim{'p; 'al}}
 
+(* aeval2 on an encoded integer (L1's aeval_vencn / aeval_venc, one level up), and a capability's base. *)
+interactive_rw aeval2_vencn : ('n in nat) --> aeval2{vencn{'n}} <--> inl{vencn{'n}}
+interactive_rw aeval2_venc {| reduce |} : ('i in int) --> aeval2{venc{'i}} <--> inl{venc{'i}}
+interactive_rw capbase_capv {| reduce |} : ('p in int) --> capbase{capv{'p}} <--> inl{'p}
+
 (* The argument list. *)
 interactive_rw argev_nil {| reduce |} : argev{args_nil} <--> inl{nil}
 interactive_rw argev_cons {| reduce |} :
    argev{args_cons{'a; 'r}} <--> decide{aeval2{'a}; v. decide{argev{'r}; vs. inl{'v :: 'vs}; x. inr{it}}; x. inr{it}}
 
 interactive_rw is_terminal2_eff {| reduce |} : ('o in Operator) --> is_terminal{e_eff{'ty; 'o; 'al; x. 'e['x]}} <--> bfalse
+
+interactive_rw l2t1_run : l2run{6; (l2t1, st0)} <--> inl{venc{7}}

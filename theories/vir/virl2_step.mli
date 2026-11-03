@@ -12,3 +12,6 @@ declare l2step{'c}
 declare l2iter{'n; 'c}
 declare is_fault{'c}
 declare reach{'c; 'c1}
+declare st0
+declare l2run{'n; 'c}
+declare l2t1

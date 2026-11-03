@@ -5,3 +5,5 @@ declare app_val{'f; 'v}
 declare l1step{'e}
 declare l1iter{'n; 'e}
 declare is_terminal{'e}
+declare retval{'e}
+declare l1run{'n; 'e}

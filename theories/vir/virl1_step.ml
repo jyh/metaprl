@@ -37,10 +37,16 @@ define unfold_l1step : l1step{'e} <-->
 
 (* n steps from e. *)
 define unfold_l1iter : l1iter{'n; 'e} <-->
-   ind{'n; inl{'e}; k, r. decide{'r; e1. l1step{'e1}; x. inr{it}}}
+   ind{'n; inl{'e}; k, r. decide{'r; e1. ifthenelse{is_terminal{'e1}; inl{'e1}; l1step{'e1}}; x. inr{it}}}
 
 define unfold_is_terminal : is_terminal{'e} <-->
    dest_bterm{'e; l, r. bfalse; d, op, st. is_same_op{'op; ret_op}}
+
+(* The value a reached ret returns. *)
+define unfold_retval : retval{'e} <-->
+   dest_bterm{'e; l, r. inr{it}; d, op, st. ifthenelse{is_same_op{'op; ret_op}; aeval{hd{'st}}; inr{it}}}
+
+define unfold_l1run : l1run{'n; 'e} <--> decide{l1iter{'n; 'e}; e1. retval{'e1}; x. inr{it}}
 
 (* The rules, one equation each. *)
 interactive_rw step_ret {| reduce |} : l1step{e_ret{'a}} <--> inr{it}
@@ -88,5 +94,25 @@ interactive_rw is_num_neg {| reduce |} : is_num{num_neg{'n}} <--> btrue
 interactive_rw is_bool_true {| reduce |} : is_bool{a_true} <--> btrue
 interactive_rw is_bool_false {| reduce |} : is_bool{a_false} <--> btrue
 
+(* The round trip as rewrites, for computing traces. *)
+interactive_rw vdec_venc_sq {| reduce |} : ('i in int) --> vdec{venc{'i}} <--> 'i
+
+interactive_rw is_num_vencn : ('n in nat) --> is_num{vencn{'n}} <--> btrue
+
+interactive_rw is_num_venc {| reduce |} : ('i in int) --> is_num{venc{'i}} <--> btrue
+
+interactive_rw is_terminal_ret {| reduce |} : is_terminal{e_ret{'a}} <--> btrue
+interactive_rw is_terminal_let {| reduce |} : is_terminal{e_let{'ty; 'e1; x. 'e2['x]}} <--> bfalse
+interactive_rw is_terminal_app {| reduce |} : is_terminal{e_app{'a1; 'a2}} <--> bfalse
+interactive_rw is_terminal_if {| reduce |} : is_terminal{e_if{'a; 'e1; 'e2}} <--> bfalse
+interactive_rw retval_ret {| reduce |} : retval{e_ret{'a}} <--> aeval{'a}
+
+interactive_rw aeval_vencn : ('n in nat) --> aeval{vencn{'n}} <--> inl{vencn{'n}}
+interactive_rw aeval_venc {| reduce |} : ('i in int) --> aeval{venc{'i}} <--> inl{venc{'i}}
+
 (* K4, the first trace: one step to ret 7. *)
 interactive_rw k4_steps1 : l1iter{1; k4} <--> inl{e_ret{lit7}}
+interactive_rw k4_run : l1run{3; k4} <--> inl{lit7}
+interactive_rw k3_run : l1run{10; k3} <--> inl{venc{42}}
+interactive_rw k5_run : l1run{80; k5} <--> inl{venc{55}}
+interactive_rw k1_run : l1run{40; k1} <--> inl{venc{120}}

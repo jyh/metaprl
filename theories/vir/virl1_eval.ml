@@ -56,7 +56,7 @@ define unfold_interp : interp{'p; 'v1; 'v2} <-->
    ifthenelse{is_same_op{'p; sub_op}; int2{'v1; 'v2; i, j. venc{'i -@ 'j}};
    ifthenelse{is_same_op{'p; mul_op}; int2{'v1; 'v2; i, j. venc{'i *@ 'j}};
    ifthenelse{is_same_op{'p; lt_op}; int2{'v1; 'v2; i, j. vbool{lt_bool{'i; 'j}}};
-   ifthenelse{is_same_op{'p; le_op}; int2{'v1; 'v2; i, j. vbool{le_bool{'i; 'j}}};
+   ifthenelse{is_same_op{'p; le_op}; int2{'v1; 'v2; i, j. vbool{lt_bool{'i; 'j +@ 1}}};
    ifthenelse{is_same_op{'p; eq_op}; int2{'v1; 'v2; i, j. vbool{beq_int{'i; 'j}}};
    ifthenelse{is_same_op{'p; and_op}; bool2{'v1; 'v2; a, b. band{'a; 'b}};
    ifthenelse{is_same_op{'p; or_op}; bool2{'v1; 'v2; a, b. bor{'a; 'b}};
@@ -106,3 +106,34 @@ interactive_rw aeval_prim1 {| reduce |} :
    ('p in Operator) -->
    aeval{a_prim{'p; args_cons{'a1; args_nil}}} <-->
    decide{aeval{'a1}; v1. interp{'p; 'v1; 'v1}; x. inr{it}}
+
+(* The encoder's one-step unrolling. *)
+interactive_rw vencn_unroll : vencn{'n} <-->
+   ifthenelse{beq_int{'n; 0}; num_z;
+      spread{shalf2{'n}; q, r. ifthenelse{beq_int{'r; 0}; num_b0{vencn{'q}}; num_b1{vencn{'q}}}}}
+
+(* n = 2q + r with r < 2. *)
+interactive shalf2_spec :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- shalf2{'n} in { p: nat * nat | 'n = ((fst{'p} +@ fst{'p}) +@ snd{'p}) in int & snd{'p} < 2 } }
+
+(* The round trip. *)
+interactive vdec_vencn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- vdec{vencn{'n}} = 'n in int }
+
+interactive slt_bool_true :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'a < 'b } -->
+   sequent { <H> >- lt_bool{'a; 'b} ~ btrue }
+
+interactive slt_bool_false :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- "not"{'a < 'b} } -->
+   sequent { <H> >- lt_bool{'a; 'b} ~ bfalse }
+
+interactive vdec_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- vdec{venc{'i}} = 'i in int }

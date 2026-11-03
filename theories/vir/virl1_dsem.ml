@@ -122,3 +122,27 @@ interactive tphi_if 'st :
    [wf] sequent { <H> >- 'tau in BTerm{0} } -->
    sequent { <H> >- tc{btrue; mk_bterm{0; if_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
    sequent { <H> >- decide{aeval{hd{'st}}; v. ifthenelse{is_true{'v}; 'E hd{tl{'st}}; ifthenelse{is_false{'v}; 'E hd{tl{tl{'st}}}; l1bot}}; x. l1bot} in bar{vty{'tau}} }
+
+(* The app clause's last step is app_val with the meaning in place of inl. *)
+interactive app_den_sq :
+   [wf] sequent { <H> >- 'u in BTerm } -->
+   [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- dest_bterm{'u; l2, r2. l1bot; d2, op2, st2.
+      ifthenelse{is_same_op{'op2; lam_op}; 'E subst{hd{tl{'st2}}; 'w};
+      ifthenelse{is_same_op{'op2; fix_op}; 'E subst{subst{hd{tl{tl{'st2}}}; 'u}; 'w}; l1bot}}}
+      ~ decide{app_val{'u; 'w}; e. 'E 'e; x. l1bot} }
+
+interactive tphi_app 'st :
+   [wf] sequent { <H> >- 'E in bar{x: texp -> bar{vty{tyof{'x}}}} } -->
+   [wf] sequent { <H> >- mk_bterm{0; app_op; 'st} in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; app_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; app_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; f. decide{aeval{hd{tl{'st}}}; v.
+            dest_bterm{'f; l2, r2. l1bot; d2, op2, st2.
+               ifthenelse{is_same_op{'op2; lam_op}; 'E subst{hd{tl{'st2}}; 'v};
+               ifthenelse{is_same_op{'op2; fix_op}; 'E subst{subst{hd{tl{tl{'st2}}}; 'f}; 'v};
+               l1bot}}};
+            x. l1bot}; x. l1bot} in bar{vty{'tau}} }

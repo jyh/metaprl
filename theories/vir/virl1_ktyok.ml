@@ -463,3 +463,154 @@ interactive tyok_k4 :
 
 interactive tyok_k5 :
    sequent { <H> >- tyok{k5} = btrue in bool }
+
+(* FORWARD: tyok of an instance (preservation in group D steps into subst{e; v}).  A variable that an
+   instance reaches becomes a closed entry under the binders that remain, so tyok needs WEAKENING
+   (tyok_bindn_closed). *)
+interactive bindn_mk_aux :
+   sequent { <H> >- all m: nat. all dd: nat. all ll: list. bind{'m; mk_bterm{'dd; 'op; 'll}} ~ mk_bterm{'dd +@ 'm; 'op; map{y. bind{'m; 'y}; 'll}} }
+
+(* Weakening for a closed term, from the reverse lemma: substl of bind{m; s} by any m tokens is s. *)
+interactive tyok_bindn_closed :
+   [wf] sequent { <H> >- 's in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- tyok{'s} = btrue in bool } -->
+   sequent { <H> >- tyok{bind{'m; 's}} = btrue in bool }
+
+interactive substl_p_wf :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'s} <= bdepth{'x} } -->
+   sequent { <H> >- substl{'x; 's} in BTerm }
+
+interactive substl_p_wf2 'k :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- length{'s} +@ 'k = bdepth{'x} in int } -->
+   sequent { <H> >- substl{'x; 's} in BTerm }
+
+define unfold_fwdTp : fwdTp{'c} <--> all k: nat. all s: list{BTerm{0}}. (length{'s} +@ 'k = bdepth{'c} in int => (is_tyterm{'c} = btrue in bool => is_tyterm{substl{'c; 's}} = btrue in bool))
+define unfold_fwdNp : fwdNp{'c} <--> all k: nat. all s: list{BTerm{0}}. (length{'s} +@ 'k = bdepth{'c} in int => (is_node{'c} = btrue in bool => is_node{substl{'c; 's}} = btrue in bool))
+define unfold_fwdKp : fwdKp{'c} <--> all k: nat. all s: list{BTerm{0}}. (length{'s} +@ 'k = bdepth{'c} in int => (all_list{'s; x. tyok{'x} = btrue in bool} => (tyok{'c} = btrue in bool => tyok{substl{'c; 's}} = btrue in bool)))
+
+interactive fwdTp_use 'k :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- fwdTp{'c} } -->
+   sequent { <H> >- length{'s} +@ 'k = bdepth{'c} in int } -->
+   sequent { <H> >- is_tyterm{'c} = btrue in bool => is_tyterm{substl{'c; 's}} = btrue in bool }
+
+interactive fwdNp_use 'k :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- fwdNp{'c} } -->
+   sequent { <H> >- length{'s} +@ 'k = bdepth{'c} in int } -->
+   sequent { <H> >- is_node{'c} = btrue in bool => is_node{substl{'c; 's}} = btrue in bool }
+
+interactive fwdTp_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- fwdTp{var{'l; 'r}} }
+
+interactive fwdTp_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. fwdTp{'c}} } -->
+   sequent { <H> >- fwdTp{mk_bterm{'d; 'op; 'st}} }
+
+interactive fwdNp_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- fwdNp{var{'l; 'r}} }
+
+interactive fwdNp_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- fwdNp{mk_bterm{'d; 'op; 'st}} }
+
+interactive is_tyterm_fwdp :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- fwdTp{'c} }
+
+interactive is_node_fwdp :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- fwdNp{'c} }
+
+interactive is_tyterm_fwdu 'k :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- length{'s} +@ 'k = bdepth{'c} in int } -->
+   sequent { <H> >- is_tyterm{'c} = btrue in bool => is_tyterm{substl{'c; 's}} = btrue in bool }
+
+interactive is_node_fwdu 'k :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- length{'s} +@ 'k = bdepth{'c} in int } -->
+   sequent { <H> >- is_node{'c} = btrue in bool => is_node{substl{'c; 's}} = btrue in bool }
+
+interactive typos_fwdp 'd 'k :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- 'd = length{'s} +@ 'k in int } -->
+   sequent { <H> >- typos{'op; 'st} = btrue in bool => typos{'op; map{x. substl{'x; 's}; 'st}} = btrue in bool }
+
+interactive fwdKp_use2 'k 'j 'd :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   [wf] sequent { <H> >- 'd in int } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- fwdKp{'c} } -->
+   sequent { <H> >- length{'s} +@ 'k = 'd in int } -->
+   sequent { <H> >- 'd +@ 'j = bdepth{'c} in int } -->
+   sequent { <H> >- all_list{'s; x. tyok{'x} = btrue in bool} } -->
+   sequent { <H> >- tyok{'c} = btrue in bool => tyok{substl{'c; 's}} = btrue in bool }
+
+interactive fwdKp_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- fwdKp{var{'l; 'r}} }
+
+interactive fwdKp_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. fwdKp{'c}} } -->
+   sequent { <H> >- fwdKp{mk_bterm{'d; 'op; 'st}} }
+
+interactive tyok_fwdp :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- fwdKp{'c} }
+
+(* The two instances a step makes. *)
+interactive tyok_subst1 :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 1 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tyok{'v} = btrue in bool } -->
+   sequent { <H> >- tyok{subst{'e; 'v}} = btrue in bool }
+
+interactive tyok_subst2 :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 2 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tyok{'f} = btrue in bool } -->
+   sequent { <H> >- tyok{'v} = btrue in bool } -->
+   sequent { <H> >- tyok{subst{subst{'e; 'f}; 'v}} = btrue in bool }

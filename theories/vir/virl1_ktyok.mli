@@ -6,3 +6,6 @@ declare revK{'c}
 declare revTp{'c}
 declare revNp{'c}
 declare revKp{'c}
+declare fwdTp{'c}
+declare fwdNp{'c}
+declare fwdKp{'c}

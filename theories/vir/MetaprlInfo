@@ -43,3 +43,4 @@ MPFILES[] =
     virl2_typing
     virl2_assert
     virl2_tot
+    virl2_triple

@@ -36,8 +36,9 @@
  * its members' PERs) adds no term that is not already a member of some BT{n}.
  * Needed because bar_subtype (a total member is a partial one) asks for
  * valuetype{T}, and itt_bar's valuetype rules cover type, int, unit, void,
- * prod, union, fun and equal only.  Stated for BTerm and not for its depth
- * subsets, which follow by the set rule below only if one is added; none is.
+ * prod, union, fun and equal only.  Stated for BTerm, not its depth subsets:
+ * bar{BTerm{n}} comes from bar_intro 'BTerm, so no valuetype rule for a set
+ * type is added.
  *
  * adm_bterm_depth.  adm{BTerm{n}}, BTerm{n} = {e: BTerm | bdepth{e} = n in
  * nat}.  itt_bar omits set types on purpose (Smith's paradox lives there,
@@ -47,8 +48,8 @@
  * a subset is a chain in BTerm, hence ~-constant, and its limit is ~ an
  * approximant, which is in the subset (membership is invariant under ~).
  * Stated for depth subsets only, the ones the denotation needs (its domain and
- * codomain are BTerm{0}: the let clause substitutes the forced value into a
- * depth-1 body), not for an arbitrary predicate.
+ * codomain are BTerm{0}: the let clause substitutes E(e1) itself, once it
+ * has halted, into a depth-1 body), not for an arbitrary predicate.
  *)
 extends Itt_bar_bterm
 

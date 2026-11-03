@@ -56,7 +56,7 @@ define unfold_dapp : dapp{'f; 'v} <-->
    substituted.  Until
    2026-11-03 04:4x this was ifthenelse{is_val{w}; ...; l1bot}, which inspects a partial result through the whole
    reflection encoding and so could not be typed in bar without a strictness rule per eliminator; the force needs
-   one (bar_decide, itt_bar_strict).  Its equations still fire only on a value. *)
+   one (bar_wdt, itt_bar_strict).  Its equations still fire only on a value. *)
 define unfold_den_seq : den_seq{'w; 'b} <--> weak_dest_terms{'w; den{subst{'b; 'w}}; y. den{subst{'b; 'w}}}
 
 (* Selection, for the if clause: its equations fire only on a decided boolean,

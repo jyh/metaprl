@@ -7,3 +7,8 @@ rule effop0_wf :
    [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- effop{'o; 'vs; 's} in (BTerm{0} * Store) + unit }
+
+rule l2step0_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{('e, 's)} in (BTerm{0} * Store) + unit }

@@ -140,6 +140,21 @@ interactive effop_store_ok 'o 'vs 's :
    sequent { <H> >- store_ok{'s} } -->
    sequent { <H> >- store_ok{snd{'rs}} }
 
+(* Inverting a decide with an inr right branch, at any left type A. *)
+interactive dec_inl 'x 'A bind{a. 'F['a]} 'R :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   [wf] sequent { <H>; a: 'A >- 'F['a] in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{'x; a. 'F['a]; b. inr{it}} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; a: 'A; 'x = inl{'a} in 'A + unit; 'F['a] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* One step keeps store_ok, by induction on the term (the store quantified inside the motive). *)
+interactive step_store_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all s: Store. all c1: BTerm{0} * Store.
+      (l2step{('t, 's)} = inl{'c1} in (BTerm{0} * Store) + unit => store_ok{'s} => store_ok{snd{'c1}}) }
+
 (* OWED (stated here so the let rule can be checked against them; each is incomplete until proved). *)
 interactive step_store_ok 'c :
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->

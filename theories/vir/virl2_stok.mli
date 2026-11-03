@@ -31,3 +31,10 @@ rule st_alloc_ok 'n 's :
    sequent { <H> >- st_alloc{'n; 's} = inl{'r} in (int * Store) + unit } -->
    sequent { <H> >- store_ok{'s} } -->
    sequent { <H> >- store_ok{snd{'r}} }
+
+rule sumc 'x 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   [main] sequent { <H>; a: 'A; 'x = inl{'a} in 'A + unit >- 'C } -->
+   [main] sequent { <H>; 'x = inr{it} in 'A + unit >- 'C } -->
+   sequent { <H> >- 'C }

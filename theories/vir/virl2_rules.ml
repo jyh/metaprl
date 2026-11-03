@@ -210,3 +210,70 @@ interactive triple_conseq 'P1 'Q1 :
    sequent { <H> >- triple{'P1; 'e; 'Q1} } -->
    sequent { <H>; v: BTerm; s: Store; holds{'Q1 'v; 's} >- holds{'Q 'v; 's} } -->
    sequent { <H> >- triple{'P; 'e; 'Q} }
+
+(* A run from a non-terminal configuration that steps to c' is, one step shorter, a run from c'. *)
+interactive iter_front 'c :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{fst{'c}} = bfalse in bool } -->
+   sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2iter{'n +@ 1; 'c} = l2iter{'n; 'c1} in (BTerm{0} * Store) + unit }
+
+interactive reach_front 'c 'c1 :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{fst{'c}} = bfalse in bool } -->
+   sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- reach{'c; 'd} } -->
+   sequent { <H> >- 'd = 'c in BTerm{0} * Store or reach{'c1; 'd} }
+
+(* ONE STEP: a non-terminal e that steps, at every store and leaving it unchanged, to e1 has e1's triples. *)
+interactive triple_step 'e1 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- is_terminal{'e} = bfalse in bool } -->
+   sequent { <H>; s: Store >- l2step{('e, 's)} = inl{('e1, 's)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- triple{'P; 'e1; 'Q} } -->
+   sequent { <H> >- triple{'P; 'e; 'Q} }
+
+(* THE if RULES (the guard is a closed atom, so its value is fixed): the taken branch's triple is the if's. *)
+interactive triple_if_t 'v :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- e_if{'a; 'e1; 'e2} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- is_true{'v} = btrue in bool } -->
+   sequent { <H> >- triple{'P; 'e1; 'Q} } -->
+   sequent { <H> >- triple{'P; e_if{'a; 'e1; 'e2}; 'Q} }
+
+interactive triple_if_f 'v :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- e_if{'a; 'e1; 'e2} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- is_true{'v} = bfalse in bool } -->
+   sequent { <H> >- is_false{'v} = btrue in bool } -->
+   sequent { <H> >- triple{'P; 'e2; 'Q} } -->
+   sequent { <H> >- triple{'P; e_if{'a; 'e1; 'e2}; 'Q} }
+
+(* THE app RULE: an application whose function and argument evaluate, and whose beta-step gives e3, has e3's triples. *)
+interactive triple_app 'f 'v 'e3 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- e_app{'a1; 'a2} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e3 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- aeval2{'a1} = inl{'f} in BTerm{0} + unit } -->
+   sequent { <H> >- aeval2{'a2} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- app_val{'f; 'v} = inl{'e3} in BTerm{0} + unit } -->
+   sequent { <H> >- triple{'P; 'e3; 'Q} } -->
+   sequent { <H> >- triple{'P; e_app{'a1; 'a2}; 'Q} }

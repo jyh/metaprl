@@ -284,6 +284,45 @@ interactive sub_fix_case :
    sequent { <H> >- all R: BTerm{0}. (tc{btrue; 'x1} = inl{'R} in BTerm{0} + unit => tc{btrue; 'x2} = inl{'R} in BTerm{0} + unit) } -->
    sequent { <H> >- all R: BTerm{0}. (decide{tc{btrue; 'x1}; t2. ifthenelse{ty_eq{'t2; 'ty2}; inl{ty_arrow{'ty1; 'ty2}}; inr{it}}; x. inr{it}} = inl{'R} in BTerm{0} + unit => decide{tc{btrue; 'x2}; t2. ifthenelse{ty_eq{'t2; 'ty2}; inl{ty_arrow{'ty1; 'ty2}}; inr{it}}; x. inr{it}} = inl{'R} in BTerm{0} + unit) }
 
+(* Instantiating all outer binders of a node by closed terms: a closed node, same operator. *)
+interactive substl_node :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'd = length{'s} in int } -->
+   sequent { <H> >- substl{mk_bterm{'d; 'op; 'st}; 's} ~ mk_bterm{0; 'op; map{x. substl{'x; 's}; 'st}} }
+
+interactive substl_node_list 'd 'op :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'd = length{'s} in int } -->
+   sequent { <H> >- map{x. substl{'x; 's}; 'st} in list{BTerm} }
+
+interactive substl_node_shapes 'd :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'd = length{'s} in int } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op}; map{x. substl{'x; 's}; 'st}} }
+
+interactive_rw dest_substl_mk :
+   ('s in list{BTerm{0}}) --> ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) -->
+   compatible_shapes{'d; shape{'op}; 'st} --> ('d = length{'s} in int) -->
+   dest_bterm{substl{mk_bterm{'d; 'op; 'st}; 's}; l, r. 'A['l; 'r]; d1, o, s1. 'B['d1; 'o; 's1]} <-->
+      'B[0; 'op; map{x. substl{'x; 's}; 'st}]
+
+(* A variable is not a node. *)
+interactive_rw is_node_var :
+   ('l in nat) --> ('r in nat) -->
+   is_node{var{'l; 'r}} <--> bfalse
+
 (* The prim branch: its operator child is a node, so both instances are the same operator. *)
 interactive sub_prim_case :
    [wf] sequent { <H> >- 'c0 in BTerm } -->

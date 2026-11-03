@@ -1,0 +1,114 @@
+(*
+ * O95 VIR L1, the MetaPRL arm, OBJECT-L1 s6 (plan group E, W6b): the
+ * denotation is TYPED.  den{e} in bar{BTerm{0}} for every closed term e, by
+ * itt_bar's fix rule (fix_intro) at T = BTerm{0} -> bar{BTerm{0}}, whose side
+ * condition is adm{T} (adm_fun, adm_bar, adm_bterm_depth).  The let clause
+ * forces E(e1) by weak_dest_terms (bar_wdt); every other clause eliminates
+ * only total results (aeval, is_same_op, the node's children).
+ * Uses the three partiality prims of itt_bar_strict, which are NOT counted
+ * until a non-author refuter pass has read them (posted 2026-11-03 04:3x-04:5x).
+ *)
+extends Virl1_pres
+extends Itt_bar_strict
+
+open Basic_tactics
+
+(* Divergence is a partial closed term. *)
+interactive l1bot_bar :
+   sequent { <H> >- l1bot in bar{BTerm{0}} }
+
+(* A closed term is a partial closed term (bar_intro, witnessed in bar{BTerm} by valuetype_bterm). *)
+interactive bterm0_bar :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 'v in bar{BTerm{0}} }
+
+(* Applying the meaning to a closed term. *)
+interactive bar_app0 'E :
+   [wf] sequent { <H> >- 'E in bar{x: BTerm{0} -> bar{BTerm{0}}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- 'E 't in bar{BTerm{0}} }
+
+(* A term of depth k is in BTerm{k} (bterm0_of at any depth). *)
+interactive bterm_of 'k :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- bdepth{'t} = 'k in int } -->
+   sequent { <H> >- 't in BTerm{'k} }
+
+(* A closed node's child at its shape's depth (children 1 and 2; child 0 at depth 0 is node_kid0). *)
+interactive node_kidd1 'd 'op 'X 'k :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 'd = 0 in int } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 1} = 'k in int } -->
+   sequent { <H> >- hd{tl{'st}} in BTerm{'k} }
+
+interactive node_kidd2 'd 'op 'X 'k :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 'd = 0 in int } -->
+   sequent { <H> >- 3 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 2} = 'k in int } -->
+   sequent { <H> >- hd{tl{tl{'st}}} in BTerm{'k} }
+
+(* union_cases with its own names (two evaluator results in one context). *)
+interactive union_cases_b 'x :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   [main] sequent { <H>; eu: BTerm{0}; 'x = inl{'eu} in BTerm{0} + unit >- 'C } -->
+   [main] sequent { <H>; ev: unit; 'x = inr{'ev} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* Phi's clauses, each on a closed node of its operator, the meaning E a partial function on closed terms. *)
+interactive phi_ret 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; v. 'v; x. l1bot} in bar{BTerm{0}} }
+
+interactive phi_let 'st :
+   [wf] sequent { <H> >- 'E in bar{x: BTerm{0} -> bar{BTerm{0}}} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- weak_dest_terms{'E hd{tl{'st}}; 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}; y. 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}} in bar{BTerm{0}} }
+
+interactive phi_if 'st :
+   [wf] sequent { <H> >- 'E in bar{x: BTerm{0} -> bar{BTerm{0}}} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; v. ifthenelse{is_true{'v}; 'E hd{tl{'st}}; ifthenelse{is_false{'v}; 'E hd{tl{tl{'st}}}; l1bot}}; x. l1bot} in bar{BTerm{0}} }
+
+interactive phi_app 'st :
+   [wf] sequent { <H> >- 'E in bar{x: BTerm{0} -> bar{BTerm{0}}} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; f. decide{aeval{hd{tl{'st}}}; v.
+            dest_bterm{'f; l2, r2. l1bot; d2, op2, st2.
+               ifthenelse{is_same_op{'op2; lam_op}; 'E subst{hd{tl{'st2}}; 'v};
+               ifthenelse{is_same_op{'op2; fix_op}; 'E subst{subst{hd{tl{tl{'st2}}}; 'f}; 'v};
+               l1bot}}};
+            x. l1bot}; x. l1bot} in bar{BTerm{0}} }
+
+(* Phi maps a partial meaning to a partial meaning, on every closed term. *)
+interactive phi_wf :
+   [wf] sequent { <H> >- 'E in bar{x: BTerm{0} -> bar{BTerm{0}}} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- l1phi{'E; 'e} in bar{BTerm{0}} }
+
+(* The least fixed point is a partial function on closed terms (fix_intro; side condition adm, W6b). *)
+interactive den_fix_wf :
+   sequent { <H> >- fix{E. lambda{e. l1phi{'E; 'e}}} in bar{x: BTerm{0} -> bar{BTerm{0}}} }
+
+(* OBJECT-L1 s6: the meaning of a closed term is a partial closed term. *)
+interactive den_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- den{'e} in bar{BTerm{0}} }

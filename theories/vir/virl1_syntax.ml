@@ -101,7 +101,7 @@ define unfold_k5 : k5 <-->
 (* Display forms: OBJECT-L1 s2's concrete syntax. *)
 dform ty_int_df : ty_int = `"int"
 dform ty_bool_df : ty_bool = `"bool"
-dform ty_arrow_df : ty_arrow{'t1; 't2} = slot{'t1} `" -> " slot{'t2}
+dform ty_arrow_df : ty_arrow{'t1; 't2} = `"(" slot{'t1} `" -> " slot{'t2} `")"
 dform num_z_df : num_z = `"0b"
 dform num_b0_df : num_b0{'n} = slot{'n} `"0"
 dform num_b1_df : num_b1{'n} = slot{'n} `"1"
@@ -110,9 +110,9 @@ dform a_true_df : a_true = `"true"
 dform a_false_df : a_false = `"false"
 dform a_prim2_df : a_prim2{'p; 'a1; 'a2} = slot{'p} `"(" slot{'a1} `", " slot{'a2} `")"
 dform a_prim1_df : a_prim1{'p; 'a1} = slot{'p} `"(" slot{'a1} `")"
-dform a_lam_df : a_lam{'ty; x. 'e} = `"λ(" slot{'x} `":" slot{'ty} `"). " slot{'e}
+dform a_lam_df : a_lam{'ty; x. 'e} = `"(λ(" slot{'x} `":" slot{'ty} `"). " slot{'e} `")"
 dform a_fix_df : a_fix{'ty1; 'ty2; f, x. 'e} =
-   `"fix " slot{'f} `"(" slot{'x} `":" slot{'ty1} `"):" slot{'ty2} `". " slot{'e}
+   `"(fix " slot{'f} `"(" slot{'x} `":" slot{'ty1} `"):" slot{'ty2} `". " slot{'e} `")"
 dform e_ret_df : e_ret{'a} = `"ret " slot{'a}
 dform e_let_df : e_let{'ty; 'e1; x. 'e2} = `"let " slot{'x} `":" slot{'ty} `" = " slot{'e1} `" in " slot{'e2}
 dform e_eff_df : e_eff{'ty; 'o; 'args; x. 'e} =

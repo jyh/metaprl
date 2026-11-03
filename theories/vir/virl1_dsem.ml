@@ -104,3 +104,12 @@ interactive tphi_ret 'st :
    [wf] sequent { <H> >- 'tau in BTerm{0} } -->
    sequent { <H> >- tc{btrue; mk_bterm{0; ret_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
    sequent { <H> >- decide{aeval{hd{'st}}; v. 'v; x. l1bot} in bar{vty{'tau}} }
+
+interactive tphi_let 'st :
+   [wf] sequent { <H> >- 'E in bar{x: texp -> bar{vty{tyof{'x}}}} } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; let_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; let_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- weak_dest_terms{'E hd{tl{'st}}; 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}; y. 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}} in bar{vty{'tau}} }

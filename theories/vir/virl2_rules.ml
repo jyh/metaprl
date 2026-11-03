@@ -83,3 +83,57 @@ interactive let_iter :
          'c = (e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1}) in BTerm{0} * Store)) or
       (exst c1: BTerm{0} * Store. exst c2: BTerm{0} * Store. (reach{('e1, 's); 'c1} & is_terminal{fst{'c1}} = btrue in bool &
          l2step{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit & reach{'c2; 'c})) }
+
+(* The triple's two clauses for the runs from ONE configuration c0 at frame sf: triple{P; e; Q} is
+ * all sf s s0. P s => s0 = s (+) sf => store_ok s0 => trun{(e, s0); sf; Q}  (triple_elim / triple_intro). *)
+define unfold_trun : trun{'c0; 'sf; 'Q} <-->
+   ((all c: BTerm{0} * Store. (reach{'c0; 'c} => "not"{is_fault{'c} = btrue in bool})) &
+    (all c: BTerm{0} * Store. (reach{'c0; 'c} => is_terminal{fst{'c}} = btrue in bool =>
+       exst s1: Store. (st_union{snd{'c}; 's1; 'sf} & decide{retv{fst{'c}}; w. holds{'Q 'w; 's1}; x. void}))))
+
+interactive trun_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c0 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- trun{'c0; 'sf; 'Q} Type }
+
+interactive triple_elim 'P 's :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   sequent { <H> >- triple{'P; 'e; 'Q} } -->
+   sequent { <H> >- holds{'P; 's} } -->
+   sequent { <H> >- st_union{'s0; 's; 'sf} } -->
+   sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- trun{('e, 's0); 'sf; 'Q} }
+
+interactive triple_intro :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H>; sf: Store; s: Store; s0: Store; holds{'P; 's}; st_union{'s0; 's; 'sf}; store_ok{'s0} >- trun{('e, 's0); 'sf; 'Q} } -->
+   sequent { <H> >- triple{'P; 'e; 'Q} }
+
+(* OWED (stated here so the let rule can be checked against them; each is incomplete until proved). *)
+interactive reach_store_ok 'c :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- reach{'c; 'c1} } -->
+   sequent { <H> >- store_ok{snd{'c}} } -->
+   sequent { <H> >- store_ok{snd{'c1}} }
+
+interactive retv0_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- retv{'e} in BTerm{0} + unit }
+
+(* THE let RULE: {P} e1 {x. R x} and for every closed v {R v} e2[v] {Q} give {P} let x <- e1 in e2 {Q}. *)
+interactive triple_let 'R :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 'R in BTerm -> Assn } -->
+   sequent { <H> >- triple{'P; 'e1; 'R} } -->
+   sequent { <H>; v: BTerm{0} >- triple{'R 'v; 'e2['v]; 'Q} } -->
+   sequent { <H> >- triple{'P; e_let{'ty; 'e1; x. 'e2['x]}; 'Q} }

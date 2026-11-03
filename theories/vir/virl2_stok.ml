@@ -118,3 +118,52 @@ interactive kdist_ldel :
    [wf] sequent { <H> >- 'p in int } -->
    sequent { <H> >- kdist{'l} } -->
    sequent { <H> >- kdist{ldel{'l; 'p}} }
+
+(* The range test as propositions: outside [p, p+n) when the test is false. *)
+interactive range_f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- band{le_bool{'p; 'x}; lt_bool{'x; 'p +@ 'n}} = bfalse in bool } -->
+   sequent { <H> >- 'x < 'p or 'p +@ 'n <= 'x }
+
+(* Inside [p, p+n), the range test is true. *)
+interactive range_t :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- 'p <= 'x } -->
+   sequent { <H> >- 'x < 'p +@ 'n } -->
+   sequent { <H> >- band{le_bool{'p; 'x}; lt_bool{'x; 'p +@ 'n}} = btrue in bool }
+
+(* The range test true means inside [p, p+n). *)
+interactive range_tt :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- band{le_bool{'p; 'x}; lt_bool{'x; 'p +@ 'n}} = btrue in bool } -->
+   sequent { <H> >- 'p <= 'x & 'x < 'p +@ 'n }
+
+interactive beq_ne :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- beq_int{'a; 'b} = bfalse in bool } -->
+   sequent { <H> >- "not"{'a = 'b in int} }
+
+(* A key found after deleting p was there before (keys distinct). *)
+interactive ldel_lget 'p :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'm in int } -->
+   sequent { <H> >- kdist{'l} } -->
+   sequent { <H> >- lget{ldel{'l; 'p}; 'q} = inl{'m} in int + unit } -->
+   sequent { <H> >- lget{'l; 'q} = inl{'m} in int + unit }
+
+(* THE free OPERATION keeps store_ok (its region and that region's cells are removed together). *)
+interactive st_free_ok 'p 's :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- st_free{'p; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- store_ok{snd{'r}} }

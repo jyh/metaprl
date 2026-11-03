@@ -295,6 +295,15 @@ interactive node_kid1 'd 'op 'X :
    sequent { <H> >- nth{shape{'X}; 1} = 0 in int } -->
    sequent { <H> >- hd{tl{'st}} in BTerm{0} }
 
+(* The binary prim's last step: an inl from decide over interp is interp's value. *)
+interactive dec_interp 'x 'p 'v1 :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- decide{'x; v2. interp{'p; 'v1; 'v2}; z. inr{it}} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- 'v in L1Lang{sig1} & tyok{'v} = btrue in bool }
+
 (* An atom's value is a closed tyok member of the language. *)
 interactive aeval_lang 'a :
    [wf] sequent { <H> >- 'a in L1Lang{sig1} } -->

@@ -104,3 +104,30 @@ interactive iter_terminal :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- is_terminal{'e} = btrue in bool } -->
    sequent { <H> >- l2iter{'n; ('e, 's)} = inl{('e, 's)} in (BTerm{0} * Store) + unit }
+
+interactive bterm0_bterm :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- 't in BTerm }
+
+interactive e_ret0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   sequent { <H> >- e_ret{'a} in BTerm{0} }
+
+(* What a terminal configuration reaches is itself. *)
+interactive reach_terminal :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{'e} = btrue in bool } -->
+   sequent { <H> >- reach{('e, 's); 'c} } -->
+   sequent { <H> >- 'c = ('e, 's) in BTerm{0} * Store }
+
+(* THE ret RULE: if a evaluates to w and P entails Q w, then {P} ret a {v. Q v}. *)
+interactive triple_ret 'w :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 'w in BTerm } -->
+   sequent { <H> >- aeval2{'a} = inl{'w} in BTerm + unit } -->
+   sequent { <H>; s: Store; x: holds{'P; 's} >- holds{'Q 'w; 's} } -->
+   sequent { <H> >- triple{'P; e_ret{'a}; 'Q} }

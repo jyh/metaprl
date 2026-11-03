@@ -255,6 +255,24 @@ interactive dec_cases_w 'x 'R bind{t. 'F['t]} :
    [main] sequent { <H>; dw: BTerm{0}; 'x = inl{'dw} in BTerm{0} + unit; 'F['dw] = inl{'R} in BTerm{0} + unit >- 'C } -->
    sequent { <H> >- 'C }
 
+interactive dec_cases_f 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; df: BTerm{0}; 'x = inl{'df} in BTerm{0} + unit; 'F['df] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive dec_cases_g 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; dg: BTerm{0}; 'x = inl{'dg} in BTerm{0} + unit; 'F['dg] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive dec_cases_h 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; dh: BTerm{0}; 'x = inl{'dh} in BTerm{0} + unit; 'F['dh] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
 (* An atom's value has the atom's type (atom_sound without the exists). *)
 interactive atom_tc 'a 'tau :
    [wf] sequent { <H> >- 'a in L1Lang{sig1} } -->
@@ -337,6 +355,14 @@ interactive node_lang 'nd 'nop :
    sequent { <H> >- compatible_shapes{'nd; shape{'nop}; 'nst} } -->
    sequent { <H> >- mk_bterm{'nd; 'nop; 'nst} in L1Lang{sig1} } -->
    sequent { <H> >- 'nst in list{L1Lang{sig1}} }
+
+(* The fix step's double substitution is closed. *)
+interactive subst2_wf :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 2 in int } -->
+   sequent { <H> >- subst{subst{'e; 'f}; 'v} in BTerm{0} }
 
 (* THE STEP INVARIANT, with the type: e1 is a closed tyok member of the language that the checker types tau. *)
 define unfold_inv1 : inv1{'e1; 'tau} <-->

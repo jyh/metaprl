@@ -1,0 +1,12 @@
+THEORYNAME = vir
+THEORYDESCR = O95 VIR L1 (MetaPRL arm)
+
+THEORY_DEPS[] +=
+    itt/core
+    itt/reflection/core
+    itt/reflection/experimental
+    meta/extensions
+    itt/extensions/vector
+
+MPFILES[] =
+    itt_bar

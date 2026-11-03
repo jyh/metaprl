@@ -157,6 +157,35 @@ interactive no_tvar :
    [wf] sequent { <H> >- 'op in SubOp{sig_ops{sig1}} } -->
    sequent { <H> >- is_same_op{'op; tvar_op} = bfalse in bool }
 
+(* The checker and the evaluator on an atom node, one unrolling, with the prim branch's
+   bodies named. *)
+interactive_rw tc_atom_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   tc{bfalse; mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_same_op{'op; tvar_op}; inl{hd{'st}};
+   ifthenelse{is_num_op{'op}; inl{ty_int};
+   ifthenelse{bor{is_same_op{'op; true_op}; is_same_op{'op; false_op}}; inl{ty_bool};
+   ifthenelse{is_same_op{'op; lam_op};
+      decide{tc{btrue; subst{hd{tl{'st}}; a_tvar{hd{'st}}}}; t2. inl{ty_arrow{hd{'st}; 't2}}; x. inr{it}};
+   ifthenelse{is_same_op{'op; fix_op};
+      decide{tc{btrue; subst{subst{hd{tl{tl{'st}}}; a_tvar{ty_arrow{hd{'st}; hd{tl{'st}}}}}; a_tvar{hd{'st}}}}; t2.
+         ifthenelse{ty_eq{'t2; hd{tl{'st}}}; inl{ty_arrow{hd{'st}; hd{tl{'st}}}}; inr{it}}; x. inr{it}};
+   ifthenelse{is_same_op{'op; prim_op};
+      dest_bterm{hd{'st}; l1, r1. inr{it}; d1, p, st1. tcArgs{'p; hd{tl{'st}}}};
+   inr{it}}}}}}}
+
+interactive_rw aeval_atom_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   aeval{mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_num_op{'op}; inl{mk_bterm{'d; 'op; 'st}};
+   ifthenelse{is_same_op{'op; true_op}; inl{mk_bterm{'d; 'op; 'st}};
+   ifthenelse{is_same_op{'op; false_op}; inl{mk_bterm{'d; 'op; 'st}};
+   ifthenelse{is_same_op{'op; lam_op}; inl{mk_bterm{'d; 'op; 'st}};
+   ifthenelse{is_same_op{'op; fix_op}; inl{mk_bterm{'d; 'op; 'st}};
+   ifthenelse{is_same_op{'op; prim_op};
+      dest_bterm{hd{'st}; l1, r1. inr{it}; d1, p, st1. evArgs{'p; hd{tl{'st}}}};
+   inr{it}}}}}}}
+
 (* An atom node of a program: a value is its own result, prim applies interp. *)
 interactive atomS_mk :
    [wf] sequent { <H> >- 'd in nat } -->

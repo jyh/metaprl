@@ -490,3 +490,56 @@ interactive cells_dom :
       (all a: int. all w: int. (lget{st_h{'s}; 'a} = inl{'w} in int + unit => ('p <= 'a & 'a < 'p +@ 'n))) &
       (all a: int. ('p <= 'a => 'a < 'p +@ 'n => exst w: int. lget{st_h{'s}; 'a} = inl{'w} in int + unit)) &
       (all q: int. lget{st_r{'s}; 'q} = inr{it} in int + unit) }
+
+(* Disjoint-union lookups: a key on the left is absent on the right; absent from the union is absent from both sides;
+ * absent on the left, the union's lookup is the right's. *)
+interactive ljoin_disj 'l 'l1 'w :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l1; 'a} = inl{'w} in int + unit } -->
+   sequent { <H> >- lget{'l2; 'a} = inr{it} in int + unit }
+
+interactive ljoin_none 'l :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l; 'a} = inr{it} in int + unit } -->
+   sequent { <H> >- lget{'l1; 'a} = inr{it} in int + unit & lget{'l2; 'a} = inr{it} in int + unit }
+
+interactive ljoin_right 'l1 :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l1; 'a} = inr{it} in int + unit } -->
+   sequent { <H> >- lget{'l; 'a} = lget{'l2; 'a} in int + unit }
+
+(* The free step, at a live region p of length n. *)
+interactive step_free 'n :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- l2step{(e_eff{'ty; free_op; args_cons{capv{'p}; args_nil}; x. 'e['x]}, 's)} =
+      inl{('e[a_unit], (hfree{st_h{'s}; 'p; 'n}, ldel{st_r{'s}; 'p}))} in (BTerm{0} * Store) + unit }
+
+(* THE free AXIOM: the whole region (its cells and its length) is given up; the frame R rides along. *)
+interactive triple_free 'n :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; free_op; args_cons{capv{'p}; args_nil}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- triple{'R; 'e[a_unit]; 'Q} } -->
+   sequent { <H> >- triple{star{region{'p; 'n}; 'R}; e_eff{'ty; free_op; args_cons{capv{'p}; args_nil}; x. 'e['x]}; 'Q} }

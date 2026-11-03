@@ -8,8 +8,8 @@
  * singleton{k2} -> bar{void} (Itt_simple_singleton: every member is ~ k2;
  * {e:BTerm | e ~ k2} is not a type, since t ~ s is a type only when it
  * holds); the domain is the orbit, so adm needs only adm_fun, adm_bar and
- * adm_void.  An approximant f is used through
- * halts_apply (itt_bar_bterm): halts{f k2} gives halts{f}, then bar_elim.
+ * adm_void.  An approximant E is applied through itt_bar's bar_apply, and
+ * the lambda enters bar by bar_subtype (a function type is a value type).
  *)
 extends Virl1_den
 extends Itt_simple_singleton

@@ -8,15 +8,15 @@ P	p	Number 73
 P	p6	Number 164
 O	o9	location p p6
 NSummary!id	id	id Summary
-P	p1	Number 1548321490
-O	o1	id p1
-T	t	o1
-B	b	t
-T	t1	o9 b
-B	b1	t1
-P	p35	Number 726
-P	p36	Number 743
-O	o36	location p35 p36
+P	p13	Number 1548321490
+O	o17	id p13
+T	t23	o17
+B	b23	t23
+T	t24	o9 b23
+B	b24	t24
+P	p39	Number 754
+P	p67	Number 771
+O	o67	location p39 p67
 NSummary!parent	parent	parent Summary
 O	o5	parent
 P	p5	String virl1_den
@@ -1097,11 +1097,11 @@ T	t400	o b22 b399
 B	b400	t400
 T	t401	o5 b8 b400
 B	b401	t401
-T	t41	o36 b401
-B	b41	t41
-P	p46	Number 744
+T	t75	o67 b401
+B	b75	t75
 P	p47	Number 772
-O	o47	location p46 p47
+P	p125	Number 800
+O	o125	location p47 p125
 P	p58	String itt_simple_singleton
 O	o58	parent p58
 T	t61	o58
@@ -1110,16 +1110,16 @@ T	t62	o b61 b7
 B	b62	t62
 T	t64	o5 b62 b7
 B	b64	t64
-T	t70	o47 b64
-B	b70	t70
-P	p72	Number 774
-P	p79	Number 792
-O	o79	location p72 p79
+T	t166	o125 b64
+B	b167	t166
+P	p174	Number 802
+P	p175	Number 820
+O	o175	location p174 p175
 NSummary!summary_item	summary_item	summary_item Summary
 O	o404	summary_item
 NOcaml!str_open	str_open	str_open Ocaml
-P	p80	Number 779
-O	o80	str_open p80 p79
+P	p176	Number 807
+O	o176	str_open p176 p175
 NOcaml!string	string	string Ocaml
 P	p405	String Basic_tactics
 O	o406	string p405
@@ -1127,15 +1127,15 @@ T	t406	o406
 B	b406	t406
 T	t407	o11 b406 b17
 B	b407	t407
-T	t83	o80 b407
-B	b83	t83
-T	t87	o404 b83
-B	b87	t87
-T	t88	o79 b87
-B	b88	t88
-P	p92	Number 794
-P	p93	Number 840
-O	o93	location p92 p93
+T	t218	o176 b407
+B	b220	t218
+T	t220	o404 b220
+B	b292	t220
+T	t292	o175 b292
+B	b326	t292
+P	p332	Number 822
+P	p339	Number 868
+O	o339	location p332 p339
 NSummary!define_term	define_term	define_term Summary
 O	o412	define_term
 NSummary!shape_class	shape_class	shape_class Summary
@@ -1184,11 +1184,11 @@ T	t99	o417 b98 b7 b425
 B	b99	t99
 T	t101	o412 b413 b417 b99
 B	b101	t101
-T	t102	o93 b101
-B	b102	t102
-P	p106	Number 842
-P	p116	Number 893
-O	o116	location p106 p116
+T	t354	o339 b101
+B	b354	t354
+P	p368	Number 870
+P	p369	Number 921
+O	o369	location p368 p369
 NVirl1_k2!k2ty	k2ty	k2ty Virl1_k2
 O	o430	k2ty
 T	t430	o430
@@ -1216,11 +1216,11 @@ T	t437	o431 b436 b7 b425
 B	b437	t437
 T	t438	o412 b413 b431 b437
 B	b438	t438
-T	t119	o116 b438
-B	b119	t119
-P	p123	Number 895
-P	p124	Number 962
-O	o124	location p123 p124
+T	t402	o369 b438
+B	b402	t402
+P	p402	Number 923
+P	p403	Number 990
+O	o403	location p402 p403
 NVirl1_k2!denfix	denfix	denfix Virl1_k2
 O	o441	denfix
 T	t441	o441
@@ -1250,11 +1250,11 @@ T	t450	o442 b449 b7 b425
 B	b450	t450
 T	t451	o412 b413 b442 b450
 B	b451	t451
-T	t132	o124 b451
-B	b132	t132
-P	p2	Number 1026
-P	p3	Number 1074
-O	o3	location p2 p3
+T	t408	o403 b451
+B	b408	t408
+P	p408	Number 1054
+P	p409	Number 1102
+O	o409	location p408 p409
 NSummary!rewrite	rewrite453	rewrite Summary
 P	p454	String phi_k2
 O	o454	rewrite453 p454
@@ -1413,9 +1413,11 @@ T	t156	o508 b156
 B	b164	t156
 T	t164	o454 b455 b456 b164 b7
 B	b166	t164
-T	t3	o3 b166
-B	b3	t3
-O	o4	location p241 p209
+T	t409	o409 b166
+B	b409	t409
+P	p410	Number 1104
+P	p411	Number 1154
+O	o411	location p410 p411
 P	p170	String "(rw (sweepDnC (unfold_den orelseC unfold_denfix)) 0 thenT autoT)"
 O	o170	ext_rule p170
 Ve	e170	e\\ H\\
@@ -1439,11 +1441,11 @@ T	t209	o508 b209
 B	b210	t209
 T	t210	o461 b463 b464 b210 b7
 B	b218	t210
-T	t4	o4 b218
-B	b4	t4
-P	p4	Number 1128
-P	p7	Number 1201
-O	o18	location p4 p7
+T	t411	o411 b218
+B	b411	t411
+P	p414	Number 1156
+P	p415	Number 1229
+O	o418	location p414 p415
 P	p224	String "(rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT autoT)"
 O	o224	ext_rule p224
 T	t229	o513 b471 b7
@@ -1456,26 +1458,25 @@ T	t242	o224 b510 b241 b7 b7
 B	b242	t242
 T	t250	o508 b242
 B	b250	t250
-P	p262	Number 1153
-P	p268	Number 1161
-O	o268	resource_defs p262 p268 p152
-P	p269	Number 1159
-O	o269	uid p269 p268
-T	t273	o269 b475
-B	b273	t273
-T	t275	o b273 b7
-B	b275	t275
-T	t284	o268 b425 b275
-B	b284	t284
-T	t285	o b284 b7
-B	b285	t285
-T	t288	o468 b7 b472 b250 b285
-B	b288	t288
-T	t27	o18 b288
-B	b27	t27
-P	p37	Number 1203
-P	p38	Number 1274
-O	o38	location p37 p38
+P	p418	Number 1181
+O	o419	resource_defs p418 p193 p152
+P	p419	Number 1187
+O	o425	uid p419 p193
+T	t426	o425 b475
+B	b426	t426
+T	t427	o b426 b7
+B	b427	t427
+T	t428	o419 b425 b427
+B	b428	t428
+T	t433	o b428 b7
+B	b439	t433
+T	t439	o468 b7 b472 b250 b439
+B	b452	t439
+T	t452	o418 b452
+B	b457	t452
+P	p457	Number 1231
+P	p458	Number 1302
+O	o458	location p457 p458
 P	p298	String "(rw (sweepDnC unfold_k2dom) 0 thenT autoT)"
 O	o298	ext_rule p298
 T	t302	o513 b484 b7
@@ -1488,45 +1489,42 @@ T	t311	o298 b510 b308 b7 b7
 B	b311	t311
 T	t315	o508 b311
 B	b315	t315
-P	p329	Number 1227
-P	p330	Number 1235
-O	o330	resource_defs p329 p330 p152
-P	p331	Number 1233
-O	o331	uid p331 p330
-T	t334	o331 b475
-B	b334	t334
-T	t336	o b334 b7
-B	b336	t336
-T	t342	o330 b425 b336
-B	b342	t342
-T	t345	o b342 b7
-B	b345	t345
-T	t346	o483 b7 b485 b315 b345
-B	b346	t346
-T	t42	o38 b346
-B	b42	t42
-P	p59	Number 1366
-P	p66	Number 1432
-O	o66	location p59 p66
-P	p360	String "(rw (sweepDnC unfold_denfix) 0 thenT fix_intro thenLT [autoT; rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT autoT; bar_intro thenLT [autoT; nthHypT (-1); nthHypT (-1); rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT dT 0 thenLT [singleton_wf; dT (-1) thenT rw (higherC phi_k2) 0 thenT bar_intro thenLT [autoT; nthHypT (-1); nthHypT (-1); assertT << 'E in k2ty >> thenLT [bar_elim << k2ty >> thenLT [nthHypT (-3); halts_apply << k2 >> thenT nthHypT (-1)]; bar_elim << void >> thenLT [rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) (-1) thenT applyEquality << singleton{k2} -> bar{void} >> thenT autoT; nthHypT (-2)]]]]]])"
-O	o360	ext_rule p360
+P	p459	Number 1255
+P	p460	Number 1263
+O	o460	resource_defs p459 p460 p152
+P	p463	Number 1261
+O	o464	uid p463 p460
+T	t464	o464 b475
+B	b465	t464
+T	t465	o b465 b7
+B	b466	t465
+T	t476	o460 b425 b466
+B	b476	t476
+T	t477	o b476 b7
+B	b477	t477
+T	t478	o483 b7 b485 b315 b477
+B	b478	t478
+T	t479	o458 b478
+B	b479	t479
+O	o479	location p302 p98
+P	p479	String "(rw (sweepDnC unfold_denfix) 0 thenT fix_intro thenLT [autoT; rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT autoT; bar_subtype << k2ty >> thenLT [autoT; rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT autoT; rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) 0 thenT dT 0 thenLT [singleton_wf; dT (-1) thenT rw (higherC phi_k2) 0 thenT bar_apply << singleton{k2} >> << Perv!bind{x. void} >> thenLT [rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) (-1) thenT nthHypT (-1); autoT]]]])"
+O	o480	ext_rule p479
 T	t362	o513 b494 b7
 B	b362	t362
 T	t363	o512 b362 b527
 B	b363	t363
 T	t366	o511 b363 b7
 B	b366	t366
-T	t403	o360 b510 b366 b7 b7
-B	b403	t403
-T	t404	o508 b403
-B	b404	t404
-T	t405	o493 b7 b495 b404 b7
-B	b405	t405
-T	t74	o66 b405
-B	b74	t74
-P	p81	Number 1506
-P	p85	Number 1573
-O	o85	location p81 p85
+T	t480	o480 b510 b366 b7 b7
+B	b480	t480
+T	t481	o508 b480
+B	b481	t481
+T	t482	o493 b7 b495 b481 b7
+B	b482	t482
+T	t483	o479 b482
+B	b483	t483
+P	p484	Number 1601
+O	o485	location p132 p484
 P	p413	String den_k2_bar
 O	o423	rule p413
 B	b429	t435
@@ -1535,25 +1533,25 @@ S	s429	t470\\ h\\ t429
 B	b432	s429
 T	t432	o469 b432
 B	b433	t432
-P	p433	String "(rw (higherC den_denfix) 0 thenT bar_intro thenLT [autoT; nthHypT (-1); nthHypT (-1); assertT << denfix in k2ty >> thenLT [bar_elim << k2ty >> thenLT [denfix_bar; halts_apply << k2 >> thenT nthHypT (-1)]; bar_elim << void >> thenLT [rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) (-1) thenT applyEquality << singleton{k2} -> bar{void} >> thenT autoT; nthHypT (-2)]]])"
-O	o435	ext_rule p433
+P	p485	String "(rw (higherC den_denfix) 0 thenT bar_apply << singleton{k2} >> << Perv!bind{x. void} >> thenLT [assertT << denfix in bar{k2ty} >> thenLT [denfix_bar; rw (sweepDnC (unfold_k2ty orelseC unfold_k2dom)) (-1) thenT nthHypT (-1)]; autoT])"
+O	o486	ext_rule p485
 T	t440	o513 b432 b7
 B	b440	t440
 T	t443	o512 b440 b527
 B	b443	t443
 T	t444	o511 b443 b7
 B	b444	t444
-T	t445	o435 b510 b444 b7 b7
-B	b445	t445
-T	t453	o508 b445
-B	b453	t453
-T	t459	o423 b7 b433 b453 b7
-B	b460	t459
-T	t90	o85 b460
-B	b90	t90
-P	p94	Number 1632
-P	p117	Number 1701
-O	o117	location p94 p117
+T	t486	o486 b510 b444 b7 b7
+B	b486	t486
+T	t487	o508 b486
+B	b487	t487
+T	t488	o423 b7 b433 b487 b7
+B	b488	t488
+T	t489	o485 b488
+B	b489	t489
+P	p489	Number 1660
+P	p490	Number 1729
+O	o490	location p489 p490
 P	p462	String "(dT 0 thenLT [halts_type << void >> thenLT [autoT; den_k2_bar]; rw (sweepDnC unfold_false) 0 thenT introduction << den{k2} >> thenT bar_elim << void >> thenLT [den_k2_bar; nthHypT (-1)]])"
 O	o463	ext_rule p462
 T	t466	o513 b503 b7
@@ -1568,32 +1566,32 @@ T	t473	o508 b470
 B	b473	t473
 T	t474	o499 b7 b504 b473 b7
 B	b474	t474
-T	t120	o117 b474
-B	b120	t120
-T	t167	o b120 b7
-B	b222	t167
-T	t222	o b90 b222
-B	b251	t222
-T	t251	o b74 b251
-B	b256	t251
-T	t256	o b42 b256
-B	b257	t256
-T	t257	o b27 b257
-B	b260	t257
-T	t260	o b4 b260
-B	b264	t260
-T	t264	o b3 b264
-B	b265	t264
-T	t265	o b132 b265
-B	b293	t265
-T	t293	o b119 b293
-B	b295	t293
-T	t295	o b102 b295
-B	b320	t295
-T	t320	o b88 b320
-B	b321	t320
-T	t321	o b70 b321
-B	b323	t321
-T	t323	o b41 b323
-B	b324	t323
-T	t324	o b1 b324
+T	t490	o490 b474
+B	b490	t490
+T	t491	o b490 b7
+B	b491	t491
+T	t492	o b489 b491
+B	b492	t492
+T	t496	o b483 b492
+B	b496	t496
+T	t497	o b479 b496
+B	b497	t497
+T	t498	o b457 b497
+B	b498	t498
+T	t499	o b411 b498
+B	b499	t499
+T	t500	o b409 b499
+B	b500	t500
+T	t505	o b408 b500
+B	b505	t505
+T	t506	o b402 b505
+B	b506	t506
+T	t507	o b354 b506
+B	b507	t507
+T	t508	o b326 b507
+B	b508	t508
+T	t509	o b167 b508
+B	b509	t509
+T	t511	o b75 b509
+B	b511	t511
+T	t512	o b24 b511

@@ -169,13 +169,27 @@ prim bar_type {| intro [] |} :
    sequent { <H> >- "type"{bar{'T}} }
    = it
 
-(* Step 3, intro, in the equality form: this is the PER clause read from
-   right to left. *)
-prim bar_intro {| intro [] |} :
+(* Step 3, intro, in the equality form: the PER clause read from right to
+   left.  The co-halting half CANNOT come from premises under u: halts{t1}:
+   such a premise only sees substitutions where t1 halts on both sides, so it
+   never establishes that t1 and t2 halt together (the first draft took it
+   that way, and with T := top it gave x:top |- x in bar{top}, hence
+   halts{x} a type over top and |- void; found by the 2026-11-02 refuter pass,
+   probe-5).  Co-halting is therefore WITNESSED by membership in some bar{T0},
+   and only the T-equality is proved under u: halts{t1}. *)
+prim bar_intro 'T0 :
    [wf] sequent { <H> >- "type"{'T} } -->
-   [main] sequent { <H>; u: halts{'t1} >- halts{'t2} } -->
-   [main] sequent { <H>; u: halts{'t2} >- halts{'t1} } -->
+   [wf] sequent { <H> >- 't1 = 't2 in bar{'T0} } -->
    [main] sequent { <H>; u: halts{'t1} >- 't1 = 't2 in 'T } -->
+   sequent { <H> >- 't1 = 't2 in bar{'T} }
+   = it
+
+(* A total member is a partial member: members of a value type halt, on both
+   sides of every substitution.  A prim since bar_intro no longer derives it. *)
+prim bar_subtype 'T :
+   [wf] sequent { <H> >- "type"{'T} } -->
+   [wf] sequent { <H> >- valuetype{'T} } -->
+   [main] sequent { <H> >- 't1 = 't2 in 'T } -->
    sequent { <H> >- 't1 = 't2 in bar{'T} }
    = it
 
@@ -185,6 +199,16 @@ prim bar_elim 'T :
    [main] sequent { <H> >- 't1 = 't2 in bar{'T} } -->
    [main] sequent { <H> >- halts{'t1} } -->
    sequent { <H> >- 't1 = 't2 in 'T }
+   = it
+
+(* Application of a partial function.  If f1 diverges so does f2 (co-halting)
+   and both applications diverge, because application is strict in its head
+   (the only apply redex in the rewrite base is lambda-headed); if they halt,
+   they are equal functions into bar{B}. *)
+prim bar_apply 'A bind{x. 'B['x]} :
+   [main] sequent { <H> >- 'f1 = 'f2 in bar{x: 'A -> bar{'B['x]}} } -->
+   [main] sequent { <H> >- 'a1 = 'a2 in 'A } -->
+   sequent { <H> >- ('f1 'a1) = ('f2 'a2) in bar{'B['a1]} }
    = it
 
 (************************************************************************
@@ -259,12 +283,6 @@ doc <:doc<
    members halt together; a fixed point of the identity (a divergent term)
    is in every admissible bar type.
 >>
-
-interactive bar_subtype 'T :
-   [wf] sequent { <H> >- "type"{'T} } -->
-   [wf] sequent { <H> >- valuetype{'T} } -->
-   [main] sequent { <H> >- 't1 = 't2 in 'T } -->
-   sequent { <H> >- 't1 = 't2 in bar{'T} }
 
 interactive bar_halts 'T 't1 :
    [wf] sequent { <H> >- valuetype{'T} } -->

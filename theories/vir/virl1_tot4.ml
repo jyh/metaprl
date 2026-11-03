@@ -32,6 +32,13 @@ interactive substl_closed_aux :
    [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
    sequent { <H> >- all x: BTerm. (bdepth{'x} = length{'s} in int => substl{'x; 's} in BTerm{0}) }
 
+(* Instantiating a node's outer binders keeps its children a well-shaped list. *)
+interactive substl_shapes_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all k: nat. all st: list{BTerm}. all sh: list{nat}.
+      (compatible_shapes{length{'s} +@ 'k; 'sh; 'st} =>
+         (map{x. substl{'x; 's}; 'st} in list{BTerm} & compatible_shapes{'k; 'sh; map{x. substl{'x; 's}; 'st}})) }
+
 (* Tokens. *)
 interactive tvar0_wf {| intro [] |} :
    [wf] sequent { <H> >- 'y in BTerm{0} } -->
@@ -88,18 +95,111 @@ interactive ty_eq_wf {| intro [] |} :
    [wf] sequent { <H> >- 't2 in BTerm } -->
    sequent { <H> >- ty_eq{'t1; 't2} in bool }
 
-interactive pty_wf {| intro [] |} :
+interactive pty_wf :
    [wf] sequent { <H> >- 'p in Operator } -->
    [wf] sequent { <H> >- 't1 in BTerm } -->
    [wf] sequent { <H> >- 't2 in BTerm } -->
    sequent { <H> >- pty{'p; 't1; 't2} in BTerm + unit }
 
-interactive pty1_wf {| intro [] |} :
+interactive pty1_wf :
    [wf] sequent { <H> >- 'p in Operator } -->
    [wf] sequent { <H> >- 't1 in BTerm } -->
    sequent { <H> >- pty1{'p; 't1} in BTerm + unit }
 
-interactive tc_arrow_wf {| intro [] |} :
+interactive tc_arrow_wf :
    [wf] sequent { <H> >- 'tfun in BTerm } -->
    [wf] sequent { <H> >- 'targ in BTerm } -->
    sequent { <H> >- tc_arrow{'tfun; 'targ} in BTerm + unit }
+
+(* Results are closed: the checker builds ty_arrow{ty; t2} from a result t2. *)
+interactive ty_int0_wf {| intro [] |} :
+   sequent { <H> >- ty_int in BTerm{0} }
+
+interactive ty_bool0_wf {| intro [] |} :
+   sequent { <H> >- ty_bool in BTerm{0} }
+
+interactive ty_int_bt {| intro [] |} :
+   sequent { <H> >- ty_int in BTerm }
+
+interactive ty_bool_bt {| intro [] |} :
+   sequent { <H> >- ty_bool in BTerm }
+
+interactive ty_arrow0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   sequent { <H> >- ty_arrow{'a; 'b} in BTerm{0} }
+
+interactive pty0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm } -->
+   [wf] sequent { <H> >- 't2 in BTerm } -->
+   sequent { <H> >- pty{'p; 't1; 't2} in BTerm{0} + unit }
+
+interactive pty10_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm } -->
+   sequent { <H> >- pty1{'p; 't1} in BTerm{0} + unit }
+
+interactive tc_arrow0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'tfun in BTerm{0} } -->
+   [wf] sequent { <H> >- 'targ in BTerm } -->
+   sequent { <H> >- tc_arrow{'tfun; 'targ} in BTerm{0} + unit }
+
+(* The motive: tc lands in BTerm{0} + unit on t with ALL its outer binders instantiated
+   by typed tokens.  Tokens, not arbitrary closed terms: at a variable the instantiation
+   is the token itself, which the induction never sees, and tc on a token is inl or inr. *)
+define unfold_tcP : tcP{'t} <-->
+   all tau: list{BTerm{0}}. (length{'tau} = bdepth{'t} in int =>
+      all m: bool. tc{'m; substl{'t; map{y. a_tvar{'y}; 'tau}}} in BTerm{0} + unit)
+
+(* The checker on a token. *)
+interactive tc_tok {| intro [] |} :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- tc{'m; a_tvar{'ty}} in BTerm{0} + unit }
+
+(* A variable instantiates to a token. *)
+interactive tcP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- tcP{var{'l; 'r}} }
+
+(* The motive, instantiated where the checker's recursive calls land. *)
+interactive tcP_inst0 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   sequent { <H> >- tcP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} in int } -->
+   sequent { <H> >- tc{'m; substl{'c; map{y. a_tvar{'y}; 'tau}}} in BTerm{0} + unit }
+
+interactive tcP_inst1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   sequent { <H> >- tcP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- tc{'m; subst{substl{'c; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}}} in BTerm{0} + unit }
+
+interactive tcP_inst2 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   sequent { <H> >- tcP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
+   sequent { <H> >- tc{'m; subst{subst{substl{'c; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty1}}; a_tvar{'ty2}}} in BTerm{0} + unit }
+
+(* A node, given the motive on its children, grandchildren and great-grandchildren
+   (the prim case reaches a great-grandchild: a_prim{p; args_cons{a1; args_cons{a2; nil}}}). *)
+interactive tcP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. tcP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. all_list{kids{'c}; g. tcP{'g}}} } -->
+   sequent { <H> >- all_list{'st; c. all_list{kids{'c}; g. all_list{kids{'g}; h. tcP{'h}}}} } -->
+   sequent { <H> >- tcP{mk_bterm{'d; 'op; 'st}} }

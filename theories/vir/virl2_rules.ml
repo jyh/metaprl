@@ -127,11 +127,51 @@ interactive retv0_wf :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- retv{'e} in BTerm{0} + unit }
 
+(* Case analysis on a member of A + unit. *)
+interactive sum_cases 'x 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   [main] sequent { <H>; a: 'A; 'x = inl{'a} in 'A + unit >- 'C } -->
+   [main] sequent { <H>; 'x = inr{it} in 'A + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* The first phase of a let never faults: a lifted configuration of a run of e1 that satisfies trun steps. *)
+interactive let_nofault1 'R 'e1 's0 'sf :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'R in BTerm -> Assn } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   sequent { <H> >- trun{('e1, 's0); 'sf; 'R} } -->
+   sequent { <H> >- reach{('e1, 's0); 'c1} } -->
+   sequent { <H> >- "not"{is_fault{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})} = btrue in bool} }
+
+(* The second phase: from the let's step at a terminal of e1, the runs satisfy the body's triple at the value. *)
+interactive let_phase2 'R 'e1 's0 'c1 'ty bind{x. 'e2['x]} :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c2 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 'R in BTerm -> Assn } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
+   sequent { <H> >- trun{('e1, 's0); 'sf; 'R} } -->
+   sequent { <H>; v: BTerm{0} >- triple{'R 'v; 'e2['v]; 'Q} } -->
+   sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- reach{('e1, 's0); 'c1} } -->
+   sequent { <H> >- is_terminal{fst{'c1}} = btrue in bool } -->
+   sequent { <H> >- l2step{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- trun{'c2; 'sf; 'Q} }
+
 (* THE let RULE: {P} e1 {x. R x} and for every closed v {R v} e2[v] {Q} give {P} let x <- e1 in e2 {Q}. *)
 interactive triple_let 'R :
    [wf] sequent { <H> >- 'P in Assn } -->
    [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
    [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
    [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
    [wf] sequent { <H> >- 'R in BTerm -> Assn } -->
    sequent { <H> >- triple{'P; 'e1; 'R} } -->

@@ -8,12 +8,12 @@ P	p	Number 73
 P	p6	Number 164
 O	o9	location p p6
 NSummary!id	id	id Summary
-P	p13	Number 1548321490
-O	o17	id p13
-T	t23	o17
-B	b23	t23
-T	t24	o9 b23
-B	b24	t24
+P	p1	Number 1548321490
+O	o1	id p1
+T	t	o1
+B	b	t
+T	t1	o9 b
+B	b1	t1
 P	p39	Number 754
 P	p67	Number 771
 O	o67	location p39 p67
@@ -1594,4 +1594,4 @@ T	t509	o b167 b508
 B	b509	t509
 T	t511	o b75 b509
 B	b511	t511
-T	t512	o b24 b511
+T	t2	o b1 b511

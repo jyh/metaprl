@@ -27,7 +27,7 @@ define unfold_l1phi : l1phi{'E; 'e} <-->
    dest_bterm{'e; l, r. l1bot; d, op, st.
       ifthenelse{is_same_op{'op; ret_op}; decide{aeval{hd{'st}}; v. 'v; x. l1bot};
       ifthenelse{is_same_op{'op; let_op};
-         ifthenelse{is_val{'E hd{tl{'st}}}; 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}; l1bot};
+         weak_dest_terms{'E hd{tl{'st}}; 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}; y. 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}};
       ifthenelse{is_same_op{'op; app_op};
          decide{aeval{hd{'st}}; f. decide{aeval{hd{tl{'st}}}; v.
             dest_bterm{'f; l2, r2. l1bot; d2, op2, st2.
@@ -51,9 +51,13 @@ define unfold_dapp : dapp{'f; 'v} <-->
       ifthenelse{is_same_op{'op; fix_op}; den{subst{subst{hd{tl{tl{'st}}}; 'f}; 'v}};
       l1bot}}}
 
-(* Strict sequencing, for the let clause: its equations fire only on a value,
-   so a computation reduces den{e1} before substituting it. *)
-define unfold_den_seq : den_seq{'w; 'b} <--> ifthenelse{is_val{'w}; den{subst{'b; 'w}}; l1bot}
+(* Strict sequencing, for the let clause (OBJECT-L1 s6: E(e1) >>= v -> E(e2[v/x])): w is forced to weak head
+   normal form by ONE weak_dest_terms (Itt_hoas_base: a decide on the bterm, which is inr{pair} when closed), then
+   substituted.  Until
+   2026-11-03 04:4x this was ifthenelse{is_val{w}; ...; l1bot}, which inspects a partial result through the whole
+   reflection encoding and so could not be typed in bar without a strictness rule per eliminator; the force needs
+   one (bar_decide, itt_bar_strict).  Its equations still fire only on a value. *)
+define unfold_den_seq : den_seq{'w; 'b} <--> weak_dest_terms{'w; den{subst{'b; 'w}}; y. den{subst{'b; 'w}}}
 
 (* Selection, for the if clause: its equations fire only on a decided boolean,
    so a computation never reduces the meaning of the branch not taken. *)

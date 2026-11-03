@@ -84,6 +84,13 @@ interactive let_iter :
       (exst c1: BTerm{0} * Store. exst c2: BTerm{0} * Store. (reach{('e1, 's); 'c1} & is_terminal{fst{'c1}} = btrue in bool &
          l2step{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit & reach{'c2; 'c})) }
 
+(* The post-condition at a terminal is a type. *)
+interactive post_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- decide{retv{'e}; w. holds{'Q 'w; 's}; x. void} Type }
+
 (* The triple's two clauses for the runs from ONE configuration c0 at frame sf: triple{P; e; Q} is
  * all sf s s0. P s => s0 = s (+) sf => store_ok s0 => trun{(e, s0); sf; Q}  (triple_elim / triple_intro). *)
 define unfold_trun : trun{'c0; 'sf; 'Q} <-->
@@ -191,3 +198,15 @@ interactive triple_let 'R :
    sequent { <H> >- triple{'P; 'e1; 'R} } -->
    sequent { <H>; v: BTerm{0} >- triple{'R 'v; 'e2['v]; 'Q} } -->
    sequent { <H> >- triple{'P; e_let{'ty; 'e1; x. 'e2['x]}; 'Q} }
+
+(* THE RULE OF CONSEQUENCE: strengthen the pre-condition, weaken the post-condition. *)
+interactive triple_conseq 'P1 'Q1 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'P1 in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   [wf] sequent { <H> >- 'Q1 in BTerm -> Assn } -->
+   sequent { <H>; s: Store; holds{'P; 's} >- holds{'P1; 's} } -->
+   sequent { <H> >- triple{'P1; 'e; 'Q1} } -->
+   sequent { <H>; v: BTerm; s: Store; holds{'Q1 'v; 's} >- holds{'Q 'v; 's} } -->
+   sequent { <H> >- triple{'P; 'e; 'Q} }

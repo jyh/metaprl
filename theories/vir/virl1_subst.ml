@@ -21,8 +21,10 @@ define unfold_is_tyterm : is_tyterm{'t} <-->
       ifthenelse{is_same_op{'o; arrow_op}; band{'q hd{'s}; 'q hd{tl{'s}}};
       bfalse}}}}}} 't
 
-(* A node, not a variable (a prim's operator position: tc reads that child's operator). *)
-define unfold_is_node : is_node{'t} <--> dest_bterm{'t; l, r. bfalse; d, o, s. btrue}
+(* An operator node: not a variable, and not a token (a prim's operator position: tc reads that
+   child's operator).  A token is excluded so that a token and a variable look the same to tyok:
+   then tyok of a body follows from tyok of its token instance (virl1_ktyok). *)
+define unfold_is_node : is_node{'t} <--> dest_bterm{'t; l, r. bfalse; d, o, s. bnot{is_same_op{'o; tvar_op}}}
 
 (* The type positions of a node hold type terms (lam: 0; fix: 0, 1; let: 0; a token's type: 0),
    and a prim's operator position holds a node. 
@@ -82,6 +84,10 @@ interactive is_tyterm_aux :
 interactive is_tyterm_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- is_tyterm{'t} in bool }
+
+interactive is_node_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_node{'t} in bool }
 
 interactive is_node_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm } -->

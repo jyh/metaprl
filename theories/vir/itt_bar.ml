@@ -75,13 +75,23 @@ dform adm_df : adm{'T} = `"adm(" slot{'T} `")"
  ************************************************************************)
 
 (* Step 2, wf.  PER: halts{t} is the type whose only member is it when t
-   evaluates to a canonical form, and the empty type otherwise.  Either way
-   it is a type, in every universe, for every closed t. *)
-prim halts_univ {| intro [] |} :
+   evaluates to a canonical form, and the empty type otherwise.  For a CLOSED
+   t that is a type; under hypotheses it must also be FUNCTIONAL, and it is
+   not for an arbitrary t: with z:top, halts{z} at two top-equal terms (one
+   divergent, one a value) are different types, and substitution then turned
+   0 halts into fix(f.f) halts and proved <<void>> (found 2026-11-02 19:2x,
+   vir-arm-tools/l1/probe-4.mp, kept as the red case).  As in Crary's partial
+   types, t halts is a type for t in bar(T): equal members of bar(T) halt
+   together, so the type is functional. *)
+prim halts_univ 'T :
+   [wf] sequent { <H> >- "type"{'T} } -->
+   [wf] sequent { <H> >- 't in bar{'T} } -->
    sequent { <H> >- halts{'t} in univ[i:l] }
    = it
 
-interactive halts_type {| intro [] |} :
+interactive halts_type 'T :
+   [wf] sequent { <H> >- "type"{'T} } -->
+   [wf] sequent { <H> >- 't in bar{'T} } -->
    sequent { <H> >- "type"{halts{'t}} }
 
 (* A value type is a type all of whose members evaluate to canonical forms.

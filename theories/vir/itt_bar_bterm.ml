@@ -25,3 +25,17 @@ prim adm_set_bterm {| intro [] |} :
    [wf] sequent { <H>; x: BTerm >- "type"{'P['x]} } -->
    sequent { <H> >- adm{ { x: BTerm | 'P['x] } } }
    = it
+
+(*
+ * Application is strict in its head (posted on the bus 2026-11-02 19:08,
+ * before it was written).  In CTT's lazy operational semantics the principal
+ * argument of apply is the function: f a is evaluated by first evaluating f
+ * to a canonical form, so if f a converges then f converged.  Fixpoint
+ * induction quantifies over an arbitrary approximant f in bar{T} (possibly
+ * divergent), and this is the only way to learn that such an f halts.  It
+ * says nothing about the argument.  Counted as 1 prim in the column.
+ *)
+prim halts_apply 'a :
+   [main] sequent { <H> >- halts{'f 'a} } -->
+   sequent { <H> >- halts{'f} }
+   = it

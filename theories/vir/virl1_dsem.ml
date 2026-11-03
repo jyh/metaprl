@@ -146,3 +146,40 @@ interactive tphi_app 'st :
                ifthenelse{is_same_op{'op2; fix_op}; 'E subst{subst{hd{tl{tl{'st2}}}; 'f}; 'v};
                l1bot}}};
             x. l1bot}; x. l1bot} in bar{vty{'tau}} }
+
+interactive texp_elim :
+   sequent { <H> >- 'e in texp } -->
+   sequent { <H> >- 'e in L1Lang{sig1} & (bdepth{'e} = 0 in int & (tyok{'e} = btrue in bool &
+      tc{btrue; 'e} = inl{tyof{'e}} in BTerm{0} + unit)) }
+
+(* Phi at a stated type. *)
+interactive tphi_tau 'tau :
+   [wf] sequent { <H> >- 'E in bar{x: texp -> bar{vty{tyof{'x}}}} } -->
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- l1phi{'E; 'e} in bar{vty{'tau}} }
+
+(* Phi maps a typed partial meaning to a typed partial meaning. *)
+interactive tphi_wf :
+   [wf] sequent { <H> >- 'E in bar{x: texp -> bar{vty{tyof{'x}}}} } -->
+   [wf] sequent { <H> >- 'e in texp } -->
+   sequent { <H> >- l1phi{'E; 'e} in bar{vty{tyof{'e}}} }
+
+interactive dsem_type :
+   sequent { <H> >- "type"{x: texp -> bar{vty{tyof{'x}}}} }
+
+(* The least fixed point is a typed partial meaning (fix_intro; side condition dsem_adm, on adm_bterm_sub). *)
+interactive den_tfix :
+   sequent { <H> >- fix{E. lambda{e. l1phi{'E; 'e}}} in bar{x: texp -> bar{vty{tyof{'x}}}} }
+
+(* OBJECT-L1 s6, SEMANTIC TYPE SOUNDNESS: a closed tyok term of type tau denotes a partial value of type tau. *)
+interactive den_typed 'tau :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- den{'e} in bar{vty{'tau}} }

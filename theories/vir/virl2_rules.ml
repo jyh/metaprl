@@ -387,3 +387,92 @@ interactive triple_load 'n 'v :
    sequent { <H> >- triple{star{pto{'p +@ 'i; 'v}; star{rpiece{'p; 'n}; 'R}}; 'e[venc{'v}]; 'Q} } -->
    sequent { <H> >- triple{star{pto{'p +@ 'i; 'v}; star{rpiece{'p; 'n}; 'R}};
       e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{venc{'i}; args_nil}}; x. 'e['x]}; 'Q} }
+
+(* Updating a key the left side holds updates the union there, and leaves the right side alone. *)
+interactive ljoin_lset 'w :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l1; 'a} = inl{'w} in int + unit } -->
+   sequent { <H> >- ljoin{lset{'l; 'a; 'v}; lset{'l1; 'a; 'v}; 'l2} }
+
+interactive pto_lset 'w :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- pto{'a; 'w} 's } -->
+   sequent { <H> >- pto{'a; 'v} (lset{st_h{'s}; 'a; 'v}, st_r{'s}) }
+
+(* The store operation, at a live region p of length n with 0 <= i < n. *)
+interactive st_store_val 'n :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- st_store{'p; 'i; 'v; 's} = inl{('p, (lset{st_h{'s}; 'p +@ 'i; 'v}, st_r{'s}))} in (int * Store) + unit }
+
+interactive step_store 'n :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- l2step{(e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{venc{'i}; args_cons{venc{'v}; args_nil}}}; x. 'e['x]}, 's)} =
+      inl{('e[capv{'p}], (lset{st_h{'s}; 'p +@ 'i; 'v}, st_r{'s}))} in (BTerm{0} * Store) + unit }
+
+interactive star_intro 's1 's2 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'Q in Assn } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's2 in Store } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} } -->
+   sequent { <H> >- holds{'P; 's1} } -->
+   sequent { <H> >- holds{'Q; 's2} } -->
+   sequent { <H> >- holds{star{'P; 'Q}; 's} }
+
+interactive pto_get :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- pto{'a; 'w} 's } -->
+   sequent { <H> >- lget{st_h{'s}; 'a} = inl{'w} in int + unit }
+
+interactive rpiece_get :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- rpiece{'p; 'n} 's } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit }
+
+(* THE store AXIOM: the cell p+i (0 <= i < n, region live) is overwritten; the frame R rides along. *)
+interactive triple_store 'n 'w :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{venc{'i}; args_cons{venc{'v}; args_nil}}}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- triple{star{pto{'p +@ 'i; 'v}; star{rpiece{'p; 'n}; 'R}}; 'e[capv{'p}]; 'Q} } -->
+   sequent { <H> >- triple{star{pto{'p +@ 'i; 'w}; star{rpiece{'p; 'n}; 'R}};
+      e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{venc{'i}; args_cons{venc{'v}; args_nil}}}; x. 'e['x]}; 'Q} }

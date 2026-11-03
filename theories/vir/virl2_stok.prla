@@ -8,12 +8,12 @@ P	p	Number 106
 P	p1	Number 127
 O	o1	location p p1
 NSummary!id	id	id Summary
-P	p2	Number 1207875308
-O	o2	id p2
-T	t	o2
-B	b	t
-T	t2	o1 b
-B	b2	t2
+P	p6	Number 1207875308
+O	o9	id p6
+T	t9	o9
+B	b9	t9
+T	t10	o1 b9
+B	b10	t10
 P	p3	Number 226
 P	p4	Number 245
 O	o4	location p3 p4
@@ -761,6 +761,9 @@ T	t279	o274 b278
 B	b279	t279
 T	t280	o273 b279
 B	b280	t280
+P	p13	Number 335
+P	p16	Number 400
+O	o17	location p13 p16
 P	p280	Number 0
 O	o280	location p280 p280
 NSummary!rewrite	rewrite	rewrite Summary
@@ -872,8 +875,11 @@ T	t314	o b313 b7
 B	b314	t314
 T	t315	o281 b285 b287 b310 b314
 B	b315	t315
-T	t316	o280 b315
-B	b316	t316
+T	t23	o17 b315
+B	b23	t23
+P	p35	Number 401
+P	p36	Number 521
+O	o36	location p35 p36
 P	p316	String lget_cons
 O	o316	rewrite p316
 NItt_list!cons	cons	cons Itt_list
@@ -951,8 +957,11 @@ T	t345	o b344 b7
 B	b345	t345
 T	t346	o316 b323 b327 b343 b345
 B	b346	t346
-T	t347	o280 b346
-B	b347	t347
+T	t41	o36 b346
+B	b41	t41
+P	p46	Number 522
+P	p47	Number 587
+O	o47	location p46 p47
 P	p347	String lset_nil
 O	o347	rewrite p347
 NVirl2_store!lset	lset	lset Virl2_store
@@ -987,8 +996,11 @@ T	t359	o b358 b7
 B	b359	t359
 T	t360	o347 b349 b283 b357 b359
 B	b360	t360
-T	t361	o280 b360
-B	b361	t361
+T	t49	o47 b360
+B	b49	t49
+P	p58	Number 588
+P	p59	Number 735
+O	o59	location p58 p59
 P	p361	String lset_cons
 O	o361	rewrite p361
 T	t362	o348 b322 b284 b348
@@ -1037,8 +1049,10 @@ T	t381	o b380 b7
 B	b381	t381
 T	t382	o361 b362 b367 b379 b381
 B	b382	t382
-T	t383	o280 b382
-B	b383	t383
+T	t61	o59 b382
+B	b61	t61
+P	p66	String kdist_nil
+O	o66	rewrite p66
 NSummary!rule	rule	rule Summary
 P	p383	String lget_lset
 O	o383	rule p383
@@ -1114,14 +1128,6 @@ S	s410	t293\\ h\\ t410
 B	b411	s410
 T	t411	o385 b411
 B	b412	t411
-T	t412	o384 b399 b412
-B	b413	t412
-T	t413	o384 b397 b413
-B	b414	t413
-T	t414	o384 b393 b414
-B	b415	t414
-T	t415	o384 b390 b415
-B	b416	t415
 P	p416	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT rw (sweepDnC unfold_Heap) 2 thenT assertT << all k: list{int * int}. (lget{lset{'k; 'a; 'v}; 'b} = ifthenelse{beq_int{'a; 'b}; decide{lget{'k; 'a}; x. inl{'v}; y. inr{it}}; lget{'k; 'b}} in int + unit) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT dT (-1) thenLT [rw reduceC 0 thenT assertT << beq_int{'a; 'b} = btrue in bool or beq_int{'a; 'b} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]; instHypT [<< beq_int{'a; 'b} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << beq_int{'a; 'b} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); (assertT << beq_int{'a; 'b} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]]; dT 6 thenT rw reduceC 0 thenT assertT << beq_int{'u; 'a} = btrue in bool or beq_int{'u; 'a} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]; instHypT [<< beq_int{'u; 'a} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << beq_int{'u; 'a} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT (assertT << 'u = 'a in int >> thenAT (beq_int2prop thenLT [rw (higherC unfold_assert) 0 thenT nthHypT (-2); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))])) thenMT hypSubstT (-1) 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 0 thenT assertT << beq_int{'a; 'b} = btrue in bool or beq_int{'a; 'b} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]; instHypT [<< beq_int{'a; 'b} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << beq_int{'a; 'b} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); (assertT << beq_int{'a; 'b} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]]; (assertT << beq_int{'u; 'a} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT hypSubstT 9 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 0 thenT assertT << beq_int{'a; 'b} = btrue in bool or beq_int{'a; 'b} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]; instHypT [<< beq_int{'a; 'b} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << beq_int{'a; 'b} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT (assertT << 'a = 'b in int >> thenAT (beq_int2prop thenLT [rw (higherC unfold_assert) 0 thenT nthHypT (-2); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))])) thenMT revHypSubstT (-1) 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw (higherC (hypC 11)) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); (assertT << beq_int{'a; 'b} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]]]]]; instHypT [<< 'l >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)])"
 O	o416	ext_rule p416
 T	t416	o b398 b7
@@ -1142,14 +1148,119 @@ T	t423	o416 b289 b423 b7 b7
 B	b424	t423
 T	t424	o287 b424
 B	b425	t424
-T	t425	o383 b7 b416 b425 b7
-B	b426	t425
-T	t426	o280 b426
-B	b427	t426
 P	p427	String kdist_lset
 O	o427	rule p427
 NVirl2_store!kdist	kdist	kdist Virl2_store
 O	o428	kdist
+T	t70	o428 b283
+B	b70	t70
+NItt_logic	Itt_logic	Itt_logic NIL
+NItt_logic!true	true	true Itt_logic
+O	o72	true
+T	t74	o72
+B	b74	t74
+P	p79	String "(rw (sweepDnC (unfold_lget orelseC unfold_lset orelseC unfold_kdist) thenC reduceC) 0 thenT tryT (completeT autoT))"
+O	o79	ext_rule p79
+T	t83	o294 b70 b74
+S	s83	t293\\ h\\ t83
+B	b83	s83
+T	t87	o292 b83 b7
+B	b87	t87
+T	t88	o291 b87 b306
+B	b88	t88
+T	t90	o290 b88 b7
+B	b90	t90
+T	t98	o79 b289 b90 b7 b7
+B	b98	t98
+T	t100	o287 b98
+B	b100	t100
+P	p104	Number 765
+P	p110	Number 771
+O	o110	resource_defs p104 p110 p135
+T	t115	o110 b312 b7
+B	b115	t115
+T	t117	o b115 b7
+B	b117	t117
+T	t119	o66 b70 b74 b100 b117
+B	b119	t119
+T	t126	o280 b119
+B	b126	t126
+P	p128	String kdist_cons
+O	o128	rewrite p128
+T	t130	o428 b322
+B	b130	t130
+NItt_logic!and	and	and Itt_logic
+O	o130	and
+T	t131	o282 b321 b318
+B	b131	t131
+T	t136	o386 b401 b131 b287
+B	b136	t136
+T	t137	o428 b321
+B	b137	t137
+T	t140	o130 b136 b137
+B	b140	t140
+T	t144	o428 b332
+B	b144	t144
+T	t145	o282 b331 b328
+B	b145	t145
+T	t147	o386 b401 b145 b287
+B	b147	t147
+T	t153	o428 b331
+B	b153	t153
+T	t157	o130 b147 b153
+B	b157	t157
+T	t158	o294 b144 b157
+S	s158	t293\\ h\\ t158
+B	b158	s158
+T	t161	o292 b158 b7
+B	b161	t161
+T	t165	o291 b161 b306
+B	b165	t165
+T	t166	o290 b165 b7
+B	b166	t166
+T	t168	o79 b289 b166 b7 b7
+B	b168	t168
+T	t169	o287 b168
+B	b169	t169
+P	p172	Number 829
+P	p173	Number 835
+O	o173	resource_defs p172 p173 p135
+T	t177	o173 b312 b7
+B	b177	t177
+T	t179	o b177 b7
+B	b179	t179
+T	t184	o128 b130 b140 b169 b179
+B	b184	t184
+T	t185	o280 b184
+B	b185	t185
+P	p190	Number 1024
+O	o190	location p190 p168
+NSummary!meta_labeled	meta_labeled	meta_labeled Summary
+P	p207	String wf
+O	o207	meta_labeled p207
+T	t213	o207 b390
+B	b213	t213
+T	t215	o207 b393
+B	b215	t215
+T	t221	o207 b397
+B	b221	t221
+T	t222	o207 b399
+B	b222	t222
+T	t225	o384 b222 b412
+B	b225	t225
+T	t226	o384 b221 b225
+B	b226	t226
+T	t234	o384 b215 b226
+B	b234	t234
+T	t235	o384 b213 b234
+B	b235	t235
+T	t238	o383 b7 b235 b425 b7
+B	b238	t238
+T	t242	o190 b238
+B	b242	t242
+P	p248	Number 1414
+P	p249	Number 1644
+O	o249	location p248 p249
 T	t428	o428 b388
 S	s428	t293\\ h\\ t428
 B	b428	s428
@@ -1162,14 +1273,14 @@ T	t431	o385 b430
 B	b431	t431
 T	t432	o384 b429 b431
 B	b432	t432
-T	t433	o384 b399 b432
-B	b433	t433
-T	t434	o384 b393 b433
-B	b434	t434
-T	t435	o384 b390 b434
-B	b435	t435
-NSummary!ext_goal	ext_goal	ext_goal Summary
-O	o435	ext_goal
+T	t273	o384 b222 b432
+B	b273	t273
+T	t274	o384 b215 b273
+B	b274	t274
+T	t275	o384 b213 b274
+B	b275	t275
+P	p276	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT rw (sweepDnC unfold_Heap) 2 thenT assertT << all k: list{int * int}. (kdist{'k} => kdist{lset{'k; 'a; 'v}}) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT dT (-1) thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); dT 6 thenT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT rw reduceC 0 thenT rw reduceC 10 thenT dT 10 thenT assertT << beq_int{'u; 'a} = btrue in bool or beq_int{'u; 'a} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]; instHypT [<< beq_int{'u; 'a} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << beq_int{'u; 'a} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT (assertT << 'u = 'a in int >> thenAT (beq_int2prop thenLT [rw (higherC unfold_assert) 0 thenT nthHypT (-2); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))])) thenMT (dT 0 thenLT [revHypSubstT (-1) 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT 10; nthHypT 11]); (assertT << beq_int{'u; 'a} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT (dT 0 thenLT [(assertT << lget{lset{'v1; 'a; 'v}; 'u} = ifthenelse{beq_int{'a; 'u}; decide{lget{'v1; 'a}; x. inl{'v}; y. inr{it}}; lget{'v1; 'u}} in int + unit >> thenAT (lget_lset thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))))) thenMT hypSubstT (-1) 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT assertT << beq_int{'a; 'u} = btrue in bool or beq_int{'a; 'u} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]; instHypT [<< beq_int{'a; 'u} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << 'a = 'u in int >> thenAT (beq_int2prop thenLT [rw (higherC unfold_assert) 0 thenT nthHypT (-1); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))])) thenMT copyHypT (-5) (-1) thenT hypSubstT (-2) (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT (assertT << beq_int{'u; 'u} ~ btrue >> thenAT (beq_int_is_true thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))))) thenMT rw (higherC (hypC (-1))) (-2) thenT dT (-2); (assertT << beq_int{'a; 'u} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT nthHypT 10]]; dT 9 thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]])]]]; instHypT [<< 'l >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT (dT (-1) thenLT [nthHypT 5; nthHypT (-1)])])"
+O	o277	ext_rule p276
 T	t436	o b428 b7
 B	b436	t436
 T	t437	o b398 b436
@@ -1182,28 +1293,34 @@ T	t440	o292 b430 b439
 B	b440	t440
 T	t441	o291 b440 b306
 B	b441	t441
-T	t442	o435 b441
-B	b442	t442
-T	t443	o287 b442
-B	b443	t443
-T	t444	o427 b7 b435 b443 b7
-B	b444	t444
-T	t445	o280 b444
-B	b445	t445
-T	t446	o b445 b7
-B	b446	t446
-T	t447	o b427 b446
-B	b447	t447
-T	t448	o b383 b447
-B	b448	t448
-T	t449	o b361 b448
-B	b449	t449
-T	t450	o b347 b449
-B	b450	t450
-T	t451	o b316 b450
-B	b451	t451
-T	t452	o b280 b451
-B	b452	t452
-T	t453	o b272 b452
-B	b453	t453
-T	t454	o b2 b453
+T	t281	o290 b441 b7
+B	b281	t281
+T	t282	o277 b289 b281 b7 b7
+B	b282	t282
+T	t285	o287 b282
+B	b288	t285
+T	t288	o427 b7 b275 b288 b7
+B	b290	t288
+T	t290	o249 b290
+B	b291	t290
+T	t291	o b291 b7
+B	b292	t291
+T	t292	o b242 b292
+B	b293	t292
+T	t297	o b185 b293
+B	b298	t297
+T	t298	o b126 b298
+B	b311	t298
+T	t311	o b61 b311
+B	b317	t311
+T	t317	o b49 b317
+B	b384	t317
+T	t384	o b41 b384
+B	b385	t384
+T	t385	o b23 b385
+B	b386	t385
+T	t386	o b280 b386
+B	b454	t386
+T	t455	o b272 b454
+B	b455	t455
+T	t456	o b10 b455

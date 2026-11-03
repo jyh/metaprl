@@ -89,6 +89,31 @@ interactive same_op_sq :
    sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
    sequent { <H> >- 'op ~ 'X }
 
+(* A closed node's children (positions 0..2): in the language, at the shape's depth, tyok. *)
+interactive kid0 'X :
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'X}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; 'X; 'st}} = btrue in bool } -->
+   sequent { <H> >- 1 <= length{shape{'X}} } -->
+   sequent { <H> >- hd{'st} in L1Lang{sig1} & (0 +@ nth{shape{'X}; 0} = bdepth{hd{'st}} in int & tyok{hd{'st}} = btrue in bool) }
+
+interactive kid1 'X :
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'X}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; 'X; 'st}} = btrue in bool } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- hd{tl{'st}} in L1Lang{sig1} & (0 +@ nth{shape{'X}; 1} = bdepth{hd{tl{'st}}} in int & tyok{hd{tl{'st}}} = btrue in bool) }
+
+interactive kid2 'X :
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'X}; 'st} } -->
+   sequent { <H> >- tyok{mk_bterm{0; 'X; 'st}} = btrue in bool } -->
+   sequent { <H> >- 3 <= length{shape{'X}} } -->
+   sequent { <H> >- hd{tl{tl{'st}}} in L1Lang{sig1} & (0 +@ nth{shape{'X}; 2} = bdepth{hd{tl{tl{'st}}}} in int & tyok{hd{tl{tl{'st}}}} = btrue in bool) }
+
 (* THE STEP INVARIANT, with the type: e1 is a closed tyok member of the language that the checker types tau. *)
 define unfold_inv1 : inv1{'e1; 'tau} <-->
    ('e1 in L1Lang{sig1} & (bdepth{'e1} = 0 in int & (tyok{'e1} = btrue in bool & tc{btrue; 'e1} = inl{'tau} in BTerm{0} + unit)))

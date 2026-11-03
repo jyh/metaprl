@@ -562,3 +562,41 @@ interactive progress_ex 'e 'tau :
    sequent { <H> >- tyok{'e} = btrue in bool } -->
    sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
    sequent { <H> >- is_terminal{'e} = btrue in bool or (exst e1: BTerm{0}. l1step{'e} = inl{'e1} in BTerm{0} + unit) }
+
+(* SAFETY (OBJECT-L1 s5).  e -->* e1 is l1iter{n; e} = inl{e1} (virl1_step: n iterations, a terminal iterate repeated).
+   Every iterate keeps the invariant (preservation at each step), so by progress it is terminal or steps. *)
+interactive l1iter0_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- l1iter{'n; 'e} in BTerm{0} + unit }
+
+define unfold_itP : itP{'n; 'e; 'tau} <--> all e1: BTerm{0}. (l1iter{'n; 'e} = inl{'e1} in BTerm{0} + unit => inv1{'e1; 'tau})
+
+interactive iter_inv :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- itP{'n; 'e; 'tau} }
+
+(* OBJECT-L1 s5, SAFETY: whatever a closed typed program reaches is terminal or steps.  No well-typed program gets stuck. *)
+interactive safety 'n 'e 'tau :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- l1iter{'n; 'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- bor{is_terminal{'e1}; stepsB{'e1}} = btrue in bool }
+
+(* OBJECT-L1 s5, DETERMINISM: by construction, l1step is a function. *)
+interactive determinism 'e :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- l1step{'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- l1step{'e} = inl{'e2} in BTerm{0} + unit } -->
+   sequent { <H> >- 'e1 = 'e2 in BTerm{0} }

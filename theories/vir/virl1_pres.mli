@@ -5,3 +5,4 @@ declare inv1{'e1; 'tau}
 declare presP{'e}
 declare stepsB{'e}
 declare progP{'e}
+declare itP{'n; 'e; 'tau}

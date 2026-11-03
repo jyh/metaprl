@@ -211,6 +211,44 @@ interactive dest_cases 't 'R bind{d, op, st. 'F['d; 'op; 'st]} :
       't = mk_bterm{'cd; 'cop; 'cst} in BTerm; 'F['cd; 'cop; 'cst] = inl{'R} in BTerm{0} + unit >- 'C } -->
    sequent { <H> >- 'C }
 
+interactive dest_cases_a 't 'R bind{d, op, st. 'F['d; 'op; 'st]} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- dest_bterm{'t; l, r. inr{it}; d, op, st. 'F['d; 'op; 'st]} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; ad: nat; aop: Operator; ast: list{BTerm}; compatible_shapes{'ad; shape{'aop}; 'ast};
+      't = mk_bterm{'ad; 'aop; 'ast} in BTerm; 'F['ad; 'aop; 'ast] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive dest_cases_b 't 'R bind{d, op, st. 'F['d; 'op; 'st]} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- dest_bterm{'t; l, r. inr{it}; d, op, st. 'F['d; 'op; 'st]} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; bd: nat; bop: Operator; bst: list{BTerm}; compatible_shapes{'bd; shape{'bop}; 'bst};
+      't = mk_bterm{'bd; 'bop; 'bst} in BTerm; 'F['bd; 'bop; 'bst] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive dest_cases_e 't 'R bind{d, op, st. 'F['d; 'op; 'st]} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- dest_bterm{'t; l, r. inr{it}; d, op, st. 'F['d; 'op; 'st]} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; ed: nat; eop: Operator; est: list{BTerm}; compatible_shapes{'ed; shape{'eop}; 'est};
+      't = mk_bterm{'ed; 'eop; 'est} in BTerm; 'F['ed; 'eop; 'est] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* Case analysis on a checker or evaluator result, with named variables. *)
+interactive union_split :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   sequent { <H> >- (exst t: BTerm{0}. 'x = inl{'t} in BTerm{0} + unit) or (exst u: unit. 'x = inr{'u} in BTerm{0} + unit) }
+
+interactive union_cases 'x :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   [main] sequent { <H>; du: BTerm{0}; 'x = inl{'du} in BTerm{0} + unit >- 'C } -->
+   [main] sequent { <H>; dv: unit; 'x = inr{'dv} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive dec_cases 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in BTerm{0} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; du: BTerm{0}; 'x = inl{'du} in BTerm{0} + unit; 'F['du] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
 (* The atom evaluator on a node, one unrolling. *)
 interactive_rw aeval_mk :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->

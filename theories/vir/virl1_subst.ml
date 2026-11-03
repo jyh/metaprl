@@ -21,12 +21,22 @@ define unfold_is_tyterm : is_tyterm{'t} <-->
       ifthenelse{is_same_op{'o; arrow_op}; band{'q hd{'s}; 'q hd{tl{'s}}};
       bfalse}}}}}} 't
 
-(* The type positions of a node hold type terms (lam: 0; fix: 0, 1; let: 0). *)
+(* A node, not a variable (a prim's operator position: tc reads that child's operator). *)
+define unfold_is_node : is_node{'t} <--> dest_bterm{'t; l, r. bfalse; d, o, s. btrue}
+
+(* The type positions of a node hold type terms (lam: 0; fix: 0, 1; let: 0; a token's type: 0),
+   and a prim's operator position holds a node. 
+   The token is not in L1's grammar, but the induction of plan group C runs over raw terms, and
+   tc gives a token its child as its type, so a variable there would change tc's result; a
+   variable in the prim's operator position would give the token's operator on one side and a
+   value's on the other. *)
 define unfold_typos : typos{'o; 's} <-->
    ifthenelse{is_same_op{'o; lam_op}; is_tyterm{hd{'s}};
    ifthenelse{is_same_op{'o; fix_op}; band{is_tyterm{hd{'s}}; is_tyterm{hd{tl{'s}}}};
    ifthenelse{is_same_op{'o; let_op}; is_tyterm{hd{'s}};
-   btrue}}}
+   ifthenelse{is_same_op{'o; tvar_op}; is_tyterm{hd{'s}};
+   ifthenelse{is_same_op{'o; prim_op}; is_node{hd{'s}};
+   btrue}}}}}
 
 (* Every type position in the term holds a type term.  The check reaches a node's first three
    children (guarded by the list's length): no operator that tc recurses into has more (let,
@@ -72,6 +82,10 @@ interactive is_tyterm_aux :
 interactive is_tyterm_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- is_tyterm{'t} in bool }
+
+interactive is_node_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_node{'t} in bool }
 
 interactive typos_wf 'd :
    [wf] sequent { <H> >- 'd in nat } -->

@@ -2,5 +2,6 @@
 extends Virl1_atom
 
 declare is_tyterm{'t}
+declare is_node{'t}
 declare typos{'o; 's}
 declare tyok{'t}

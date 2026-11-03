@@ -19,6 +19,7 @@ MPFILES[] =
     virl1_step
     itt_bar_bterm
     itt_bar_strict
+    itt_bar_bset
     virl1_den
     virl1_typing
     virl1_k2

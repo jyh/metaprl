@@ -1,0 +1,1087 @@
+#PRL version 1.0.28 ASCII term
+NPerv	Perv	Perv NIL
+NPerv!xcons	xcons	xcons Perv
+O	o	xcons
+NSummary	Summary	Summary NIL
+NSummary!location	location	location Summary
+P	p	Number 99
+P	p1	Number 123
+O	o1	location p p1
+NSummary!id	id	id Summary
+P	p2	Number 481591491
+O	o2	id p2
+T	t	o2
+B	b	t
+T	t2	o1 b
+B	b2	t2
+P	p3	Number 1777
+P	p4	Number 1799
+O	o4	location p3 p4
+NSummary!parent	parent	parent Summary
+O	o5	parent
+P	p5	String itt_bar_strict
+O	o6	parent p5
+T	t6	o6
+B	b6	t6
+NPerv!xnil	xnil	xnil Perv
+O	o7	xnil
+T	t7	o7
+B	b7	t7
+T	t8	o b6 b7
+B	b8	t8
+NSummary!resource	resource	resource Summary
+P	p8	String arith_unfold
+O	o8	resource p8
+NOcaml	Ocaml	Ocaml NIL
+NOcaml!type_prod	type_prod	type_prod Ocaml
+P	p9	Number 12526
+P	p10	Number 12537
+O	o10	type_prod p9 p10
+NOcaml!ocons	ocons	ocons Ocaml
+O	o11	ocons
+NOcaml!type_lid	type_lid	type_lid Ocaml
+P	p11	Number 12530
+O	o12	type_lid p9 p11
+P	p12	String term
+O	o13	type_lid p12
+T	t13	o13
+B	b13	t13
+T	t14	o12 b13
+B	b14	t14
+P	p14	Number 12533
+O	o14	type_lid p14 p10
+P	p15	String conv
+O	o15	type_lid p15
+T	t15	o15
+B	b15	t15
+T	t16	o14 b15
+B	b16	t16
+NOcaml!onil	onil	onil Ocaml
+O	o16	onil
+T	t17	o16
+B	b17	t17
+T	t18	o11 b16 b17
+B	b18	t18
+T	t19	o11 b14 b18
+B	b19	t19
+T	t20	o10 b19
+B	b20	t20
+P	p20	Number 12539
+P	p21	Number 12543
+O	o21	type_lid p20 p21
+T	t21	o21 b15
+B	b21	t21
+T	t22	o8 b20 b21
+B	b22	t22
+P	p22	String auto
+O	o22	resource p22
+P	p23	Number 3247
+P	p24	Number 3256
+O	o24	type_lid p23 p24
+P	p25	String auto_info
+O	o25	type_lid p25
+T	t25	o25
+B	b25	t25
+T	t26	o24 b25
+B	b26	t26
+P	p26	Number 3258
+P	p27	Number 3291
+O	o27	type_prod p26 p27
+P	p28	Number 3264
+O	o28	type_lid p26 p28
+P	p29	String tactic
+O	o29	type_lid p29
+T	t29	o29
+B	b29	t29
+T	t30	o28 b29
+B	b30	t30
+P	p30	Number 3267
+P	p31	Number 3273
+O	o31	type_lid p30 p31
+T	t31	o31 b29
+B	b31	t31
+P	p32	Number 3276
+P	p33	Number 3282
+O	o33	type_lid p32 p33
+T	t33	o33 b29
+B	b33	t33
+P	p34	Number 3285
+O	o34	type_lid p34 p27
+T	t34	o34 b29
+B	b34	t34
+T	t35	o11 b34 b17
+B	b35	t35
+T	t36	o11 b33 b35
+B	b36	t36
+T	t37	o11 b31 b36
+B	b37	t37
+T	t38	o11 b30 b37
+B	b38	t38
+T	t39	o27 b38
+B	b39	t39
+T	t40	o22 b26 b39
+B	b40	t40
+P	p40	String cache
+O	o40	resource p40
+P	p41	Number 1387
+P	p42	Number 1397
+O	o42	type_lid p41 p42
+P	p43	String cache_rule
+O	o43	type_lid p43
+T	t43	o43
+B	b43	t43
+T	t44	o42 b43
+B	b44	t44
+P	p44	Number 1399
+P	p45	Number 1404
+O	o45	type_lid p44 p45
+O	o46	type_lid p40
+T	t46	o46
+B	b46	t46
+T	t47	o45 b46
+B	b47	t47
+T	t48	o40 b44 b47
+B	b48	t48
+P	p48	String commandbar
+O	o48	resource p48
+P	p49	Number 2497
+P	p50	Number 2506
+O	o50	type_lid p49 p50
+P	p51	String menu_item
+O	o51	type_lid p51
+T	t51	o51
+B	b51	t51
+T	t52	o50 b51
+B	b52	t52
+NOcaml!type_fun	type_fun	type_fun Ocaml
+P	p52	Number 2508
+P	p53	Number 2537
+O	o53	type_fun p52 p53
+P	p54	Number 2521
+O	o54	type_lid p52 p54
+P	p55	String browser_state
+O	o55	type_lid p55
+T	t55	o55
+B	b55	t55
+T	t56	o54 b55
+B	b56	t56
+P	p56	Number 2525
+O	o56	type_lid p56 p53
+P	p57	String browser_info
+O	o57	type_lid p57
+T	t57	o57
+B	b57	t57
+T	t58	o56 b57
+B	b58	t58
+T	t59	o53 b56 b58
+B	b59	t59
+T	t60	o48 b52 b59
+B	b60	t60
+P	p60	String elim
+O	o60	resource p60
+P	p61	Number 2065
+P	p62	Number 2081
+O	o62	type_prod p61 p62
+P	p63	Number 2069
+O	o63	type_lid p61 p63
+T	t63	o63 b13
+B	b63	t63
+P	p64	Number 2072
+O	o64	type_lid p64 p62
+P	p65	String elim_item
+O	o65	type_lid p65
+T	t65	o65
+B	b65	t65
+T	t66	o64 b65
+B	b66	t66
+T	t67	o11 b66 b17
+B	b67	t67
+T	t68	o11 b63 b67
+B	b68	t68
+T	t69	o62 b68
+B	b69	t69
+P	p69	Number 2083
+P	p70	Number 2094
+O	o70	type_lid p69 p70
+P	p71	String elim_result
+O	o71	type_lid p71
+T	t71	o71
+B	b71	t71
+T	t72	o70 b71
+B	b72	t72
+T	t73	o60 b69 b72
+B	b73	t73
+P	p73	String forward
+O	o73	resource p73
+P	p74	Number 2027
+P	p75	Number 2046
+O	o75	type_prod p74 p75
+P	p76	Number 2031
+O	o76	type_lid p74 p76
+T	t76	o76 b13
+B	b76	t76
+P	p77	Number 2034
+O	o77	type_lid p77 p75
+P	p78	String forward_info
+O	o78	type_lid p78
+T	t78	o78
+B	b78	t78
+T	t79	o77 b78
+B	b79	t79
+T	t80	o11 b79 b17
+B	b80	t80
+T	t81	o11 b76 b80
+B	b81	t81
+T	t82	o75 b81
+B	b82	t82
+P	p82	Number 2048
+P	p83	Number 2062
+O	o83	type_lid p82 p83
+P	p84	String forward_result
+O	o84	type_lid p84
+T	t84	o84
+B	b84	t84
+T	t85	o83 b84
+B	b85	t85
+T	t86	o73 b82 b85
+B	b86	t86
+P	p86	String ge_elim
+O	o86	resource p86
+P	p87	Number 1460
+P	p88	Number 1520
+O	o88	type_prod p87 p88
+P	p89	Number 1464
+O	o89	type_lid p87 p89
+T	t89	o89 b13
+B	b89	t89
+NOcaml!type_apply	type_apply	type_apply Ocaml
+P	p90	Number 1468
+P	p91	Number 1477
+O	o91	type_apply p90 p91
+P	p92	Number 1473
+O	o92	type_lid p92 p91
+P	p93	String list
+O	o93	type_lid p93
+T	t93	o93
+B	b93	t93
+T	t94	o92 b93
+B	b94	t94
+P	p94	Number 1472
+O	o94	type_lid p90 p94
+T	t95	o94 b13
+B	b95	t95
+T	t96	o91 b94 b95
+B	b96	t96
+P	p96	Number 1482
+P	p97	Number 1519
+O	o97	type_prod p96 p97
+P	p98	Number 1501
+O	o98	type_apply p96 p98
+P	p99	Number 1497
+O	o99	type_lid p99 p98
+T	t99	o99 b93
+B	b99	t99
+P	p100	Number 1483
+P	p101	Number 1495
+O	o101	type_fun p100 p101
+P	p102	Number 1487
+O	o102	type_lid p100 p102
+T	t102	o102 b13
+B	b102	t102
+P	p103	Number 1491
+O	o103	type_lid p103 p101
+P	p104	String bool
+O	o104	type_lid p104
+T	t104	o104
+B	b104	t104
+T	t105	o103 b104
+B	b105	t105
+T	t106	o101 b102 b105
+B	b106	t106
+T	t107	o98 b99 b106
+B	b107	t107
+P	p107	Number 1505
+P	p108	Number 1518
+O	o108	type_fun p107 p108
+P	p109	Number 1508
+O	o109	type_lid p107 p109
+P	p110	String int
+O	o110	type_lid p110
+T	t110	o110
+B	b110	t110
+T	t111	o109 b110
+B	b111	t111
+P	p111	Number 1512
+O	o111	type_lid p111 p108
+T	t112	o111 b29
+B	b112	t112
+T	t113	o108 b111 b112
+B	b113	t113
+T	t114	o11 b113 b17
+B	b114	t114
+T	t115	o11 b107 b114
+B	b115	t115
+T	t116	o97 b115
+B	b116	t116
+T	t117	o11 b116 b17
+B	b117	t117
+T	t118	o11 b96 b117
+B	b118	t118
+T	t119	o11 b89 b118
+B	b119	t119
+T	t120	o88 b119
+B	b120	t120
+P	p120	Number 1522
+P	p121	Number 1534
+O	o121	type_lid p120 p121
+P	p122	String ge_elim_type
+O	o122	type_lid p122
+T	t122	o122
+B	b122	t122
+T	t123	o121 b122
+B	b123	t123
+T	t124	o86 b120 b123
+B	b124	t124
+P	p124	String ge_intro
+O	o124	resource p124
+P	p125	Number 1554
+P	p126	Number 1581
+O	o126	type_prod p125 p126
+P	p127	Number 1558
+O	o127	type_lid p125 p127
+T	t127	o127 b13
+B	b127	t127
+P	p128	Number 1562
+P	p129	Number 1571
+O	o129	type_apply p128 p129
+P	p130	Number 1567
+O	o130	type_lid p130 p129
+T	t130	o130 b93
+B	b130	t130
+P	p131	Number 1566
+O	o131	type_lid p128 p131
+T	t131	o131 b13
+B	b131	t131
+T	t132	o129 b130 b131
+B	b132	t132
+P	p132	Number 1575
+O	o132	type_lid p132 p126
+T	t133	o132 b29
+B	b133	t133
+T	t134	o11 b133 b17
+B	b134	t134
+T	t135	o11 b132 b134
+B	b135	t135
+T	t136	o11 b127 b135
+B	b136	t136
+T	t137	o126 b136
+B	b137	t137
+P	p137	Number 1583
+P	p138	Number 1596
+O	o138	type_lid p137 p138
+P	p139	String ge_intro_type
+O	o139	type_lid p139
+T	t139	o139
+B	b139	t139
+T	t140	o138 b139
+B	b140	t140
+T	t141	o124 b137 b140
+B	b141	t141
+P	p141	String intro
+O	o141	resource p141
+P	p142	Number 2111
+P	p143	Number 2128
+O	o143	type_prod p142 p143
+P	p144	Number 2115
+O	o144	type_lid p142 p144
+T	t144	o144 b13
+B	b144	t144
+P	p145	Number 2118
+O	o145	type_lid p145 p143
+P	p146	String intro_item
+O	o146	type_lid p146
+T	t146	o146
+B	b146	t146
+T	t147	o145 b146
+B	b147	t147
+T	t148	o11 b147 b17
+B	b148	t148
+T	t149	o11 b144 b148
+B	b149	t149
+T	t150	o143 b149
+B	b150	t150
+P	p150	Number 2130
+P	p151	Number 2136
+O	o151	type_lid p150 p151
+T	t151	o151 b29
+B	b151	t151
+T	t152	o141 b150 b151
+B	b152	t152
+P	p152	String menubar
+O	o152	resource p152
+P	p153	Number 2437
+P	p154	Number 2446
+O	o154	type_lid p153 p154
+T	t154	o154 b51
+B	b154	t154
+P	p155	Number 2448
+P	p156	Number 2477
+O	o156	type_fun p155 p156
+P	p157	Number 2461
+O	o157	type_lid p155 p157
+T	t157	o157 b55
+B	b157	t157
+P	p158	Number 2465
+O	o158	type_lid p158 p156
+T	t158	o158 b57
+B	b158	t158
+T	t159	o156 b157 b158
+B	b159	t159
+T	t160	o152 b154 b159
+B	b160	t160
+P	p160	String normalize_list_of_fun
+O	o160	resource p160
+P	p161	Number 1185
+P	p162	Number 1196
+O	o162	type_prod p161 p162
+P	p163	Number 1189
+O	o163	type_lid p161 p163
+T	t163	o163 b13
+B	b163	t163
+P	p164	Number 1192
+O	o164	type_lid p164 p162
+T	t164	o164 b15
+B	b164	t164
+T	t165	o11 b164 b17
+B	b165	t165
+T	t166	o11 b163 b165
+B	b166	t166
+T	t167	o162 b166
+B	b167	t167
+P	p167	Number 1198
+P	p168	Number 1202
+O	o168	type_lid p167 p168
+T	t168	o168 b15
+B	b168	t168
+T	t169	o160 b167 b168
+B	b169	t169
+P	p169	String nth_hyp
+O	o169	resource p169
+P	p170	Number 2498
+O	o170	type_prod p170 p56
+P	p171	Number 2502
+O	o171	type_lid p170 p171
+T	t171	o171 b13
+B	b171	t171
+P	p172	Number 2505
+P	p173	Number 2509
+O	o173	type_lid p172 p173
+T	t173	o173 b13
+B	b173	t173
+P	p174	Number 2512
+O	o174	type_lid p174 p56
+P	p175	String nth_hyp_entry
+O	o175	type_lid p175
+T	t175	o175
+B	b175	t175
+T	t176	o174 b175
+B	b176	t176
+T	t177	o11 b176 b17
+B	b177	t177
+T	t178	o11 b173 b177
+B	b178	t178
+T	t179	o11 b171 b178
+B	b179	t179
+T	t180	o170 b179
+B	b180	t180
+P	p180	Number 2527
+P	p181	Number 2541
+O	o181	type_lid p180 p181
+P	p182	String nth_hyp_result
+O	o182	type_lid p182
+T	t182	o182
+B	b182	t182
+T	t183	o181 b182
+B	b183	t183
+T	t184	o169 b180 b183
+B	b184	t184
+P	p184	String proof_initialize
+O	o184	resource p184
+P	p185	Number 1124
+P	p186	Number 1140
+O	o186	type_lid p185 p186
+P	p187	String initialize_entry
+O	o187	type_lid p187
+T	t187	o187
+B	b187	t187
+T	t188	o186 b187
+B	b188	t188
+P	p188	Number 1142
+P	p189	Number 1158
+O	o189	type_lid p188 p189
+T	t189	o189 b187
+B	b189	t189
+T	t190	o184 b188 b189
+B	b190	t190
+P	p190	String reduce
+O	o190	resource p190
+P	p191	Number 3426
+P	p192	Number 3438
+O	o192	type_lid p191 p192
+P	p193	String reduce_entry
+O	o193	type_lid p193
+T	t193	o193
+B	b193	t193
+T	t194	o192 b193
+B	b194	t194
+P	p194	Number 3440
+P	p195	Number 3451
+O	o195	type_lid p194 p195
+P	p196	String reduce_conv
+O	o196	type_lid p196
+T	t196	o196
+B	b196	t196
+T	t197	o195 b196
+B	b197	t197
+T	t198	o190 b194 b197
+B	b198	t198
+P	p198	String select
+O	o198	resource p198
+P	p199	Number 1119
+P	p200	Number 1137
+O	o200	type_prod p199 p200
+P	p201	Number 1123
+O	o201	type_lid p199 p201
+T	t201	o201 b13
+B	b201	t201
+P	p202	Number 1126
+O	o202	type_lid p202 p200
+P	p203	String option_info
+O	o203	type_lid p203
+T	t203	o203
+B	b203	t203
+T	t204	o202 b203
+B	b204	t204
+T	t205	o11 b204 b17
+B	b205	t205
+T	t206	o11 b201 b205
+B	b206	t206
+T	t207	o200 b206
+B	b207	t207
+P	p207	Number 1139
+P	p208	Number 1151
+O	o208	type_lid p207 p208
+P	p209	String option_table
+O	o209	type_lid p209
+T	t209	o209
+B	b209	t209
+T	t210	o208 b209
+B	b210	t210
+T	t211	o198 b207 b210
+B	b211	t211
+P	p211	String simp_typeinf
+O	o211	resource p211
+P	p212	Number 2863
+P	p213	Number 2889
+O	o213	type_lid p212 p213
+P	p214	String simp_typeinf_resource_info
+O	o214	type_lid p214
+T	t214	o214
+B	b214	t214
+T	t215	o213 b214
+B	b215	t215
+P	p215	Number 2891
+P	p216	Number 2908
+O	o216	type_lid p215 p216
+P	p217	String simp_typeinf_func
+O	o217	type_lid p217
+T	t217	o217
+B	b217	t217
+T	t218	o216 b217
+B	b218	t218
+T	t219	o211 b215 b218
+B	b219	t219
+P	p219	String sqsimple
+O	o219	resource p219
+P	p220	Number 1364
+P	p221	Number 1380
+O	o221	type_prod p220 p221
+P	p222	Number 1368
+O	o222	type_lid p220 p222
+T	t222	o222 b13
+B	b222	t222
+P	p223	Number 1371
+O	o223	type_apply p223 p221
+P	p224	Number 1376
+O	o224	type_lid p224 p221
+T	t224	o224 b93
+B	b224	t224
+P	p225	Number 1375
+O	o225	type_lid p223 p225
+T	t225	o225 b13
+B	b225	t225
+T	t226	o223 b224 b225
+B	b226	t226
+T	t227	o11 b226 b17
+B	b227	t227
+T	t228	o11 b222 b227
+B	b228	t228
+T	t229	o221 b228
+B	b229	t229
+P	p229	Number 1382
+P	p230	Number 1394
+O	o230	type_fun p229 p230
+P	p231	Number 1386
+O	o231	type_lid p229 p231
+T	t231	o231 b13
+B	b231	t231
+P	p232	Number 1390
+O	o232	type_lid p232 p230
+T	t232	o232 b104
+B	b232	t232
+T	t233	o230 b231 b232
+B	b233	t233
+T	t234	o219 b229 b233
+B	b234	t234
+P	p234	String squash
+O	o234	resource p234
+P	p235	Number 3737
+P	p236	Number 3748
+O	o236	type_lid p235 p236
+P	p237	String squash_info
+O	o237	type_lid p237
+T	t237	o237
+B	b237	t237
+T	t238	o236 b237
+B	b238	t238
+P	p238	Number 3750
+P	p239	Number 3760
+O	o239	type_lid p238 p239
+P	p240	String squash_out
+O	o240	type_lid p240
+T	t240	o240
+B	b240	t240
+T	t241	o239 b240
+B	b241	t241
+T	t242	o234 b238 b241
+B	b242	t242
+P	p242	String sub
+O	o242	resource p242
+P	p243	Number 2524
+O	o243	type_lid p243 p181
+P	p244	String sub_resource_info
+O	o244	type_lid p244
+T	t244	o244
+B	b244	t244
+T	t245	o243 b244
+B	b245	t245
+P	p245	Number 2543
+P	p246	Number 2549
+O	o246	type_lid p245 p246
+T	t246	o246 b29
+B	b246	t246
+T	t247	o242 b245 b246
+B	b247	t247
+P	p247	String subst
+O	o247	resource p247
+P	p248	Number 4305
+P	p249	Number 4335
+O	o249	type_prod p248 p249
+P	p250	Number 4309
+O	o250	type_lid p248 p250
+T	t250	o250 b13
+B	b250	t250
+P	p251	Number 4313
+P	p252	Number 4334
+O	o252	type_fun p251 p252
+P	p253	Number 4317
+O	o253	type_lid p251 p253
+T	t253	o253 b13
+B	b253	t253
+P	p254	Number 4321
+O	o254	type_fun p254 p252
+P	p255	Number 4324
+O	o255	type_lid p254 p255
+T	t255	o255 b110
+B	b255	t255
+P	p256	Number 4328
+O	o256	type_lid p256 p252
+T	t256	o256 b29
+B	b256	t256
+T	t257	o254 b255 b256
+B	b257	t257
+T	t258	o252 b253 b257
+B	b258	t258
+T	t259	o11 b258 b17
+B	b259	t259
+T	t260	o11 b250 b259
+B	b260	t260
+T	t261	o249 b260
+B	b261	t261
+P	p261	Number 4337
+P	p262	Number 4358
+O	o262	type_fun p261 p262
+P	p263	Number 4341
+O	o263	type_lid p261 p263
+T	t263	o263 b13
+B	b263	t263
+P	p264	Number 4345
+O	o264	type_fun p264 p262
+P	p265	Number 4348
+O	o265	type_lid p264 p265
+T	t265	o265 b110
+B	b265	t265
+P	p266	Number 4352
+O	o266	type_lid p266 p262
+T	t266	o266 b29
+B	b266	t266
+T	t267	o264 b265 b266
+B	b267	t267
+T	t268	o262 b263 b267
+B	b268	t268
+T	t269	o247 b261 b268
+B	b269	t269
+P	p269	String toploop
+O	o269	resource p269
+P	p270	Number 1474
+P	p271	Number 1478
+O	o271	type_lid p270 p271
+P	p272	String item
+O	o272	type_lid p272
+T	t272	o272
+B	b272	t272
+T	t273	o271 b272
+B	b273	t273
+P	p273	Number 1480
+P	p274	Number 1502
+O	o274	type_fun p273 p274
+P	p275	Number 1489
+O	o275	type_apply p273 p275
+P	p276	Number 1485
+O	o276	type_lid p276 p275
+T	t276	o276 b93
+B	b276	t276
+P	p277	Number 1484
+O	o277	type_lid p273 p277
+T	t277	o277 b272
+B	b277	t277
+T	t278	o275 b276 b277
+B	b278	t278
+P	p278	Number 1493
+O	o278	type_lid p278 p274
+P	p279	String top_table
+O	o279	type_lid p279
+T	t279	o279
+B	b279	t279
+T	t280	o278 b279
+B	b280	t280
+T	t281	o274 b278 b280
+B	b281	t281
+T	t282	o269 b273 b281
+B	b282	t282
+P	p282	String typeinf
+O	o282	resource p282
+P	p283	Number 3323
+P	p284	Number 3344
+O	o284	type_lid p283 p284
+P	p285	String typeinf_resource_info
+O	o285	type_lid p285
+T	t285	o285
+B	b285	t285
+T	t286	o284 b285
+B	b286	t286
+P	p286	Number 3346
+P	p287	Number 3358
+O	o287	type_lid p286 p287
+P	p288	String typeinf_func
+O	o288	type_lid p288
+T	t288	o288
+B	b288	t288
+T	t289	o287 b288
+B	b289	t289
+T	t290	o282 b286 b289
+B	b290	t290
+P	p290	String typeinf_subst
+O	o290	resource p290
+P	p291	Number 2997
+P	p292	Number 3015
+O	o292	type_lid p291 p292
+P	p293	String typeinf_subst_info
+O	o293	type_lid p293
+T	t293	o293
+B	b293	t293
+T	t294	o292 b293
+B	b294	t294
+P	p294	Number 3017
+P	p295	Number 3034
+O	o295	type_lid p294 p295
+P	p296	String typeinf_subst_fun
+O	o296	type_lid p296
+T	t296	o296
+B	b296	t296
+T	t297	o295 b296
+B	b297	t297
+T	t298	o290 b294 b297
+B	b298	t298
+T	t299	o b298 b7
+B	b299	t299
+T	t300	o b290 b299
+B	b300	t300
+T	t301	o b282 b300
+B	b301	t301
+T	t302	o b269 b301
+B	b302	t302
+T	t303	o b247 b302
+B	b303	t303
+T	t304	o b242 b303
+B	b304	t304
+T	t305	o b234 b304
+B	b305	t305
+T	t306	o b219 b305
+B	b306	t306
+T	t307	o b211 b306
+B	b307	t307
+T	t308	o b198 b307
+B	b308	t308
+T	t309	o b190 b308
+B	b309	t309
+T	t310	o b184 b309
+B	b310	t310
+T	t311	o b169 b310
+B	b311	t311
+T	t312	o b160 b311
+B	b312	t312
+T	t313	o b152 b312
+B	b313	t313
+T	t314	o b141 b313
+B	b314	t314
+T	t315	o b124 b314
+B	b315	t315
+T	t316	o b86 b315
+B	b316	t316
+T	t317	o b73 b316
+B	b317	t317
+T	t318	o b60 b317
+B	b318	t318
+T	t319	o b48 b318
+B	b319	t319
+T	t320	o b40 b319
+B	b320	t320
+T	t321	o b22 b320
+B	b321	t321
+T	t322	o5 b8 b321
+B	b322	t322
+T	t323	o4 b322
+B	b323	t323
+P	p323	Number 1801
+P	p324	Number 1819
+O	o324	location p323 p324
+NSummary!summary_item	summary_item	summary_item Summary
+O	o325	summary_item
+NOcaml!str_open	str_open	str_open Ocaml
+P	p325	Number 1806
+O	o326	str_open p325 p324
+NOcaml!string	string	string Ocaml
+P	p326	String Basic_tactics
+O	o327	string p326
+T	t327	o327
+B	b327	t327
+T	t328	o11 b327 b17
+B	b328	t328
+T	t329	o326 b328
+B	b329	t329
+T	t330	o325 b329
+B	b330	t330
+T	t331	o324 b330
+B	b331	t331
+P	p331	Number 1821
+P	p332	Number 1969
+O	o332	location p331 p332
+NSummary!rule	rule	rule Summary
+P	p333	String adm_bterm_set
+O	o333	rule p333
+NSummary!meta_implies	meta_implies	meta_implies Summary
+O	o334	meta_implies
+NSummary!meta_labeled	meta_labeled	meta_labeled Summary
+P	p334	String wf
+O	o335	meta_labeled p334
+NSummary!meta_theorem	meta_theorem	meta_theorem Summary
+O	o336	meta_theorem
+NBase_rewrite	Base_rewrite	Base_rewrite NIL
+NBase_rewrite!sequent_arg	sequent_arg	sequent_arg Base_rewrite
+O	o337	sequent_arg
+T	t337	o337
+C	h	H\\ \\
+NItt_hoas_bterm	Itt_hoas_bterm	Itt_hoas_bterm NIL
+NItt_hoas_bterm!BTerm	BTerm	BTerm Itt_hoas_bterm
+O	o338	BTerm
+T	t338	o338
+H	h338	x t338
+NItt_equal	Itt_equal	Itt_equal NIL
+NItt_equal!type	type	type Itt_equal
+O	o339	type
+Nvar	var	var NIL
+P	p339	Var x
+O	o340	var p339
+T	t340	o340
+VP	P	P\\ H\\ t340
+B	b340	P
+T	t341	o339 b340
+S	s	t337\\ h h338\\ t341
+B	b341	s
+T	t342	o336 b341
+B	b342	t342
+T	t343	o335 b342
+B	b343	t343
+NItt_bar	Itt_bar	Itt_bar NIL
+NItt_bar!adm	adm	adm Itt_bar
+O	o343	adm
+NItt_set	Itt_set	Itt_set NIL
+NItt_set!set	set	set Itt_set
+O	o344	set
+B	b344	t338
+B	b345	P x
+T	t345	o344 b344 b345
+B	b346	t345
+T	t346	o343 b346
+S	s346	t337\\ h\\ t346
+B	b347	s346
+T	t347	o336 b347
+B	b348	t347
+T	t348	o334 b343 b348
+B	b349	t348
+NSummary!prim	prim	prim Summary
+O	o349	prim
+NBase_trivial	Base_trivial	Base_trivial NIL
+NBase_trivial!it	it	it Base_trivial
+O	o350	it
+T	t350	o350
+S	s350	t337\\ h\\ t350
+B	b350	s350
+T	t351	o349 b350
+B	b351	t351
+NSummary!resource_defs	resource_defs	resource_defs Summary
+P	p351	Number 1843
+P	p352	Number 1851
+O	o352	resource_defs p351 p352 p141
+NSummary!public	public	public Summary
+O	o353	public
+T	t353	o353
+B	b353	t353
+NOcaml!uid	uid	uid Ocaml
+P	p353	Number 1849
+O	o354	uid p353 p352
+P	p354	String []
+O	o355	uid p354
+T	t355	o355
+B	b355	t355
+T	t356	o354 b355
+B	b356	t356
+T	t357	o b356 b7
+B	b357	t357
+T	t358	o352 b353 b357
+B	b358	t358
+T	t359	o b358 b7
+B	b359	t359
+T	t360	o333 b7 b349 b351 b359
+B	b360	t360
+T	t361	o332 b360
+B	b361	t361
+P	p361	Number 0
+O	o361	location p361 p361
+P	p362	String adm_bterm_depth2
+O	o362	rule p362
+NItt_equal!equal	equal	equal Itt_equal
+O	o363	equal
+NItt_nat	Itt_nat	Itt_nat NIL
+NItt_nat!nat	nat	nat Itt_nat
+O	o364	nat
+T	t364	o364
+B	b364	t364
+Vn	n	n\\ H\\
+B	b365	n
+T	t365	o363 b364 b365 b365
+S	s365	t337\\ h\\ t365
+B	b366	s365
+T	t366	o336 b366
+B	b367	t366
+T	t367	o338 b365
+B	b368	t367
+T	t368	o343 b368
+S	s368	t337\\ h\\ t368
+B	b369	s368
+T	t369	o336 b369
+B	b370	t369
+T	t370	o334 b367 b370
+B	b371	t370
+NSummary!interactive	interactive	interactive Summary
+O	o371	interactive
+NSummary!ext_rule	ext_rule	ext_rule Summary
+P	p371	String "(rw (higherC Itt_hoas_bterm.unfold_BTerm2) 0 thenT adm_bterm_set thenT tryT (completeT autoT))"
+O	o372	ext_rule p371
+NSummary!status_incomplete	status_incomplete	status_incomplete Summary
+O	o373	status_incomplete
+T	t373	o373
+B	b373	t373
+NSummary!ext_unjustified	ext_unjustified	ext_unjustified Summary
+O	o374	ext_unjustified
+NSummary!tactic_arg	tactic_arg	tactic_arg Summary
+P	p374	String main
+O	o375	tactic_arg p374
+NSummary!msequent	msequent	msequent Summary
+O	o376	msequent
+T	t376	o b366 b7
+B	b376	t376
+T	t377	o376 b369 b376
+B	b377	t377
+NSummary!arg_named	arg_named	arg_named Summary
+P	p377	String ййexclude
+O	o377	arg_named p377
+NSummary!arg_term	arg_term	arg_term Summary
+O	o378	arg_term
+NPerv!select	select	select Perv
+NItt_list2	Itt_list2	Itt_list2 NIL
+NItt_list2!intensional_wf	intensional_wf	intensional_wf Itt_list2
+P	p378	Token intensional_wf
+O	o379	select p378
+T	t379	o379
+B	b379	t379
+T	t380	o378 b379
+B	b380	t380
+T	t381	o377 b380
+B	b381	t381
+NItt_hoas_vector	Itt_hoas_vector	Itt_hoas_vector NIL
+NItt_hoas_vector!denormalize	denormalize	denormalize Itt_hoas_vector
+P	p381	Token denormalize
+O	o381	select p381
+T	t382	o381
+B	b382	t382
+T	t383	o378 b382
+B	b383	t383
+T	t384	o377 b383
+B	b384	t384
+T	t385	o b384 b7
+B	b385	t385
+T	t386	o b381 b385
+B	b386	t386
+T	t387	o375 b377 b386
+B	b387	t387
+T	t388	o374 b387 b7
+B	b388	t388
+T	t389	o372 b373 b388 b7 b7
+B	b389	t389
+T	t390	o371 b389
+B	b390	t390
+T	t391	o362 b7 b371 b390 b7
+B	b391	t391
+T	t392	o361 b391
+B	b392	t392
+T	t393	o b392 b7
+B	b393	t393
+T	t394	o b361 b393
+B	b394	t394
+T	t395	o b331 b394
+B	b395	t395
+T	t396	o b323 b395
+B	b396	t396
+T	t397	o b2 b396

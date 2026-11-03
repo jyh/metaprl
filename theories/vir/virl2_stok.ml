@@ -60,3 +60,12 @@ interactive st_store_ok 'p 'i 'v 's :
    sequent { <H> >- st_store{'p; 'i; 'v; 's} = inl{'r} in (int * Store) + unit } -->
    sequent { <H> >- store_ok{'s} } -->
    sequent { <H> >- store_ok{snd{'r}} }
+
+(* THE load OPERATION returns the store unchanged. *)
+interactive st_load_ok 'p 'i 's :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- st_load{'p; 'i; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- store_ok{snd{'r}} }

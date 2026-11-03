@@ -372,5 +372,94 @@ interactive tyok_int :
 interactive tyok_lit0 :
    sequent { <H> >- tyok{lit0} = btrue in bool }
 
+interactive tyok_let_intro :
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'e1 in BTerm } -->
+   [wf] sequent { <H> >- bind{x. 'e2['x]} in BTerm } -->
+   sequent { <H> >- is_tyterm{'ty} = btrue in bool } -->
+   sequent { <H> >- tyok{'ty} = btrue in bool } -->
+   sequent { <H> >- tyok{'e1} = btrue in bool } -->
+   sequent { <H> >- tyok{bind{x. 'e2['x]}} = btrue in bool } -->
+   sequent { <H> >- tyok{e_let{'ty; 'e1; x. 'e2['x]}} = btrue in bool }
+
+interactive tyok_ret_intro :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- tyok{'a} = btrue in bool } -->
+   sequent { <H> >- tyok{e_ret{'a}} = btrue in bool }
+
+interactive tyok_lam_intro :
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- bind{x. 'e['x]} in BTerm } -->
+   sequent { <H> >- is_tyterm{'ty} = btrue in bool } -->
+   sequent { <H> >- tyok{'ty} = btrue in bool } -->
+   sequent { <H> >- tyok{bind{x. 'e['x]}} = btrue in bool } -->
+   sequent { <H> >- tyok{a_lam{'ty; x. 'e['x]}} = btrue in bool }
+
+interactive tyok_if_intro :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'e1 in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- tyok{'a} = btrue in bool } -->
+   sequent { <H> >- tyok{'e1} = btrue in bool } -->
+   sequent { <H> >- tyok{'e2} = btrue in bool } -->
+   sequent { <H> >- tyok{e_if{'a; 'e1; 'e2}} = btrue in bool }
+
+interactive tyok_prim_intro :
+   [wf] sequent { <H> >- mk_term{'p; nil} in BTerm } -->
+   [wf] sequent { <H> >- 'args in BTerm } -->
+   sequent { <H> >- is_node{mk_term{'p; nil}} = btrue in bool } -->
+   sequent { <H> >- tyok{mk_term{'p; nil}} = btrue in bool } -->
+   sequent { <H> >- tyok{'args} = btrue in bool } -->
+   sequent { <H> >- tyok{a_prim{'p; 'args}} = btrue in bool }
+
+interactive tyok_acons_intro :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'r in BTerm } -->
+   sequent { <H> >- tyok{'a} = btrue in bool } -->
+   sequent { <H> >- tyok{'r} = btrue in bool } -->
+   sequent { <H> >- tyok{args_cons{'a; 'r}} = btrue in bool }
+
+interactive tyok_anil :
+   sequent { <H> >- tyok{args_nil} = btrue in bool }
+
+interactive tyok_b0_intro :
+   [wf] sequent { <H> >- 'n in BTerm } -->
+   sequent { <H> >- tyok{'n} = btrue in bool } -->
+   sequent { <H> >- tyok{num_b0{'n}} = btrue in bool }
+
+interactive tyok_b1_intro :
+   [wf] sequent { <H> >- 'n in BTerm } -->
+   sequent { <H> >- tyok{'n} = btrue in bool } -->
+   sequent { <H> >- tyok{num_b1{'n}} = btrue in bool }
+
+interactive tyok_numz :
+   sequent { <H> >- tyok{num_z} = btrue in bool }
+
+interactive tyok_arrow_intro :
+   [wf] sequent { <H> >- 't1 in BTerm } -->
+   [wf] sequent { <H> >- 't2 in BTerm } -->
+   sequent { <H> >- tyok{'t1} = btrue in bool } -->
+   sequent { <H> >- tyok{'t2} = btrue in bool } -->
+   sequent { <H> >- tyok{ty_arrow{'t1; 't2}} = btrue in bool }
+
+interactive is_tyterm_arrow_intro :
+   [wf] sequent { <H> >- 't1 in BTerm } -->
+   [wf] sequent { <H> >- 't2 in BTerm } -->
+   sequent { <H> >- is_tyterm{'t1} = btrue in bool } -->
+   sequent { <H> >- is_tyterm{'t2} = btrue in bool } -->
+   sequent { <H> >- is_tyterm{ty_arrow{'t1; 't2}} = btrue in bool }
+
 interactive tyok_k2 :
    sequent { <H> >- tyok{k2} = btrue in bool }
+
+interactive tyok_k1 :
+   sequent { <H> >- tyok{k1} = btrue in bool }
+
+interactive tyok_k3 :
+   sequent { <H> >- tyok{k3} = btrue in bool }
+
+interactive tyok_k4 :
+   sequent { <H> >- tyok{k4} = btrue in bool }
+
+interactive tyok_k5 :
+   sequent { <H> >- tyok{k5} = btrue in bool }

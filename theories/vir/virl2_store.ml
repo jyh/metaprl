@@ -78,6 +78,19 @@ define unfold_store_ok : store_ok{'s} <-->
     (all a: int. ((exst p: int. exst n: int. (lget{st_r{'s}; 'p} = inl{'n} in int + unit & ('p <= 'a & 'a < 'p +@ 'n))) <=>
        (exst v: int. lget{st_h{'s}; 'a} = inl{'v} in int + unit))))
 
+(* Pointwise equality of stores, and the disjoint union s = s1 (+) s2 (D1): each key is on at most one side, and s's
+ * lookup is that side's. *)
+define unfold_ljoin : ljoin{'l; 'l1; 'l2} <-->
+   (all a: int. ((lget{'l1; 'a} = inr{it} in int + unit or lget{'l2; 'a} = inr{it} in int + unit) &
+      lget{'l; 'a} = decide{lget{'l1; 'a}; v. inl{'v}; x. lget{'l2; 'a}} in int + unit))
+
+define unfold_st_eq : st_eq{'s1; 's2} <-->
+   ((all a: int. lget{st_h{'s1}; 'a} = lget{st_h{'s2}; 'a} in int + unit) &
+    (all p: int. lget{st_r{'s1}; 'p} = lget{st_r{'s2}; 'p} in int + unit))
+
+define unfold_st_union : st_union{'s; 's1; 's2} <-->
+   (ljoin{st_h{'s}; st_h{'s1}; st_h{'s2}} & ljoin{st_r{'s}; st_r{'s1}; st_r{'s2}})
+
 dform store_df : Store = `"Store"
 dform heap_df : Heap = `"Heap"
 
@@ -159,3 +172,20 @@ interactive kdist_wf {| intro [] |} :
 interactive store_ok_wf {| intro [] |} :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- store_ok{'s} Type }
+
+interactive ljoin_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} Type }
+
+interactive st_eq_wf {| intro [] |} :
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's2 in Store } -->
+   sequent { <H> >- st_eq{'s1; 's2} Type }
+
+interactive st_union_wf {| intro [] |} :
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's2 in Store } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} Type }

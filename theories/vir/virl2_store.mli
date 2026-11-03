@@ -21,3 +21,6 @@ declare st_store{'p; 'i; 'v; 's}
 declare st_free{'p; 's}
 declare kdist{'l}
 declare store_ok{'s}
+declare ljoin{'l; 'l1; 'l2}
+declare st_eq{'s1; 's2}
+declare st_union{'s; 's1; 's2}

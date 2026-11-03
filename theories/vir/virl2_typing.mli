@@ -25,3 +25,5 @@ declare l2n1
 declare l2n2
 declare l2n3
 declare l2p3
+declare l2p4
+declare l2n4

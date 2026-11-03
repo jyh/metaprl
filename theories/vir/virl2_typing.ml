@@ -166,6 +166,14 @@ define unfold_l2p2 : l2p2 <--> e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}
 define unfold_l2p3 : l2p3 <-->
    e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
    e_eff{ty_unit; free_op; args_cons{'c; args_nil}; u. e_ret{lit0}}}
+(* The let split: l2p4 moves c into d by a let (Delta1 = [c]) and frees d — typed int; l2n4 frees c after the
+ * move (c is in Delta1, so not in the body's Delta) — rejected. *)
+define unfold_l2p4 : l2p4 <-->
+   e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
+   e_let{ty_cap; e_ret{'c}; d. e_eff{ty_unit; free_op; args_cons{'d; args_nil}; u. e_ret{lit0}}}}
+define unfold_l2n4 : l2n4 <-->
+   e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
+   e_let{ty_cap; e_ret{'c}; d. e_eff{ty_unit; free_op; args_cons{'c; args_nil}; u. e_ret{lit0}}}}
 define unfold_l2n1 : l2n1 <--> e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c. e_ret{lit0}}
 define unfold_l2n2 : l2n2 <-->
    e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
@@ -227,6 +235,13 @@ interactive_rw cvar_name_prim {| reduce |} : ('p in Operator) --> cvar_name{a_pr
 
 interactive_rw argl_nil {| reduce |} : argl{args_nil} <--> inl{nil}
 interactive_rw argl_cons {| reduce |} : argl{args_cons{'a; 'r}} <--> decide{argl{'r}; xs. inl{'a :: 'xs}; x. inr{it}}
+
+(* occ on the forms the split tests reach. *)
+interactive_rw occ_cvar {| reduce |} : ('j in int) --> occ{'k; a_cvar{'j}} <--> beq_int{'j; 'k}
+interactive_rw occ_ret {| reduce |} : occ{'k; e_ret{'a}} <--> bor{occ{'k; 'a}; bfalse}
+interactive_rw occ_num_z {| reduce |} : occ{'k; num_z} <--> bfalse
+interactive_rw occ_num_b0 {| reduce |} : occ{'k; num_b0{'m}} <--> bor{occ{'k; 'm}; bfalse}
+interactive_rw occ_num_b1 {| reduce |} : occ{'k; num_b1{'m}} <--> bor{occ{'k; 'm}; bfalse}
 
 (* The checker, one equation per form (OBJECT-L2 s4). *)
 interactive_rw tc2_def {| reduce |} : tc2{'n; 'dl; 'e} <--> tc2m{btrue; 'n; 'dl; 'e}
@@ -329,3 +344,5 @@ interactive_rw l2p3_ty : tc2{0; nil; l2p3} <--> inl{ty_int}
 interactive_rw l2n1_ty : tc2{0; nil; l2n1} <--> inr{it}
 interactive_rw l2n2_ty : tc2{0; nil; l2n2} <--> inr{it}
 interactive_rw l2n3_ty : tc2{0; nil; l2n3} <--> inr{it}
+interactive_rw l2p4_ty : tc2{0; nil; l2p4} <--> inl{ty_int}
+interactive_rw l2n4_ty : tc2{0; nil; l2n4} <--> inr{it}

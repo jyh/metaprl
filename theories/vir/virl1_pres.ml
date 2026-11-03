@@ -174,6 +174,86 @@ interactive vbool_tyok :
    [wf] sequent { <H> >- 'b in bool } -->
    sequent { <H> >- tyok{vbool{'b}} = btrue in bool }
 
+(* A result inl{X} = inl{v}: v is a closed tyok member when X is. *)
+interactive inl_lang 'H :
+   [wf] sequent { <H>; w: inl{'X} = inl{'v} in BTerm{0} + unit; <J> >- 'X in BTerm{0} } -->
+   [main] sequent { <H>; w: inl{'X} = inl{'v} in BTerm{0} + unit; <J> >- 'X in L1Lang{sig1} } -->
+   [main] sequent { <H>; w: inl{'X} = inl{'v} in BTerm{0} + unit; <J> >- tyok{'X} = btrue in bool } -->
+   sequent { <H>; w: inl{'X} = inl{'v} in BTerm{0} + unit; <J> >- 'v in L1Lang{sig1} & tyok{'v} = btrue in bool }
+
+(* P1's results (interp) are closed tyok members. *)
+interactive interp_lang 'p 'v1 'v2 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- interp{'p; 'v1; 'v2} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- 'v in L1Lang{sig1} & tyok{'v} = btrue in bool }
+
+(* Inverting a dest_bterm whose variable branch is inr. *)
+interactive dest_inv 't 'R :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H>; d: nat; op: Operator; st: list{BTerm}; compatible_shapes{'d; shape{'op}; 'st} >- 'F['d; 'op; 'st] in BTerm{0} + unit } -->
+   sequent { <H> >- dest_bterm{'t; l, r. inr{it}; d, op, st. 'F['d; 'op; 'st]} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- exst d: nat. exst op: Operator. exst st: list{BTerm}.
+      (compatible_shapes{'d; shape{'op}; 'st} & ('t = mk_bterm{'d; 'op; 'st} in BTerm & 'F['d; 'op; 'st] = inl{'R} in BTerm{0} + unit)) }
+
+(* The atom evaluator on a node, one unrolling. *)
+interactive_rw aeval_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   aeval{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_num_op{'op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; true_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; false_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; lam_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; fix_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; prim_op};
+         dest_bterm{hd{'st}; l1, r1. inr{it}; d1, p, st1.
+         dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, c1, as1.
+            ifthenelse{is_same_op{'c1; cons_op};
+            decide{aeval{hd{'as1}}; v1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{aeval{hd{'as2}}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}}; inr{it}}}};
+      inr{it}}}}}}}
+
+(* A closed node whose operator is X: its first two children, when X gives them depth 0, are closed. *)
+interactive node_kid0 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 'd = 0 in int } -->
+   sequent { <H> >- 1 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 0} = 0 in int } -->
+   sequent { <H> >- hd{'st} in BTerm{0} }
+
+interactive node_kid1 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 'd = 0 in int } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 1} = 0 in int } -->
+   sequent { <H> >- hd{tl{'st}} in BTerm{0} }
+
+(* An atom's value is a closed tyok member of the language. *)
+interactive aeval_lang 'a :
+   [wf] sequent { <H> >- 'a in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'a} = 0 in int } -->
+   sequent { <H> >- tyok{'a} = btrue in bool } -->
+   sequent { <H> >- aeval{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- 'v in L1Lang{sig1} & tyok{'v} = btrue in bool }
+
 (* THE STEP INVARIANT, with the type: e1 is a closed tyok member of the language that the checker types tau. *)
 define unfold_inv1 : inv1{'e1; 'tau} <-->
    ('e1 in L1Lang{sig1} & (bdepth{'e1} = 0 in int & (tyok{'e1} = btrue in bool & tc{btrue; 'e1} = inl{'tau} in BTerm{0} + unit)))

@@ -99,3 +99,29 @@ interactive tc_vbool :
 interactive is_val_vbool :
    [wf] sequent { <H> >- 'b in bool } -->
    sequent { <H> >- is_val{vbool{'b}} = btrue in bool }
+
+(* A closed value of type tau, as the witness interp's soundness asks for. *)
+interactive res_ok :
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{bfalse; 'x} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- is_val{'x} = btrue in bool } -->
+   sequent { <H> >- exst v: BTerm{0}. (inl{'x} = inl{'v} in BTerm{0} + unit &
+      tc{bfalse; 'v} = inl{'tau} in BTerm{0} + unit & is_val{'v} = btrue in bool) }
+
+(* P1's binary operators are sound: arguments of the types pty asks for give a value of the
+   type pty returns. *)
+interactive interp_sound2 't1 't2 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- is_val{'v1} = btrue in bool } -->
+   sequent { <H> >- is_val{'v2} = btrue in bool } -->
+   sequent { <H> >- tc{bfalse; 'v1} = inl{'t1} in BTerm{0} + unit } -->
+   sequent { <H> >- tc{bfalse; 'v2} = inl{'t2} in BTerm{0} + unit } -->
+   sequent { <H> >- pty{'p; 't1; 't2} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- exst v: BTerm{0}. (interp{'p; 'v1; 'v2} = inl{'v} in BTerm{0} + unit &
+      tc{bfalse; 'v} = inl{'tau} in BTerm{0} + unit & is_val{'v} = btrue in bool) }

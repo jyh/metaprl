@@ -82,3 +82,39 @@ interactive st_load_ok 'p 'i 's :
    sequent { <H> >- st_load{'p; 'i; 's} = inl{'r} in (int * Store) + unit } -->
    sequent { <H> >- store_ok{'s} } -->
    sequent { <H> >- store_ok{snd{'r}} }
+
+(* Freeing a range keeps the keys distinct. *)
+interactive kdist_hfree :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- kdist{'l} } -->
+   sequent { <H> >- kdist{hfree{'l; 'p; 'n}} }
+
+interactive beq_sym :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- beq_int{'a; 'b} = beq_int{'b; 'a} in bool }
+
+interactive_rw ldel_nil {| reduce |} : ldel{nil; 'p} <--> nil
+interactive_rw ldel_cons {| reduce |} : ldel{('k, 'w) :: 't; 'p} <--> ifthenelse{beq_int{'k; 'p}; 't; ('k, 'w) :: ldel{'t; 'p}}
+
+(* Deleting key p leaves every other key's lookup unchanged, and (keys distinct) removes p. *)
+interactive lget_ldel_ne :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- beq_int{'a; 'p} = bfalse in bool } -->
+   sequent { <H> >- lget{ldel{'l; 'p}; 'a} = lget{'l; 'a} in int + unit }
+
+interactive lget_ldel_eq :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- kdist{'l} } -->
+   sequent { <H> >- lget{ldel{'l; 'p}; 'p} = inr{it} in int + unit }
+
+interactive kdist_ldel :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- kdist{'l} } -->
+   sequent { <H> >- kdist{ldel{'l; 'p}} }

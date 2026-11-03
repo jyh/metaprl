@@ -54,3 +54,32 @@ interactive_rw step2_let_term :
    ('e1 in BTerm) --> (is_terminal{'e1} = btrue in bool) -->
    l2step{(e_let{'ty; 'e1; x. 'e2['x]}, 's)} <-->
    decide{retv{'e1}; v. inl{(subst{bind{x. 'e2['x]}; 'v}, 's)}; x. inr{it}}
+
+(* The run, one step further (the iteration unrolled at n + 1). *)
+interactive_rw iter2_succ :
+   ('n in nat) -->
+   l2iter{'n +@ 1; 'c} <--> decide{l2iter{'n; 'c}; c1. ifthenelse{is_terminal{fst{'c1}}; inl{'c1}; l2step{'c1}}; x. inr{it}}
+
+(* Inverting a decide whose right branch is inr: the scrutinee is inl, named, and the left branch is the result. *)
+interactive decide_inl_inv 'x 'R bind{a. 'F['a]} :
+   [wf] sequent { <H> >- 'x in (BTerm{0} * Store) + unit } -->
+   [wf] sequent { <H>; a: BTerm{0} * Store >- 'F['a] in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{'x; a. 'F['a]; b. inr{it}} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; a: BTerm{0} * Store; 'x = inl{'a} in (BTerm{0} * Store) + unit;
+      'F['a] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* THE DECOMPOSITION: an n-step run of a let is either the lifted n-step run of its bound term, or a run of the bound
+ * term to a terminal, the let's step at that terminal, and a run from there. *)
+interactive let_iter :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   sequent { <H> >- l2iter{'n; (e_let{'ty; 'e1; x. 'e2['x]}, 's)} = inl{'c} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >-
+      (exst c1: BTerm{0} * Store. (l2iter{'n; ('e1, 's)} = inl{'c1} in (BTerm{0} * Store) + unit &
+         'c = (e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1}) in BTerm{0} * Store)) or
+      (exst c1: BTerm{0} * Store. exst c2: BTerm{0} * Store. (reach{('e1, 's); 'c1} & is_terminal{fst{'c1}} = btrue in bool &
+         l2step{(e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit & reach{'c2; 'c})) }

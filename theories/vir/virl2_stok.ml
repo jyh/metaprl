@@ -167,3 +167,64 @@ interactive st_free_ok 'p 's :
    sequent { <H> >- st_free{'p; 's} = inl{'r} in (int * Store) + unit } -->
    sequent { <H> >- store_ok{'s} } -->
    sequent { <H> >- store_ok{snd{'r}} }
+
+interactive_rw rend_nil {| reduce |} : rend{nil} <--> 0
+interactive_rw rend_cons {| reduce |} : rend{('k, 'w) :: 't} <--> max{'k +@ 'w; rend{'t}}
+
+(* A live region ends at or below rend. *)
+interactive rend_bound :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'm in int } -->
+   sequent { <H> >- lget{'l; 'p} = inl{'m} in int + unit } -->
+   sequent { <H> >- 'p +@ 'm <= rend{'l} }
+
+(* First match in an append: the left list's, else the right's. *)
+interactive lget_append :
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{append{'l1; 'l2}; 'a} = decide{lget{'l1; 'a}; v. inl{'v}; x. lget{'l2; 'a}} in int + unit }
+
+interactive_rw zeros_zero {| reduce |} : zeros{'p; 0} <--> nil
+interactive_rw zeros_succ : ('n in nat) --> zeros{'p; 'n +@ 1} <--> (('p +@ (('n +@ 1) -@ 1)), 0) :: zeros{'p; 'n}
+
+(* The n zero cells at p are exactly the keys of [p, p+n). *)
+interactive lget_zeros :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{zeros{'p; 'n}; 'a} = ifthenelse{band{le_bool{'p; 'a}; lt_bool{'a; 'p +@ 'n}}; inl{0}; inr{it}} in int + unit }
+
+interactive kdist_zeros :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- kdist{zeros{'p; 'n}} }
+
+(* Appending a list whose keys the right list lacks keeps the keys distinct. *)
+interactive kdist_append :
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   sequent { <H> >- kdist{'l1} } -->
+   sequent { <H> >- kdist{'l2} } -->
+   sequent { <H> >- all a: int. all v: int. (lget{'l1; 'a} = inl{'v} in int + unit => lget{'l2; 'a} = inr{it} in int + unit) } -->
+   sequent { <H> >- kdist{append{'l1; 'l2}} }
+
+(* A size the alloc guard accepts is positive. *)
+interactive le0_false :
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- le_bool{'n; 0} = bfalse in bool } -->
+   sequent { <H> >- 0 < 'n }
+
+interactive append_heap_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   sequent { <H> >- append{'l1; 'l2} in Heap }
+
+(* THE alloc OPERATION keeps store_ok (the new region starts at rend, past every live region, and its cells are new). *)
+interactive st_alloc_ok 'n 's :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- st_alloc{'n; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- store_ok{snd{'r}} }

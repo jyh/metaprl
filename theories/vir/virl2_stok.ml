@@ -34,6 +34,19 @@ interactive kdist_lset :
    sequent { <H> >- kdist{'l} } -->
    sequent { <H> >- kdist{lset{'l; 'a; 'v}} }
 
+interactive_rw hfree_nil {| reduce |} : hfree{nil; 'p; 'n} <--> nil
+interactive_rw hfree_cons {| reduce |} : hfree{('k, 'w) :: 't; 'p; 'n} <-->
+   ifthenelse{band{le_bool{'p; 'k}; lt_bool{'k; 'p +@ 'n}}; hfree{'t; 'p; 'n}; ('k, 'w) :: hfree{'t; 'p; 'n}}
+
+(* Lookup after freeing [p, p+n): inr inside the range, unchanged outside it. *)
+interactive lget_hfree :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{hfree{'l; 'p; 'n}; 'a} =
+      ifthenelse{band{le_bool{'p; 'a}; lt_bool{'a; 'p +@ 'n}}; inr{it}; lget{'l; 'a}} in int + unit }
+
 (* Case analysis on a member of A + unit (as virl2_rules' sum_cases; this module sits below it). *)
 interactive sumc 'x 'A :
    [wf] sequent { <H> >- 'A Type } -->

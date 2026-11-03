@@ -80,7 +80,7 @@ define unfold_LBT: BT{'sop; 'n} <--> ind{'n; void; X.Iter{'sop; 'X}}
 
 define unfold_Lang: Lang{'sop} <--> Union n:nat. BT{'sop; 'n}
 
-define iform unfold_BTerm: BTerm <--> Lang{Operator}
+(* VIR L1 port: the input form BTerm <--> Lang{Operator} is removed; it collides with Itt_hoas_bterm.BTerm, and virl1_bridge proves the two equal. *)
 
 
 define (*privite *) unfold_ndepth:
@@ -259,12 +259,12 @@ interactive iter_monotone {| intro[] |}:
 
 interactive lang_subtype  {| intro[] |} :
    sequent { <H> >- 'sop subtype Operator } -->
-   sequent { <H> >- Lang{'sop} subtype BTerm }
+   sequent { <H> >- Lang{'sop} subtype Lang{Operator} }
 
 interactive  lbt_subtype_bterm  {| intro[] |} :
    sequent { <H> >- 'sop subtype Operator } -->
    sequent { <H> >- 'n in nat} -->
-   sequent { <H> >- BT{'sop; 'n} subtype BTerm }
+   sequent { <H> >- BT{'sop; 'n} subtype Lang{Operator} }
 *)
 
 interactive  lbt_subtype_bterm  {| intro[] |} :
@@ -385,7 +385,7 @@ interactive lang_monotone {| intro[] |}:
 interactive lang_is_btrem {| intro[intro_typeinf <<'t>>] |} <<Lang{'sop}>> :
    sequent { <H> >- 'sop subtype Operator } -->
    [wf] sequent { <H> >- 't in Lang{'sop} } -->
-   sequent { <H> >- 't in BTerm }
+   sequent { <H> >- 't in Lang{Operator} }
 
 
 interactive iter_monotone_set {| intro[] |}:
@@ -415,13 +415,13 @@ interactive_rw reduce_ndepth1 {| reduce |}:
 interactive_rw reduce_ndepth2 {| reduce |}:
    'op in Operator -->
    'bdepth in nat -->
-   'subs in list{BTerm} -->
+   'subs in list{Lang{Operator}} -->
    compatible_shapes{'bdepth;shape{'op};'subs} -->
    ndepth{mk_bterm{'bdepth;'op;'subs}} <--> list_max{map{x.ndepth{'x};'subs}}+@ 1
 
 
 interactive ndepth_wf {| intro[] |}:
-   [wf] sequent{ <H> >- 't in BTerm } -->
+   [wf] sequent{ <H> >- 't in Lang{Operator} } -->
    sequent { <H> >-  ndepth{'t} in nat }
 (*
 interactive ndepth_less {| intro[intro_typeinf <<'t>>] |} <<BT{'sop;'m}>> :
@@ -564,7 +564,7 @@ dform lang_df: Lang{'op} =
 interactive_rw dest_bterm_mk_bterm3 {| reduce |} :
    'n in nat -->
    'op in Operator -->
-   'subterms in list{BTerm} -->
+   'subterms in list{Lang{Operator}} -->
    compatible_shapes{'n; shape{'op}; 'subterms} -->
    dest_bterm{mk_bterm{'n; 'op; 'subterms};
       l, r. 'var_case['l; 'r];

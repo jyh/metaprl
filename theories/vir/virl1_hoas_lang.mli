@@ -46,7 +46,7 @@ declare dest{'bt}
 declare Iter{'sop; 'X}
 declare BT{'sop; 'n}
 declare Lang{'ops}
-define iform unfold_BTerm: BTerm <--> Lang{Operator}
+(* VIR L1 port: the input form BTerm <--> Lang{Operator} is removed; it collides with Itt_hoas_bterm.BTerm, and virl1_bridge proves the two equal. *)
 
 topval unfold_compatible_shapes : conv
 topval unfold_Ldom : conv

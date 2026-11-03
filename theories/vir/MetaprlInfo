@@ -11,4 +11,5 @@ THEORY_DEPS[] +=
 MPFILES[] =
     itt_bar
     virl1_hoas_lang
+    virl1_bridge
     virl1_sig

@@ -133,4 +133,4 @@ interactive l1lang_wf {| intro [] |} :
 
 interactive l1lang_bterm {| intro [] |} :
    [wf] sequent { <H> >- 's in Sig } -->
-   sequent { <H> >- L1Lang{'s} subtype BTerm }
+   sequent { <H> >- L1Lang{'s} subtype Lang{Operator} }

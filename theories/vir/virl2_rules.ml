@@ -116,6 +116,20 @@ interactive triple_intro :
    sequent { <H> >- triple{'P; 'e; 'Q} }
 
 (* OWED (stated here so the let rule can be checked against them; each is incomplete until proved). *)
+interactive step_store_ok 'c :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- store_ok{snd{'c}} } -->
+   sequent { <H> >- store_ok{snd{'c1}} }
+
+interactive iter_store_ok 'n 'c :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2iter{'n; 'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- store_ok{snd{'c}} } -->
+   sequent { <H> >- store_ok{snd{'c1}} }
+
 interactive reach_store_ok 'c :
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
    [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->

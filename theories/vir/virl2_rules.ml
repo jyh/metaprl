@@ -7,6 +7,7 @@
  * depends on which L2 form the bound term is.
  *)
 extends Virl2_triple
+extends Virl2_stok
 
 open Basic_tactics
 
@@ -121,6 +122,23 @@ interactive triple_intro :
    [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
    sequent { <H>; sf: Store; s: Store; s0: Store; holds{'P; 's}; st_union{'s0; 's; 'sf}; store_ok{'s0} >- trun{('e, 's0); 'sf; 'Q} } -->
    sequent { <H> >- triple{'P; 'e; 'Q} }
+
+(* Case analysis on a list. *)
+interactive lcases 'x 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in list{'A} } -->
+   [main] sequent { <H>; 'x = nil in list{'A} >- 'C } -->
+   [main] sequent { <H>; h: 'A; t: list{'A}; 'x = 'h :: 't in list{'A} >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* One O2 operation keeps store_ok (by the operation lemmas of virl2_stok). *)
+interactive effop_store_ok 'o 'vs 's :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- effop{'o; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- store_ok{snd{'rs}} }
 
 (* OWED (stated here so the let rule can be checked against them; each is incomplete until proved). *)
 interactive step_store_ok 'c :

@@ -5,15 +5,15 @@ O	o	xcons
 NSummary	Summary	Summary NIL
 NSummary!location	location	location Summary
 P	p	Number 121
-P	p2	Number 171
-O	o2	location p p2
+P	p7	Number 190
+O	o9	location p p7
 NSummary!id	id	id Summary
-P	p1	Number 1081891406
-O	o1	id p1
-T	t1	o1
-B	b1	t1
-T	t2	o2 b1
-B	b2	t2
+P	p37	Number 1081891406
+O	o37	id p37
+T	t	o37
+B	b	t
+T	t422	o9 b
+B	b974	t422
 P	p3	Number 521
 P	p4	Number 541
 O	o4	location p3 p4
@@ -1099,14 +1099,51 @@ T	t401	o5 b8 b400
 B	b401	t401
 T	t402	o4 b401
 B	b402	t402
-P	p402	Number 543
-P	p403	Number 561
-O	o403	location p402 p403
+P	p974	Number 542
+P	p975	Number 560
+O	o975	location p974 p975
+P	p977	String virl2_stok
+O	o977	parent p977
+T	t985	o977
+B	b987	t985
+T	t1016	o b987 b7
+B	b1017	t1016
+T	t1031	o b263 b378
+B	b1031	t1031
+T	t1032	o b255 b1031
+B	b1032	t1032
+T	t1036	o b232 b1032
+B	b1037	t1036
+T	t1037	o b199 b1037
+B	b1267	t1037
+T	t1267	o b171 b1267
+B	b1268	t1267
+T	t1268	o b163 b1268
+B	b1269	t1268
+T	t1269	o b86 b1269
+B	b1270	t1269
+T	t1270	o b73 b1270
+B	b1271	t1270
+T	t1271	o b60 b1271
+B	b1285	t1271
+T	t1285	o b48 b1285
+B	b1286	t1285
+T	t1286	o b40 b1286
+B	b1287	t1286
+T	t1287	o b22 b1287
+B	b1288	t1287
+T	t1288	o5 b1017 b1288
+B	b1289	t1288
+T	t1289	o975 b1289
+B	b1290	t1289
+P	p1290	Number 562
+P	p1291	Number 580
+O	o1291	location p1290 p1291
 NSummary!summary_item	summary_item	summary_item Summary
 O	o404	summary_item
 NOcaml!str_open	str_open	str_open Ocaml
-P	p404	Number 548
-O	o405	str_open p404 p403
+P	p1292	Number 567
+O	o1292	str_open p1292 p1291
 NOcaml!string	string	string Ocaml
 P	p405	String Basic_tactics
 O	o406	string p405
@@ -1114,15 +1151,15 @@ T	t406	o406
 B	b406	t406
 T	t407	o11 b406 b17
 B	b407	t407
-T	t408	o405 b407
-B	b408	t408
-T	t409	o404 b408
-B	b409	t409
-T	t410	o403 b409
-B	b410	t410
-P	p13	Number 642
-P	p16	Number 850
-O	o17	location p13 p16
+T	t1292	o1292 b407
+B	b1292	t1292
+T	t1293	o404 b1292
+B	b1293	t1293
+T	t1294	o1291 b1293
+B	b1294	t1294
+P	p1294	Number 661
+P	p1295	Number 869
+O	o1295	location p1294 p1295
 P	p410	Number 0
 NSummary!rule	rule	rule Summary
 P	p411	String l2_same_op_sq0
@@ -1266,11 +1303,11 @@ T	t455	o430 b454
 B	b455	t455
 T	t32	o411 b7 b28 b455 b7
 B	b32	t32
-T	t41	o17 b32
-B	b41	t41
-P	p46	Number 852
-P	p47	Number 1152
-O	o47	location p46 p47
+T	t1295	o1295 b32
+B	b1295	t1295
+P	p1296	Number 871
+P	p1297	Number 1171
+O	o1297	location p1296 p1297
 P	p457	String l2_bterm_split0
 O	o457	rule p457
 NItt_hoas_bterm	Itt_hoas_bterm	Itt_hoas_bterm NIL
@@ -1568,11 +1605,10 @@ T	t111	o430 b109
 B	b111	t111
 T	t112	o457 b7 b50 b111 b7
 B	b112	t112
-T	t114	o47 b112
-B	b114	t114
-P	p116	Number 1154
-P	p117	Number 1499
-O	o117	location p116 p117
+T	t1297	o1297 b112
+B	b1297	t1297
+P	p1298	Number 1173
+O	o1298	location p1298 p119
 P	p555	String l2_bterm_cases0
 O	o555	rule p555
 NSummary!term_param	term_param	term_param Summary
@@ -1662,9 +1698,10 @@ T	t583	o430 b583
 B	b584	t583
 T	t139	o555 b557 b137 b584 b7
 B	b139	t139
-T	t140	o117 b139
-B	b140	t140
-O	o144	location p109 p206
+T	t1298	o1298 b139
+B	b1298	t1298
+P	p1299	Number 1848
+O	o1299	location p99 p1299
 P	p586	String l2_bterm_cases0s
 O	o586	rule p586
 T	t586	o425 b459 b560
@@ -1709,11 +1746,11 @@ T	t600	o430 b600
 B	b601	t600
 T	t166	o586 b557 b164 b601 b7
 B	b166	t166
-T	t167	o144 b166
-B	b167	t167
-P	p170	Number 1877
-P	p174	Number 1974
-O	o175	location p170 p174
+T	t1299	o1299 b166
+B	b1299	t1299
+P	p1300	Number 1896
+P	p1301	Number 1993
+O	o1301	location p1300 p1301
 NSummary!cond_rewrite	cond_rewrite	cond_rewrite Summary
 P	p603	String step2_var
 O	o603	cond_rewrite p603
@@ -1792,11 +1829,10 @@ T	t630	o430 b630
 B	b631	t630
 T	t631	o603 b7 b609 b613 b615 b631 b7
 B	b632	t631
-T	t182	o175 b632
-B	b182	t182
-P	p186	Number 2064
-P	p187	Number 2240
-O	o187	location p186 p187
+T	t1301	o1301 b632
+B	b1301	t1301
+P	p1302	Number 2259
+O	o1302	location p69 p1302
 P	p633	String cfg_sq
 O	o633	rule p633
 NItt_union!union	union	union Itt_union
@@ -1867,11 +1903,11 @@ T	t657	o430 b657
 B	b658	t657
 T	t200	o633 b7 b192 b658 b7
 B	b200	t200
-T	t201	o187 b200
-B	b201	t201
-P	p204	Number 2335
-P	p205	Number 2574
-O	o205	location p204 p205
+T	t1302	o1302 b200
+B	b1302	t1302
+P	p1303	Number 2354
+P	p1304	Number 2593
+O	o1304	location p1303 p1304
 P	p660	String step2_let_cong
 O	o660	cond_rewrite p660
 Ve1	e1	e1\\ \\
@@ -1992,11 +2028,11 @@ T	t706	o430 b706
 B	b707	t706
 T	t707	o660 b7 b668 b673 b684 b707 b7
 B	b708	t707
-T	t209	o205 b708
-B	b209	t209
-P	p213	Number 2672
-P	p214	Number 2890
-O	o214	location p213 p214
+T	t1304	o1304 b708
+B	b1304	t1304
+P	p1305	Number 2691
+P	p1306	Number 2909
+O	o1306	location p1305 p1306
 P	p709	String step2_let_term
 O	o709	cond_rewrite p709
 NItt_bool!btrue	btrue	btrue Itt_bool
@@ -2069,11 +2105,11 @@ T	t735	o430 b734
 B	b735	t735
 T	t736	o709 b7 b713 b673 b720 b735 b7
 B	b736	t736
-T	t218	o214 b736
-B	b218	t218
-P	p58	Number 2959
-P	p59	Number 3130
-O	o59	location p58 p59
+T	t1306	o1306 b736
+B	b1306	t1306
+P	p1307	Number 2978
+P	p1308	Number 3149
+O	o1308	location p1307 p1308
 P	p224	String iter2_succ
 O	o224	cond_rewrite p224
 Vn	n	n\\ \\
@@ -2144,11 +2180,10 @@ T	t326	o430 b326
 B	b334	t326
 T	t334	o224 b7 b241 b257 b284 b334 b7
 B	b336	t334
-T	t172	o59 b336
-B	b172	t172
-P	p175	Number 3248
-P	p176	Number 3726
-O	o176	location p175 p176
+T	t1308	o1308 b336
+B	b1308	t1308
+P	p1309	Number 3745
+O	o1309	location p30 p1309
 P	p351	String decide_inl_inv
 O	o351	rule p351
 T	t354	o556 b642
@@ -2234,11 +2269,11 @@ T	t753	o430 b752
 B	b753	t753
 T	t285	o351 b405 b285 b753 b7
 B	b288	t285
-T	t288	o176 b288
-B	b345	t288
-P	p352	Number 3927
-P	p368	Number 4780
-O	o368	location p352 p368
+T	t1309	o1309 b288
+B	b1309	t1309
+P	p1310	Number 3946
+P	p1311	Number 4799
+O	o1311	location p1310 p1311
 P	p755	String let_iter
 O	o755	rule p755
 T	t756	o413 b315
@@ -2370,11 +2405,11 @@ T	t806	o430 b805
 B	b806	t806
 T	t573	o755 b7 b555 b806 b7
 B	b574	t573
-T	t574	o368 b574
-B	b575	t574
-P	p6	Number 4832
-P	p18	Number 5082
-O	o20	location p6 p18
+T	t1311	o1311 b574
+B	b1311	t1311
+P	p1312	Number 4851
+P	p1313	Number 5101
+O	o1313	location p1312 p1313
 NSummary!define_term	define_term	define_term Summary
 O	o578	define_term
 NSummary!shape_class	shape_class	shape_class Summary
@@ -2915,70 +2950,64 @@ T	t1023	o1017 b432 b1023 b7 b7
 B	b1024	t1023
 T	t1024	o430 b1024
 B	b1025	t1024
-P	p1025	Number 4855
-P	p1026	Number 4863
-O	o1026	resource_defs p1025 p1026 p152
-P	p1027	Number 4861
-O	o1027	uid p1027 p1026
-T	t1027	o1027 b870
-B	b1027	t1027
-T	t1028	o b1027 b7
-B	b1028	t1028
-T	t1029	o1026 b839 b1028
-B	b1029	t1029
-T	t1030	o b1029 b7
-B	b1030	t1030
-T	t793	o36 b7 b793 b1025 b1030
-B	b810	t793
-T	t810	o20 b810
-B	b842	t810
-P	p1032	Number 5293
-P	p1033	Number 5626
-O	o1033	location p1032 p1033
-T	t1033	o1033 b841
-B	b1033	t1033
-P	p1034	Number 5628
-P	p1035	Number 5860
-O	o1035	location p1034 p1035
-P	p1036	Number 5651
-P	p1037	Number 5659
-O	o1037	resource_defs p1036 p1037 p152
-P	p1038	Number 5657
-O	o1038	uid p1038 p1037
-T	t1038	o1038 b870
-B	b1038	t1038
-T	t1039	o b1038 b7
-B	b1039	t1039
-T	t1130	o1037 b839 b1039
-B	b1180	t1130
-T	t1180	o b1180 b7
-B	b1181	t1180
-T	t1181	o842 b7 b521 b867 b1181
-B	b1183	t1181
-T	t1183	o1035 b1183
-B	b1190	t1183
-P	p1198	Number 5862
-P	p1199	Number 6291
-O	o1199	location p1198 p1199
-T	t1224	o1199 b792
-B	b1224	t1224
-P	p1224	Number 6293
-P	p1225	Number 6636
-O	o1225	location p1224 p1225
-T	t1225	o1225 b809
-B	b1225	t1225
-P	p1226	Number 6741
-P	p1227	Number 6987
-O	o1227	location p1226 p1227
+P	p1314	Number 4874
+P	p1315	Number 4882
+O	o1315	resource_defs p1314 p1315 p152
+P	p1316	Number 4880
+O	o1316	uid p1316 p1315
+T	t1355	o1316 b870
+B	b1519	t1355
+T	t1519	o b1519 b7
+B	b1520	t1519
+T	t1520	o1315 b839 b1520
+B	b1521	t1520
+T	t1521	o b1521 b7
+B	b1522	t1521
+T	t1522	o36 b7 b793 b1025 b1522
+B	b1523	t1522
+T	t1523	o1313 b1523
+B	b1524	t1523
+P	p1524	Number 5312
+P	p1525	Number 5645
+O	o1525	location p1524 p1525
+T	t1525	o1525 b841
+B	b1525	t1525
+P	p1526	Number 5647
+P	p1527	Number 5879
+O	o1527	location p1526 p1527
+P	p1528	Number 5670
+P	p1529	Number 5678
+O	o1529	resource_defs p1528 p1529 p152
+P	p1530	Number 5676
+O	o1530	uid p1530 p1529
+T	t1530	o1530 b870
+B	b1530	t1530
+T	t1531	o b1530 b7
+B	b1531	t1531
+T	t1532	o1529 b839 b1531
+B	b1532	t1532
+T	t1533	o b1532 b7
+B	b1533	t1533
+T	t1534	o842 b7 b521 b867 b1533
+B	b1534	t1534
+T	t1535	o1527 b1534
+B	b1535	t1535
+P	p1535	Number 5881
+P	p1536	Number 6310
+O	o1536	location p1535 p1536
+T	t1536	o1536 b792
+B	b1536	t1536
+P	p1537	Number 6312
+P	p1538	Number 6655
+O	o1538	location p1537 p1538
+T	t1538	o1538 b809
+B	b1538	t1538
+P	p1539	String lcases
+O	o1539	rule p1539
 T	t1227	o412 b457 b985
 B	b1227	t1227
 T	t1228	o35 b951 b1227 b1058 b7
 B	b1228	t1228
-T	t1229	o1227 b1228
-B	b1229	t1229
-P	p1229	Number 6989
-P	p1230	Number 7338
-O	o1230	location p1229 p1230
 T	t1230	o412 b811 b1086
 B	b1230	t1230
 T	t1231	o412 b457 b1230
@@ -2987,16 +3016,6 @@ T	t1232	o412 b429 b1231
 B	b1232	t1232
 T	t1233	o1081 b1083 b1232 b1160 b7
 B	b1233	t1233
-T	t1234	o1230 b1233
-B	b1234	t1234
-P	p1234	Number 7340
-P	p1235	Number 7606
-O	o1235	location p1234 p1235
-T	t1235	o1235 b1187
-B	b1235	t1235
-P	p1236	Number 7608
-P	p1237	Number 7726
-O	o1237	location p1236 p1237
 T	t978	o415 b977 b978 b978
 S	s978	t414\\ h\\ t978
 B	b979	s978
@@ -3020,11 +3039,6 @@ T	t857	o430 b857
 B	b858	t857
 T	t858	o976 b7 b816 b858 b7
 B	b859	t858
-T	t1237	o1237 b859
-B	b1237	t1237
-P	p1238	Number 7773
-P	p1239	Number 8046
-O	o1239	location p1238 p1239
 P	p818	String sum_cases
 O	o818	rule p818
 VA	A	A\\ H\\
@@ -3040,6 +3054,185 @@ S	s827	t414\\ h\\ t827
 B	b868	s827
 T	t868	o413 b868
 B	b869	t868
+T	t1539	o470 b819
+B	b1539	t1539
+T	t1540	o415 b1539 b642 b642
+S	s1540	t414\\ h\\ t1540
+B	b1540	s1540
+T	t1541	o413 b1540
+B	b1541	t1541
+NItt_list!nil	nil1541	nil Itt_list
+O	o1541	nil1541
+T	t1542	o1541
+B	b1542	t1542
+T	t1543	o415 b1539 b642 b1542
+H	h1543	"" t1543
+S	s1543	t414\\ h h1543\\ C
+B	b1543	s1543
+T	t1544	o413 b1543
+B	b1544	t1544
+H	h1544	h A
+H	h1545	t t1539
+NItt_list!cons	cons	cons Itt_list
+O	o1545	cons
+P	p1545	Var h
+O	o1546	var464 p1545
+T	t1546	o1546
+B	b1546	t1546
+P	p1546	Var t
+O	o1547	var464 p1546
+T	t1547	o1547
+B	b1547	t1547
+T	t1548	o1545 b1546 b1547
+B	b1548	t1548
+T	t1549	o415 b1539 b642 b1548
+H	h1549	"" t1549
+S	s1549	t414\\ h h1544 h1545 h1549\\ C
+B	b1549	s1549
+T	t1550	o413 b1549
+B	b1550	t1550
+T	t1551	o412 b1550 b573
+B	b1551	t1551
+T	t1552	o412 b1544 b1551
+B	b1552	t1552
+T	t1553	o412 b1541 b1552
+B	b1553	t1553
+T	t1554	o412 b869 b1553
+B	b1554	t1554
+P	p1554	String "(assumT 1 thenT assumT 2 thenT (assertT << (('x = nil in list{'A}) or (exst h: 'A. exst t: list{'A}. 'x = 'h :: 't in list{'A})) >> thenLT [assertT << all y: list{'A}. (('y = nil in list{'A}) or (exst h: 'A. exst t: list{'A}. 'y = 'h :: 't in list{'A})) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT withT << 'u >> (dT 0) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT withT << 'v >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]; instHypT [<< 'x >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); dT (-1) thenT dT (-1) thenT assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]]) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))))"
+O	o1554	ext_rule p1554
+T	t1555	o b1549 b7
+B	b1555	t1555
+T	t1556	o b1543 b1555
+B	b1556	t1556
+T	t1557	o b1540 b1556
+B	b1557	t1557
+T	t1558	o b868 b1557
+B	b1558	t1558
+T	t1559	o435 b572 b1558
+B	b1559	t1559
+T	t1560	o434 b1559 b451
+B	b1560	t1560
+T	t1561	o433 b1560 b7
+B	b1561	t1561
+T	t1562	o1554 b432 b1561 b7 b7
+B	b1562	t1562
+T	t1563	o430 b1562
+B	b1563	t1563
+T	t1564	o1539 b827 b1554 b1563 b7
+B	b1564	t1564
+T	t1565	o3 b1564
+B	b1565	t1565
+P	p1565	String effop_store_ok
+O	o1565	rule p1565
+Vo	o1566	o\\ H\\
+B	b1566	o1566
+T	t1566	o556 b1566
+B	b1567	t1566
+Vvs	vs	vs\\ H\\
+B	b1568	vs
+T	t1568	o556 b1568
+B	b1569	t1568
+T	t1569	o b1569 b880
+B	b1570	t1569
+T	t1570	o b1567 b1570
+B	b1571	t1570
+T	t1571	o415 b416 b1566 b1566
+S	s1571	t414\\ h\\ t1571
+B	b1572	s1571
+T	t1572	o413 b1572
+B	b1573	t1572
+T	t1573	o470 b637
+B	b1574	t1573
+T	t1574	o415 b1574 b1568 b1568
+S	s1574	t414\\ h\\ t1574
+B	b1575	s1574
+T	t1575	o413 b1575
+B	b1576	t1575
+NVirl2_step!effop	effop	effop Virl2_step
+O	o1576	effop
+T	t1576	o1576 b1566 b1568 b619
+B	b1577	t1576
+Vrs	rs	rs\\ H\\
+B	b1578	rs
+T	t1578	o675 b1578
+B	b1579	t1578
+T	t1579	o415 b641 b1577 b1579
+S	s1579	t414\\ h\\ t1579
+B	b1580	s1579
+T	t1580	o413 b1580
+B	b1581	t1580
+T	t1581	o893 b619
+S	s1581	t414\\ h\\ t1581
+B	b1582	s1581
+T	t1582	o413 b1582
+B	b1583	t1582
+T	t1583	o679 b1578
+B	b1584	t1583
+T	t1584	o893 b1584
+S	s1584	t414\\ h\\ t1584
+B	b1585	s1584
+T	t1585	o413 b1585
+B	b1586	t1585
+T	t1586	o412 b1583 b1586
+B	b1587	t1586
+T	t1587	o412 b1581 b1587
+B	b1588	t1587
+T	t1588	o412 b760 b1588
+B	b1589	t1588
+T	t1589	o412 b1576 b1589
+B	b1590	t1589
+T	t1590	o412 b1573 b1590
+B	b1591	t1590
+P	p1591	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assertT << all k: list{BTerm{0}}. (effop{'o; 'k; 's} = inl{'rs} in (BTerm{0} * Store) + unit => store_ok{snd{'rs}}) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT dT 0 thenWT (dT 0 thenT tryT (completeT (effop0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))))) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (rw (higherC unfold_effop) 8 thenT (assertT << is_same_op{'o; alloc_op} = btrue in bool or is_same_op{'o; alloc_op} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]); instHypT [<< is_same_op{'o; alloc_op} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << is_same_op{'o; alloc_op} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT thinT 10 thenT thinT 9 thenT rw (higherC unfold_l1of) 8 thenT lcases << 'k >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 8 (-1) thenT hypSubstT 9 10 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 10 thenT dT 10; copyHypT 8 (-1) thenT hypSubstT 11 12 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 12 thenT lcases << 't >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 12 (-1) thenT hypSubstT 13 14 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 14 thenT (assertT << is_num{'h} = btrue in bool or is_num{'h} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]); instHypT [<< is_num{'h} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << is_num{'h} ~ btrue >> thenAT (boolSqequal thenT nthHypT 15)) thenMT rw (higherC (hypC (-1))) 14 thenT rw reduceC 14 thenT sumc << st_alloc{vdec{'h}; 's} >> << int * Store >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 14 (-1) thenT hypSubstT 18 19 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 19 thenT dT 19 thenT revHypSubstT 19 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 0 thenT st_alloc_ok << vdec{'h} >> << 's >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); nthHypT 18; nthHypT 6]; copyHypT 14 (-1) thenT hypSubstT 17 18 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 18 thenT dT 18]; (assertT << is_num{'h} ~ bfalse >> thenAT (boolSqequal thenT nthHypT 15)) thenMT rw (higherC (hypC (-1))) 14 thenT rw reduceC 14 thenT dT 14]]); copyHypT 12 (-1) thenT hypSubstT 15 16 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 16 thenT dT 16]]; (assertT << is_same_op{'o; alloc_op} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT (assertT << is_same_op{'o; load_op} = btrue in bool or is_same_op{'o; load_op} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]); instHypT [<< is_same_op{'o; load_op} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << is_same_op{'o; load_op} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT thinT 12 thenT thinT 11 thenT thinT 10 thenT thinT 9 thenT rw (higherC unfold_l2of) 8 thenT lcases << 'k >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 8 (-1) thenT hypSubstT 9 10 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 10 thenT dT 10; copyHypT 8 (-1) thenT hypSubstT 11 12 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 12 thenT rw (higherC unfold_l1of) 12 thenT lcases << 't >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 12 (-1) thenT hypSubstT 13 14 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 14 thenT dT 14; copyHypT 12 (-1) thenT hypSubstT 15 16 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 16 thenT lcases << 't1 >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 16 (-1) thenT hypSubstT 17 18 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 18 thenT (assertT << is_num{'h1} = btrue in bool or is_num{'h1} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]); instHypT [<< is_num{'h1} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << is_num{'h1} ~ btrue >> thenAT (boolSqequal thenT nthHypT 19)) thenMT rw (higherC (hypC (-1))) 18 thenT rw reduceC 18 thenT sumc << capbase{'h} >> << int >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 18 (-1) thenT hypSubstT 22 23 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 23 thenT sumc << st_load{'a; vdec{'h1}; 's} >> << int * Store >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 23 (-1) thenT hypSubstT 25 26 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 26 thenT dT 26 thenT revHypSubstT 26 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 0 thenT st_load_ok << 'a >> << vdec{'h1} >> << 's >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); nthHypT 25; nthHypT 6]; copyHypT 23 (-1) thenT hypSubstT 24 25 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 25 thenT dT 25]; copyHypT 18 (-1) thenT hypSubstT 21 22 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 22 thenT dT 22]; (assertT << is_num{'h1} ~ bfalse >> thenAT (boolSqequal thenT nthHypT 19)) thenMT rw (higherC (hypC (-1))) 18 thenT rw reduceC 18 thenT dT 18]]); copyHypT 16 (-1) thenT hypSubstT 19 20 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 20 thenT dT 20]]]; (assertT << is_same_op{'o; load_op} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT (assertT << is_same_op{'o; store_op} = btrue in bool or is_same_op{'o; store_op} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]); instHypT [<< is_same_op{'o; store_op} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << is_same_op{'o; store_op} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT thinT 14 thenT thinT 13 thenT thinT 12 thenT thinT 11 thenT thinT 10 thenT thinT 9 thenT rw (higherC unfold_l3of) 8 thenT lcases << 'k >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 8 (-1) thenT hypSubstT 9 10 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 10 thenT dT 10; copyHypT 8 (-1) thenT hypSubstT 11 12 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 12 thenT rw (higherC unfold_l2of) 12 thenT lcases << 't >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 12 (-1) thenT hypSubstT 13 14 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 14 thenT dT 14; copyHypT 12 (-1) thenT hypSubstT 15 16 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 16 thenT rw (higherC unfold_l1of) 16 thenT lcases << 't1 >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 16 (-1) thenT hypSubstT 17 18 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 18 thenT dT 18; copyHypT 16 (-1) thenT hypSubstT 19 20 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 20 thenT lcases << 't2 >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 20 (-1) thenT hypSubstT 21 22 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 22 thenT (assertT << band{is_num{'h1}; is_num{'h2}} = btrue in bool or band{is_num{'h1}; is_num{'h2}} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]); instHypT [<< band{is_num{'h1}; is_num{'h2}} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << band{is_num{'h1}; is_num{'h2}} ~ btrue >> thenAT (boolSqequal thenT nthHypT 23)) thenMT rw (higherC (hypC (-1))) 22 thenT rw reduceC 22 thenT sumc << capbase{'h} >> << int >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 22 (-1) thenT hypSubstT 26 27 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 27 thenT sumc << st_store{'a; vdec{'h1}; vdec{'h2}; 's} >> << int * Store >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 27 (-1) thenT hypSubstT 29 30 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 30 thenT dT 30 thenT revHypSubstT 30 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 0 thenT st_store_ok << 'a >> << vdec{'h1} >> << vdec{'h2} >> << 's >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); nthHypT 29; nthHypT 6]; copyHypT 27 (-1) thenT hypSubstT 28 29 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 29 thenT dT 29]; copyHypT 22 (-1) thenT hypSubstT 25 26 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 26 thenT dT 26]; (assertT << band{is_num{'h1}; is_num{'h2}} ~ bfalse >> thenAT (boolSqequal thenT nthHypT 23)) thenMT rw (higherC (hypC (-1))) 22 thenT rw reduceC 22 thenT dT 22]]); copyHypT 20 (-1) thenT hypSubstT 23 24 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 24 thenT dT 24]]]]; (assertT << is_same_op{'o; store_op} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT (assertT << is_same_op{'o; free_op} = btrue in bool or is_same_op{'o; free_op} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))]); instHypT [<< is_same_op{'o; free_op} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [(assertT << is_same_op{'o; free_op} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT thinT 16 thenT thinT 15 thenT thinT 14 thenT thinT 13 thenT thinT 12 thenT thinT 11 thenT thinT 10 thenT thinT 9 thenT rw (higherC unfold_l1of) 8 thenT lcases << 'k >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 8 (-1) thenT hypSubstT 9 10 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 10 thenT dT 10; copyHypT 8 (-1) thenT hypSubstT 11 12 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 12 thenT lcases << 't >> << BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 12 (-1) thenT hypSubstT 13 14 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 14 thenT sumc << capbase{'h} >> << int >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 14 (-1) thenT hypSubstT 16 17 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 17 thenT sumc << st_free{'a; 's} >> << int * Store >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); copyHypT 17 (-1) thenT hypSubstT 19 20 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 20 thenT dT 20 thenT revHypSubstT 20 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 0 thenT st_free_ok << 'a >> << 's >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))); nthHypT 19; nthHypT 6]; copyHypT 17 (-1) thenT hypSubstT 18 19 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 19 thenT dT 19]; copyHypT 14 (-1) thenT hypSubstT 15 16 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 16 thenT dT 16]; copyHypT 12 (-1) thenT hypSubstT 15 16 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT rw reduceC 16 thenT dT 16]]; (assertT << is_same_op{'o; free_op} ~ bfalse >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (higherC (hypC (-1))) 8 thenT rw reduceC 8 thenT rw reduceC 8 thenT dT 8]])]])]])]])); instHypT [<< 'vs >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))) thenMT (dT (-1) thenLT [nthHypT 5; tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0])))])])"
+O	o1591	ext_rule p1591
+T	t1591	o b1582 b7
+B	b1592	t1591
+T	t1592	o b1580 b1592
+B	b1593	t1592
+T	t1593	o b759 b1593
+B	b1594	t1593
+T	t1594	o b1575 b1594
+B	b1595	t1594
+T	t1595	o b1572 b1595
+B	b1596	t1595
+T	t1596	o435 b1585 b1596
+B	b1597	t1596
+T	t1597	o434 b1597 b451
+B	b1598	t1597
+T	t1598	o433 b1598 b7
+B	b1599	t1598
+T	t1599	o1591 b432 b1599 b7 b7
+B	b1600	t1599
+T	t1600	o430 b1600
+B	b1601	t1600
+T	t1601	o1565 b1571 b1591 b1601 b7
+B	b1602	t1601
+T	t1602	o3 b1602
+B	b1603	t1602
+P	p1603	Number 7496
+P	p1604	Number 7742
+O	o1604	location p1603 p1604
+T	t1604	o1604 b1228
+B	b1604	t1604
+P	p1605	Number 7744
+P	p1606	Number 8093
+O	o1606	location p1605 p1606
+T	t1606	o1606 b1233
+B	b1606	t1606
+P	p1607	Number 8095
+P	p1608	Number 8361
+O	o1608	location p1607 p1608
+T	t1608	o1608 b1187
+B	b1608	t1608
+P	p1609	Number 8363
+P	p1610	Number 8481
+O	o1610	location p1609 p1610
+T	t1610	o1610 b859
+B	b1610	t1610
+P	p1611	Number 8528
+P	p1612	Number 8801
+O	o1612	location p1611 p1612
 T	t881	o18 b869
 B	b903	t881
 T	t869	o634 b819 b640
@@ -3098,11 +3291,11 @@ T	t1056	o430 b1056
 B	b1057	t1056
 T	t937	o818 b827 b936 b1057 b7
 B	b937	t937
-T	t1239	o1239 b937
-B	b1239	t1239
-P	p1240	Number 8158
-P	p1241	Number 8724
-O	o1241	location p1240 p1241
+T	t1612	o1612 b937
+B	b1612	t1612
+P	p1613	Number 8913
+P	p1614	Number 9479
+O	o1614	location p1613 p1614
 P	p1059	String let_nofault1
 O	o1059	rule p1059
 T	t1059	o556 b686
@@ -3327,11 +3520,11 @@ T	t975	o412 b430 b975
 B	b976	t975
 T	t980	o1059 b1066 b976 b1099 b7
 B	b981	t980
-T	t1241	o1241 b981
-B	b1241	t1241
-P	p1242	Number 8840
-P	p1243	Number 9825
-O	o1243	location p1242 p1243
+T	t1614	o1614 b981
+B	b1614	t1614
+P	p1615	Number 9595
+P	p1616	Number 10580
+O	o1616	location p1615 p1616
 T	t1001	o18 b1113
 B	b1002	t1001
 T	t1002	o412 b1162 b1130
@@ -3354,11 +3547,11 @@ T	t1014	o412 b430 b1014
 B	b1015	t1014
 T	t1015	o1101 b1110 b1015 b1159 b7
 B	b1016	t1015
-T	t1243	o1243 b1016
-B	b1243	t1243
-P	p1244	Number 9934
-P	p1245	Number 10477
-O	o1245	location p1244 p1245
+T	t1616	o1616 b1016
+B	b1616	t1616
+P	p1617	Number 10689
+P	p1618	Number 11232
+O	o1618	location p1617 p1618
 T	t997	o887 b877 b688 b851
 S	s997	t414\\ h\\ t997
 B	b998	s997
@@ -3410,11 +3603,11 @@ T	t1178	o430 b1177
 B	b1178	t1178
 T	t1179	o988 b989 b1169 b1178 b7
 B	b1179	t1179
-T	t1245	o1245 b1179
-B	b1245	t1245
-P	p843	Number 10567
-P	p844	Number 11072
-O	o844	location p843 p844
+T	t1618	o1618 b1179
+B	b1618	t1618
+P	p1619	Number 11322
+P	p1620	Number 11827
+O	o1620	location p1619 p1620
 P	p1246	String triple_conseq
 O	o1246	rule p1246
 VP1	P1	P1\\ H\\
@@ -3511,8 +3704,11 @@ T	t1284	o430 b1283
 B	b1284	t1284
 T	t1034	o1246 b1251 b1034 b1284 b7
 B	b1035	t1034
-T	t1035	o844 b1035
-B	b1036	t1035
+T	t1620	o1620 b1035
+B	b1620	t1620
+P	p1621	Number 11929
+P	p1622	Number 12336
+O	o1622	location p1621 p1622
 P	p1039	String iter_front
 O	o1039	rule p1039
 T	t1058	o676 b295
@@ -3535,12 +3731,12 @@ T	t1182	o412 b931 b1182
 B	b1188	t1182
 T	t1188	o412 b1101 b1188
 B	b1189	t1188
-T	t1189	o412 b954 b1189
-B	b1191	t1189
-T	t1191	o412 b762 b1191
-B	b1192	t1191
-T	t1192	o412 b756 b1192
-B	b1193	t1192
+T	t1622	o412 b811 b1189
+B	b1622	t1622
+T	t1623	o412 b457 b1622
+B	b1623	t1623
+T	t1624	o412 b429 b1623
+B	b1624	t1624
 P	p1193	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assertT << all m: nat. l2iter{'m +@ 1; 'c} = l2iter{'m; 'c1} in (BTerm{0} * Store) + unit >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (dT (-1) thenLT [rw (higherC iter2_succ) 0 thenAT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw (sweepDnC unfold_l2iter thenC reduceC) 0 thenAT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT hypSubstT 5 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); rw (higherC iter2_succ) 0 thenAT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT hypSubstT 8 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))]); instHypT [<< 'n >>] (-1) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT nthHypT (-1)])"
 O	o1193	ext_rule p1193
 T	t1193	o b876 b7
@@ -3563,10 +3759,13 @@ T	t1201	o1193 b432 b1201 b7 b7
 B	b1202	t1201
 T	t1202	o430 b1202
 B	b1203	t1202
-T	t1203	o1039 b951 b1193 b1203 b7
-B	b1204	t1203
-T	t1204	o3 b1204
-B	b1205	t1204
+T	t1625	o1039 b951 b1624 b1203 b7
+B	b1625	t1625
+T	t1626	o1622 b1625
+B	b1626	t1626
+P	p1626	Number 12338
+P	p1627	Number 12782
+O	o1627	location p1626 p1627
 P	p1205	String reach_front
 O	o1205	rule p1205
 T	t1205	o b1102 b7
@@ -3580,6 +3779,8 @@ S	s1208	t414\\ h\\ t1208
 B	b1209	s1208
 T	t1209	o413 b1209
 B	b1210	t1209
+T	t1627	o18 b1210
+B	b1627	t1627
 T	t1210	o775 b295 b1208
 S	s1210	t414\\ h\\ t1210
 B	b1211	s1210
@@ -3600,12 +3801,12 @@ T	t1217	o412 b931 b1217
 B	b1218	t1217
 T	t1218	o412 b1101 b1218
 B	b1219	t1218
-T	t1219	o412 b1210 b1219
-B	b1220	t1219
-T	t1220	o412 b954 b1220
-B	b1221	t1220
-T	t1221	o412 b762 b1221
-B	b1222	t1221
+T	t1628	o412 b1627 b1219
+B	b1628	t1628
+T	t1629	o412 b811 b1628
+B	b1629	t1629
+T	t1630	o412 b457 b1629
+B	b1630	t1630
 P	p1222	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT rw (higherC unfold_reach) 7 thenT dT 7 thenT assertT << 'n = 0 in nat or (exst m: nat. 'n = 'm +@ 1 in nat) >> thenLT [dT 7 thenLT [selT 1 (dT 0) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); selT 2 (dT 0) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))) thenMT withT << 'm >> (dT 0) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))]; dT (-1) thenLT [copyHypT 8 (-1) thenT hypSubstT 9 10 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw (higherC unfold_l2iter thenC reduceC) 10 thenAT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 10 thenT selT 1 (dT 0) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); dT 9 thenT copyHypT 8 (-1) thenT hypSubstT 10 11 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (assertT << l2iter{'m +@ 1; 'c} = l2iter{'m; 'c1} in (BTerm{0} * Store) + unit >> thenLT [iter_front << 'c >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 5; nthHypT 6]; hypSubstT 12 11 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT selT 2 (dT 0) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw (higherC unfold_reach) 0 thenT withT << 'm >> (dT 0) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT nthHypT 11])]])"
 O	o1222	ext_rule p1222
 T	t1222	o b1211 b7
@@ -3630,10 +3831,13 @@ T	t1316	o1222 b432 b1315 b7 b7
 B	b1316	t1316
 T	t1317	o430 b1316
 B	b1317	t1317
-T	t1318	o1205 b1207 b1222 b1317 b7
-B	b1318	t1318
-T	t1319	o3 b1318
-B	b1319	t1319
+T	t1631	o1205 b1207 b1630 b1317 b7
+B	b1631	t1631
+T	t1632	o1627 b1631
+B	b1632	t1632
+P	p1632	Number 12894
+P	p1633	Number 13354
+O	o1633	location p1632 p1633
 P	p1319	String triple_step
 O	o1319	rule p1319
 T	t1320	o b1060 b7
@@ -3669,14 +3873,14 @@ T	t1333	o412 b1329 b1332
 B	b1333	t1333
 T	t1334	o412 b1323 b1333
 B	b1334	t1334
-T	t1335	o412 b853 b1334
-B	b1335	t1335
-T	t1336	o412 b758 b1335
-B	b1336	t1336
-T	t1337	o412 b884 b1336
-B	b1337	t1337
-T	t1338	o412 b924 b1337
-B	b1338	t1338
+T	t1633	o412 b346 b1334
+B	b1633	t1633
+T	t1634	o412 b430 b1633
+B	b1634	t1634
+T	t1635	o412 b576 b1634
+B	b1635	t1635
+T	t1636	o412 b794 b1635
+B	b1636	t1636
 P	p1338	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 7 thenT triple_intro thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); assertT << l2step{('e, 's0)} = inl{('e1, 's0)} in (BTerm{0} * Store) + unit >> thenLT [assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); assertT << trun{('e1, 's0); 'sf; 'Q} >> thenLT [triple_elim << 'P >> << 's >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 7; nthHypT 11; nthHypT 12; nthHypT 13]; rw (higherC unfold_trun) 15 thenT dT 15 thenT rw (higherC unfold_trun) 0 thenT dT 0 thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT assertT << 'c = ('e, 's0) in BTerm{0} * Store or reach{('e1, 's0); 'c} >> thenLT [reach_front << ('e, 's0) >> << ('e1, 's0) >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); rw reduceC 0 thenT nthHypT 6; nthHypT 14; nthHypT 18]; dT (-1) thenLT [hypSubstT 19 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw (sweepDnC unfold_is_fault thenC reduceC) 0 thenAT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT hypSubstT 6 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT hypSubstT 14 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); instHypT [<< 'c >>] 15 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (dT (-1) thenLT [nthHypT 19; nthHypT (-1)])]]; dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT assertT << 'c = ('e, 's0) in BTerm{0} * Store or reach{('e1, 's0); 'c} >> thenLT [reach_front << ('e, 's0) >> << ('e1, 's0) >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); rw reduceC 0 thenT nthHypT 6; nthHypT 14; nthHypT 18]; dT (-1) thenLT [copyHypT 19 (-1) thenT hypSubstT 20 21 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 21 thenT hypSubstT 6 21 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 21; instHypT [<< 'c >>] 16 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (dT (-1) thenLT [nthHypT 20; dT (-1) thenLT [nthHypT 19; nthHypT (-1)]])]]]]]])"
 O	o1338	ext_rule p1338
 T	t1339	o b1330 b7
@@ -3703,10 +3907,13 @@ T	t1349	o1338 b432 b1348 b7 b7
 B	b1349	t1349
 T	t1350	o430 b1349
 B	b1350	t1350
-T	t1351	o1319 b1320 b1338 b1350 b7
-B	b1351	t1351
-T	t1352	o3 b1351
-B	b1352	t1352
+T	t1637	o1319 b1320 b1636 b1350 b7
+B	b1637	t1637
+T	t1638	o1633 b1637
+B	b1638	t1638
+P	p1638	Number 13467
+P	p1639	Number 13966
+O	o1639	location p1638 p1639
 P	p1352	String triple_if_t
 O	o1352	rule p1352
 Vv	v	v\\ H\\
@@ -3728,11 +3935,15 @@ S	s1358	t414\\ h\\ t1358
 B	b1359	s1358
 T	t1359	o413 b1359
 B	b1360	t1359
+T	t1639	o18 b1360
+B	b1639	t1639
 T	t1360	o415 b637 b1353 b1353
 S	s1360	t414\\ h\\ t1360
 B	b1361	s1360
 T	t1361	o413 b1361
 B	b1362	t1361
+T	t1640	o18 b1362
+B	b1640	t1640
 NVirl2_step!aeval2	aeval2	aeval2 Virl2_step
 O	o1362	aeval2
 T	t1362	o1362 b1356
@@ -3765,16 +3976,16 @@ T	t1372	o412 b1369 b1372
 B	b1373	t1372
 T	t1373	o412 b1366 b1373
 B	b1374	t1373
-T	t1374	o412 b1362 b1374
-B	b1375	t1374
-T	t1375	o412 b853 b1375
-B	b1376	t1375
-T	t1376	o412 b758 b1376
-B	b1377	t1376
-T	t1377	o412 b1360 b1377
-B	b1378	t1377
-T	t1378	o412 b924 b1378
-B	b1379	t1378
+T	t1641	o412 b1640 b1374
+B	b1641	t1641
+T	t1642	o412 b346 b1641
+B	b1642	t1642
+T	t1643	o412 b430 b1642
+B	b1643	t1643
+T	t1644	o412 b1639 b1643
+B	b1644	t1644
+T	t1645	o412 b794 b1644
+B	b1645	t1645
 P	p1379	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT triple_step << 'e1 >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 3; nthHypT 4; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); rw (higherC step2_if) 0 thenT hypSubstT 7 0 thenWT (tryT (completeT (decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << BTerm{0} + unit >> thenLT [completeT (aeval2_0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))])) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT  hypSubstT 8 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 9])"
 O	o1379	ext_rule p1379
 T	t1379	o b1368 b1339
@@ -3801,10 +4012,13 @@ T	t1389	o1379 b432 b1389 b7 b7
 B	b1390	t1389
 T	t1390	o430 b1390
 B	b1391	t1390
-T	t1391	o1352 b1355 b1379 b1391 b7
-B	b1392	t1391
-T	t1392	o3 b1392
-B	b1393	t1392
+T	t1646	o1352 b1355 b1645 b1391 b7
+B	b1646	t1646
+T	t1647	o1639 b1646
+B	b1647	t1647
+P	p1647	Number 13968
+P	p1648	Number 14523
+O	o1648	location p1647 p1648
 P	p1393	String triple_if_f
 O	o1393	rule p1393
 T	t1393	o415 b637 b1357 b1357
@@ -3812,6 +4026,8 @@ S	s1393	t414\\ h\\ t1393
 B	b1394	s1393
 T	t1394	o413 b1394
 B	b1395	t1394
+T	t1648	o18 b1395
+B	b1648	t1648
 T	t1395	o415 b663 b1367 b665
 S	s1395	t414\\ h\\ t1395
 B	b1396	s1395
@@ -3839,16 +4055,16 @@ T	t1404	o412 b1397 b1404
 B	b1405	t1404
 T	t1405	o412 b1366 b1405
 B	b1406	t1405
-T	t1406	o412 b1362 b1406
-B	b1407	t1406
-T	t1407	o412 b853 b1407
-B	b1408	t1407
-T	t1408	o412 b1395 b1408
-B	b1409	t1408
-T	t1409	o412 b1360 b1409
-B	b1410	t1409
-T	t1410	o412 b924 b1410
-B	b1411	t1410
+T	t1649	o412 b1640 b1406
+B	b1649	t1649
+T	t1650	o412 b346 b1649
+B	b1650	t1650
+T	t1651	o412 b1648 b1650
+B	b1651	t1651
+T	t1652	o412 b1639 b1651
+B	b1652	t1652
+T	t1653	o412 b794 b1652
+B	b1653	t1653
 P	p1411	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT assumT 9 thenT triple_step << 'e2 >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 3; nthHypT 4; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); rw (higherC step2_if) 0 thenT hypSubstT 7 0 thenWT (tryT (completeT (decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << BTerm{0} + unit >> thenLT [completeT (aeval2_0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))])) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT hypSubstT 8 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT hypSubstT 9 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 10])"
 O	o1411	ext_rule p1411
 T	t1411	o b1401 b7
@@ -3879,10 +4095,13 @@ T	t1423	o1411 b432 b1423 b7 b7
 B	b1424	t1423
 T	t1424	o430 b1424
 B	b1425	t1424
-T	t1425	o1393 b1355 b1411 b1425 b7
-B	b1426	t1425
-T	t1426	o3 b1426
-B	b1427	t1426
+T	t1654	o1393 b1355 b1653 b1425 b7
+B	b1654	t1654
+T	t1655	o1648 b1654
+B	b1655	t1655
+P	p1655	Number 14646
+P	p1656	Number 15277
+O	o1656	location p1655 p1656
 P	p1427	String triple_app
 O	o1427	rule p1427
 Vf	f	f\\ H\\
@@ -3912,16 +4131,22 @@ S	s1437	t414\\ h\\ t1437
 B	b1438	s1437
 T	t1438	o413 b1438
 B	b1439	t1438
+T	t1656	o18 b1439
+B	b1656	t1656
 T	t1439	o415 b637 b1430 b1430
 S	s1439	t414\\ h\\ t1439
 B	b1440	s1439
 T	t1440	o413 b1440
 B	b1441	t1440
+T	t1657	o18 b1441
+B	b1657	t1657
 T	t1441	o415 b637 b1428 b1428
 S	s1441	t414\\ h\\ t1441
 B	b1442	s1441
 T	t1442	o413 b1442
 B	b1443	t1442
+T	t1658	o18 b1443
+B	b1658	t1658
 T	t1443	o1362 b1435
 B	b1444	t1443
 T	t1444	o675 b1428
@@ -3967,18 +4192,18 @@ T	t1460	o412 b1450 b1460
 B	b1461	t1460
 T	t1461	o412 b1447 b1461
 B	b1462	t1461
-T	t1462	o412 b1362 b1462
-B	b1463	t1462
-T	t1463	o412 b1443 b1463
-B	b1464	t1463
-T	t1464	o412 b853 b1464
-B	b1465	t1464
-T	t1465	o412 b1441 b1465
-B	b1466	t1465
-T	t1466	o412 b1439 b1466
-B	b1467	t1466
-T	t1467	o412 b924 b1467
-B	b1468	t1467
+T	t1659	o412 b1640 b1462
+B	b1659	t1659
+T	t1660	o412 b1658 b1659
+B	b1660	t1660
+T	t1661	o412 b346 b1660
+B	b1661	t1661
+T	t1662	o412 b1657 b1661
+B	b1662	t1662
+T	t1663	o412 b1656 b1662
+B	b1663	t1663
+T	t1664	o412 b794 b1663
+B	b1664	t1664
 P	p1468	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT assumT 9 thenT assumT 10 thenT triple_step << 'e3 >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 3; nthHypT 4; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); rw (higherC step2_app) 0 thenT hypSubstT 8 0 thenWT (tryT (completeT (decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << BTerm{0} + unit >> thenLT [completeT (aeval2_0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))])) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT hypSubstT 9 0 thenWT (tryT (completeT (decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << BTerm{0} + unit >> thenLT [completeT (aeval2_0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))])) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT hypSubstT 10 0 thenWT (tryT (completeT (decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << BTerm{0} + unit >> thenLT [completeT (app_val0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))])) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (assumT 1 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l2iter0_wf; l2step0_wfc; is_fault0_wf; retv0_wf; completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 11])"
 O	o1468	ext_rule p1468
 T	t1468	o b1455 b7
@@ -4011,74 +4236,80 @@ T	t1481	o1468 b432 b1481 b7 b7
 B	b1482	t1481
 T	t1482	o430 b1482
 B	b1483	t1482
-T	t1483	o1427 b1434 b1468 b1483 b7
-B	b1484	t1483
-T	t1484	o3 b1484
-B	b1485	t1484
-T	t1485	o b1485 b7
-B	b1486	t1485
-T	t1486	o b1427 b1486
-B	b1487	t1486
-T	t1487	o b1393 b1487
-B	b1488	t1487
-T	t1488	o b1352 b1488
-B	b1489	t1488
-T	t1489	o b1319 b1489
-B	b1490	t1489
-T	t1490	o b1205 b1490
-B	b1491	t1490
-T	t1491	o b1036 b1491
-B	b1492	t1491
-T	t1492	o b1245 b1492
-B	b1493	t1492
-T	t1493	o b1243 b1493
-B	b1494	t1493
-T	t1494	o b1241 b1494
-B	b1495	t1494
-T	t1495	o b1239 b1495
-B	b1496	t1495
-T	t1496	o b1237 b1496
-B	b1497	t1496
-T	t1497	o b1235 b1497
-B	b1498	t1497
-T	t1498	o b1234 b1498
-B	b1499	t1498
-T	t1499	o b1229 b1499
-B	b1500	t1499
-T	t1500	o b1225 b1500
-B	b1501	t1500
-T	t1501	o b1224 b1501
-B	b1502	t1501
-T	t1502	o b1190 b1502
-B	b1503	t1502
-T	t1503	o b1033 b1503
-B	b1504	t1503
-T	t1504	o b842 b1504
-B	b1505	t1504
-T	t1505	o b575 b1505
-B	b1506	t1505
-T	t1506	o b345 b1506
-B	b1507	t1506
-T	t1507	o b172 b1507
-B	b1508	t1507
-T	t1508	o b218 b1508
-B	b1509	t1508
-T	t1509	o b209 b1509
-B	b1510	t1509
-T	t1510	o b201 b1510
-B	b1511	t1510
-T	t1511	o b182 b1511
-B	b1512	t1511
-T	t1512	o b167 b1512
-B	b1513	t1512
-T	t1513	o b140 b1513
-B	b1514	t1513
-T	t1514	o b114 b1514
-B	b1515	t1514
-T	t1515	o b41 b1515
-B	b1516	t1515
-T	t1516	o b410 b1516
-B	b1517	t1516
-T	t1517	o b402 b1517
-B	b1518	t1517
-T	t1518	o b2 b1518
+T	t1665	o1427 b1434 b1664 b1483 b7
+B	b1665	t1665
+T	t1666	o1656 b1665
+B	b1666	t1666
+T	t1667	o b1666 b7
+B	b1667	t1667
+T	t1668	o b1655 b1667
+B	b1668	t1668
+T	t1669	o b1647 b1668
+B	b1669	t1669
+T	t1670	o b1638 b1669
+B	b1670	t1670
+T	t1671	o b1632 b1670
+B	b1671	t1671
+T	t1672	o b1626 b1671
+B	b1672	t1672
+T	t1673	o b1620 b1672
+B	b1673	t1673
+T	t1674	o b1618 b1673
+B	b1674	t1674
+T	t1675	o b1616 b1674
+B	b1675	t1675
+T	t1676	o b1614 b1675
+B	b1676	t1676
+T	t1677	o b1612 b1676
+B	b1677	t1677
+T	t1678	o b1610 b1677
+B	b1678	t1678
+T	t1679	o b1608 b1678
+B	b1679	t1679
+T	t1680	o b1606 b1679
+B	b1680	t1680
+T	t1681	o b1604 b1680
+B	b1681	t1681
+T	t1682	o b1603 b1681
+B	b1682	t1682
+T	t1683	o b1565 b1682
+B	b1683	t1683
+T	t1684	o b1538 b1683
+B	b1684	t1684
+T	t1685	o b1536 b1684
+B	b1685	t1685
+T	t1686	o b1535 b1685
+B	b1686	t1686
+T	t1687	o b1525 b1686
+B	b1687	t1687
+T	t1688	o b1524 b1687
+B	b1688	t1688
+T	t1689	o b1311 b1688
+B	b1689	t1689
+T	t1690	o b1309 b1689
+B	b1690	t1690
+T	t1691	o b1308 b1690
+B	b1691	t1691
+T	t1692	o b1306 b1691
+B	b1692	t1692
+T	t1693	o b1304 b1692
+B	b1693	t1693
+T	t1694	o b1302 b1693
+B	b1694	t1694
+T	t1695	o b1301 b1694
+B	b1695	t1695
+T	t1696	o b1299 b1695
+B	b1696	t1696
+T	t1697	o b1298 b1696
+B	b1697	t1697
+T	t1698	o b1297 b1697
+B	b1698	t1698
+T	t1699	o b1295 b1698
+B	b1699	t1699
+T	t1700	o b1294 b1699
+B	b1700	t1700
+T	t1701	o b1290 b1700
+B	b1701	t1701
+T	t1702	o b402 b1701
+B	b1702	t1702
+T	t1703	o b974 b1702

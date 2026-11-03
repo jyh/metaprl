@@ -338,5 +338,39 @@ interactive tyok_bind2 'ty1 'ty2 :
    sequent { <H> >- tyok{'e[a_tvar{'ty1}; a_tvar{'ty2}]} = btrue in bool } -->
    sequent { <H> >- tyok{bind{x. bind{y. 'e['x; 'y]}}} = btrue in bool }
 
+(* tyok by node, for the programs (one unrolling of tyok at a closed constructor). *)
+interactive tyok_app_intro :
+   [wf] sequent { <H> >- 'a1 in BTerm } -->
+   [wf] sequent { <H> >- 'a2 in BTerm } -->
+   sequent { <H> >- tyok{'a1} = btrue in bool } -->
+   sequent { <H> >- tyok{'a2} = btrue in bool } -->
+   sequent { <H> >- tyok{e_app{'a1; 'a2}} = btrue in bool }
+
+interactive tyok_fix_intro :
+   [wf] sequent { <H> >- 't1 in BTerm } -->
+   [wf] sequent { <H> >- 't2 in BTerm } -->
+   [wf] sequent { <H> >- bind{f. bind{x. 'e['f; 'x]}} in BTerm } -->
+   sequent { <H> >- is_tyterm{'t1} = btrue in bool } -->
+   sequent { <H> >- is_tyterm{'t2} = btrue in bool } -->
+   sequent { <H> >- tyok{'t1} = btrue in bool } -->
+   sequent { <H> >- tyok{'t2} = btrue in bool } -->
+   sequent { <H> >- tyok{bind{f. bind{x. 'e['f; 'x]}}} = btrue in bool } -->
+   sequent { <H> >- tyok{a_fix{'t1; 't2; f, x. 'e['f; 'x]}} = btrue in bool }
+
+interactive tyok_tok_intro :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_tyterm{'t} = btrue in bool } -->
+   sequent { <H> >- tyok{'t} = btrue in bool } -->
+   sequent { <H> >- tyok{a_tvar{'t}} = btrue in bool }
+
+interactive is_tyterm_int :
+   sequent { <H> >- is_tyterm{ty_int} = btrue in bool }
+
+interactive tyok_int :
+   sequent { <H> >- tyok{ty_int} = btrue in bool }
+
+interactive tyok_lit0 :
+   sequent { <H> >- tyok{lit0} = btrue in bool }
+
 interactive tyok_k2 :
    sequent { <H> >- tyok{k2} = btrue in bool }

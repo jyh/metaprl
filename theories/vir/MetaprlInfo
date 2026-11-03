@@ -12,4 +12,6 @@ MPFILES[] =
     itt_bar
     virl1_hoas_lang
     virl1_bridge
+    virl1_vars
     virl1_sig
+    virl1_syntax

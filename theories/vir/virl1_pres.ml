@@ -74,3 +74,89 @@ interactive_rw l1step_mk :
          ifthenelse{is_true{'v}; inl{hd{tl{'st}}};
          ifthenelse{is_false{'v}; inl{hd{tl{tl{'st}}}}; inr{it}}}; x. inr{it}};
    inr{it}}}}
+
+(* A closed term is a node at depth 0. *)
+interactive bterm0_split :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- bdepth{'c} = 0 in int } -->
+   sequent { <H> >- exst op: Operator. exst st: list{BTerm}.
+      (compatible_shapes{0; shape{'op}; 'st} & 'c = mk_bterm{0; 'op; 'st} in BTerm) }
+
+(* A node's operator, once is_same_op says which it is. *)
+interactive same_op_sq :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 'op ~ 'X }
+
+(* THE STEP INVARIANT, with the type: e1 is a closed tyok member of the language that the checker types tau. *)
+define unfold_inv1 : inv1{'e1; 'tau} <-->
+   ('e1 in L1Lang{sig1} & (bdepth{'e1} = 0 in int & (tyok{'e1} = btrue in bool & tc{btrue; 'e1} = inl{'tau} in BTerm{0} + unit)))
+
+(* PRESERVATION as a motive for the language's induction.  Each antecedent is a type under the earlier ones
+   (implies_type is dependent): tc and l1step are typed once the depth is 0. *)
+define unfold_presP : presP{'e} <-->
+   (bdepth{'e} = 0 in int => (tyok{'e} = btrue in bool => all tau: BTerm{0}. (tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit =>
+      all e1: BTerm{0}. (l1step{'e} = inl{'e1} in BTerm{0} + unit => inv1{'e1; 'tau}))))
+
+(* The three operators that step (OBJECT-L1 s3), each on its own node. *)
+interactive pres_let 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. presP{'c}} } -->
+   sequent { <H> >- tyok{mk_bterm{0; let_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; let_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- l1step{mk_bterm{0; let_op; 'st}} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- inv1{'e1; 'tau} }
+
+interactive pres_app 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. presP{'c}} } -->
+   sequent { <H> >- tyok{mk_bterm{0; app_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; app_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- l1step{mk_bterm{0; app_op; 'st}} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- inv1{'e1; 'tau} }
+
+interactive pres_if 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. presP{'c}} } -->
+   sequent { <H> >- tyok{mk_bterm{0; if_op; 'st}} = btrue in bool } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   sequent { <H> >- tc{btrue; mk_bterm{0; if_op; 'st}} = inl{'tau} in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- l1step{mk_bterm{0; if_op; 'st}} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- inv1{'e1; 'tau} }
+
+interactive pres_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- presP{var{'l; 'r}} }
+
+interactive pres_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in SubOp{sig_ops{sig1}} } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. presP{'c}} } -->
+   sequent { <H> >- presP{mk_bterm{'d; 'op; 'st}} }
+
+interactive pres_all :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   sequent { <H> >- presP{'e} }
+
+(* OBJECT-L1 s5, PRESERVATION: a step of a closed tyok program the checker types tau gives such a program of type tau. *)
+interactive preservation 'e :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- l1step{'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- inv1{'e1; 'tau} }

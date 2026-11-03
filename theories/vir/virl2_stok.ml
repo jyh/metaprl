@@ -12,6 +12,8 @@ interactive_rw lget_cons {| reduce |} : lget{('k, 'w) :: 't; 'a} <--> ifthenelse
 interactive_rw lset_nil {| reduce |} : lset{nil; 'a; 'v} <--> nil
 interactive_rw lset_cons {| reduce |} : lset{('k, 'w) :: 't; 'a; 'v} <--> ifthenelse{beq_int{'k; 'a}; ('a, 'v) :: 't; ('k, 'w) :: lset{'t; 'a; 'v}}
 
+interactive_rw st_h_pair {| reduce |} : st_h{('a, 'b)} <--> 'a
+interactive_rw st_r_pair {| reduce |} : st_r{('a, 'b)} <--> 'b
 interactive_rw kdist_nil {| reduce |} : kdist{nil} <--> "true"
 interactive_rw kdist_cons {| reduce |} : kdist{('k, 'w) :: 't} <--> ((lget{'t; 'k} = inr{it} in int + unit) & kdist{'t})
 
@@ -31,3 +33,30 @@ interactive kdist_lset :
    [wf] sequent { <H> >- 'v in int } -->
    sequent { <H> >- kdist{'l} } -->
    sequent { <H> >- kdist{lset{'l; 'a; 'v}} }
+
+(* Case analysis on a member of A + unit (as virl2_rules' sum_cases; this module sits below it). *)
+interactive sumc 'x 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   [main] sequent { <H>; a: 'A; 'x = inl{'a} in 'A + unit >- 'C } -->
+   [main] sequent { <H>; 'x = inr{it} in 'A + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* An update keeps the heap's domain. *)
+interactive lset_dom :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- (exst w: int. lget{lset{'l; 'k; 'v}; 'a} = inl{'w} in int + unit) <=>
+      (exst w: int. lget{'l; 'a} = inl{'w} in int + unit) }
+
+(* THE store OPERATION keeps store_ok (it updates a cell inside a live region; the regions are unchanged). *)
+interactive st_store_ok 'p 'i 'v 's :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- st_store{'p; 'i; 'v; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- store_ok{snd{'r}} }

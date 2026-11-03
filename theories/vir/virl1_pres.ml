@@ -190,14 +190,26 @@ interactive interp_lang 'p 'v1 'v2 :
    sequent { <H> >- interp{'p; 'v1; 'v2} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- 'v in L1Lang{sig1} & tyok{'v} = btrue in bool }
 
-(* Inverting a dest_bterm whose variable branch is inr. *)
-interactive dest_inv 't 'R :
+(* Every term is a variable or a node (equalities in BTerm, which are types). *)
+interactive bterm_split :
    [wf] sequent { <H> >- 't in BTerm } -->
-   [wf] sequent { <H> >- 'R in BTerm{0} } -->
-   [wf] sequent { <H>; d: nat; op: Operator; st: list{BTerm}; compatible_shapes{'d; shape{'op}; 'st} >- 'F['d; 'op; 'st] in BTerm{0} + unit } -->
+   sequent { <H> >- (exst ll: nat. exst rr: nat. 't = var{'ll; 'rr} in BTerm) or
+      (exst dd: nat. exst oo: Operator. exst ss: list{BTerm}. (compatible_shapes{'dd; shape{'oo}; 'ss} & 't = mk_bterm{'dd; 'oo; 'ss} in BTerm)) }
+
+(* Case analysis on any term, with NAMED variables (exists-elimination freshens its names, so a quote cannot reach them). *)
+interactive bterm_cases 't :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [main] sequent { <H>; cl: nat; cr: nat; 't = var{'cl; 'cr} in BTerm >- 'C } -->
+   [main] sequent { <H>; cd: nat; cop: Operator; cst: list{BTerm}; compatible_shapes{'cd; shape{'cop}; 'cst}; 't = mk_bterm{'cd; 'cop; 'cst} in BTerm >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* Inverting a dest_bterm whose variable branch is inr: the term is a node, named, and the node branch is inl. *)
+interactive dest_cases 't 'R bind{d, op, st. 'F['d; 'op; 'st]} :
+   [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- dest_bterm{'t; l, r. inr{it}; d, op, st. 'F['d; 'op; 'st]} = inl{'R} in BTerm{0} + unit } -->
-   sequent { <H> >- exst d: nat. exst op: Operator. exst st: list{BTerm}.
-      (compatible_shapes{'d; shape{'op}; 'st} & ('t = mk_bterm{'d; 'op; 'st} in BTerm & 'F['d; 'op; 'st] = inl{'R} in BTerm{0} + unit)) }
+   [main] sequent { <H>; cd: nat; cop: Operator; cst: list{BTerm}; compatible_shapes{'cd; shape{'cop}; 'cst};
+      't = mk_bterm{'cd; 'cop; 'cst} in BTerm; 'F['cd; 'cop; 'cst] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
 
 (* The atom evaluator on a node, one unrolling. *)
 interactive_rw aeval_mk :

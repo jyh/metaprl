@@ -279,9 +279,9 @@ prim fix_intro {| intro [] |} :
 
 doc <:doc<
    @modsection{Derived rules}
-   Proved, not assumed.  A total member is a partial member; equal partial
-   members halt together; a fixed point of the identity (a divergent term)
-   is in every admissible bar type.
+   Proved, not assumed.  Equal partial members halt together; a fixed point
+   of the identity (a divergent term) is in every admissible bar type.
+   bar_subtype is a primitive since 40a89d4fc; see its comment.
 >>
 
 interactive bar_halts 'T 't1 :

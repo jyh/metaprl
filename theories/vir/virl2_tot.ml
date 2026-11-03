@@ -92,3 +92,28 @@ interactive l2step0_wf :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- l2step{('e, 's)} in (BTerm{0} * Store) + unit }
+
+(* n steps, a fault, reachability: all well formed on closed configurations. *)
+interactive bterm0_univ {| intro [] |} : sequent { <H> >- BTerm{0} in univ[1:l] }
+
+interactive l2step0_wfc :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{'c} in (BTerm{0} * Store) + unit }
+
+interactive is_terminal0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- is_terminal{'e} in bool }
+
+interactive l2iter0_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- l2iter{'n; 'c} in (BTerm{0} * Store) + unit }
+
+interactive is_fault0_wf :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- is_fault{'c} in bool }
+
+interactive reach0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- reach{'c; 'c1} in univ[1:l] }

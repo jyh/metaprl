@@ -95,7 +95,7 @@ define unfold_l2iter : l2iter{'n; 'c} <-->
 define unfold_is_fault : is_fault{'c} <-->
    band{bnot{is_terminal{fst{'c}}}; decide{l2step{'c}; c1. bfalse; x. btrue}}
 
-define unfold_reach : reach{'c; 'c1} <--> (exst n: nat. l2iter{'n; 'c} = inl{'c1} in (BTerm * Store) + unit)
+define unfold_reach : reach{'c; 'c1} <--> (exst n: nat. l2iter{'n; 'c} = inl{'c1} in (BTerm{0} * Store) + unit)
 
 (* The empty store, and the value an n-step run returns. *)
 define unfold_st0 : st0 <--> (nil, nil)

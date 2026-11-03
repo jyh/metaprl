@@ -35,3 +35,12 @@ interactive effop0_wf :
    [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- effop{'o; 'vs; 's} in (BTerm{0} * Store) + unit }
+
+(* argev recurses on a direct child (the tail of an argument list): one-level induction, as l1step0_aux. *)
+interactive argev0_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => argev{'t} in list{BTerm{0}} + unit }
+
+interactive argev0_wf :
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   sequent { <H> >- argev{'al} in list{BTerm{0}} + unit }

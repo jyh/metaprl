@@ -8,14 +8,31 @@ extends Virl1_ktyok
 
 open Basic_tactics
 
-interactive map_mem_aux :
-   [wf] sequent { <H> >- "type"{'T} } -->
-   sequent { <H> >- all ll: list. (all_list{'ll; c. 'f['c] in 'T} => map{x. 'f['x]; 'll} in list{'T}) }
+interactive btermn_bterm 'n :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- 't in BTerm{'n} } -->
+   sequent { <H> >- 't in BTerm }
 
-interactive compat_bindn_aux 'm :
+(* Depth arithmetic over variables (omega over bdepth atoms spawns well-formedness goals). *)
+interactive add_eq3 'e :
+   [wf] sequent { <H> >- 'd in int } -->
+   [wf] sequent { <H> >- 'h in int } -->
+   [wf] sequent { <H> >- 'e in int } -->
+   [wf] sequent { <H> >- 'm in int } -->
+   [wf] sequent { <H> >- 'f in int } -->
+   sequent { <H> >- 'd +@ 'h = 'e in int } -->
+   sequent { <H> >- 'e +@ 'm = 'f in int } -->
+   sequent { <H> >- ('d +@ 'm) +@ 'h = 'f in int }
+
+(* A rule premise, never a motive antecedent: a membership is a type only when it holds. *)
+interactive compat_bindn 'm :
    [wf] sequent { <H> >- 'm in nat } -->
-   sequent { <H> >- all ll: list{BTerm}. (all_list{'ll; c. bind{'m; 'c} in BTerm{bdepth{'c} +@ 'm}} =>
-      all sh: list{nat}. all dd: nat. (compatible_shapes{'dd; 'sh; 'll} => compatible_shapes{'dd +@ 'm; 'sh; map{y. bind{'m; 'y}; 'll}})) }
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'sh in list{nat} } -->
+   sequent { <H> >- compatible_shapes{'d; 'sh; 'st} } -->
+   sequent { <H> >- all_list{'st; c. bind{'m; 'c} in BTerm{bdepth{'c} +@ 'm}} } -->
+   sequent { <H> >- compatible_shapes{'d +@ 'm; 'sh; map{y. bind{'m; 'y}; 'st}} }
 
 (* Weakening: a member under extra outer binders is a member, of the depth those binders add. *)
 define unfold_wkL : wkL{'t} <--> all m: nat. (bind{'m; 't} in L1Lang{sig1} & bind{'m; 't} in BTerm{bdepth{'t} +@ 'm})
@@ -38,8 +55,8 @@ interactive wkL_all :
    sequent { <H> >- wkL{'t} }
 
 (* Closure: instantiating any prefix of a member's outer binders by closed members. *)
-define unfold_fwdL : fwdL{'c} <--> all k: nat. all s: list{BTerm{0}}. (length{'s} +@ 'k = bdepth{'c} in int =>
-   (all_list{'s; x. 'x in L1Lang{sig1}} => substl{'c; 's} in L1Lang{sig1}))
+define unfold_fwdL : fwdL{'c} <--> all k: nat. all s: list{L1Lang{sig1}}. (all_list{'s; x. bdepth{'x} = 0 in int} =>
+   (length{'s} +@ 'k = bdepth{'c} in int => substl{'c; 's} in L1Lang{sig1}))
 
 interactive fwdL_var :
    [wf] sequent { <H> >- 'l in nat } -->

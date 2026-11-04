@@ -275,3 +275,16 @@ interactive retv_of_retval :
    sequent { <H> >- is_terminal{'e1} = btrue in bool } -->
    sequent { <H> >- retval{'e1} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- retv{'e1} = inl{'v} in BTerm + unit }
+
+(* CONS CLAUSE 3, DIRECTION (ii): if den{e} halts, den2 at (e, s) equals the pair (den{e}, s) in bar.  Stated as ONE bar equality:
+ * no rule here takes a halting member across an equality in bar{BTerm{0} * Store} (bar_halts wants a valuetype, and Store has
+ * none), so co-halting is the equality's, not a separate halts{den2} conjunct (the REPRESENTATION DEVIATION, DECLARATIONS-L2). *)
+interactive cons3_ii 'tau :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- halts{den{'e}} } -->
+   sequent { <H> >- den2{'e; 's} = (den{'e}, 's) in bar{BTerm{0} * Store} }

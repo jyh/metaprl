@@ -580,3 +580,63 @@ interactive step_alloc :
    sequent { <H> >- 0 < 'n } -->
    sequent { <H> >- l2step{(e_eff{'ty; alloc_op; args_cons{venc{'n}; args_nil}; x. 'e['x]}, 's)} =
       inl{('e[capv{rend{st_r{'s}}}], (append{zeros{rend{st_r{'s}}; 'n}; st_h{'s}}, (rend{st_r{'s}}, 'n) :: st_r{'s}))} in (BTerm{0} * Store) + unit }
+
+(* Union algebra for alloc: a fresh block prepended (append / cons), and unions with an empty side. *)
+interactive ljoin_app2 :
+   [wf] sequent { <H> >- 'Z in Heap } -->
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- all a: int. all v: int. (lget{'Z; 'a} = inl{'v} in int + unit => lget{'l2; 'a} = inr{it} in int + unit) } -->
+   sequent { <H> >- ljoin{append{'Z; 'l}; append{'Z; 'l1}; 'l2} }
+
+interactive ljoin_app :
+   [wf] sequent { <H> >- 'Z in Heap } -->
+   [wf] sequent { <H> >- 'l in Heap } -->
+   sequent { <H> >- all a: int. all v: int. (lget{'Z; 'a} = inl{'v} in int + unit => lget{'l; 'a} = inr{it} in int + unit) } -->
+   sequent { <H> >- ljoin{append{'Z; 'l}; 'Z; 'l} }
+
+interactive ljoin_cons2 :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l2; 'k} = inr{it} in int + unit } -->
+   sequent { <H> >- ljoin{('k, 'w) :: 'l; ('k, 'w) :: 'l1; 'l2} }
+
+interactive ljoin_nil_l :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   sequent { <H> >- ljoin{'l; nil; 'l} }
+
+interactive ljoin_nil_r :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   sequent { <H> >- ljoin{'l; 'l; nil} }
+
+interactive rpiece_single :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- holds{rpiece{'p; 'n}; (nil, ('p, 'n) :: nil)} }
+
+interactive zeros_ge 'n 'v :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- lget{zeros{'p; 'n}; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- 'p <= 'a }
+
+(* THE alloc AXIOM: n > 0 cells at a fresh base q (past every live region, the frame's included), as region(q, n),
+ * starred onto the precondition. *)
+interactive triple_alloc :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; alloc_op; args_cons{venc{'n}; args_nil}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- 0 < 'n } -->
+   sequent { <H>; q: int >- triple{star{region{'q; 'n}; 'P}; 'e[capv{'q}]; 'Q} } -->
+   sequent { <H> >- triple{'P; e_eff{'ty; alloc_op; args_cons{venc{'n}; args_nil}; x. 'e['x]}; 'Q} }

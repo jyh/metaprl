@@ -340,6 +340,65 @@ interactive cons2_var :
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- cons2P{var{'l; 'r}} }
 
+(* A child of a closed L1 node is in the language (kid0..kid2 without the typing premise). *)
+interactive lkid0 'X :
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'X}; 'st} } -->
+   sequent { <H> >- 1 <= length{shape{'X}} } -->
+   sequent { <H> >- hd{'st} in L1Lang{sig1} }
+
+interactive lkid1 'X :
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'X}; 'st} } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- hd{tl{'st}} in L1Lang{sig1} }
+
+interactive lkid2 'X :
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'X}; 'st} } -->
+   sequent { <H> >- 3 <= length{shape{'X}} } -->
+   sequent { <H> >- hd{tl{tl{'st}}} in L1Lang{sig1} }
+
+interactive lkid0g 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 1 <= length{shape{'X}} } -->
+   sequent { <H> >- hd{'st} in L1Lang{sig1} }
+
+(* The step at a closed node of each operator of l2step's cascade: L2's step is L1's at an unchanged store
+   (let by its bound expression's clause). *)
+interactive cons2_app 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; app_op; 'st}, 's)} = decide{l1step{mk_bterm{0; app_op; 'st}}; e1. inl{('e1, 's)}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
+interactive cons2_if 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; if_op; 'st}, 's)} = decide{l1step{mk_bterm{0; if_op; 'st}}; e1. inl{('e1, 's)}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
+interactive cons2_eff 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; eff_op; 'st}, 's)} = decide{l1step{mk_bterm{0; eff_op; 'st}}; e1. inl{('e1, 's)}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
+interactive cons2_let 'st :
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. cons2P{'c}} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'st}, 's)} = decide{l1step{mk_bterm{0; let_op; 'st}}; e1. inl{('e1, 's)}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
 interactive cons2_mk :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 'op in SubOp{sig_ops{sig1}} } -->

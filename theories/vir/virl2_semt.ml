@@ -301,3 +301,20 @@ interactive pargP_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- pargP{var{'l; 'r}} }
+
+interactive prestP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. tc2rP{'c}} } -->
+   sequent { <H> >- prestP{mk_bterm{'d; 'op; 'st}} }
+
+interactive pargP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. tc2rP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. prestP{'c}} } -->
+   sequent { <H> >- pargP{mk_bterm{'d; 'op; 'st}} }

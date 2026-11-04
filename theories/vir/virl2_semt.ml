@@ -358,3 +358,12 @@ interactive effa_cons :
    sequent { <H> >- tc2r{bfalse; 'n; nil; 'a} in BTerm{0} + unit } -->
    sequent { <H>; j: nat >- ifthenelse{lt_bool{'j; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'j}}; inr{it}} in BTerm{0} + unit } -->
    sequent { <H> >- ifthenelse{lt_bool{'k; length{'a :: 'xs}}; tc2r{bfalse; 'n; nil; nth{'a :: 'xs; 'k}}; inr{it}} in BTerm{0} + unit }
+
+interactive effaP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. tc2rP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. effaP{'c}} } -->
+   sequent { <H> >- effaP{mk_bterm{'d; 'op; 'st}} }

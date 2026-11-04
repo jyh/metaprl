@@ -209,6 +209,35 @@ interactive_rw wfs_mk :
          ifthenelse{is_same_op{'op; if_op}; band{wfs{0; hd{'st}}; band{wfs{2; hd{tl{'st}}}; wfs{2; hd{tl{tl{'st}}}}}};
          bfalse}}}}}}}
 
+(* Small wf helpers for wfs_aux. *)
+interactive hd_tl3_nth_sq :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- 4 <= length{'st} } -->
+   sequent { <H> >- hd{tl{tl{tl{'st}}}} ~ nth{'st; 3} }
+
+interactive opmem_wf :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'l in list{Operator} } -->
+   sequent { <H> >- opmem{'o; 'l} in bool }
+
+interactive ar_wf :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   sequent { <H> >- ar{'p} in int }
+
+(* Booleans / lists on every term, by bterm_induction (no intro tag, as is_tyterm_aux). *)
+interactive isNum_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isNum{'t} in bool }
+
+interactive argl_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- argl{'t} in list{BTerm} }
+
+interactive wfs_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- wfs{'k; 't} in bool }
+
 (* STAGE U: the per-form rule over ONE sort, one premise per operator of L1's list (core_ops @ B1 @ P1; O1 = nil),
    each premise with its subterms unpacked at their binding depths and the IH on each. *)
 interactive l1_op_induction 'H :

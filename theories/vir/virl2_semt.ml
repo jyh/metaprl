@@ -117,3 +117,64 @@ interactive substl_tok20_wf {| intro [] |} :
    [wf] sequent { <H> >- 'x in BTerm } -->
    sequent { <H> >- bdepth{'x} = length{'tau} in int } -->
    sequent { <H> >- substl{'x; map{y. tok2{'y}; 'tau}} in BTerm{0} }
+
+(* The checker's branches, each over abstract children. *)
+interactive tc2r_ret_case :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'a} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{cn2{'a};
+      k. ifthenelse{band{beq_int{length{'dl}; 1}; beq_int{hd{'dl}; 'k}}; inl{ty_cap}; inr{it}};
+      x. ifthenelse{beq_int{length{'dl}; 0}; tc2r{bfalse; 'n; nil; 'a}; inr{it}}} in BTerm{0} + unit }
+
+interactive tc2r_let_case :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'e1 in BTerm } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; lfilt2{'e1; 'dl}; 'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{tc2r{btrue; 'n +@ 1; lfilt2{'e1; 'dl}; 'e1}; t1.
+      ifthenelse{ty_eq2{'t1; 'ty};
+         ifthenelse{ty_eq2{'t1; ty_cap};
+            tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}};
+            tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}}};
+         inr{it}}; x. inr{it}} in BTerm{0} + unit }
+
+interactive tc2r_app_case :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'a1} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'a2} in BTerm{0} + unit } -->
+   sequent { <H> >- ifthenelse{beq_int{length{'dl}; 0};
+      decide{tc2r{bfalse; 'n; nil; 'a1}; tfun. decide{tc2r{bfalse; 'n; nil; 'a2}; targ.
+         tc_arrow2{'tfun; 'targ}; x. inr{it}}; x. inr{it}}; inr{it}} in BTerm{0} + unit }
+
+interactive tc2r_if_case :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'a} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; 'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; 'e2} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{tc2r{bfalse; 'n; nil; 'a}; tb. decide{tc2r{btrue; 'n; 'dl; 'e1}; t1. decide{tc2r{btrue; 'n; 'dl; 'e2}; t2.
+      ifthenelse{band{ty_eq2{'tb; ty_bool}; ty_eq2{'t1; 't2}}; inl{'t1}; inr{it}};
+      x. inr{it}}; x. inr{it}}; x. inr{it}} in BTerm{0} + unit }
+
+interactive tc2r_lam_case :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; nil; subst{'b; a_tvar{'ty}}} in BTerm{0} + unit } -->
+   sequent { <H> >- ifthenelse{no_cap{'ty};
+      decide{tc2r{btrue; 'n; nil; subst{'b; a_tvar{'ty}}}; t2.
+         ifthenelse{no_cap{'t2}; inl{ty_arrow{'ty; 't2}}; inr{it}}; x. inr{it}}; inr{it}} in BTerm{0} + unit }
+
+interactive tc2r_fix_case :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; nil; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}} in BTerm{0} + unit } -->
+   sequent { <H> >- ifthenelse{band{no_cap{'ty1}; no_cap{'ty2}};
+      decide{tc2r{btrue; 'n; nil; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}}; t2.
+         ifthenelse{ty_eq2{'t2; 'ty2}; inl{ty_arrow{'ty1; 'ty2}}; inr{it}}; x. inr{it}}; inr{it}} in BTerm{0} + unit }

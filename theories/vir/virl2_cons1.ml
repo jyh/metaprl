@@ -484,6 +484,20 @@ interactive c1kw11 'd 'op 'X :
    sequent { <H> >- length{'tau} = 'd in int } -->
    sequent { <H> >- subst{substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}} in BTerm{0} }
 
+interactive c1kw21 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 3 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 2} = 1 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- subst{substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}} in BTerm{0} }
+
 interactive c1kw22 'd 'op 'X :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 'op in Operator } -->
@@ -498,6 +512,67 @@ interactive c1kw22 'd 'op 'X :
    sequent { <H> >- nth{shape{'X}; 2} = 2 in int } -->
    sequent { <H> >- length{'tau} = 'd in int } -->
    sequent { <H> >- subst{subst{substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty1}}; a_tvar{'ty2}} in BTerm{0} }
+
+interactive c1tyk0 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 1 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 0} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- is_tyterm{hd{'st}} = btrue in bool } -->
+   sequent { <H> >- is_tyterm{substl{hd{'st}; map{y. a_tvar{'y}; 'tau}}} = btrue in bool }
+
+interactive c1tyk1 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 1} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- is_tyterm{hd{tl{'st}}} = btrue in bool } -->
+   sequent { <H> >- is_tyterm{substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}} = btrue in bool }
+
+(* The checkers' endings: an inl result, a guarded result, an application, a prim node. *)
+interactive c1_inl :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   sequent { <H> >- inl{'a} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- is_tyterm{'a} = btrue in bool } -->
+   sequent { <H> >- inl{'a} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1_ite 'A :
+   [wf] sequent { <H> >- 'c in bool } -->
+   [wf] sequent { <H> >- 'A in BTerm{0} + unit } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   sequent { <H> >- ifthenelse{'c; 'A; inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{'c} => ('A = inl{'R} in BTerm{0} + unit => ('B ~ inl{'R} & is_tyterm{'R} = btrue in bool)) } -->
+   sequent { <H> >- ifthenelse{'c; 'B; inr{it}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1_arrow 'tfun :
+   [wf] sequent { <H> >- 'tfun in BTerm{0} } -->
+   [wf] sequent { <H> >- 'targ in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   sequent { <H> >- is_tyterm{'tfun} = btrue in bool } -->
+   sequent { <H> >- tc_arrow{'tfun; 'targ} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc_arrow2{'tfun; 'targ} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1_prim 'k :
+   [wf] sequent { <H> >- 'k in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   sequent { <H> >- all p: Operator. (tcArgs{'p; 'a} = inl{'R} in BTerm{0} + unit => (tcArgs2{'p; 'n; 'a} ~ inl{'R} & is_tyterm{'R} = btrue in bool)) } -->
+   sequent { <H> >- dest_bterm{'k; l, r. inr{it}; d, p, s. tcArgs{'p; 'a}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- dest_bterm{'k; l, r. inr{it}; d, p, s. tcArgs2{'p; 'n; 'a}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
 
 (* A variable (its token is an entry of tau), and a node from its children (tsub's subP_mk shape). *)
 interactive c1P_var :

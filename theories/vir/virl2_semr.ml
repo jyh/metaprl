@@ -165,3 +165,38 @@ interactive occ2_bind :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- occ2{'k; bind{'m; 't}} ~ occ2{'k; 't} }
+
+(* occR, part 1: a term with no literal name or type token has no name occurrence at all. *)
+interactive nlt_occ2_laux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. ("assert"{nlt{'c}} => occ2{'k; 'c} = bfalse in bool)} =>
+      ("assert"{list_ind{map{x. nlt{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+         list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}} = bfalse in bool)) }
+
+interactive nlt_occ2_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nlt{'t}} => occ2{'k; 't} = bfalse in bool }
+
+interactive nlt_occ2 :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nlt{'t}} } -->
+   sequent { <H> >- occ2{'k; 't} ~ bfalse }
+
+(* occR, part 2: occ2 on one token reads only its name (a type token is name-free by its nlt). *)
+interactive occ_tok :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- "assert"{decide{'y; ty. nlt{'ty}; r. btrue}} } -->
+   sequent { <H> >- occ2{'a; tok2{'y}} ~ decide{nmo{'y}; b. beq_int{'b; 'a}; u. bfalse} }
+
+(* occR, part 3: one token pair related by tokR, read at a name injective against the token's name. *)
+interactive occ_tokR :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'z in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tokR{'rho; 'y; 'z} } -->
+   sequent { <H> >- all b: int. (nmo{'y} = inl{'b} in int + unit => ('rho 'b = 'rho 'a in int => 'b = 'a in int)) } -->
+   sequent { <H> >- occ2{'rho 'a; tok2{'z}} = occ2{'a; tok2{'y}} in bool }

@@ -4719,6 +4719,9 @@ T	t658	o1862 b7 b658 b1875 b7
 B	b659	t658
 T	t659	o436 b659
 B	b671	t659
+P	p330	Number 13907
+P	p331	Number 14021
+O	o331	location p330 p331
 O	o976	location p416 p416
 P	p976	String l1lang_mem_bterm
 O	o977	rule p976
@@ -4765,8 +4768,8 @@ S	s1892	t627\\ h627\\ t1892
 B	b1893	s1892
 T	t1893	o673 b1893
 B	b1894	t1893
-T	t980	o672 b817 b1894
-B	b988	t980
+T	t336	o672 b1138 b1894
+B	b770	t336
 P	p988	String "(assumT 1 thenT rw (higherC unfold_L1Lang) (-1) thenT rw (higherC (makeFoldC << Lang{Operator} >> lang_operator_bterm)) 0 thenT lang_is_btrem << Lang{SubOp{sig_ops{sig1}}} >> thenLT [subop_sig1_sub; nthHypT (-1)])"
 O	o988	ext_rule p988
 T	t1135	o626 b1893 b831
@@ -4779,10 +4782,10 @@ T	t1792	o988 b623 b1792 b7 b7
 B	b1793	t1792
 T	t1793	o621 b1793
 B	b1794	t1793
-T	t1794	o977 b7 b988 b1794 b7
-B	b1795	t1794
-T	t1795	o976 b1795
-B	b1796	t1795
+T	t770	o977 b7 b770 b1794 b7
+B	b811	t770
+T	t956	o331 b811
+B	b956	t956
 P	p1796	Number 14023
 P	p1797	Number 14124
 O	o1797	location p1796 p1797
@@ -4958,9 +4961,141 @@ T	t907	o786 b788 b866 b907 b7
 B	b908	t907
 T	t1805	o1805 b908
 B	b1805	t1805
-P	p1806	Number 19652
-P	p1807	Number 23670
-O	o1807	location p1806 p1807
+P	p977	Number 19681
+P	p978	Number 19995
+O	o978	location p977 p978
+P	p956	String band_true_elim
+O	o956	rule p956
+Va	a	a\\ H\\
+B	b964	a
+Vb	b970	b\\ H\\
+B	b990	b970
+T	t1012	o531 b964 b990
+B	b1016	t1012
+T	t1129	o674 b685 b1016 b470
+H	h1129	x t1129
+C	h1130	J\\ H\\ t1479
+T	t1130	o674 b685 b964 b964
+S	s1130	t627\\ h627 h1129 h1130\\ t1130
+B	b1130	s1130
+T	t1131	o673 b1130
+B	b1131	t1131
+T	t980	o146 b1131
+B	b988	t980
+O	o989	meta_labeled p624
+T	t1132	o674 b685 b964 b470
+H	h1132	u t1132
+T	t1133	o674 b685 b990 b470
+H	h1133	v t1133
+VC	C1133	C\\ J H\\ t1479
+S	s1133	t627\\ h627 h1129 h1130 h1132 h1133\\ C1133
+B	b1133	s1133
+T	t1134	o673 b1133
+B	b1134	t1134
+T	t1190	o989 b1134
+B	b1795	t1190
+S	s1134	t627\\ h627 h1129 h1130\\ C1133
+B	b1135	s1134
+T	t1136	o673 b1135
+B	b1136	t1136
+T	t1795	o672 b1795 b1136
+B	b1796	t1795
+T	t1796	o672 b988 b1796
+B	b2824	t1796
+P	p1169	String "(assertT << 'a = btrue in bool >> thenLT [rw fold_assert 0 thenT rw fold_assert 2 thenT dT 2 thenLT [rw unfold_assert 2 thenT nthAssumT 1; nthHypT 2]; assertT << 'b = btrue in bool >> thenLT [rw fold_assert 0 thenT rw fold_assert 2 thenT dT 2 thenLT [rw unfold_assert 2 thenT nthAssumT 1; nthHypT 3]; nthAssumT 2]])"
+O	o1169	ext_rule p1169
+T	t1169	o b1133 b7
+B	b1170	t1169
+T	t1170	o b1130 b1170
+B	b1171	t1170
+T	t1171	o626 b1135 b1171
+B	b1172	t1171
+T	t1172	o625 b1172 b651
+B	b1173	t1172
+T	t1173	o624 b1173 b7
+B	b1174	t1173
+T	t1174	o1169 b623 b1174 b7 b7
+B	b1175	t1174
+T	t1187	o621 b1175
+B	b1188	t1187
+T	t2824	o956 b788 b2824 b1188 b7
+B	b2825	t2824
+T	t2825	o978 b2825
+B	b2826	t2825
+P	p2826	String dest_true_elim
+O	o2826	rule p2826
+VF	F	F\\ H\\ t801 t466 t480
+B	b2827	F d o s
+T	t2827	o464 b631 b466 b2827
+B	b2828	t2827
+T	t2828	o674 b685 b2828 b470
+H	h2828	x t2828
+S	s2828	t627\\ h627 h2828 h1130\\ t1892
+B	b2829	s2828
+T	t2829	o673 b2829
+B	b2830	t2829
+H	h2830	cd t790
+H	h2831	cop t676
+H	h2832	cst t1193
+P	p2832	Var cd
+O	o2832	var p2832
+T	t2832	o2832
+B	b2832	t2832
+P	p2833	Var cop
+O	o2833	var p2833
+T	t2833	o2833
+B	b2833	t2833
+T	t2834	o1218 b2833
+B	b2834	t2834
+P	p2834	Var cst
+O	o2834	var p2834
+T	t2835	o2834
+B	b2835	t2835
+T	t2836	o339 b2832 b2834 b2835
+H	h2836	"" t2836
+T	t2837	o807 b2832 b2833 b2835
+B	b2837	t2837
+T	t2838	o674 b1193 b631 b2837
+H	h2838	_1 t2838
+VF	F2838	F\\ H\\ t2832 t2833 t2835
+B	b2838	F2838
+T	t2839	o674 b685 b2838 b470
+H	h2839	_2 t2839
+S	s2839	t627\\ h627 h2828 h1130 h2830 h2831 h2832 h2836 h2838 h2839\\ C1133
+B	b2839	s2839
+T	t2840	o673 b2839
+B	b2840	t2840
+S	s2840	t627\\ h627 h2828 h1130\\ C1133
+B	b2841	s2840
+T	t2841	o673 b2841
+B	b2842	t2841
+T	t2842	o672 b2840 b2842
+B	b2843	t2842
+T	t2843	o672 b2830 b2843
+B	b2844	t2843
+P	p2844	String "(bterm_cases << 't >> thenLT [nthAssumT 1; copyHypT 2 (-1) thenT (assertT << 't ~ var{'cl; 'cr} >> thenAT (sqsimple_sq << BTerm >> thenT tryT (completeT autoT) thenT tryT (completeT (nthHypT 6)))) thenMT (rw (higherC (hypC 8)) 7 thenAT tryT (completeT autoT)) thenMT (rw reduceC 7 thenAT tryT (completeT autoT)) thenMT tryT (completeT (dT 7 thenT autoT)); copyHypT 2 (-1) thenT (assertT << 't ~ mk_bterm{'cd; 'cop; 'cst} >> thenAT (sqsimple_sq << BTerm >> thenT tryT (completeT autoT) thenT tryT (completeT (nthHypT 8)))) thenMT (rw (higherC (hypC 10)) 9 thenAT tryT (completeT autoT)) thenMT (rw reduceC 9 thenAT tryT (completeT (firstT [completeT (nthHypT 7); completeT autoT]))) thenMT thinT 10 thenMT nthAssumT 2])"
+O	o2844	ext_rule p2844
+T	t2844	o b2839 b7
+B	b2845	t2844
+T	t2845	o b2829 b2845
+B	b2846	t2845
+T	t2846	o626 b2841 b2846
+B	b2847	t2846
+T	t2847	o625 b2847 b651
+B	b2848	t2847
+T	t2848	o624 b2848 b7
+B	b2849	t2848
+T	t2849	o2844 b623 b2849 b7 b7
+B	b2850	t2849
+T	t2850	o621 b2850
+B	b2851	t2850
+T	t2851	o2826 b788 b2844 b2851 b7
+B	b2852	t2851
+T	t2852	o976 b2852
+B	b2853	t2852
+P	p2853	Number 20755
+P	p2854	Number 24773
+O	o2854	location p2853 p2854
 S	s2149	t627\\ h627 h789\\ t968
 B	b2149	s2149
 T	t2149	o673 b2149
@@ -6957,84 +7092,88 @@ T	t2821	o621 b2821
 B	b2822	t2821
 T	t2822	o966 b7 b2160 b2822 b7
 B	b2823	t2822
-T	t2823	o1807 b2823
-B	b2824	t2823
-T	t2824	o b2824 b7
-B	b2825	t2824
-T	t2825	o b1805 b2825
-B	b2826	t2825
-T	t2826	o b1803 b2826
-B	b2827	t2826
-T	t2827	o b1801 b2827
-B	b2828	t2827
-T	t2828	o b1799 b2828
-B	b2829	t2828
-T	t2829	o b1797 b2829
-B	b2830	t2829
-T	t2830	o b1796 b2830
-B	b2831	t2830
-T	t2831	o b671 b2831
-B	b2832	t2831
-T	t2832	o b431 b2832
-B	b2833	t2832
-T	t2833	o b1838 b2833
-B	b2834	t2833
-T	t2834	o b1836 b2834
-B	b2835	t2834
-T	t2835	o b1834 b2835
-B	b2836	t2835
-T	t2836	o b1832 b2836
-B	b2837	t2836
-T	t2837	o b1830 b2837
-B	b2838	t2837
-T	t2838	o b1828 b2838
-B	b2839	t2838
-T	t2839	o b1826 b2839
-B	b2840	t2839
-T	t2840	o b1824 b2840
-B	b2841	t2840
-T	t2841	o b1822 b2841
-B	b2842	t2841
-T	t2842	o b1820 b2842
-B	b2843	t2842
-T	t2843	o b1819 b2843
-B	b2844	t2843
-T	t2844	o b1784 b2844
-B	b2845	t2844
-T	t2845	o b1480 b2845
-B	b2846	t2845
-T	t2846	o b1247 b2846
-B	b2847	t2846
-T	t2847	o b976 b2847
-B	b2848	t2847
-T	t2848	o b413 b2848
-B	b2849	t2848
-T	t2849	o b407 b2849
-B	b2850	t2849
-T	t2850	o b402 b2850
-B	b2851	t2850
-T	t2851	o b363 b2851
-B	b2852	t2851
-T	t2852	o b336 b2852
-B	b2853	t2852
-T	t2853	o b311 b2853
-B	b2854	t2853
-T	t2854	o b288 b2854
-B	b2855	t2854
-T	t2855	o b260 b2855
-B	b2856	t2855
-T	t2856	o b242 b2856
-B	b2857	t2856
-T	t2857	o b210 b2857
-B	b2858	t2857
-T	t2858	o b154 b2858
-B	b2859	t2858
-T	t2859	o b137 b2859
-B	b2860	t2859
-T	t2860	o b102 b2860
-B	b2861	t2860
-T	t2861	o b87 b2861
-B	b2862	t2861
-T	t2862	o b54 b2862
-B	b2863	t2862
-T	t2863	o b2 b2863
+T	t2854	o2854 b2823
+B	b2854	t2854
+T	t2855	o b2854 b7
+B	b2855	t2855
+T	t2856	o b2853 b2855
+B	b2856	t2856
+T	t2857	o b2826 b2856
+B	b2857	t2857
+T	t2858	o b1805 b2857
+B	b2858	t2858
+T	t2859	o b1803 b2858
+B	b2859	t2859
+T	t2860	o b1801 b2859
+B	b2860	t2860
+T	t2861	o b1799 b2860
+B	b2861	t2861
+T	t2862	o b1797 b2861
+B	b2862	t2862
+T	t2863	o b956 b2862
+B	b2863	t2863
+T	t2872	o b671 b2863
+B	b2872	t2872
+T	t2873	o b431 b2872
+B	b2873	t2873
+T	t2874	o b1838 b2873
+B	b2874	t2874
+T	t2875	o b1836 b2874
+B	b2875	t2875
+T	t2876	o b1834 b2875
+B	b2876	t2876
+T	t2877	o b1832 b2876
+B	b2877	t2877
+T	t2878	o b1830 b2877
+B	b2878	t2878
+T	t2879	o b1828 b2878
+B	b2879	t2879
+T	t2880	o b1826 b2879
+B	b2880	t2880
+T	t2881	o b1824 b2880
+B	b2881	t2881
+T	t2882	o b1822 b2881
+B	b2882	t2882
+T	t2883	o b1820 b2882
+B	b2883	t2883
+T	t2884	o b1819 b2883
+B	b2884	t2884
+T	t2885	o b1784 b2884
+B	b2885	t2885
+T	t2886	o b1480 b2885
+B	b2886	t2886
+T	t2887	o b1247 b2886
+B	b2887	t2887
+T	t2888	o b976 b2887
+B	b2888	t2888
+T	t2889	o b413 b2888
+B	b2889	t2889
+T	t2890	o b407 b2889
+B	b2890	t2890
+T	t2891	o b402 b2890
+B	b2891	t2891
+T	t2892	o b363 b2891
+B	b2892	t2892
+T	t2893	o b336 b2892
+B	b2893	t2893
+T	t2894	o b311 b2893
+B	b2894	t2894
+T	t2895	o b288 b2894
+B	b2895	t2895
+T	t2896	o b260 b2895
+B	b2896	t2896
+T	t2897	o b242 b2896
+B	b2897	t2897
+T	t2898	o b210 b2897
+B	b2898	t2898
+T	t2899	o b154 b2898
+B	b2899	t2899
+T	t2900	o b137 b2899
+B	b2900	t2900
+T	t2901	o b102 b2900
+B	b2901	t2901
+T	t2902	o b87 b2901
+B	b2902	t2902
+T	t2903	o b54 b2902
+B	b2903	t2903
+T	t2904	o b2 b2903

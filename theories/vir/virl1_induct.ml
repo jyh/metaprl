@@ -277,6 +277,20 @@ interactive l1_op_induction 'H :
    [u_not] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; not_op; nil}] } -->
    sequent { <H>; t: L1Lang{sig1}; <J['t]> >- 'P['t] }
 
+(* S's case bodies split a computed recogniser band{a; b} = btrue; the two halves are APPENDED (hyp numbers kept). *)
+interactive band_true_elim 'H :
+   [wf] sequent { <H>; x: band{'a; 'b} = btrue in bool; <J['x]> >- 'a in bool } -->
+   [main] sequent { <H>; x: band{'a; 'b} = btrue in bool; <J['x]>; u: 'a = btrue in bool; v: 'b = btrue in bool >- 'C['x] } -->
+   sequent { <H>; x: band{'a; 'b} = btrue in bool; <J['x]> >- 'C['x] }
+
+(* A computed dest_bterm{t; ..bfalse; ..F} = btrue names t's node (the prim and eff cases of S). *)
+interactive dest_true_elim 'H :
+   [wf] sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d, o, s. 'F['d; 'o; 's]} = btrue in bool; <J['x]> >- 't in BTerm } -->
+   [main] sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d, o, s. 'F['d; 'o; 's]} = btrue in bool; <J['x]>;
+      cd: nat; cop: Operator; cst: list{BTerm}; compatible_shapes{'cd; shape{'cop}; 'cst}; 't = mk_bterm{'cd; 'cop; 'cst} in BTerm;
+      'F['cd; 'cop; 'cst] = btrue in bool >- 'C['x] } -->
+   sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d, o, s. 'F['d; 'o; 's]} = btrue in bool; <J['x]> >- 'C['x] }
+
 (* STAGE S: THE THREE-SORTED RULE (amend-19 "The rule": T1-T2, A1-A5, E1-E5), from U. *)
 interactive l1_induction :
    [wf] sequent { <H>; t: L1Lang{sig1} >- 'Pt['t] Type } -->

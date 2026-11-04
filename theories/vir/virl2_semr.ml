@@ -668,3 +668,39 @@ interactive renRest_mk :
    sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
    sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
    sequent { <H> >- renRest{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* renRest's motive at a binder-free kid of a node, from the node's own hypotheses (renP_kid0 with dl = nil). *)
+interactive renRest_kid0 'd 'op 'st 'rho :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 0 in int } -->
+   sequent { <H> >- all_list{'st; c. renRest{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; nil; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- rRest{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; 'p; 't1; 'n2} ~
+      rRest{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; 'p; 't1; 'n} }
+
+(* The node case of the prim branch's argument body, across the renaming. *)
+interactive renArg_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. renRest{'rho; 'c}} } -->
+   sequent { <H> >- renArg{'rho; mk_bterm{'d; 'op; 'st}} }

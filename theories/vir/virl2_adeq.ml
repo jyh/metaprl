@@ -89,6 +89,59 @@ interactive adqk 'c :
    sequent { <H> >- 'r ~ l2step{'c} } -->
    sequent { <H> >- den2k{'E; 'r} in bar{adqS{'c}} }
 
+(* RUNS COMPOSE (for the let clause): a run continues from where it stopped; reach is transitive, extends by a step
+ * at its end, and two runs of one configuration to terminals end at the same terminal. *)
+interactive iter_add :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2iter{'n; 'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2iter{'n +@ 'm; 'c} = l2iter{'m; 'c1} in (BTerm{0} * Store) + unit }
+
+interactive reach_trans 'c1 :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c2 in BTerm{0} * Store } -->
+   sequent { <H> >- reach{'c; 'c1} } -->
+   sequent { <H> >- reach{'c1; 'c2} } -->
+   sequent { <H> >- reach{'c; 'c2} }
+
+interactive reach_snoc 'c1 :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c2 in BTerm{0} * Store } -->
+   sequent { <H> >- reach{'c; 'c1} } -->
+   sequent { <H> >- is_terminal{fst{'c1}} = bfalse in bool } -->
+   sequent { <H> >- l2step{'c1} = inl{'c2} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- reach{'c; 'c2} }
+
+interactive reach_det 'c :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c2 in BTerm{0} * Store } -->
+   sequent { <H> >- reach{'c; 'c1} } -->
+   sequent { <H> >- reach{'c; 'c2} } -->
+   sequent { <H> >- is_terminal{fst{'c1}} = btrue in bool } -->
+   sequent { <H> >- is_terminal{fst{'c2}} = btrue in bool } -->
+   sequent { <H> >- 'c1 = 'c2 in BTerm{0} * Store }
+
+(* A result of a configuration c reaches is a result of c, and then its partial form (adq_step / adq_front, many steps). *)
+interactive adq_rstep 'c1 :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'r in BTerm{0} * Store } -->
+   sequent { <H> >- reach{'c; 'c1} } -->
+   sequent { <H> >- adq{'c1; 'r} } -->
+   sequent { <H> >- adq{'c; 'r} }
+
+interactive adq_reach 'c1 :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 't in bar{adqS{'c1}} } -->
+   sequent { <H> >- reach{'c; 'c1} } -->
+   sequent { <H> >- 't in bar{adqS{'c}} }
+
 (* A list of length one, and the children of a ret node; what a closed ret node returns. *)
 interactive len1_eta :
    [wf] sequent { <H> >- 'l in list } -->

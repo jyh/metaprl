@@ -40,3 +40,35 @@ interactive lrem_wf {| intro [] |} :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'l in list{int} } -->
    sequent { <H> >- lrem{'k; 'l} in list{int} }
+
+(* Tokens, three-sorted: a type placeholder, a capability placeholder, a runtime capability. *)
+define unfold_tok2 : tok2{'y} <--> decide{'y; ty. a_tvar{'ty}; r. decide{'r; k. a_cvar{'k}; p. capv{'p}}}
+
+(* The motive: tc2r lands in BTerm{0} + unit on t with ALL its outer binders instantiated by tokens,
+   for every mode, name counter and live-name list. *)
+define unfold_tc2rP : tc2rP{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int =>
+      all m: bool. all n: int. all dl: list{int}.
+         tc2r{'m; 'n; 'dl; substl{'t; map{y. tok2{'y}; 'tau}}} in BTerm{0} + unit)
+
+interactive tok20_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tok2{'y} in BTerm{0} }
+
+interactive toks20_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- map{y. tok2{'y}; 'l} in list{BTerm{0}} }
+
+(* The checker on a token. *)
+interactive tc2r_tok {| intro [] |} :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tc2r{'m; 'n; 'dl; tok2{'y}} in BTerm{0} + unit }
+
+(* A variable instantiates to a token. *)
+interactive tc2rP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- tc2rP{var{'l; 'r}} }

@@ -569,6 +569,68 @@ interactive decide_sq_eqn :
    sequent { <H>; xs: list{BTerm}; e: 'X ~ inl{'xs} >- 'F['xs] ~ 'G['xs] } -->
    sequent { <H> >- decide{'X; xs. 'F['xs]; x. 'C['x]} ~ decide{'X; xs. 'G['xs]; x. 'C['x]} }
 
+interactive hd_tl_tl_tl_map_sq :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- 4 <= length{'st} } -->
+   sequent { <H> >- hd{tl{tl{tl{map{x. 'f['x]; 'st}}}}} ~ 'f[hd{tl{tl{tl{'st}}}}] }
+
+interactive cvf_tyint :
+   sequent { <H> >- "assert"{cvf{ty_int}} }
+
+interactive cvf_tyunit :
+   sequent { <H> >- "assert"{cvf{ty_unit}} }
+
+(* The eff branch's argument reads: squiggle twins of semt's effa_at / effa_b*, the argl case kept as a squiggle. *)
+interactive effsq_at 'A :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- 'k < length{'xs} } -->
+   sequent { <H> >- decide{argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2m{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2r{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- tc2m{bfalse; 'n; nil; nth{'xs; 'k}} ~ tc2r{bfalse; 'n; nil; nth{'xs; 'k}} }
+
+interactive effsq_b1 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 1}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- tc2m{bfalse; 'n; nil; hd{'xs}} ~ tc2r{bfalse; 'n; nil; hd{'xs}} }
+
+interactive effsq_b2 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 2}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- tc2m{bfalse; 'n; nil; hd{tl{'xs}}} ~ tc2r{bfalse; 'n; nil; hd{tl{'xs}}} }
+
+interactive effsq_b3a 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- tc2m{bfalse; 'n; nil; hd{tl{'xs}}} ~ tc2r{bfalse; 'n; nil; hd{tl{'xs}}} }
+
+interactive effsq_b3b 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- tc2m{bfalse; 'n; nil; hd{tl{tl{'xs}}}} ~ tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}} }
+
 (* src_cvf1 under a weaker depth premise (any depth past the instantiated binders). *)
 interactive src_cvf1g :
    [wf] sequent { <H> >- 'c in BTerm } -->

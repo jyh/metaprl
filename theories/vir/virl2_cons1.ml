@@ -167,6 +167,270 @@ interactive pty1_tyterm 'p 't1 :
    sequent { <H> >- pty1{'p; 't1} = inl{'R} in BTerm{0} + unit } -->
    sequent { <H> >- is_tyterm{'R} = btrue in bool }
 
+(* Extending the token types by a type term keeps them type terms. *)
+interactive tyterm_snoc :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- is_tyterm{'ty} = btrue in bool } -->
+   sequent { <H> >- all_list{append{'tau; cons{'ty; nil}}; y. is_tyterm{'y} = btrue in bool} }
+
+(* The motives, used at a child (no binder, one binder, two binders; the prim bodies). *)
+interactive c1P_use :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   sequent { <H> >- c1P{'c} } -->
+   sequent { <H> >- tyok{'c} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = bdepth{'c} in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- tc{'m; substl{'c; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; substl{'c; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1P_use1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- c1P{'c} } -->
+   sequent { <H> >- tyok{'c} = btrue in bool } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- is_tyterm{'ty} = btrue in bool } -->
+   sequent { <H> >- tc{'m; subst{substl{'c; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; subst{substl{'c; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1P_use2 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   sequent { <H> >- c1P{'c} } -->
+   sequent { <H> >- tyok{'c} = btrue in bool } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- is_tyterm{'ty1} = btrue in bool } -->
+   sequent { <H> >- is_tyterm{'ty2} = btrue in bool } -->
+   sequent { <H> >- tc{'m; subst{subst{substl{'c; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty1}}; a_tvar{'ty2}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; subst{subst{substl{'c; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty1}}; a_tvar{'ty2}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1Rest_use :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   sequent { <H> >- c1Rest{'c} } -->
+   sequent { <H> >- tyok{'c} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = bdepth{'c} in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- tcRest{'p; 't1; substl{'c; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tcRest2{'p; 't1; 'n; substl{'c; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1Args_use :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   sequent { <H> >- c1Args{'c} } -->
+   sequent { <H> >- tyok{'c} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = bdepth{'c} in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- tcArgs{'p; substl{'c; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tcArgs2{'p; 'n; substl{'c; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+(* A list of a known length, written out under a map. *)
+interactive_rw map_eta1 :
+   ('st in list) --> (length{'st} = 1 in int) -->
+   map{x. 'f['x]; 'st} <--> cons{'f[hd{'st}]; nil}
+
+interactive_rw map_eta2 :
+   ('st in list) --> (length{'st} = 2 in int) -->
+   map{x. 'f['x]; 'st} <--> cons{'f[hd{'st}]; cons{'f[hd{tl{'st}}]; nil}}
+
+interactive_rw map_eta3 :
+   ('st in list) --> (length{'st} = 3 in int) -->
+   map{x. 'f['x]; 'st} <--> cons{'f[hd{'st}]; cons{'f[hd{tl{'st}}]; cons{'f[hd{tl{tl{'st}}}]; nil}}}
+
+(* The motive at a node's child, the child named by its position (hd, hd tl, hd tl tl). *)
+interactive c1k00 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 1 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 0} = 0 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- tc{'m; substl{hd{'st}; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; substl{hd{'st}; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1k10 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 1} = 0 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- tc{'m; substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1k20 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 3 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 2} = 0 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- tc{'m; substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1k11 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 1} = 1 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- is_tyterm{'ty} = btrue in bool } -->
+   sequent { <H> >- tc{'m; subst{substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; subst{substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1k21 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 3 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 2} = 1 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- is_tyterm{'ty} = btrue in bool } -->
+   sequent { <H> >- tc{'m; subst{substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; subst{substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1k22 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 3 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 2} = 2 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- is_tyterm{'ty1} = btrue in bool } -->
+   sequent { <H> >- is_tyterm{'ty2} = btrue in bool } -->
+   sequent { <H> >- tc{'m; subst{subst{substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty1}}; a_tvar{'ty2}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2m{'m; 'n; nil; subst{subst{substl{hd{tl{tl{'st}}}; map{y. a_tvar{'y}; 'tau}}; a_tvar{'ty1}}; a_tvar{'ty2}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1kR1 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 1} = 0 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1Rest{'c}} } -->
+   sequent { <H> >- tcRest{'p; 't1; substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tcRest2{'p; 't1; 'n; substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
+interactive c1kA1 'd 'op 'X :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 2 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 1} = 0 in int } -->
+   sequent { <H> >- tyok{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- all_list{'tau; y. is_tyterm{'y} = btrue in bool} } -->
+   sequent { <H> >- all_list{'st; c. c1Args{'c}} } -->
+   sequent { <H> >- tcArgs{'p; substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- tcArgs2{'p; 'n; substl{hd{tl{'st}}; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool }
+
 (* A variable (its token is an entry of tau), and a node from its children (tsub's subP_mk shape). *)
 interactive c1P_var :
    [wf] sequent { <H> >- 'l in nat } -->

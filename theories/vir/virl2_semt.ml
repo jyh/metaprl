@@ -187,3 +187,14 @@ interactive argl_aux :
 interactive argl_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- argl{'t} in list{BTerm} + unit }
+
+(* The eff branch's two structural steps: the effect child's operator, and the argument list. *)
+interactive tc2r_dest_case :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H>; o: Operator >- 'F['o] in BTerm{0} + unit } -->
+   sequent { <H> >- dest_bterm{'t; l, r. inr{it}; d, o, st. 'F['o]} in BTerm{0} + unit }
+
+interactive tc2r_argl_case :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   sequent { <H>; xs: list{BTerm}; w: argl{'A} = inl{'xs} in list{BTerm} + unit >- 'G['xs] in BTerm{0} + unit } -->
+   sequent { <H> >- decide{argl{'A}; xs. 'G['xs]; x. inr{it}} in BTerm{0} + unit }

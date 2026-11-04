@@ -312,3 +312,23 @@ interactive srcArg_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- srcArg{var{'l; 'r}} }
+
+(* The eff branch's argument list (effaP's body), tc2m against tc2r, on capv-free source instances. *)
+define unfold_srcEffa : srcEffa{'t} <-->
+   all tau: list{BTerm{0} + int}. (length{'tau} = bdepth{'t} in int =>
+      (cvf{substl{'t; map{y. tokS{'y}; 'tau}}} = btrue in bool =>
+      all n: int. all k: nat.
+         decide{argl{substl{'t; map{y. tokS{'y}; 'tau}}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2m{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} ~
+         decide{argl{substl{'t; map{y. tokS{'y}; 'tau}}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}}))
+
+interactive srcEffa_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- decide{argl{tokS{'y}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2m{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} ~
+         decide{argl{tokS{'y}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} }
+
+interactive srcEffa_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- srcEffa{var{'l; 'r}} }

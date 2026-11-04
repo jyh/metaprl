@@ -7,3 +7,4 @@ declare occP{'t}
 declare srcP{'t}
 declare srcRest{'t}
 declare srcArg{'t}
+declare srcEffa{'t}

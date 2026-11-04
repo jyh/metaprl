@@ -445,3 +445,24 @@ interactive tyR_nc :
    sequent { <H> >- length{'tau2} = length{'tau} in int } -->
    sequent { <H> >- length{'tau} <= bdepth{'x} } -->
    sequent { <H> >- no_cap{substl{'x; map{y. tok2{'y}; 'tau2}}} = no_cap{substl{'x; map{y. tok2{'y}; 'tau}}} in bool }
+
+(* renP's token case: the checker reads a token only for its kind and, on a type token, its type. *)
+interactive tok_val :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tc2r{'m; 'n; 'dl; tok2{'y}} ~ ifthenelse{'m; inr{it}; tyo{'y}} }
+
+(* So two tokens related by tokR are checked alike, whatever the counters and name lists. *)
+interactive ren_tok 'rho :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'dl2 in list{int} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'z in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tokR{'rho; 'y; 'z} } -->
+   sequent { <H> >- tc2r{'m; 'n2; 'dl2; tok2{'z}} ~ tc2r{'m; 'n; 'dl; tok2{'y}} }

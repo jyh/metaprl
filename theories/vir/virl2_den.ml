@@ -1,0 +1,120 @@
+(*
+ * O95 VIR L2, the MetaPRL arm: the meaning (OBJECT-L2 s6, DECLARATIONS D4), LOCAL UNCOUNTED DRAFT
+ * (it rests on itt_bar_list's two prims, which a non-author pass has not read).
+ *
+ * den2{e; s} in bar{BTerm{0} * Store}: ONE least fixed point of Phi2, by L1's mechanism (the bar type's fix),
+ * store-passing and UNCURRIED: the fixed point is over configurations c = (e, s), so den2{e; s} is D4's
+ * den2{e} applied to s (one bar application instead of two). A FAULT denotes the divergent l1bot (fault is not
+ * a value). Phi2's clauses:
+ *   ret a      the value of a, and the store unchanged;
+ *   let        STRICT: E(e1, s) must be a (value, store) pair before e2[v] runs at the new store (bar_spread);
+ *   app, if, eff   E at the configuration the step would produce: den2k{E; r} continues E at inl{c1} and is
+ *              l1bot at inr (a fault). r is l2step's own clause for the form, literally, so app unrolls a
+ *              lambda/fix, if selects, and an O2 operation runs effop on the store and continues with its result.
+ * The unfolding equation den2 = Phi2(den2) is computational (fix{f. b[f]} ~ b[fix{f. b[f]}]).
+ *)
+extends Virl2_tot
+extends Virl1_den
+extends Itt_bar_list
+
+open Basic_tactics
+
+(* E at the configuration r names; a fault (inr) denotes l1bot. *)
+define unfold_den2k : den2k{'E; 'r} <--> decide{'r; c1. 'E 'c1; x. l1bot}
+
+define unfold_den2phi : den2phi{'E; 'c} <-->
+   spread{'c; e, sg. dest_bterm{'e; l, r. l1bot; d, op, st.
+      ifthenelse{is_same_op{'op; ret_op}; decide{aeval2{hd{'st}}; v. ('v, 'sg); x. l1bot};
+      ifthenelse{is_same_op{'op; let_op}; spread{'E (hd{tl{'st}}, 'sg); v, s1. 'E (subst{hd{tl{tl{'st}}}; 'v}, 's1)};
+      ifthenelse{is_same_op{'op; app_op};
+         den2k{'E; decide{aeval2{hd{'st}}; f. decide{aeval2{hd{tl{'st}}}; v.
+            decide{app_val{'f; 'v}; e1. inl{('e1, 'sg)}; x. inr{it}}; x. inr{it}}; x. inr{it}}};
+      ifthenelse{is_same_op{'op; if_op};
+         den2k{'E; decide{aeval2{hd{'st}}; v.
+            ifthenelse{is_true{'v}; inl{(hd{tl{'st}}, 'sg)}; ifthenelse{is_false{'v}; inl{(hd{tl{tl{'st}}}, 'sg)}; inr{it}}}; x. inr{it}}};
+      ifthenelse{is_same_op{'op; eff_op};
+         dest_bterm{hd{tl{'st}}; l2, r2. l1bot; d2, o, st2.
+            den2k{'E; decide{argev{hd{tl{tl{'st}}}}; vs.
+               decide{effop{'o; 'vs; 'sg}; rs. inl{(subst{hd{tl{tl{tl{'st}}}}; fst{'rs}}, snd{'rs})}; x. inr{it}};
+               x. inr{it}}}};
+      l1bot}}}}}}}
+
+(* The meaning of a configuration, and of a closed expression at a store. *)
+define unfold_den2c : den2c{'c} <--> fix{E. lambda{c. den2phi{'E; 'c}}} 'c
+define unfold_den2 : den2{'e; 's} <--> den2c{('e, 's)}
+
+(* THE UNFOLDING EQUATION, at every configuration. *)
+interactive_rw den2_unfold : den2c{'c} <--> den2phi{lambda{c. den2c{'c}}; 'c}
+
+(* The store is admissible (adm_heap on each half). *)
+interactive adm_store {| intro [] |} : sequent { <H> >- adm{Store} }
+
+(* Helpers: the partial results, application of a partial meaning, and a continuation at a step's result. *)
+interactive l2bot_bar : sequent { <H> >- l1bot in bar{BTerm{0} * Store} }
+
+interactive pair_bar :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- ('v, 's) in bar{BTerm{0} * Store} }
+
+interactive bar_appc 'E :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- 'E 'c in bar{BTerm{0} * Store} }
+
+interactive den2k_wf :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'r in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2k{'E; 'r} in bar{BTerm{0} * Store} }
+
+(* Phi2's clauses, on closed parts (the shape of virl2_tot's l2step_*0). *)
+interactive phi2_ret :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- decide{aeval2{'a}; v. ('v, 's); x. l1bot} in bar{BTerm{0} * Store} }
+
+interactive phi2_let :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- bdepth{'b} = 0 +@ 1 in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- spread{'E ('e1, 's); v, s1. 'E (subst{'b; 'v}, 's1)} in bar{BTerm{0} * Store} }
+
+interactive phi2_app :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- den2k{'E; decide{aeval2{'a}; f. decide{aeval2{'b}; v.
+      decide{app_val{'f; 'v}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}}; x. inr{it}}} in bar{BTerm{0} * Store} }
+
+interactive phi2_if :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- den2k{'E; decide{aeval2{'a}; v.
+      ifthenelse{is_true{'v}; inl{('e1, 's)}; ifthenelse{is_false{'v}; inl{('e2, 's)}; inr{it}}}; x. inr{it}}} in bar{BTerm{0} * Store} }
+
+interactive phi2_eff 'k :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- bdepth{'e} = 'k +@ 1 in nat } -->
+   sequent { <H> >- 'k = 0 in nat } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- den2k{'E; decide{argev{'al}; vs. decide{effop{'o; 'vs; 's}; rs. inl{(subst{'e; fst{'rs}}, snd{'rs})}; x. inr{it}};
+      x. inr{it}}} in bar{BTerm{0} * Store} }
+
+(* THE MEANING IS TYPED: a closed expression at a store denotes a partial (closed value, store) pair. *)
+interactive den2_fix_wf :
+   sequent { <H> >- fix{E. lambda{c. den2phi{'E; 'c}}} in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} }
+
+interactive den2_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- den2{'e; 's} in bar{BTerm{0} * Store} }

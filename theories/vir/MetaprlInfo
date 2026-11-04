@@ -20,6 +20,7 @@ MPFILES[] =
     itt_bar_bterm
     itt_bar_strict
     itt_bar_bset
+    itt_bar_list
     virl1_den
     virl1_typing
     virl1_k2
@@ -46,3 +47,4 @@ MPFILES[] =
     virl2_tot
     virl2_triple
     virl2_rules
+    virl2_den

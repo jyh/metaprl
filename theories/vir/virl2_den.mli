@@ -1,0 +1,4 @@
+(* O95 VIR L2, the MetaPRL arm: the meaning den2 (OBJECT-L2 s6, D4), a LOCAL UNCOUNTED DRAFT on itt_bar_list. *)
+extends Virl2_tot
+extends Virl1_den
+extends Itt_bar_list

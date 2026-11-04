@@ -511,6 +511,16 @@ interactive src_inst2 :
    sequent { <H> >- cvf{subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} = btrue in bool } -->
    sequent { <H> >- tc2m{'m; 'n; 'dl; subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} ~ tc2r{'m; 'n; 'dl; subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} }
 
+(* The cvf antecedent of src_inst1, from the kid's own instance and the token. *)
+interactive src_cvf1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- "assert"{cvf{substl{'c; map{y. tokS{'y}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{cvf{tokS{'y}}} } -->
+   sequent { <H> >- cvf{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y}}} = btrue in bool }
+
 (* The node case of the Tait induction for tc2r_src. *)
 interactive srcP_mk :
    [wf] sequent { <H> >- 'd in nat } -->

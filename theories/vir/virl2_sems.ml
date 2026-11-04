@@ -91,3 +91,46 @@ interactive occ_occ2 :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- "assert"{cvf{'t}} } -->
    sequent { <H> >- occ{'k; 't} ~ occ2{'k; 't} }
+
+(* tc2m's name filters and tc2r's, one step of the list. *)
+interactive_rw lfilt_cons : lfilt{'e; 'h :: 't} <--> ifthenelse{occ{'h; 'e}; 'h :: lfilt{'e; 't}; lfilt{'e; 't}}
+interactive_rw lfiltn_cons : lfiltn{'e; 'h :: 't} <--> ifthenelse{occ{'h; 'e}; lfiltn{'e; 't}; 'h :: lfiltn{'e; 't}}
+interactive_rw lfilt2_cons : lfilt2{'e; 'h :: 't} <--> ifthenelse{occ2{'h; 'e}; 'h :: lfilt2{'e; 't}; lfilt2{'e; 't}}
+interactive_rw lfiltn2_cons : lfiltn2{'e; 'h :: 't} <--> ifthenelse{occ2{'h; 'e}; lfiltn2{'e; 't}; 'h :: lfiltn2{'e; 't}}
+
+(* On a capv-free term, the name filters agree. *)
+interactive lfilt_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- "assert"{cvf{'e}} } -->
+   sequent { <H> >- all l: list{int}. lfilt{'e; 'l} ~ lfilt2{'e; 'l} }
+
+interactive lfiltn_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- "assert"{cvf{'e}} } -->
+   sequent { <H> >- all l: list{int}. lfiltn{'e; 'l} ~ lfiltn2{'e; 'l} }
+
+interactive lfilt_lfilt2 :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- "assert"{cvf{'e}} } -->
+   sequent { <H> >- lfilt{'e; 'l} ~ lfilt2{'e; 'l} }
+
+interactive lfiltn_lfiltn2 :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- "assert"{cvf{'e}} } -->
+   sequent { <H> >- lfiltn{'e; 'l} ~ lfiltn2{'e; 'l} }
+
+(* On a capv-free term, the two name readers agree. *)
+interactive cvar_dec_aux :
+   sequent { <H> >- all st: list{BTerm}. (1 <= length{'st} =>
+      decide{ifthenelse{is_num{hd{'st}}; inl{vdec{hd{'st}}}; inr{it}}; k. inl{'k}; x. inr{it}} ~
+      ifthenelse{is_num{hd{'st}}; inl{vdec{hd{'st}}}; inr{it}}) }
+
+interactive cn2_aux :
+   sequent { <H> >- all c: BTerm. ("assert"{cvf{'c}} => cn2{'c} ~ cvar_name{'c}) }
+
+interactive cn2_cvar_name :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- "assert"{cvf{'c}} } -->
+   sequent { <H> >- cn2{'c} ~ cvar_name{'c} }

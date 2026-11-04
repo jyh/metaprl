@@ -31,6 +31,12 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
   and `bar_spread`; the census of `prim` under theories/vir reads 33 = 31 + 2), and those 2 are counted in L2's prim figure,
   reported beside L1's W6b figure. `itt_bar_bset` is NOT in L2's ancestry. Y1's letter (no `prim` in any `virl2_*`
   theory) still holds, so a Y1 score read from the `virl2_*` theories alone does not show the 2; this note is where they are.
+- **AMENDMENT 2026-11-04 (after the sixth non-author pass, wf_86201b85-bbf, read at 37b871ec8; the text above is left as
+  declared):** L2's ADEQUACY adds a THIRD framework prim, `adm_res_set` in `theories/vir/itt_bar_res.ml` (posted before it
+  was written; the sixth pass ruled it SOUND); the census of `prim` under theories/vir reads **34 = 33 + 1**. L2's framework
+  prims are adm_heap, bar_spread and adm_res_set; adm_res_set's text names no VIR term (vir's content test, ruled 00:53), and it
+  was written FOR L2's adequacy, so it is printed beside L2's figure. `itt_bar_bset` is still NOT in L2's ancestry at this pin
+  (CONS clause 3's direction (ii) would put it there: priced before that clause is written).
 
 ## D1. The store's representation (H, R)
 - `σ = (H, R)` with **H : list{int × int}** (address, value) and **R : list{int × int}** (base, length): FINITE ASSOCIATION
@@ -52,6 +58,8 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
   `aeval`, `app_val`, `subst`; its own congruence recursion, because e₁ in `let` may be an effect), plus one clause per O₂
   operation through D1's functions; `let x ← o(a⃗) in e ⟶₂ (e[v/x], σ′)`.
 - Terminal = `ret a` with a evaluating to a value. A FAULT is a non-terminal configuration with no step.
+  **AMENDMENT 2026-11-04 (the sixth pass's note):** the code's terminal is ANY `ret` node (`is_terminal`, virl1_step); whether
+  its argument evaluates to a value is `retv`'s inl/inr, read by the triple and by adequacy. The sentence above drifts from it.
 - ⟶₂* is DEFINED from the step function: `l2iter{n; c}` (n steps, stopping at a terminal) and
   `reach{c; c′} = ∃ n:nat. l2iter{n; c} = inl{c′}`. The triple (D6) quantifies over `reach`; no fuel appears in any
   statement about the program logic or semantic typing.
@@ -88,6 +96,13 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
   pin, 16 rest on them (14 on adm_heap through the intro resource, 5 on bar_spread, 3 on both) and the 21 are withheld
   together. ADEQUACY's halting direction is UNPRICED: it needs adm of a predicate subset coupled across BTerm{0} × Store,
   which no rule at the pin gives, so expect a third admissibility rule or an encoding (posted as a design question first).
+- **AMENDMENT 2026-11-04 (ADEQUACY proved, local mojave/vir-l2 11a8e8737; the text above is left as declared):** the third
+  admissibility rule is `adm_res_set` (D0's 11-04 amendment). `virl2_adeq` (37 rules, 0 prims, FRESH) proves `den2_adequate`:
+  `c ∈ BTerm{0} × Store`, `halts{den2c{c}}` ⊢ `squash{adq{c; den2c{c}}}`, where `adq{c; r}` = ∃ c₁. reach{c; c₁} ∧ c₁ terminal ∧
+  `retv{fst c₁} = inl{fst r}` in BTerm + unit ∧ `snd c₁ = snd r` in Store. It is SQUASHED because set elimination yields only
+  a squashed predicate (no Markov rule is in the ancestry). By fixpoint induction at `adqT = c → bar{adqS{c}}`, admissible by
+  adm_fun, adm_bar and adm_res_set; the let clause by bar_spread and run determinism (reach_det). It is the FIRST theorem of
+  this arm that equates values AS TERMS (L1 N1's 11-04 amendment carries the limit).
 
 ## D5. The assertion logic (OBJECT-L2 §5)
 - **Shallow:** an assertion is a predicate on a (partial) store, `Assn = Store → U`. `emp` (both lists empty, up to

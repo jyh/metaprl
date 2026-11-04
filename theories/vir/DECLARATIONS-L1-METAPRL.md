@@ -15,6 +15,11 @@ edits a `virl1_*` definition, rule or stored proof.
   arithmetic node by `venc`'s output, so they hold for every literal, canonical or not. The acceptance-program meanings
   (Y6: 7 · 5 · 55) are not yet built on this arm; when they are, a program written with a non-canonical literal has a
   term meaning that differs from the canonical one, and that limit rides beside them.
+- **AMENDMENT 2026-11-04 (U2 KC3 (d)(3) of the sixth pass; the text above is left as declared):** the sentence "no counted
+  theorem compares a program's meaning to a literal" becomes FALSE when L2's `den2_adequate` (virl2_adeq, local 11a8e8737) is
+  counted: it equates the meaning's value with the reached terminal's `retv` AS TERMS (in BTerm + unit). It holds for every
+  literal, canonical or not, because both sides are the same run's term; the 0-vs-00 limit rides beside it: adequacy says the
+  meaning and the run agree on the TERM, and says nothing about two literals with one integer reading.
 
 ## N2 · The three-sorted induction rule `l1_induction` (amend-19), in the arm's representation (declared 2026-11-03)
 Module `virl1_induct` (new; appended to MetaprlInfo). Against amend-19's statement:

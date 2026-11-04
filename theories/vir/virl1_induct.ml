@@ -291,6 +291,28 @@ interactive dest_true_elim 'H :
       'F['cd; 'cop; 'cst] = btrue in bool >- 'C['x] } -->
    sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d, o, s. 'F['d; 'o; 's]} = btrue in bool; <J['x]> >- 'C['x] }
 
+(* A pure operator (P1) takes no subterms. *)
+interactive sigp_shape :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   sequent { <H> >- opmem{'p; sig_p{sig1}} = btrue in bool } -->
+   sequent { <H> >- shape{'p} ~ nil }
+
+(* No subterms at the empty shape. *)
+interactive compat_nil_st 'd :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   sequent { <H> >- compatible_shapes{'d; nil; 'st} } -->
+   sequent { <H> >- 'st ~ nil }
+
+(* The prim case of S: a computed dest_bterm whose node branch starts with opmem{p; sig_p{sig1}} names the head
+   mk_bterm{d; p; nil} at the depth d of the term. *)
+interactive prim_true_elim 'H 'd :
+   [wf] sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d1, p, s1. band{opmem{'p; sig_p{sig1}}; 'R['p]}} = btrue in bool; <J['x]> >- 't in BTerm } -->
+   [wf] sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d1, p, s1. band{opmem{'p; sig_p{sig1}}; 'R['p]}} = btrue in bool; <J['x]> >- 'd = bdepth{'t} in int } -->
+   [main] sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d1, p, s1. band{opmem{'p; sig_p{sig1}}; 'R['p]}} = btrue in bool; <J['x]>;
+      p: Operator; opmem{'p; sig_p{sig1}} = btrue in bool; 'R['p] = btrue in bool; 't ~ mk_bterm{'d; 'p; nil} >- 'C['x] } -->
+   sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d1, p, s1. band{opmem{'p; sig_p{sig1}}; 'R['p]}} = btrue in bool; <J['x]> >- 'C['x] }
+
 (* STAGE S: THE THREE-SORTED RULE (amend-19 "The rule": T1-T2, A1-A5, E1-E5), from U. *)
 interactive l1_induction :
    [wf] sequent { <H>; t: L1Lang{sig1} >- 'Pt['t] Type } -->

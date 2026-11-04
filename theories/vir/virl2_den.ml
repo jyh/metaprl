@@ -303,3 +303,11 @@ interactive memop_ne 'l :
    [wf] sequent { <H> >- 'op in listmem_set{'l; Operator} } -->
    sequent { <H> >- all_list{'l; y. is_same_op{'y; 'X} = bfalse in bool} } -->
    sequent { <H> >- is_same_op{'op; 'X} = bfalse in bool }
+
+(* No L1 operator is an L2 value former or an O2 operation (computed over sig_ops{sig1}). *)
+interactive sig1_ne_unit : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; unit_val_op} = bfalse in bool} }
+interactive sig1_ne_capv : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; capv_op} = bfalse in bool} }
+interactive sig1_ne_alloc : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; alloc_op} = bfalse in bool} }
+interactive sig1_ne_load : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; load_op} = bfalse in bool} }
+interactive sig1_ne_store : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; store_op} = bfalse in bool} }
+interactive sig1_ne_free : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; free_op} = bfalse in bool} }

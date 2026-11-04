@@ -134,3 +134,37 @@ interactive cn2_cvar_name :
    [wf] sequent { <H> >- 'c in BTerm } -->
    sequent { <H> >- "assert"{cvf{'c}} } -->
    sequent { <H> >- cn2{'c} ~ cvar_name{'c} }
+
+(* One binder over a term is a term (vir's chain does not extend Itt_hoas_bterm_wf). *)
+interactive all2_map_aux :
+   sequent { <H> >- all l2: list. all l1: list.
+      all2{'l1; map{z. 'f['z]; 'l2}; x, y. 'P['x; 'y]} ~ all2{'l1; 'l2; x, y. 'P['x; 'f['y]]} }
+
+interactive_rw all2_map :
+   ('l2 in list) --> ('l1 in list) -->
+   all2{'l1; map{z. 'f['z]; 'l2}; x, y. 'P['x; 'y]} <--> all2{'l1; 'l2; x, y. 'P['x; 'f['y]]}
+
+interactive_rw bdepth_bind1 : bdepth{bind{z. 't}} <--> 1 +@ bdepth{'t}
+
+interactive cs_shift_aux :
+   sequent { <H> >- all st: list{BTerm}. all sh: list{int}. all d: nat.
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} => all2{'sh; 'st; x, y. (('d +@ 1) +@ 'x) = (1 +@ bdepth{'y}) in int}) }
+
+interactive bind1_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bind{x. 't} in BTerm }
+
+interactive bind1_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bind{x. 't} in BTerm }
+
+(* Binding keeps capv-freeness (the substitution of a variable by a token reaches bind{r; token}). *)
+define unfold_cvfB : cvfB{'c} <--> cvf{bind{x. 'c}} = cvf{'c} in bool
+
+interactive cvfB_map_aux :
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. cvfB{'c}} =>
+      map{x. cvf{'x}; bind_list{'st}} = map{x. cvf{'x}; 'st} in list{bool}) }
+
+interactive cvf_bind_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- cvfB{'t} }

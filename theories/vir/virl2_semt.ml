@@ -243,3 +243,61 @@ interactive tc2r_eff_body :
                   tc2r{btrue; 'n +@ 1; lrem{'k; 'dl}; subst{'K; a_tvar{ty_unit}}}; inr{it}}; x. inr{it}};
                inr{it}};
          inr{it}}}}} in BTerm{0} + unit }
+
+(* The prim branch checks the argument list and its tail by dest_bterm (L1's restP/argsP), so the
+   motive also carries those two bodies, over tc2r in argument mode (bfalse, nil) for every counter. *)
+define unfold_prestP : prestP{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int =>
+      all p: Operator. all t1: BTerm{0}. all n: int.
+         dest_bterm{substl{'t; map{y. tok2{'y}; 'tau}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} in BTerm{0} + unit)
+
+define unfold_pargP : pargP{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int =>
+      all p: Operator. all n: int.
+         dest_bterm{substl{'t; map{y. tok2{'y}; 'tau}}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} in BTerm{0} + unit)
+
+(* The two bodies on a token (no token is a nil or cons node). *)
+interactive prest_tok {| intro [] |} :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- dest_bterm{tok2{'y}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} in BTerm{0} + unit }
+
+interactive parg_tok {| intro [] |} :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- dest_bterm{tok2{'y}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} in BTerm{0} + unit }
+
+interactive prestP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- prestP{var{'l; 'r}} }
+
+interactive pargP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- pargP{var{'l; 'r}} }

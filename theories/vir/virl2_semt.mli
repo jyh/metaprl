@@ -3,3 +3,5 @@ extends Virl2_semc
 
 declare tok2{'y}
 declare tc2rP{'t}
+declare prestP{'t}
+declare pargP{'t}

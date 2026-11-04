@@ -89,6 +89,27 @@ interactive adqk 'c :
    sequent { <H> >- 'r ~ l2step{'c} } -->
    sequent { <H> >- den2k{'E; 'r} in bar{adqS{'c}} }
 
+(* A list of length one, and the children of a ret node; what a closed ret node returns. *)
+interactive len1_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 1 in int } -->
+   sequent { <H> >- 'l ~ cons{hd{'l}; nil} }
+
+interactive ret_len :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- 'st ~ cons{hd{'st}; nil} }
+
+interactive retv_ret :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- retv{mk_bterm{0; ret_op; 'st}} ~ aeval2{hd{'st}} }
+
+(* Every configuration reaches itself (the zero-step run). *)
+interactive reach_refl :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- reach{'c; 'c} }
+
 (* A closed node is a closed term. *)
 interactive node0_wf :
    [wf] sequent { <H> >- 'op in Operator } -->

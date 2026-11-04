@@ -14,7 +14,7 @@
  * The unfolding equation den2 = Phi2(den2) is computational (fix{f. b[f]} ~ b[fix{f. b[f]}]).
  *)
 extends Virl2_tot
-extends Virl1_den
+extends Virl1_dent
 extends Itt_bar_list
 
 open Basic_tactics
@@ -67,6 +67,25 @@ interactive den2k_wf :
    [wf] sequent { <H> >- 'r in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- den2k{'E; 'r} in bar{BTerm{0} * Store} }
 
+(* The fourth child of a closed node (the body of an O2 operation), as node_kidd2 for the third. *)
+interactive hd_tl_tl_tl_nth_sq :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- 4 <= length{'st} } -->
+   sequent { <H> >- hd{tl{tl{tl{'st}}}} ~ nth{'st; 3} }
+
+interactive node_kidd3 'd 'op 'X 'k :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 'd = 0 in int } -->
+   sequent { <H> >- 4 <= length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 3} = 'k in int } -->
+   sequent { <H> >- hd{tl{tl{tl{'st}}}} in BTerm{'k} }
+
 (* Phi2's clauses, on closed parts (the shape of virl2_tot's l2step_*0). *)
 interactive phi2_ret :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->
@@ -109,6 +128,52 @@ interactive phi2_eff 'k :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- den2k{'E; decide{argev{'al}; vs. decide{effop{'o; 'vs; 's}; rs. inl{(subst{'e; fst{'rs}}, snd{'rs})}; x. inr{it}};
       x. inr{it}}} in bar{BTerm{0} * Store} }
+
+(* The clauses at a closed node of their operator (the shape of virl1_dent's phi_ret .. phi_if). *)
+interactive phi2n_ret 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- decide{aeval2{hd{'st}}; v. ('v, 's); x. l1bot} in bar{BTerm{0} * Store} }
+
+interactive phi2n_let 'st :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- spread{'E (hd{tl{'st}}, 's); v, s1. 'E (subst{hd{tl{tl{'st}}}; 'v}, 's1)} in bar{BTerm{0} * Store} }
+
+interactive phi2n_app 'st :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- den2k{'E; decide{aeval2{hd{'st}}; f. decide{aeval2{hd{tl{'st}}}; v.
+      decide{app_val{'f; 'v}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}}; x. inr{it}}} in bar{BTerm{0} * Store} }
+
+interactive phi2n_if 'st :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- den2k{'E; decide{aeval2{hd{'st}}; v.
+      ifthenelse{is_true{'v}; inl{(hd{tl{'st}}, 's)}; ifthenelse{is_false{'v}; inl{(hd{tl{tl{'st}}}, 's)}; inr{it}}}; x. inr{it}}} in bar{BTerm{0} * Store} }
+
+interactive phi2n_eff 'st :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
+   sequent { <H> >- dest_bterm{hd{tl{'st}}; l2, r2. l1bot; d2, o, st2.
+      den2k{'E; decide{argev{hd{tl{tl{'st}}}}; vs.
+         decide{effop{'o; 'vs; 's}; rs. inl{(subst{hd{tl{tl{tl{'st}}}}; fst{'rs}}, snd{'rs})}; x. inr{it}}; x. inr{it}}}} in bar{BTerm{0} * Store} }
+
+(* Phi2 maps a partial meaning to a partial meaning, at every closed configuration. *)
+interactive phi2_wf :
+   [wf] sequent { <H> >- 'E in bar{x: (BTerm{0} * Store) -> bar{BTerm{0} * Store}} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- den2phi{'E; ('e, 's)} in bar{BTerm{0} * Store} }
 
 (* THE MEANING IS TYPED: a closed expression at a store denotes a partial (closed value, store) pair. *)
 interactive den2_fix_wf :

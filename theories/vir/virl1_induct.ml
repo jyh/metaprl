@@ -1,0 +1,146 @@
+(*
+ * O95 VIR L1, the MetaPRL arm: an L1 ADDENDUM (PREDICTIONS amend-19; the Captain's ruling, council
+ * 2026-11-03 afternoon, minute s E 1): THE THREE-SORTED STRUCTURAL INDUCTION RULE for L1, DERIVED
+ * from lang_elim (virl1_hoas_lang).  Base: the L1-closed tree ec912bd80.  An addition only: no
+ * pre-existing definition, rule or stored proof is edited; this module is appended to MetaprlInfo.
+ *
+ * REPRESENTATION, declared (the rule is amend-19's "The rule" block in this arm's terms):
+ * - A term is a reflected term (a bterm) of L1Lang{sig1}; its scope depth n is its own bdepth, so
+ *   wf(n, x) is: x in L1Lang{sig1}, bdepth{x} = n, and x's SORT recogniser is btrue.
+ * - Types: is_tyterm (virl1_subst): int, bool, arrows of types, no variable.  A type term sits at
+ *   the depth of its position (mk_bterm{d; int_op; nil}), so T1 holds at every depth d.
+ * - Atoms, argument lists, expressions: wfs{k; t} below, codes 0 / 1 / 2.  Argument lists are the
+ *   arm's own representation of p(a1, ..., ak) and o(a1, ..., ak) (args_cons / args_nil); they are an
+ *   INTERNAL sort of wfs, and a premise reaches their atoms through argl (the list of the atoms).
+ * - A1: every variable var{l; r} is in scope at its own depth (a bterm variable is always bound).
+ * - A2: ONE PREMISE PER LITERAL FORM of this arm's syntax: num_z, num_b0, num_b1, num_neg, true,
+ *   false.  A numeral's subterm k is quantified with isNum{k}; it carries no IH (a numeral is not
+ *   one of the three sorts).
+ * - A3: ONE premise for all of P (not one per operator): p in sig_p{sig1}, its argument list
+ *   well formed, of length ar{p} (OBJECT-L1's arities: not 1, the other eight 2), IH on every atom.
+ * - E3: in the rule (the form is in the syntax); its premise is VACUOUS on L1 since sig_o{sig1} =
+ *   nil (opmem is bfalse).  O1 carries no arities, so E3 checks none.
+ * - The three predicates carry [wf] premises (each a type family on BTerm); lang_elim needs none.
+ *   The three conclusions are one conjunction.
+ * DERIVATION, two stages (amend-19 I5): U = l1_op_induction (one premise per operator of the list,
+ * from lang_elim, the operator split subop_split/subop_nil iterated, and one unpacking lemma per
+ * arity shape); S = l1_induction, from U with the motive m3P (a slot-sort table: which premise a
+ * node's sort selects).
+ *)
+extends Virl1_subst
+
+open Basic_tactics
+
+(* An operator is in a list of operators (boolean). *)
+define unfold_opmem : opmem{'o; 'l} <--> list_ind{'l; bfalse; h, t, r. bor{is_same_op{'o; 'h}; 'r}}
+
+(* OBJECT-L1's arities of P1. *)
+define unfold_ar : ar{'p} <--> ifthenelse{is_same_op{'p; not_op}; 1; 2}
+
+(* A numeral: num_z, or num_b0 / num_b1 / num_neg of a numeral. *)
+define unfold_isNum : isNum{'t} <-->
+   fix{q. lambda{t. dest_bterm{'t; l, r. bfalse; d, o, s.
+      ifthenelse{is_same_op{'o; num_z_op}; btrue;
+      ifthenelse{bor{is_same_op{'o; num_b0_op}; bor{is_same_op{'o; num_b1_op}; is_same_op{'o; num_neg_op}}}; 'q hd{'s};
+      bfalse}}}}} 't
+
+(* The atoms of an argument list args_cons{a1; ... args_nil}. *)
+define unfold_argl : argl{'t} <-->
+   fix{q. lambda{t. dest_bterm{'t; l, r. nil; d, o, s.
+      ifthenelse{is_same_op{'o; cons_op}; hd{'s} :: 'q hd{tl{'s}}; nil}}}} 't
+
+(* The sort recogniser: wfs{0; t} atom, wfs{1; t} argument list, wfs{2; t} expression. *)
+define unfold_wfs : wfs{'k; 't} <-->
+   fix{q. lambda{k. lambda{t. dest_bterm{'t; l, r. beq_int{'k; 0}; d, o, s.
+      ifthenelse{beq_int{'k; 0};
+         ifthenelse{bor{is_same_op{'o; num_z_op}; bor{is_same_op{'o; num_b0_op}; bor{is_same_op{'o; num_b1_op}; is_same_op{'o; num_neg_op}}}}; isNum{'t};
+         ifthenelse{bor{is_same_op{'o; true_op}; is_same_op{'o; false_op}}; btrue;
+         ifthenelse{is_same_op{'o; prim_op};
+            dest_bterm{hd{'s}; l1, r1. bfalse; d1, p, s1.
+               band{opmem{'p; sig_p{sig1}}; band{'q 1 hd{tl{'s}}; beq_int{length{argl{hd{tl{'s}}}}; ar{'p}}}}};
+         ifthenelse{is_same_op{'o; lam_op}; band{is_tyterm{hd{'s}}; 'q 2 hd{tl{'s}}};
+         ifthenelse{is_same_op{'o; fix_op}; band{is_tyterm{hd{'s}}; band{is_tyterm{hd{tl{'s}}}; 'q 2 hd{tl{tl{'s}}}}};
+         bfalse}}}}};
+      ifthenelse{beq_int{'k; 1};
+         ifthenelse{is_same_op{'o; nil_op}; btrue;
+         ifthenelse{is_same_op{'o; cons_op}; band{'q 0 hd{'s}; 'q 1 hd{tl{'s}}}; bfalse}};
+         ifthenelse{is_same_op{'o; ret_op}; 'q 0 hd{'s};
+         ifthenelse{is_same_op{'o; let_op}; band{is_tyterm{hd{'s}}; band{'q 2 hd{tl{'s}}; 'q 2 hd{tl{tl{'s}}}}};
+         ifthenelse{is_same_op{'o; eff_op};
+            band{is_tyterm{hd{'s}}; dest_bterm{hd{tl{'s}}; l2, r2. bfalse; d2, o2, s2.
+               band{opmem{'o2; sig_o{sig1}}; band{'q 1 hd{tl{tl{'s}}}; 'q 2 hd{tl{tl{tl{'s}}}}}}}};
+         ifthenelse{is_same_op{'o; app_op}; band{'q 0 hd{'s}; 'q 0 hd{tl{'s}}};
+         ifthenelse{is_same_op{'o; if_op}; band{'q 0 hd{'s}; band{'q 2 hd{tl{'s}}; 'q 2 hd{tl{tl{'s}}}}};
+         bfalse}}}}}}}}}}} 'k 't
+
+(* The operator split: an operator of a cons list is its head or in its tail; none is in nil. *)
+interactive subop_split 'H :
+   [wf] sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]> >- 'h in Operator } -->
+   [wf] sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]> >- 'ops in list{Operator} } -->
+   sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]>; 'op ~ 'h >- 'C['op] } -->
+   sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]>; 'op in SubOp{'ops} >- 'C['op] } -->
+   sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]> >- 'C['op] }
+
+interactive subop_nil 'H :
+   sequent { <H>; op: SubOp{nil}; <J['op]> >- 'C['op] }
+
+(* STAGE U: the per-form rule over ONE sort, one premise per operator of L1's list (core_ops @ B1 @ P1; O1 = nil),
+   each premise with its subterms unpacked at their binding depths and the IH on each. *)
+interactive l1_op_induction 'H :
+   [var] sequent { <H>; t: L1Lang{sig1}; <J['t]>; l: nat; r: nat >- 'P[var{'l; 'r}] } -->
+   [u_arrow] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; 'P['ka]; 'P['kb] >- 'P[mk_bterm{'d; arrow_op; 'ka :: 'kb :: nil}] } -->
+   [u_num_z] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; num_z_op; nil}] } -->
+   [u_num_b0] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; bdepth{'ka} = 'd in int; 'P['ka] >- 'P[mk_bterm{'d; num_b0_op; 'ka :: nil}] } -->
+   [u_num_b1] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; bdepth{'ka} = 'd in int; 'P['ka] >- 'P[mk_bterm{'d; num_b1_op; 'ka :: nil}] } -->
+   [u_num_neg] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; bdepth{'ka} = 'd in int; 'P['ka] >- 'P[mk_bterm{'d; num_neg_op; 'ka :: nil}] } -->
+   [u_true] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; true_op; nil}] } -->
+   [u_false] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; false_op; nil}] } -->
+   [u_prim] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; 'P['ka]; 'P['kb] >- 'P[mk_bterm{'d; prim_op; 'ka :: 'kb :: nil}] } -->
+   [u_lam] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd +@ 1 in int; 'P['ka]; 'P['kb] >- 'P[mk_bterm{'d; lam_op; 'ka :: 'kb :: nil}] } -->
+   [u_fix] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; kc: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; bdepth{'kc} = 'd +@ 2 in int; 'P['ka]; 'P['kb]; 'P['kc] >- 'P[mk_bterm{'d; fix_op; 'ka :: 'kb :: 'kc :: nil}] } -->
+   [u_nil] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; nil_op; nil}] } -->
+   [u_cons] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; 'P['ka]; 'P['kb] >- 'P[mk_bterm{'d; cons_op; 'ka :: 'kb :: nil}] } -->
+   [u_ret] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; bdepth{'ka} = 'd in int; 'P['ka] >- 'P[mk_bterm{'d; ret_op; 'ka :: nil}] } -->
+   [u_let] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; kc: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; bdepth{'kc} = 'd +@ 1 in int; 'P['ka]; 'P['kb]; 'P['kc] >- 'P[mk_bterm{'d; let_op; 'ka :: 'kb :: 'kc :: nil}] } -->
+   [u_eff] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; kc: L1Lang{sig1}; kdd: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; bdepth{'kc} = 'd in int; bdepth{'kdd} = 'd +@ 1 in int; 'P['ka]; 'P['kb]; 'P['kc]; 'P['kdd] >- 'P[mk_bterm{'d; eff_op; 'ka :: 'kb :: 'kc :: 'kdd :: nil}] } -->
+   [u_app] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; 'P['ka]; 'P['kb] >- 'P[mk_bterm{'d; app_op; 'ka :: 'kb :: nil}] } -->
+   [u_if] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; kc: L1Lang{sig1}; bdepth{'ka} = 'd in int; bdepth{'kb} = 'd in int; bdepth{'kc} = 'd in int; 'P['ka]; 'P['kb]; 'P['kc] >- 'P[mk_bterm{'d; if_op; 'ka :: 'kb :: 'kc :: nil}] } -->
+   [u_int] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; int_op; nil}] } -->
+   [u_bool] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; bool_op; nil}] } -->
+   [u_add] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; add_op; nil}] } -->
+   [u_sub] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; sub_op; nil}] } -->
+   [u_mul] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; mul_op; nil}] } -->
+   [u_lt] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; lt_op; nil}] } -->
+   [u_le] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; le_op; nil}] } -->
+   [u_eq] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; eq_op; nil}] } -->
+   [u_and] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; and_op; nil}] } -->
+   [u_or] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; or_op; nil}] } -->
+   [u_not] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; not_op; nil}] } -->
+   sequent { <H>; t: L1Lang{sig1}; <J['t]> >- 'P['t] }
+
+(* STAGE S: THE THREE-SORTED RULE (amend-19 "The rule": T1-T2, A1-A5, E1-E5), from U. *)
+interactive l1_induction :
+   [wf] sequent { <H>; t: BTerm >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: BTerm >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: BTerm >- 'Pe['t] Type } -->
+   [T1int] sequent { <H>; d: nat >- 'Pt[mk_bterm{'d; int_op; nil}] } -->
+   [T1bool] sequent { <H>; d: nat >- 'Pt[mk_bterm{'d; bool_op; nil}] } -->
+   [T2] sequent { <H>; d: nat; t1: L1Lang{sig1}; t2: L1Lang{sig1}; bdepth{'t1} = 'd in int; bdepth{'t2} = 'd in int; is_tyterm{'t1} = btrue in bool; 'Pt['t1]; is_tyterm{'t2} = btrue in bool; 'Pt['t2] >- 'Pt[mk_bterm{'d; arrow_op; 't1 :: 't2 :: nil}] } -->
+   [A1] sequent { <H>; l: nat; r: nat >- 'Pa[var{'l; 'r}] } -->
+   [A2z] sequent { <H>; d: nat >- 'Pa[mk_bterm{'d; num_z_op; nil}] } -->
+   [A2b0] sequent { <H>; d: nat; k: L1Lang{sig1}; bdepth{'k} = 'd in int; isNum{'k} = btrue in bool >- 'Pa[mk_bterm{'d; num_b0_op; 'k :: nil}] } -->
+   [A2b1] sequent { <H>; d: nat; k: L1Lang{sig1}; bdepth{'k} = 'd in int; isNum{'k} = btrue in bool >- 'Pa[mk_bterm{'d; num_b1_op; 'k :: nil}] } -->
+   [A2neg] sequent { <H>; d: nat; k: L1Lang{sig1}; bdepth{'k} = 'd in int; isNum{'k} = btrue in bool >- 'Pa[mk_bterm{'d; num_neg_op; 'k :: nil}] } -->
+   [A2t] sequent { <H>; d: nat >- 'Pa[mk_bterm{'d; true_op; nil}] } -->
+   [A2f] sequent { <H>; d: nat >- 'Pa[mk_bterm{'d; false_op; nil}] } -->
+   [A3] sequent { <H>; d: nat; p: Operator; args: L1Lang{sig1}; bdepth{'args} = 'd in int; opmem{'p; sig_p{sig1}} = btrue in bool; wfs{1; 'args} = btrue in bool; length{argl{'args}} = ar{'p} in int; all_list{argl{'args}; a. 'Pa['a]} >- 'Pa[mk_bterm{'d; prim_op; mk_bterm{'d; 'p; nil} :: 'args :: nil}] } -->
+   [A4] sequent { <H>; d: nat; ty: L1Lang{sig1}; e: L1Lang{sig1}; bdepth{'ty} = 'd in int; bdepth{'e} = 'd +@ 1 in int; is_tyterm{'ty} = btrue in bool; 'Pt['ty]; wfs{2; 'e} = btrue in bool; 'Pe['e] >- 'Pa[mk_bterm{'d; lam_op; 'ty :: 'e :: nil}] } -->
+   [A5] sequent { <H>; d: nat; ty1: L1Lang{sig1}; ty2: L1Lang{sig1}; e: L1Lang{sig1}; bdepth{'ty1} = 'd in int; bdepth{'ty2} = 'd in int; bdepth{'e} = 'd +@ 2 in int; is_tyterm{'ty1} = btrue in bool; 'Pt['ty1]; is_tyterm{'ty2} = btrue in bool; 'Pt['ty2]; wfs{2; 'e} = btrue in bool; 'Pe['e] >- 'Pa[mk_bterm{'d; fix_op; 'ty1 :: 'ty2 :: 'e :: nil}] } -->
+   [E1] sequent { <H>; d: nat; a: L1Lang{sig1}; bdepth{'a} = 'd in int; wfs{0; 'a} = btrue in bool; 'Pa['a] >- 'Pe[mk_bterm{'d; ret_op; 'a :: nil}] } -->
+   [E2] sequent { <H>; d: nat; ty: L1Lang{sig1}; e1: L1Lang{sig1}; e2: L1Lang{sig1}; bdepth{'ty} = 'd in int; bdepth{'e1} = 'd in int; bdepth{'e2} = 'd +@ 1 in int; is_tyterm{'ty} = btrue in bool; 'Pt['ty]; wfs{2; 'e1} = btrue in bool; 'Pe['e1]; wfs{2; 'e2} = btrue in bool; 'Pe['e2] >- 'Pe[mk_bterm{'d; let_op; 'ty :: 'e1 :: 'e2 :: nil}] } -->
+   [E3] sequent { <H>; d: nat; o: Operator; ty: L1Lang{sig1}; args: L1Lang{sig1}; e: L1Lang{sig1}; bdepth{'ty} = 'd in int; bdepth{'args} = 'd in int; bdepth{'e} = 'd +@ 1 in int; is_tyterm{'ty} = btrue in bool; 'Pt['ty]; opmem{'o; sig_o{sig1}} = btrue in bool; wfs{1; 'args} = btrue in bool; all_list{argl{'args}; a. 'Pa['a]}; wfs{2; 'e} = btrue in bool; 'Pe['e] >- 'Pe[mk_bterm{'d; eff_op; 'ty :: mk_bterm{'d; 'o; nil} :: 'args :: 'e :: nil}] } -->
+   [E4] sequent { <H>; d: nat; a1: L1Lang{sig1}; a2: L1Lang{sig1}; bdepth{'a1} = 'd in int; bdepth{'a2} = 'd in int; wfs{0; 'a1} = btrue in bool; 'Pa['a1]; wfs{0; 'a2} = btrue in bool; 'Pa['a2] >- 'Pe[mk_bterm{'d; app_op; 'a1 :: 'a2 :: nil}] } -->
+   [E5] sequent { <H>; d: nat; a: L1Lang{sig1}; e1: L1Lang{sig1}; e2: L1Lang{sig1}; bdepth{'a} = 'd in int; bdepth{'e1} = 'd in int; bdepth{'e2} = 'd in int; wfs{0; 'a} = btrue in bool; 'Pa['a]; wfs{2; 'e1} = btrue in bool; 'Pe['e1]; wfs{2; 'e2} = btrue in bool; 'Pe['e2] >- 'Pe[mk_bterm{'d; if_op; 'a :: 'e1 :: 'e2 :: nil}] } -->
+   sequent { <H> >- (all t: L1Lang{sig1}. (is_tyterm{'t} = btrue in bool => 'Pt['t])) &
+      ((all t: L1Lang{sig1}. (wfs{0; 't} = btrue in bool => 'Pa['t])) &
+       (all t: L1Lang{sig1}. (wfs{2; 't} = btrue in bool => 'Pe['t]))) }

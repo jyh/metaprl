@@ -167,6 +167,48 @@ interactive pty1_tyterm 'p 't1 :
    sequent { <H> >- pty1{'p; 't1} = inl{'R} in BTerm{0} + unit } -->
    sequent { <H> >- is_tyterm{'R} = btrue in bool }
 
+(* A variable (its token is an entry of tau), and a node from its children (tsub's subP_mk shape). *)
+interactive c1P_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- c1P{var{'l; 'r}} }
+
+interactive c1Rest_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- c1Rest{var{'l; 'r}} }
+
+interactive c1Args_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- c1Args{var{'l; 'r}} }
+
+interactive c1Rest_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- c1Rest{mk_bterm{'d; 'op; 'st}} }
+
+interactive c1Args_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- all_list{'st; c. c1Rest{'c}} } -->
+   sequent { <H> >- c1Args{mk_bterm{'d; 'op; 'st}} }
+
+interactive c1P_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. c1P{'c}} } -->
+   sequent { <H> >- all_list{'st; c. c1Args{'c}} } -->
+   sequent { <H> >- c1P{mk_bterm{'d; 'op; 'st}} }
+
 (* The induction (tsub's sub_tait shape) and CONS CLAUSE 1. *)
 interactive c1_tait :
    [wf] sequent { <H> >- 't in BTerm } -->

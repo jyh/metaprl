@@ -431,3 +431,16 @@ interactive tc2rP_mk :
    sequent { <H> >- all_list{'st; c. prestP{'c}} } -->
    sequent { <H> >- all_list{'st; c. effaP{'c}} } -->
    sequent { <H> >- tc2rP{mk_bterm{'d; 'op; 'st}} }
+
+(* The induction: all four motives at once. *)
+interactive tc2r_tait :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- tc2rP{'t} & prestP{'t} & pargP{'t} & effaP{'t} }
+
+(* The runtime checker is total on closed terms. *)
+interactive tc2r0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- tc2r{'m; 'n; 'dl; 'e} in BTerm{0} + unit }

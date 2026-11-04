@@ -168,3 +168,18 @@ interactive cvfB_map_aux :
 interactive cvf_bind_aux :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- cvfB{'t} }
+
+interactive cvf_bind_sq :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- cvf{bind{x. 't}} ~ cvf{'t} }
+
+(* n binders over a term: a term, and capv-free when the term is. *)
+interactive bindn_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bind{'n; 't} in BTerm }
+
+interactive cvf_bindn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- cvf{bind{'n; 't}} ~ cvf{'t} }

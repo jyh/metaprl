@@ -106,6 +106,16 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
   rule `triple_frame` is proved WITHOUT per-operation locality lemmas. The triple quantifies over every frame, so the
   proof needs only associativity of the store union both ways; locality is paid per operation inside the four small
   axioms, each proved at an arbitrary frame. Whether that meets Y4 is the scorer's reading.
+- **Y3, WHAT THE CLAIM RESTS ON (declared 2026-11-04 for the scorer, on vir's 00:19 (4)):** the refiner's own DEPENDENCY SET of
+  `triple_frame` (MetaPRL `check ()`, i.e. `Refine.compute_dependencies` over the checked primitive proof: every rule,
+  rewrite and definition the proof uses, however it was invoked — by name, by autoT/resolution, by a resource) contains
+  NO member of `virl2_typing`: 290 members (81 rules · 181 definitions · 25 rewrites · 3 conditional rewrites), 0 from
+  `virl2_typing`. LIVE CONTROL, same session and parser: 3 rules outside `virl2_typing` (virl2_tot `ty_unit0_wf`,
+  `ty_cap0_wf`, `a_cvar0_wf`) DO carry `virl2_typing` members, so the axis can fire. Read over 188 rules of
+  virl2_assert · virl2_tot · virl2_triple · virl2_rules · virl2_den, every one printing a dependency list (tools
+  vir-arm-tools l2/y3/). ⚠️ LIMIT, beside it: the set is of NAMED objects, so it cannot see a typing fact re-proved
+  outside `virl2_typing` under another name (that is vir's statement axis); and module ancestry gives no separation
+  (virl2_typing is an ancestor of virl2_rules through virl2_assert).
 - **The bounds-tolerant triple of L2-E1 + L2-E2** is a second definition `{P} e {v. Q}ᵢ`, identical except that a reachable
   configuration stuck at an INDEX FAULT is permitted: a `load`/`store` on a LIVE region with index ∉ [0, R(p)), or an
   `alloc` whose size is ≤ 0. Semantic typing (Y5) is stated with it:

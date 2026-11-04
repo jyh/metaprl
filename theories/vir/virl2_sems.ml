@@ -631,6 +631,15 @@ interactive effsq_b3b 'A 'b :
    sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
    sequent { <H> >- tc2m{bfalse; 'n; nil; hd{tl{tl{'xs}}}} ~ tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}} }
 
+(* The eff branch's name read: on a capv-free argl argument the two name readers agree. *)
+interactive effsq_name 'A :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   sequent { <H> >- "assert"{cvf{'A}} } -->
+   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- 1 <= length{'xs} } -->
+   sequent { <H> >- cn2{hd{'xs}} ~ cvar_name{hd{'xs}} }
+
 (* src_cvf1 under a weaker depth premise (any depth past the instantiated binders). *)
 interactive src_cvf1g :
    [wf] sequent { <H> >- 'c in BTerm } -->

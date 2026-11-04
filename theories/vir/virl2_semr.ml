@@ -351,3 +351,58 @@ interactive tyop_substl :
    sequent { <H> >- length{'tau} <= bdepth{'x} } -->
    sequent { <H> >- "assert"{tyop{substl{'x; map{y. tok2{'y}; 'tau}}}} } -->
    sequent { <H> >- substl{'x; map{y. tok2{'y}; 'tau2}} ~ substl{'x; map{y. tok2{'y}; 'tau}} }
+
+(* tyR glue (L1's ty_eq_tyterm, ported to L2's five type operators): a position read as a type by ty_eq2
+   (either side) or no_cap is a type term, and a type term is all type operators. *)
+define unfold_is_tyterm2 : is_tyterm2{'t} <-->
+   fix{q. lambda{t. dest_bterm{'t; l, r. bfalse; d, o, s.
+      ifthenelse{is_same_op{'o; int_op}; btrue;
+      ifthenelse{is_same_op{'o; bool_op}; btrue;
+      ifthenelse{is_same_op{'o; unit_op}; btrue;
+      ifthenelse{is_same_op{'o; cap_op}; btrue;
+      ifthenelse{is_same_op{'o; arrow_op}; band{'q hd{'s}; 'q hd{tl{'s}}};
+      bfalse}}}}}}}} 't
+
+interactive_rw is_tyterm2_var :
+   ('l in nat) --> ('r in nat) -->
+   is_tyterm2{var{'l; 'r}} <--> bfalse
+
+interactive_rw is_tyterm2_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   is_tyterm2{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; int_op}; btrue;
+      ifthenelse{is_same_op{'op; bool_op}; btrue;
+      ifthenelse{is_same_op{'op; unit_op}; btrue;
+      ifthenelse{is_same_op{'op; cap_op}; btrue;
+      ifthenelse{is_same_op{'op; arrow_op}; band{is_tyterm2{hd{'st}}; is_tyterm2{hd{tl{'st}}}};
+      bfalse}}}}}
+
+interactive is_tyterm2_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_tyterm2{'t} in bool }
+
+interactive is_tyterm2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_tyterm2{'t} in bool }
+
+interactive ty_eq2_tyterm2 'b :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- ty_eq2{'a; 'b} = btrue in bool } -->
+   sequent { <H> >- is_tyterm2{'a} = btrue in bool }
+
+interactive ty_eq2_tyterm2r 'a :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- ty_eq2{'a; 'b} = btrue in bool } -->
+   sequent { <H> >- is_tyterm2{'b} = btrue in bool }
+
+interactive no_cap_tyterm2 :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- no_cap{'a} = btrue in bool } -->
+   sequent { <H> >- is_tyterm2{'a} = btrue in bool }
+
+interactive tyterm2_tyop :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- is_tyterm2{'a} = btrue in bool } -->
+   sequent { <H> >- tyop{'a} = btrue in bool }

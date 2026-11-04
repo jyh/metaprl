@@ -289,3 +289,65 @@ interactive occS_aux :
    sequent { <H> >- all x: BTerm. (length{'tau} <= bdepth{'x} => ("assert"{nlt{'x}} =>
       ((all b: int. ("assert"{occ2{'b; substl{'x; map{y. tok2{'y}; 'tau}}}} => ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
       occ2{'rho 'a; substl{'x; map{y. tok2{'y}; 'tau2}}} = occ2{'a; substl{'x; map{y. tok2{'y}; 'tau}}} in bool))) }
+
+(* tyE: a type position read as a type (ty_eq2 or no_cap true) holds only type operators, so two token instances of it agree. *)
+define unfold_tyop : tyop{'t} <-->
+   fix{f. lambda{t. dest_bterm{'t; l, r. bfalse; d, op, st.
+      ifthenelse{bor{is_same_op{'op; int_op}; bor{is_same_op{'op; bool_op}; bor{is_same_op{'op; unit_op};
+         bor{is_same_op{'op; cap_op}; is_same_op{'op; arrow_op}}}}};
+         list_ind{map{x. 'f 'x; 'st}; btrue; h, tl, r. band{'h; 'r}}; bfalse}}}} 't
+
+interactive tyop_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- tyop{'t} in bool }
+
+interactive tyop_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- tyop{'t} in bool }
+
+interactive tyop_map_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. tyop{bind{'m; 'c}} = tyop{'c} in bool} =>
+      map{y. tyop{bind{'m; 'y}}; 'st} = map{x. tyop{'x}; 'st} in list{bool}) }
+
+interactive tyop_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- tyop{bind{'m; 't}} = tyop{'t} in bool }
+
+interactive tyop_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- tyop{bind{'m; 't}} ~ tyop{'t} }
+
+interactive tyop_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tyop{tok2{'y}} ~ bfalse }
+
+interactive tyop_kids :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'tau} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (length{'tau} <= bdepth{'c} => ("assert"{tyop{substl{'c; map{y. tok2{'y}; 'tau}}}} =>
+         substl{'c; map{y. tok2{'y}; 'tau2}} = substl{'c; map{y. tok2{'y}; 'tau}} in BTerm))} =>
+      ("assert"{list_ind{map{x. tyop{'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}}; btrue; h, tl, r. band{'h; 'r}}} =>
+      map{y. substl{'y; map{z. tok2{'z}; 'tau2}}; 'st} = map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st} in list{BTerm})))) }
+
+(* tyE: an instance that is all type operators does not read its tokens. *)
+interactive tyop_substl_aux :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- all x: BTerm. (length{'tau} <= bdepth{'x} => ("assert"{tyop{substl{'x; map{y. tok2{'y}; 'tau}}}} =>
+      substl{'x; map{y. tok2{'y}; 'tau2}} = substl{'x; map{y. tok2{'y}; 'tau}} in BTerm)) }
+
+interactive tyop_substl :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{tyop{substl{'x; map{y. tok2{'y}; 'tau}}}} } -->
+   sequent { <H> >- substl{'x; map{y. tok2{'y}; 'tau2}} ~ substl{'x; map{y. tok2{'y}; 'tau}} }

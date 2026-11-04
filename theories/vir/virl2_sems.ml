@@ -228,3 +228,87 @@ interactive srcP_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- srcP{var{'l; 'r}} }
+
+(* The prim branch's two bodies (prestP/pargP's), tc2m against tc2r, on capv-free source instances. *)
+define unfold_srcRest : srcRest{'t} <-->
+   all tau: list{BTerm{0} + int}. (length{'tau} = bdepth{'t} in int =>
+      (cvf{substl{'t; map{y. tokS{'y}; 'tau}}} = btrue in bool =>
+      all p: Operator. all t1: BTerm{0}. all n: int.
+         dest_bterm{substl{'t; map{y. tokS{'y}; 'tau}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2m{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} ~
+         dest_bterm{substl{'t; map{y. tokS{'y}; 'tau}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}}))
+
+define unfold_srcArg : srcArg{'t} <-->
+   all tau: list{BTerm{0} + int}. (length{'tau} = bdepth{'t} in int =>
+      (cvf{substl{'t; map{y. tokS{'y}; 'tau}}} = btrue in bool =>
+      all p: Operator. all n: int.
+         dest_bterm{substl{'t; map{y. tokS{'y}; 'tau}}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2m{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2m{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} ~
+         dest_bterm{substl{'t; map{y. tokS{'y}; 'tau}}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}}))
+
+interactive srcRest_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- dest_bterm{tokS{'y}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2m{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} ~
+         dest_bterm{tokS{'y}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} }
+
+interactive srcArg_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- dest_bterm{tokS{'y}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2m{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2m{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} ~
+         dest_bterm{tokS{'y}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} }
+
+interactive srcRest_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- srcRest{var{'l; 'r}} }
+
+interactive srcArg_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- srcArg{var{'l; 'r}} }

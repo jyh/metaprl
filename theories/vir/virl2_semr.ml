@@ -502,3 +502,80 @@ interactive renP_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- renP{'rho; var{'l; 'r}} }
+
+(* renP's companions: the prim branch's two bodies and the eff branch's argument list, read by the runtime checker
+   (srcRest / srcArg / srcEffa's tc2r halves, verbatim), compared across the renaming. *)
+define unfold_rRest : rRest{'e; 'p; 't1; 'n} <-->
+   dest_bterm{'e; l3, r3. inr{it}; d3, c2, as2.
+   ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+   ifthenelse{is_same_op{'c2; cons_op};
+      decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}}
+
+define unfold_rArg : rArg{'e; 'p; 'n} <-->
+   dest_bterm{'e; l2, r2. inr{it}; d2, c1, as1.
+   ifthenelse{is_same_op{'c1; cons_op};
+      decide{tc2r{bfalse; 'n; nil; hd{'as1}}; t1.
+         dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+            ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+            ifthenelse{is_same_op{'c2; cons_op};
+               decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+         x. inr{it}};
+      inr{it}}}
+
+define unfold_rEffa : rEffa{'e; 'n; 'k} <-->
+   decide{argl{'e}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}}
+
+define unfold_renRest : renRest{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all tau2: list{BTerm{0} + (int + int)}. all n: int. all n2: int.
+   (length{'tau} = bdepth{'t} in int => (rtokR{'rho; 'tau; 'tau2} =>
+      (nlt{'t} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; nil; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+      all p: Operator. all t1: BTerm{0}.
+         rRest{substl{'t; map{y. tok2{'y}; 'tau2}}; 'p; 't1; 'n2} ~ rRest{substl{'t; map{y. tok2{'y}; 'tau}}; 'p; 't1; 'n})))))
+
+define unfold_renArg : renArg{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all tau2: list{BTerm{0} + (int + int)}. all n: int. all n2: int.
+   (length{'tau} = bdepth{'t} in int => (rtokR{'rho; 'tau; 'tau2} =>
+      (nlt{'t} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; nil; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+      all p: Operator.
+         rArg{substl{'t; map{y. tok2{'y}; 'tau2}}; 'p; 'n2} ~ rArg{substl{'t; map{y. tok2{'y}; 'tau}}; 'p; 'n})))))
+
+define unfold_renEffa : renEffa{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all tau2: list{BTerm{0} + (int + int)}. all n: int. all n2: int.
+   (length{'tau} = bdepth{'t} in int => (rtokR{'rho; 'tau; 'tau2} =>
+      (nlt{'t} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; nil; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+      all k: nat.
+         rEffa{substl{'t; map{y. tok2{'y}; 'tau2}}; 'n2; 'k} ~ rEffa{substl{'t; map{y. tok2{'y}; 'tau}}; 'n; 'k})))))
+
+(* On a token all three read inr. *)
+interactive rRest_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- rRest{tok2{'y}; 'p; 't1; 'n} ~ inr{it} }
+
+interactive rArg_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- rArg{tok2{'y}; 'p; 'n} ~ inr{it} }
+
+interactive rEffa_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- rEffa{tok2{'y}; 'n; 'k} ~ inr{it} }
+
+interactive renRest_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- renRest{'rho; var{'l; 'r}} }
+
+interactive renArg_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- renArg{'rho; var{'l; 'r}} }
+
+interactive renEffa_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- renEffa{'rho; var{'l; 'r}} }

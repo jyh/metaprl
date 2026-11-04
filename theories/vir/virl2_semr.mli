@@ -11,3 +11,9 @@ declare rtokR{'rho; 'tau; 'tau2}
 declare inS{'a; 'e; 'dl; 'n}
 declare injS{'rho; 'e; 'dl; 'n}
 declare renP{'rho; 't}
+declare rRest{'e; 'p; 't1; 'n}
+declare rArg{'e; 'p; 'n}
+declare rEffa{'e; 'n; 'k}
+declare renRest{'rho; 't}
+declare renArg{'rho; 't}
+declare renEffa{'rho; 't}

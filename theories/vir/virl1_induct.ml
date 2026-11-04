@@ -20,7 +20,8 @@
  *   well formed, of length ar{p} (OBJECT-L1's arities: not 1, the other eight 2), IH on every atom.
  * - E3: in the rule (the form is in the syntax); its premise is VACUOUS on L1 since sig_o{sig1} =
  *   nil (opmem is bfalse).  O1 carries no arities, so E3 checks none.
- * - Every predicate carries a [wf] premise (a type family on BTerm), in U and in S; lang_elim needs none.
+ * - Every predicate carries a [wf] premise (a type family on L1Lang{sig1}), in U and in S; lang_elim
+ *   needs none.  (Stated on BTerm until U's proof: L1Lang is the weaker premise, so the rule is stronger.)
  *   The three conclusions are one conjunction.
  * DERIVATION, two stages (amend-19 I5): U = l1_op_induction (one premise per operator of the list,
  * from lang_elim, the operator split subop_split/subop_nil iterated, and one unpacking lemma per
@@ -159,6 +160,55 @@ interactive l1lang_bdepth_wf :
    [wf] sequent { <H> >- 't in L1Lang{sig1} } -->
    sequent { <H> >- bdepth{'t} in int }
 
+(* The sort functions' one-step computations (S's per-operator cases read them in a hypothesis). *)
+interactive_rw isNum_var :
+   ('l in nat) --> ('r in nat) -->
+   isNum{var{'l; 'r}} <--> bfalse
+
+interactive_rw isNum_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   isNum{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; num_z_op}; btrue;
+      ifthenelse{bor{is_same_op{'op; num_b0_op}; bor{is_same_op{'op; num_b1_op}; is_same_op{'op; num_neg_op}}}; isNum{hd{'st}};
+      bfalse}}
+
+interactive_rw argl_var :
+   ('l in nat) --> ('r in nat) -->
+   argl{var{'l; 'r}} <--> nil
+
+interactive_rw argl_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   argl{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; cons_op}; hd{'st} :: argl{hd{tl{'st}}}; nil}
+
+interactive_rw wfs_var :
+   ('l in nat) --> ('r in nat) -->
+   wfs{'k; var{'l; 'r}} <--> beq_int{'k; 0}
+
+interactive_rw wfs_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   wfs{'k; mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{beq_int{'k; 0};
+         ifthenelse{bor{is_same_op{'op; num_z_op}; bor{is_same_op{'op; num_b0_op}; bor{is_same_op{'op; num_b1_op}; is_same_op{'op; num_neg_op}}}}; isNum{mk_bterm{'d; 'op; 'st}};
+         ifthenelse{bor{is_same_op{'op; true_op}; is_same_op{'op; false_op}}; btrue;
+         ifthenelse{is_same_op{'op; prim_op};
+            dest_bterm{hd{'st}; l1, r1. bfalse; d1, p, s1.
+               band{opmem{'p; sig_p{sig1}}; band{wfs{1; hd{tl{'st}}}; beq_int{length{argl{hd{tl{'st}}}}; ar{'p}}}}};
+         ifthenelse{is_same_op{'op; lam_op}; band{is_tyterm{hd{'st}}; wfs{2; hd{tl{'st}}}};
+         ifthenelse{is_same_op{'op; fix_op}; band{is_tyterm{hd{'st}}; band{is_tyterm{hd{tl{'st}}}; wfs{2; hd{tl{tl{'st}}}}}};
+         bfalse}}}}};
+      ifthenelse{beq_int{'k; 1};
+         ifthenelse{is_same_op{'op; nil_op}; btrue;
+         ifthenelse{is_same_op{'op; cons_op}; band{wfs{0; hd{'st}}; wfs{1; hd{tl{'st}}}}; bfalse}};
+         ifthenelse{is_same_op{'op; ret_op}; wfs{0; hd{'st}};
+         ifthenelse{is_same_op{'op; let_op}; band{is_tyterm{hd{'st}}; band{wfs{2; hd{tl{'st}}}; wfs{2; hd{tl{tl{'st}}}}}};
+         ifthenelse{is_same_op{'op; eff_op};
+            band{is_tyterm{hd{'st}}; dest_bterm{hd{tl{'st}}; l2, r2. bfalse; d2, o2, s2.
+               band{opmem{'o2; sig_o{sig1}}; band{wfs{1; hd{tl{tl{'st}}}}; wfs{2; hd{tl{tl{tl{'st}}}}}}}}};
+         ifthenelse{is_same_op{'op; app_op}; band{wfs{0; hd{'st}}; wfs{0; hd{tl{'st}}}};
+         ifthenelse{is_same_op{'op; if_op}; band{wfs{0; hd{'st}}; band{wfs{2; hd{tl{'st}}}; wfs{2; hd{tl{tl{'st}}}}}};
+         bfalse}}}}}}}
+
 (* STAGE U: the per-form rule over ONE sort, one premise per operator of L1's list (core_ops @ B1 @ P1; O1 = nil),
    each premise with its subterms unpacked at their binding depths and the IH on each. *)
 interactive l1_op_induction 'H :
@@ -196,9 +246,9 @@ interactive l1_op_induction 'H :
 
 (* STAGE S: THE THREE-SORTED RULE (amend-19 "The rule": T1-T2, A1-A5, E1-E5), from U. *)
 interactive l1_induction :
-   [wf] sequent { <H>; t: BTerm >- 'Pt['t] Type } -->
-   [wf] sequent { <H>; t: BTerm >- 'Pa['t] Type } -->
-   [wf] sequent { <H>; t: BTerm >- 'Pe['t] Type } -->
+   [wf] sequent { <H>; t: L1Lang{sig1} >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Lang{sig1} >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Lang{sig1} >- 'Pe['t] Type } -->
    [T1int] sequent { <H>; d: nat >- 'Pt[mk_bterm{'d; int_op; nil}] } -->
    [T1bool] sequent { <H>; d: nat >- 'Pt[mk_bterm{'d; bool_op; nil}] } -->
    [T2] sequent { <H>; d: nat; t1: L1Lang{sig1}; t2: L1Lang{sig1}; bdepth{'t1} = 'd in int; bdepth{'t2} = 'd in int; is_tyterm{'t1} = btrue in bool; 'Pt['t1]; is_tyterm{'t2} = btrue in bool; 'Pt['t2] >- 'Pt[mk_bterm{'d; arrow_op; 't1 :: 't2 :: nil}] } -->

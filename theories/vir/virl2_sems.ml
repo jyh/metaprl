@@ -521,6 +521,41 @@ interactive src_cvf1 :
    sequent { <H> >- "assert"{cvf{tokS{'y}}} } -->
    sequent { <H> >- cvf{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y}}} = btrue in bool }
 
+interactive hd_tl_tl_map_sq :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- 3 <= length{'st} } -->
+   sequent { <H> >- hd{tl{tl{map{x. 'f['x]; 'st}}}} ~ 'f[hd{tl{tl{'st}}}] }
+
+(* The fix branch's first token is an arrow type over two capv-free kids. *)
+interactive cvf_arrow :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   sequent { <H> >- "assert"{cvf{'a}} } -->
+   sequent { <H> >- "assert"{cvf{'b}} } -->
+   sequent { <H> >- "assert"{cvf{ty_arrow{'a; 'b}}} }
+
+(* src_cvf1 under a weaker depth premise (any depth past the instantiated binders). *)
+interactive src_cvf1g :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
+   sequent { <H> >- length{'tau} +@ 1 <= bdepth{'c} } -->
+   sequent { <H> >- "assert"{cvf{substl{'c; map{y. tokS{'y}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{cvf{tokS{'y}}} } -->
+   sequent { <H> >- cvf{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y}}} = btrue in bool }
+
+(* The cvf antecedent of src_inst2 (the fix branch: two tokens). *)
+interactive src_cvf2 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + int } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + int } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
+   sequent { <H> >- "assert"{cvf{substl{'c; map{y. tokS{'y}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{cvf{tokS{'y1}}} } -->
+   sequent { <H> >- "assert"{cvf{tokS{'y2}}} } -->
+   sequent { <H> >- cvf{subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} = btrue in bool }
+
 (* The node case of the Tait induction for tc2r_src. *)
 interactive srcP_mk :
    [wf] sequent { <H> >- 'd in nat } -->

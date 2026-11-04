@@ -72,3 +72,48 @@ interactive tc2rP_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- tc2rP{var{'l; 'r}} }
+
+(* The motive, instantiated where the checker's recursive calls land. *)
+interactive tc2rP_inst0 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2rP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} in int } -->
+   sequent { <H> >- tc2r{'m; 'n; 'dl; substl{'c; map{y. tok2{'y}; 'tau}}} in BTerm{0} + unit }
+
+interactive tc2rP_inst1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2rP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- tc2r{'m; 'n; 'dl; subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y}}} in BTerm{0} + unit }
+
+interactive tc2rP_inst2 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2rP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
+   sequent { <H> >- tc2r{'m; 'n; 'dl; subst{subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}} in BTerm{0} + unit }
+
+(* The two token forms the checker substitutes, as tokens. *)
+interactive_rw tok2_tvar : a_tvar{'ty} <--> tok2{inl{'ty}}
+interactive_rw tok2_cvar : a_cvar{'k} <--> tok2{inr{inl{'k}}}
+
+(* Closed instances by tokens, as an intro rule for the branch goals. *)
+interactive substl_tok20_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- bdepth{'x} = length{'tau} in int } -->
+   sequent { <H> >- substl{'x; map{y. tok2{'y}; 'tau}} in BTerm{0} }

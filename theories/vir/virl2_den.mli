@@ -3,3 +3,11 @@ extends Virl2_tot
 extends Virl2_stok
 extends Virl1_dent
 extends Itt_bar_list
+
+declare den2k{'E; 'r}
+
+declare den2phi{'E; 'c}
+
+declare den2c{'c}
+
+declare den2{'e; 's}

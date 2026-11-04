@@ -16,8 +16,8 @@ define unfold_cn2 : cn2{'c} <--> decide{cvar_name{'c}; k. inl{'k}; x. capbase{'c
 define unfold_occ2 : occ2{'k; 't} <-->
    fix{f. lambda{t. dest_bterm{'t; l, r. bfalse; d, op, st.
       ifthenelse{bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}};
-         ifthenelse{is_num{hd{'st}}; beq_int{vdec{hd{'st}}; 'k}; bfalse};
-         list_ind{'st; bfalse; h, tl, r. bor{'f 'h; 'r}}}}}} 't
+         list_ind{'st; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'k}; bfalse}};
+         list_ind{map{x. 'f 'x; 'st}; bfalse; h, tl, r. bor{'h; 'r}}}}}} 't
 
 define unfold_lfilt2 : lfilt2{'e; 'l} <--> list_ind{'l; nil; h, t, r. ifthenelse{occ2{'h; 'e}; 'h :: 'r; 'r}}
 define unfold_lfiltn2 : lfiltn2{'e; 'l} <--> list_ind{'l; nil; h, t, r. ifthenelse{occ2{'h; 'e}; 'r; 'h :: 'r}}
@@ -103,3 +103,37 @@ define unfold_tc2r : tc2r{'m; 'n; 'dl; 't} <-->
       inr{it}}}}}}}}}}}}}}} 'm 'n 'dl 't
 
 define unfold_tc2rt : tc2rt{'n; 'dl; 'e} <--> tc2r{btrue; 'n; 'dl; 'e}
+
+(* Well-formedness of the name readers and the let split. *)
+interactive cvar_name_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- cvar_name{'c} in int + unit }
+
+interactive cn2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- cn2{'c} in int + unit }
+
+interactive occ2_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- occ2{'k; 't} in bool }
+
+interactive occ2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- occ2{'k; 't} in bool }
+
+interactive lfilt2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- lfilt2{'e; 'l} in list{int} }
+
+interactive lfiltn2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- lfiltn2{'e; 'l} in list{int} }
+
+(* The two name forms. *)
+interactive_rw cn2_cvar {| reduce |} : ('k in nat) --> cn2{a_cvar{'k}} <--> inl{'k}
+interactive_rw cvar_name_capv {| reduce |} : cvar_name{capv{'p}} <--> inr{it}
+interactive_rw cn2_capv {| reduce |} : ('p in int) --> cn2{capv{'p}} <--> inl{'p}

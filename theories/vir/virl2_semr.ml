@@ -579,3 +579,46 @@ interactive renEffa_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- renEffa{'rho; var{'l; 'r}} }
+
+(* The node cases' kid obligations. A kid's occurrence is an occurrence in the disjunction over the kids. *)
+interactive occ2_kid_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. all i: nat. ('i < length{'st} => ("assert"{occ2{'k; nth{'st; 'i}}} =>
+      "assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}})) }
+
+(* occ2 at a node that is not a name: an occurrence in a kid is an occurrence in the node. *)
+interactive occ2_mk_kid 'i :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- "assert"{occ2{'k; nth{'st; 'i}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; mk_bterm{'d; 'op; 'st}}} }
+
+(* A node with nlt true is not a name. *)
+interactive nlt_mk_ncv 'd 'st :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool }
+
+(* injS at a node that is not a name gives injS at each kid. *)
+interactive injS_kid 'd 'op :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; mk_bterm{'d; 'op; 'st}; 'dl; 'n} } -->
+   sequent { <H> >- injS{'rho; nth{'st; 'i}; 'dl; 'n} }

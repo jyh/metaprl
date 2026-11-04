@@ -3488,18 +3488,22 @@ T	t537	o1183 b510 b519
 B	b537	t537
 T	t542	o1183 b502 b537
 B	b542	t542
+P	p16	String "(assumT 1 thenT assumT 2 thenT rw (higherC unfold_c1P) 0 thenT repeatT (dT 0 thenT tryT (completeT autoT)) thenT (rw reduceC 6 thenAT tryT (completeT autoT)) thenMT (assertT << all s: list. (length{'s} = 'l +@ 'r +@ 1 in int => substl{var{'l; 'r}; 's} ~ nth{'s; 'l}) >> thenAT (substl_var_aux thenT tryT (completeT autoT))) thenMT (instHypT [<< map{y. a_tvar{'y}; 'tau} >>] (-1) thenT tryT (completeT autoT)) thenMT (dT (-1) thenLT [(rw reduceC 0 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT tryT (completeT (omegaT thenT autoT)); idT]) thenMT rw (higherC (hypC (-1))) 11 thenMT rw (higherC (hypC (-1))) 0 thenMT (rw (higherC nth_map2) 11 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (rw (higherC nth_map2) 0 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT dT 8 thenMT firstT [completeT ((rw (higherC tc_tok_e) 10 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT dT 10 thenT tryT (completeT autoT)); completeT ((rw (higherC tc2_tvar) 0 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (rw (higherC tc_tvar) 10 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (sum1_sq thenLT [firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]; nthHypT 10])); completeT ((rw (higherC tc_tvar) 10 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (assertT << 'R = nth{'tau; 'l} in BTerm{0} >> thenAT (equalitySym thenT inl_inj1 thenT nthHypT 10)) thenMT hypSubstT (-1) 0 thenMT (all_list_elim 7 << 'l >> thenLT [firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]; firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]; nthHypT (-1)])); idT])"
+O	o18	ext_rule p16
 T	t580	o587 b511 b1034
 B	b580	t580
-T	t582	o586 b580 b604
-B	b583	t582
-T	t583	o1271 b583
-B	b585	t583
-T	t585	o582 b585
-B	b586	t585
-T	t586	o495 b7 b542 b586 b7
-B	b587	t586
-T	t587	o579 b587
-B	b592	t587
+T	t23	o794 b580 b604
+B	b23	t23
+T	t24	o585 b23 b7
+B	b24	t24
+T	t27	o18 b584 b24 b7 b7
+B	b27	t27
+T	t28	o582 b27
+B	b28	t28
+T	t32	o495 b7 b542 b28 b7
+B	b32	t32
+T	t41	o579 b32
+B	b41	t41
 P	p593	String c1Rest_var
 O	o594	rule p593
 T	t627	o538 b1027
@@ -3511,18 +3515,22 @@ T	t1278	o1183 b510 b1278
 B	b1279	t1278
 T	t1279	o1183 b502 b1279
 B	b1280	t1279
+P	p46	String "(assumT 1 thenT assumT 2 thenT rw (higherC unfold_c1Rest) 0 thenT repeatT (dT 0 thenT tryT (completeT autoT)) thenT (rw reduceC 6 thenAT tryT (completeT autoT)) thenMT (assertT << all s: list. (length{'s} = 'l +@ 'r +@ 1 in int => substl{var{'l; 'r}; 's} ~ nth{'s; 'l}) >> thenAT (substl_var_aux thenT tryT (completeT autoT))) thenMT (instHypT [<< map{y. a_tvar{'y}; 'tau} >>] (-1) thenT tryT (completeT autoT)) thenMT (dT (-1) thenLT [(rw reduceC 0 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT tryT (completeT (omegaT thenT autoT)); idT]) thenMT rw (higherC (hypC (-1))) 12 thenMT rw (higherC (hypC (-1))) 0 thenMT (rw (higherC nth_map2) 12 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (rw (higherC nth_map2) 0 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (rw (higherC tcRest_tok) 12 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT dT 12 thenT tryT (completeT autoT))"
+O	o47	ext_rule p46
 T	t1290	o587 b1277 b1034
 B	b1410	t1290
-T	t1410	o586 b1410 b604
-B	b1411	t1410
-T	t1411	o1271 b1411
-B	b1412	t1411
-T	t1412	o582 b1412
-B	b1413	t1412
-T	t1413	o594 b7 b1280 b1413 b7
-B	b1414	t1413
-T	t1414	o579 b1414
-B	b1415	t1414
+T	t49	o794 b1410 b604
+B	b49	t49
+T	t50	o585 b49 b7
+B	b50	t50
+T	t53	o47 b584 b50 b7 b7
+B	b53	t53
+T	t54	o582 b53
+B	b54	t54
+T	t61	o594 b7 b1280 b54 b7
+B	b61	t61
+T	t62	o579 b61
+B	b62	t62
 P	p1415	String c1Args_var
 O	o1415	rule p1415
 T	t1415	o561 b1027
@@ -3534,18 +3542,22 @@ T	t1417	o1183 b510 b1417
 B	b1418	t1417
 T	t1418	o1183 b502 b1418
 B	b1419	t1418
+P	p66	String "(assumT 1 thenT assumT 2 thenT rw (higherC unfold_c1Args) 0 thenT repeatT (dT 0 thenT tryT (completeT autoT)) thenT (rw reduceC 6 thenAT tryT (completeT autoT)) thenMT (assertT << all s: list. (length{'s} = 'l +@ 'r +@ 1 in int => substl{var{'l; 'r}; 's} ~ nth{'s; 'l}) >> thenAT (substl_var_aux thenT tryT (completeT autoT))) thenMT (instHypT [<< map{y. a_tvar{'y}; 'tau} >>] (-1) thenT tryT (completeT autoT)) thenMT (dT (-1) thenLT [(rw reduceC 0 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT tryT (completeT (omegaT thenT autoT)); idT]) thenMT rw (higherC (hypC (-1))) 11 thenMT rw (higherC (hypC (-1))) 0 thenMT (rw (higherC nth_map2) 11 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (rw (higherC nth_map2) 0 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT (rw (higherC tcArgs_tok) 11 thenAT firstT [completeT autoT; completeT (subtypeT << list{BTerm{0}} >> thenT autoT); completeT (rw (higherC unfold_index) 0 thenT autoT thenT omegaT thenT autoT); completeT (rw (higherC unfold_index) 0 thenT dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); idT]) thenMT dT 11 thenT tryT (completeT autoT))"
+O	o66	ext_rule p66
 T	t1419	o587 b1416 b1034
 B	b1420	t1419
-T	t1420	o586 b1420 b604
-B	b1421	t1420
-T	t1421	o1271 b1421
-B	b1422	t1421
-T	t1422	o582 b1422
-B	b1423	t1422
-T	t1423	o1415 b7 b1419 b1423 b7
-B	b1424	t1423
-T	t1424	o579 b1424
-B	b1425	t1424
+T	t70	o794 b1420 b604
+B	b70	t70
+T	t74	o585 b70 b7
+B	b74	t74
+T	t75	o66 b584 b74 b7 b7
+B	b75	t75
+T	t77	o582 b75
+B	b77	t77
+T	t83	o1415 b7 b1419 b77 b7
+B	b83	t83
+T	t87	o579 b83
+B	b87	t87
 P	p1425	String c1Rest_mk
 O	o1425	rule p1425
 T	t1425	o1184 b900
@@ -3959,60 +3971,60 @@ T	t1558	o b1474 b1557
 B	b1558	t1558
 T	t1559	o b1451 b1558
 B	b1559	t1559
-T	t1560	o b1425 b1559
-B	b1560	t1560
-T	t1561	o b1415 b1560
-B	b1561	t1561
-T	t1562	o b592 b1561
-B	b1562	t1562
-T	t1563	o b486 b1562
-B	b1563	t1563
-T	t1564	o b436 b1563
-B	b1564	t1564
-T	t1565	o b354 b1564
-B	b1565	t1565
-T	t1566	o b346 b1565
-B	b1566	t1566
-T	t1567	o b311 b1566
-B	b1567	t1567
-T	t1568	o b284 b1567
-B	b1568	t1568
-T	t1569	o b260 b1568
-B	b1569	t1569
-T	t1570	o b242 b1569
-B	b1570	t1570
-T	t1571	o b209 b1570
-B	b1571	t1571
-T	t1572	o b200 b1571
-B	b1572	t1572
-T	t1573	o b191 b1572
-B	b1573	t1573
-T	t1574	o b182 b1573
-B	b1574	t1574
-T	t1575	o b164 b1574
-B	b1575	t1575
-T	t1576	o b149 b1575
-B	b1576	t1576
-T	t1577	o b132 b1576
-B	b1577	t1577
-T	t1578	o b119 b1577
-B	b1578	t1578
-T	t1579	o b99 b1578
-B	b1579	t1579
-T	t1580	o b579 b1579
-B	b1580	t1580
-T	t1581	o b560 b1580
-B	b1581	t1581
-T	t1582	o b536 b1581
-B	b1582	t1582
-T	t1583	o b481 b1582
-B	b1583	t1583
-T	t1584	o b461 b1583
-B	b1584	t1584
-T	t1585	o b415 b1584
-B	b1585	t1585
-T	t1586	o b407 b1585
-B	b1586	t1586
-T	t1587	o b402 b1586
-B	b1587	t1587
-T	t1588	o b2 b1587
+T	t88	o b87 b1559
+B	b88	t88
+T	t90	o b62 b88
+B	b90	t90
+T	t98	o b41 b90
+B	b98	t98
+T	t101	o b486 b98
+B	b101	t101
+T	t102	o b436 b101
+B	b102	t102
+T	t103	o b354 b102
+B	b103	t103
+T	t108	o b346 b103
+B	b108	t108
+T	t109	o b311 b108
+B	b109	t109
+T	t111	o b284 b109
+B	b111	t111
+T	t112	o b260 b111
+B	b112	t112
+T	t114	o b242 b112
+B	b114	t114
+T	t120	o b209 b114
+B	b120	t120
+T	t136	o b200 b120
+B	b136	t136
+T	t137	o b191 b136
+B	b137	t137
+T	t139	o b182 b137
+B	b139	t139
+T	t140	o b164 b139
+B	b140	t140
+T	t153	o b149 b140
+B	b153	t153
+T	t154	o b132 b153
+B	b154	t154
+T	t156	o b119 b154
+B	b156	t156
+T	t166	o b99 b156
+B	b166	t166
+T	t167	o b579 b166
+B	b167	t167
+T	t172	o b560 b167
+B	b172	t172
+T	t183	o b536 b172
+B	b183	t183
+T	t192	o b481 b183
+B	b192	t192
+T	t201	o b461 b192
+B	b201	t201
+T	t210	o b415 b201
+B	b210	t210
+T	t218	o b407 b210
+B	b218	t218
+T	t220	o b402 b218
+B	b220	t220
+T	t222	o b2 b220

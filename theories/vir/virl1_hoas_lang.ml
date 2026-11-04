@@ -83,7 +83,7 @@ define unfold_Lang: Lang{'sop} <--> Union n:nat. BT{'sop; 'n}
 (* VIR L1 port: the input form BTerm <--> Lang{Operator} is removed; it collides with Itt_hoas_bterm.BTerm, and virl1_bridge proves the two equal. *)
 
 
-define (*privite *) unfold_ndepth:
+define unfold_ndepth:
    ndepth{'t} <-->
     fix{ndepth. lambda{t.
       dest_bterm{'t; l,r.1; bdepth,op,subterms. list_max{map{x.'ndepth 'x;'subterms}}+@ 1 }

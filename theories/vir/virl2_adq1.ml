@@ -154,3 +154,54 @@ interactive adq1_reach 'e1 :
    [wf] sequent { <H> >- 't in bar{adqS1{'e1}} } -->
    sequent { <H> >- reach1{'e; 'e1} } -->
    sequent { <H> >- 't in bar{adqS1{'e}} }
+
+(* A boolean the case split asserted, as an equality (for rewriting a step equation). *)
+interactive asrt_true1 :
+   sequent { <H> >- "assert"{'t} } -->
+   sequent { <H> >- 't = btrue in bool }
+
+interactive asrt_false1 :
+   [wf] sequent { <H> >- 't in bool } -->
+   sequent { <H> >- "assert"{bnot{'t}} } -->
+   sequent { <H> >- 't = bfalse in bool }
+
+(* The clauses at a closed node of their operator, into the results that node reaches (virl2_adeq's adqn_*, at L1). *)
+interactive adq1n_ret 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; v. 'v; x. l1bot} in bar{adqS1{mk_bterm{0; ret_op; 'st}}} }
+
+interactive adq1n_if 'st :
+   [wf] sequent { <H> >- 'E in bar{adqT1} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; v.
+      ifthenelse{is_true{'v}; 'E hd{tl{'st}}; ifthenelse{is_false{'v}; 'E hd{tl{tl{'st}}}; l1bot}}; x. l1bot} in bar{adqS1{mk_bterm{0; if_op; 'st}}} }
+
+(* THE CONTINUATION CLAUSE: E at the term e steps to.  The app clause IS one (app_k), with no wf of a substitution owed. *)
+interactive adq1k 'e :
+   [wf] sequent { <H> >- 'E in bar{adqT1} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- is_terminal{'e} = bfalse in bool } -->
+   sequent { <H> >- decide{l1step{'e}; e1. 'E 'e1; x. l1bot} in bar{adqS1{'e}} }
+
+interactive app_k 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; f. decide{aeval{hd{tl{'st}}}; v.
+            dest_bterm{'f; l2, r2. l1bot; d2, op2, st2.
+               ifthenelse{is_same_op{'op2; lam_op}; 'E subst{hd{tl{'st2}}; 'v};
+               ifthenelse{is_same_op{'op2; fix_op}; 'E subst{subst{hd{tl{tl{'st2}}}; 'f}; 'v};
+               l1bot}}};
+            x. l1bot}; x. l1bot} ~ decide{l1step{mk_bterm{0; app_op; 'st}}; e1. 'E 'e1; x. l1bot} }
+
+interactive adq1n_app 'st :
+   [wf] sequent { <H> >- 'E in bar{adqT1} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- decide{aeval{hd{'st}}; f. decide{aeval{hd{tl{'st}}}; v.
+            dest_bterm{'f; l2, r2. l1bot; d2, op2, st2.
+               ifthenelse{is_same_op{'op2; lam_op}; 'E subst{hd{tl{'st2}}; 'v};
+               ifthenelse{is_same_op{'op2; fix_op}; 'E subst{subst{hd{tl{tl{'st2}}}; 'f}; 'v};
+               l1bot}}};
+            x. l1bot}; x. l1bot} in bar{adqS1{mk_bterm{0; app_op; 'st}}} }

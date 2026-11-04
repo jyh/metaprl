@@ -673,3 +673,26 @@ interactive srcP_mk :
    sequent { <H> >- all_list{'st; c. srcRest{'c}} } -->
    sequent { <H> >- all_list{'st; c. srcEffa{'c}} } -->
    sequent { <H> >- srcP{mk_bterm{'d; 'op; 'st}} }
+
+(* The induction: all four motives at once. *)
+interactive src_tait :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- srcP{'t} & srcArg{'t} & srcRest{'t} & srcEffa{'t} }
+
+(* On a closed source term (no runtime capability), the runtime checker computes what the static checker computes. *)
+interactive tc2r_src :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- cvf{'e} = btrue in bool } -->
+   sequent { <H> >- tc2m{'m; 'n; 'dl; 'e} ~ tc2r{'m; 'n; 'dl; 'e} }
+
+(* The consumer's form: the L2 checker's verdict on a source term is the runtime checker's. *)
+interactive tc2r_src_inl :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- cvf{'e} = btrue in bool } -->
+   sequent { <H> >- tc2{'n; 'dl; 'e} ~ inl{'tau} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; 'e} ~ inl{'tau} }

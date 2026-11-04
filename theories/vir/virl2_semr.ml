@@ -112,3 +112,42 @@ interactive rtokR_wf {| intro [] |} :
    [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
    [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
    sequent { <H> >- rtokR{'rho; 'tau; 'tau2} Type }
+
+(* Weakening a term's depth by m binders (bind_subst_nth_prefix_wf2 at prefix 0). *)
+interactive bindn_wf :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- bind{'m; 'c} in BTerm{bdepth{'c} +@ 'm} }
+
+(* The name readers ignore outer binders added by bind (a token reached under binders is bind{m; token}). *)
+interactive vdec_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- vdec{bind{'m; 't}} = vdec{'t} in int }
+
+interactive vdec_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- vdec{bind{'m; 't}} ~ vdec{'t} }
+
+interactive is_num_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_num{bind{'m; 't}} = is_num{'t} in bool }
+
+interactive is_num_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_num{bind{'m; 't}} ~ is_num{'t} }
+
+interactive occ2_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- occ2{'k; bind{'m; 't}} = occ2{'k; 't} in bool }
+
+interactive occ2_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- occ2{'k; bind{'m; 't}} ~ occ2{'k; 't} }

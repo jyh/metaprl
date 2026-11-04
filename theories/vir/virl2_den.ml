@@ -289,3 +289,17 @@ interactive den2_sound :
    [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
    sequent { <H> >- l2step{('e, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- den2{'e; 's} = den2c{'c1} in bar{BTerm{0} * Store} }
+
+(* CONS §7 clause 2's operator facts: an operator of a list that differs from X everywhere differs from X. *)
+interactive memop_aux :
+   [wf] sequent { <H> >- 'l in list{Operator} } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   sequent { <H> >- all op: Operator. (mem{'op; 'l; Operator} => all_list{'l; y. is_same_op{'y; 'X} = bfalse in bool} =>
+      is_same_op{'op; 'X} = bfalse in bool) }
+
+interactive memop_ne 'l :
+   [wf] sequent { <H> >- 'l in list{Operator} } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'op in listmem_set{'l; Operator} } -->
+   sequent { <H> >- all_list{'l; y. is_same_op{'y; 'X} = bfalse in bool} } -->
+   sequent { <H> >- is_same_op{'op; 'X} = bfalse in bool }

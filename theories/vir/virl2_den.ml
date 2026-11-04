@@ -316,3 +316,45 @@ interactive sig1_ne_free : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_o
 interactive_rw aeval2_l1n : ('d in nat) --> ('op in SubOp{sig_ops{sig1}}) --> ('st in list{BTerm}) -->
    compatible_shapes{'d; shape{'op}; 'st} --> aeval2{mk_bterm{'d; 'op; 'st}} <--> aeval{mk_bterm{'d; 'op; 'st}}
 interactive_rw aeval2_var : ('l in nat) --> ('r in nat) --> aeval2{var{'l; 'r}} <--> aeval{var{'l; 'r}}
+
+(* CONS §7 clause 2 (OBJECT-L1 §8): on a closed L1 program, L2's step is L1's step at an unchanged store.
+   An L1Lang node's operator is in the signature (node_lang's twin, for the operator). *)
+interactive node_op 'nd 'nst :
+   [wf] sequent { <H> >- 'nd in nat } -->
+   [wf] sequent { <H> >- 'nop in Operator } -->
+   [wf] sequent { <H> >- 'nst in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'nd; shape{'nop}; 'nst} } -->
+   sequent { <H> >- mk_bterm{'nd; 'nop; 'nst} in L1Lang{sig1} } -->
+   sequent { <H> >- 'nop in SubOp{sig_ops{sig1}} }
+
+(* On every L1 atom (every member of L1Lang{sig1}), L2's atom evaluator is L1's. *)
+interactive a2sq :
+   [wf] sequent { <H> >- 't in L1Lang{sig1} } -->
+   sequent { <H> >- aeval2{'t} ~ aeval{'t} }
+
+define unfold_cons2P : cons2P{'e} <-->
+   (bdepth{'e} = 0 in int => all s: Store. l2step{('e, 's)} = decide{l1step{'e}; e1. inl{('e1, 's)}; x. inr{it}} in (BTerm{0} * Store) + unit)
+
+interactive cons2_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- cons2P{var{'l; 'r}} }
+
+interactive cons2_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in SubOp{sig_ops{sig1}} } -->
+   [wf] sequent { <H> >- 'st in list{L1Lang{sig1}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. cons2P{'c}} } -->
+   sequent { <H> >- cons2P{mk_bterm{'d; 'op; 'st}} }
+
+interactive cons2_all :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   sequent { <H> >- cons2P{'e} }
+
+(* THE CLAUSE: one L2 step of a closed L1 program is its L1 step, the store unchanged (or both are stuck). *)
+interactive cons2 :
+   [wf] sequent { <H> >- 'e in L1Lang{sig1} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{('e, 's)} = decide{l1step{'e}; e1. inl{('e1, 's)}; x. inr{it}} in (BTerm{0} * Store) + unit }

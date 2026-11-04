@@ -205,3 +205,31 @@ interactive adq1n_app 'st :
                ifthenelse{is_same_op{'op2; fix_op}; 'E subst{subst{hd{tl{tl{'st2}}}; 'f}; 'v};
                l1bot}}};
             x. l1bot}; x. l1bot} in bar{adqS1{mk_bterm{0; app_op; 'st}}} }
+
+(* THE LET CLAUSE'S STEPS AT L1 (virl2_adeq's letm_cong / letm_term, with no store). *)
+interactive_rw letm_cong1 :
+   ('e1 in BTerm) --> (is_terminal{'e1} = bfalse in bool) -->
+   l1step{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} <-->
+   decide{l1step{'e1}; e. inl{mk_term{let_op; 'ty :: 'e :: 'b :: nil}}; x. inr{it}}
+
+interactive_rw letm_term1 :
+   ('e1 in BTerm) --> (is_terminal{'e1} = btrue in bool) -->
+   l1step{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} <-->
+   decide{retval{'e1}; v. inl{subst{'b; 'v}}; x. inr{it}}
+
+(* A run of the bound term lifts to a run of the let (virl2_adeq's let_lift, at L1). *)
+interactive let1_lift_aux :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- all k: nat. all c0: BTerm{0}. (l1iter{'k; 'e1} = inl{'c0} in BTerm{0} + unit =>
+      reach1{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}; mk_term{let_op; 'ty :: 'c0 :: 'b :: nil}}) }
+
+interactive let1_lift 'n :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- l1iter{'n; 'e1} = inl{'e2} in BTerm{0} + unit } -->
+   sequent { <H> >- reach1{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}; mk_term{let_op; 'ty :: 'e2 :: 'b :: nil}} }

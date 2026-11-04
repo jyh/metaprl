@@ -14,6 +14,7 @@
  * The unfolding equation den2 = Phi2(den2) is computational (fix{f. b[f]} ~ b[fix{f. b[f]}]).
  *)
 extends Virl2_tot
+extends Virl2_stok
 extends Virl1_dent
 extends Itt_bar_list
 
@@ -206,6 +207,31 @@ interactive bterm_sq_cases 't :
    [wf] sequent { <H> >- 't in BTerm } -->
    [main] sequent { <H>; l: nat; r: nat; 't ~ var{'l; 'r} >- 'C } -->
    [main] sequent { <H>; d: nat; op: Operator; st: list{BTerm}; compatible_shapes{'d; shape{'op}; 'st}; 't ~ mk_bterm{'d; 'op; 'st} >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* Three facts the let case uses: inl is injective, and the meaning at a ret node and at a stepped let. *)
+interactive inl_inj :
+   sequent { <H> >- inl{'a} = inl{'b} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- 'a = 'b in BTerm{0} * Store }
+
+interactive_rw den2c_retn : ('st in list{BTerm}) --> compatible_shapes{0; shape{ret_op}; 'st} -->
+   den2c{(mk_bterm{0; ret_op; 'st}, 's)} <--> decide{aeval2{hd{'st}}; v. ('v, 's); x. l1bot}
+
+interactive_rw den2c_letm :
+   den2c{(mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}, 's)} <--> spread{den2c{('e1, 's)}; v, s1. den2c{(subst{'b; 'v}, 's1)}}
+
+(* The stepped let is a closed term. *)
+interactive letm_wf :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- mk_term{let_op; 'ty :: 'e1 :: 'b :: nil} in BTerm{0} }
+
+(* Case analysis on a step's result, the inl case as a pair. *)
+interactive stepc 'x :
+   [wf] sequent { <H> >- 'x in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; ce: BTerm{0}; cs: Store; 'x = inl{('ce, 'cs)} in (BTerm{0} * Store) + unit >- 'C } -->
+   [main] sequent { <H>; 'x = inr{it} in (BTerm{0} * Store) + unit >- 'C } -->
    sequent { <H> >- 'C }
 
 (* A step at a closed node of each form preserves the meaning; let carries the bound term's own soundness. *)

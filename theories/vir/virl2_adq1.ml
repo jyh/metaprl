@@ -233,3 +233,21 @@ interactive let1_lift 'n :
    [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
    sequent { <H> >- l1iter{'n; 'e1} = inl{'e2} in BTerm{0} + unit } -->
    sequent { <H> >- reach1{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}; mk_term{let_op; 'ty :: 'e2 :: 'b :: nil}} }
+
+(* A result r of the bound term: the body at r is a partial result of the let (the bound run lifted, then one step). *)
+interactive let1_res :
+   [wf] sequent { <H> >- 'E in bar{adqT1} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'r in BTerm{0} } -->
+   sequent { <H> >- adq1{'e1; 'r} } -->
+   sequent { <H> >- 'E subst{'b; 'r} in bar{adqS1{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}}} }
+
+(* THE LET CLAUSE: L1's let forces E(e1) by ONE weak_dest_terms (bar_wdt). *)
+interactive adq1n_let 'st :
+   [wf] sequent { <H> >- 'E in bar{adqT1} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- weak_dest_terms{'E hd{tl{'st}}; 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}; y. 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}}
+      in bar{adqS1{mk_bterm{0; let_op; 'st}}} }

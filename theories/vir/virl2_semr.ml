@@ -244,3 +244,48 @@ interactive occR_aux :
       ('rho 'b = 'rho 'a in int => 'b = 'a in int))) } -->
    sequent { <H> >- all x: BTerm. (length{'tau} <= bdepth{'x} => ("assert"{nlt{'x}} =>
       occ2{'rho 'a; substl{'x; map{y. tok2{'y}; 'tau2}}} = occ2{'a; substl{'x; map{y. tok2{'y}; 'tau}}} in bool)) }
+
+(* The kids' instances of a node by tok2 tokens are BTerms (the list half of substl_tok2_wf). *)
+interactive substl_map_tok2_wf :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'tau} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} => map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st} in list{BTerm})) }
+
+interactive occ2_map_tok2_wf 'sh 'd :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'sh in list{nat} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   sequent { <H> >- length{'tau} <= 'd } -->
+   sequent { <H> >- all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} } -->
+   sequent { <H> >- map{x. occ2{'b; 'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}} in list{bool} }
+
+(* occS: occR with the injectivity restricted to the names that OCCUR in the instance (the renP motive's S:
+   at store an unused token may carry the swapped name, so injectivity against every token name is too strong). *)
+interactive occS_kids :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'tau} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (length{'tau} <= bdepth{'c} => ("assert"{nlt{'c}} =>
+         ((all b: int. ("assert"{occ2{'b; substl{'c; map{y. tok2{'y}; 'tau}}}} => ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
+         occ2{'rho 'a; substl{'c; map{y. tok2{'y}; 'tau2}}} = occ2{'a; substl{'c; map{y. tok2{'y}; 'tau}}} in bool)))} =>
+      (all_list{'st; c. "assert"{nlt{'c}}} =>
+      ((all b: int. ("assert"{list_ind{map{x. occ2{'b; 'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}}; bfalse; h, tl, r. bor{'h; 'r}}} =>
+         ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
+      map{x. occ2{'rho 'a; 'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau2}}; 'st}} =
+         map{x. occ2{'a; 'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}} in list{bool}))))) }
+
+interactive occS_aux :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- all x: BTerm. (length{'tau} <= bdepth{'x} => ("assert"{nlt{'x}} =>
+      ((all b: int. ("assert"{occ2{'b; substl{'x; map{y. tok2{'y}; 'tau}}}} => ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
+      occ2{'rho 'a; substl{'x; map{y. tok2{'y}; 'tau2}}} = occ2{'a; substl{'x; map{y. tok2{'y}; 'tau}}} in bool))) }

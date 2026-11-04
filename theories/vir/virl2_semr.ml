@@ -416,3 +416,32 @@ interactive tyop_nlt :
    [wf] sequent { <H> >- 'a in BTerm } -->
    sequent { <H> >- tyop{'a} = btrue in bool } -->
    sequent { <H> >- nlt{'a} = btrue in bool }
+
+(* tyR: ty_eq2 (instance on either side) and no_cap give one answer on two token instances of the same term:
+   if either instance is all type operators the two are the same term (tyop_substl, both ways); if neither is,
+   both answers are false (a true answer reads a type term, and a type term is all type operators). *)
+interactive tyR_r :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'T in BTerm } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- ty_eq2{'T; substl{'x; map{y. tok2{'y}; 'tau2}}} = ty_eq2{'T; substl{'x; map{y. tok2{'y}; 'tau}}} in bool }
+
+interactive tyR_l :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'T in BTerm } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- ty_eq2{substl{'x; map{y. tok2{'y}; 'tau2}}; 'T} = ty_eq2{substl{'x; map{y. tok2{'y}; 'tau}}; 'T} in bool }
+
+interactive tyR_nc :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- no_cap{substl{'x; map{y. tok2{'y}; 'tau2}}} = no_cap{substl{'x; map{y. tok2{'y}; 'tau}}} in bool }

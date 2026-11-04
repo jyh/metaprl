@@ -1,0 +1,182 @@
+(*
+ * O95 VIR L2, the MetaPRL arm: CONS clause 1 (OBJECT-L1 s8.1), LOCAL UNCOUNTED DRAFT.
+ * Clause 1: L1's typing is preserved verbatim.  For a closed tyok L1 program e, if L1's checker
+ * types e at tau (tc{btrue; e} = inl{tau}), then L2's checker with no capability context types
+ * it at tau: tc2{n; nil; e} ~ inl{tau}.  It is stated as a squiggle, which is stronger than the
+ * equality and needs no typing of tc2m (L2's checker has no totality lemma, and needs none here).
+ * Route: tsub's Tait induction over raw terms (bterm_induction), the binders entered by typed
+ * tokens (substl), the motive also carrying that each inl result is a type term, so L2's
+ * no_cap and ty_eq2 tests agree with L1 on every type the run meets.  0 new prims.
+ *)
+extends Virl2_adq1
+extends Virl1_induct
+
+open Basic_tactics
+
+(* L2's prim branch, its two bodies with no capability context (virl1_atom's tcRest and tcArgs). *)
+define unfold_tcRest2 : tcRest2{'p; 't1; 'n; 't} <--> dest_bterm{'t; l3, r3. inr{it}; d3, c2, as2.
+   ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+   ifthenelse{is_same_op{'c2; cons_op};
+      decide{tc2m{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}}
+
+define unfold_tcArgs2 : tcArgs2{'p; 'n; 't} <--> dest_bterm{'t; l2, r2. inr{it}; d2, c1, as1.
+   ifthenelse{is_same_op{'c1; cons_op};
+      decide{tc2m{bfalse; 'n; nil; hd{'as1}}; t1. tcRest2{'p; 't1; 'n; hd{tl{'as1}}}; x. inr{it}}; inr{it}}}
+
+(* The motives: on a tyok term whose tokens carry type terms, every inl result of L1's checker is
+   L2's with no capability context (any counter n), and is a type term. *)
+define unfold_c1P : c1P{'t} <-->
+   (tyok{'t} = btrue in bool => all tau: list{BTerm{0}}.
+      (length{'tau} = bdepth{'t} in int => (all_list{'tau; y. is_tyterm{'y} = btrue in bool} => all m: bool. all n: int. all R: BTerm{0}.
+         (tc{'m; substl{'t; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit => (tc2m{'m; 'n; nil; substl{'t; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool)))))
+
+define unfold_c1Rest : c1Rest{'t} <-->
+   (tyok{'t} = btrue in bool => all tau: list{BTerm{0}}.
+      (length{'tau} = bdepth{'t} in int => (all_list{'tau; y. is_tyterm{'y} = btrue in bool} => all p: Operator. all t1: BTerm{0}. all n: int. all R: BTerm{0}.
+         (tcRest{'p; 't1; substl{'t; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit => (tcRest2{'p; 't1; 'n; substl{'t; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool)))))
+
+define unfold_c1Args : c1Args{'t} <-->
+   (tyok{'t} = btrue in bool => all tau: list{BTerm{0}}.
+      (length{'tau} = bdepth{'t} in int => (all_list{'tau; y. is_tyterm{'y} = btrue in bool} => all p: Operator. all n: int. all R: BTerm{0}.
+         (tcArgs{'p; substl{'t; map{y. a_tvar{'y}; 'tau}}} = inl{'R} in BTerm{0} + unit => (tcArgs2{'p; 'n; substl{'t; map{y. a_tvar{'y}; 'tau}}} ~ inl{'R} & is_tyterm{'R} = btrue in bool)))))
+
+(* With no capability context the name lists are empty. *)
+interactive_rw lfilt_nil {| reduce |} : lfilt{'e; nil} <--> nil
+interactive_rw lfiltn_nil {| reduce |} : lfiltn{'e; nil} <--> nil
+
+(* L2's checker on a node, one unrolling, in each mode. *)
+interactive_rw tc2_expr_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   tc2m{btrue; 'n; 'dl; mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_same_op{'op; ret_op}; decide{cvar_name{hd{'st}}; k. ifthenelse{band{beq_int{length{'dl}; 1};
+      beq_int{hd{'dl}; 'k}}; inl{ty_cap}; inr{it}}; x. ifthenelse{beq_int{length{'dl}; 0}; tc2m{bfalse; 'n; nil;
+      hd{'st}}; inr{it}}}; ifthenelse{is_same_op{'op; let_op}; decide{tc2m{btrue; 'n +@ 1; lfilt{hd{tl{'st}}; 'dl};
+      hd{tl{'st}}}; t1. ifthenelse{ty_eq2{'t1; hd{'st}}; ifthenelse{ty_eq2{'t1; ty_cap}; tc2m{btrue; 'n +@ 1;
+      append{lfiltn{hd{tl{'st}}; 'dl}; 'n :: nil}; subst{hd{tl{tl{'st}}}; a_cvar{'n}}}; tc2m{btrue; 'n +@ 1;
+      lfiltn{hd{tl{'st}}; 'dl}; subst{hd{tl{tl{'st}}}; a_tvar{hd{'st}}}}}; inr{it}}; x. inr{it}};
+      ifthenelse{is_same_op{'op; app_op}; ifthenelse{beq_int{length{'dl}; 0}; decide{tc2m{bfalse; 'n; nil; hd{'st}};
+      tfun. decide{tc2m{bfalse; 'n; nil; hd{tl{'st}}}; targ. tc_arrow2{'tfun; 'targ}; x. inr{it}}; x. inr{it}};
+      inr{it}}; ifthenelse{is_same_op{'op; if_op}; decide{tc2m{bfalse; 'n; nil; hd{'st}}; tb. decide{tc2m{btrue; 'n;
+      'dl; hd{tl{'st}}}; t1. decide{tc2m{btrue; 'n; 'dl; hd{tl{tl{'st}}}}; t2. ifthenelse{band{ty_eq2{'tb; ty_bool};
+      ty_eq2{'t1; 't2}}; inl{'t1}; inr{it}}; x. inr{it}}; x. inr{it}}; x. inr{it}}; ifthenelse{is_same_op{'op;
+      eff_op}; dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, o, st2. decide{argl{hd{tl{tl{'st}}}}; xs.
+      ifthenelse{is_same_op{'o; alloc_op}; ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{hd{'st}; ty_cap}};
+      decide{tc2m{bfalse; 'n; nil; hd{'xs}}; targ0. ifthenelse{ty_eq2{'targ0; ty_int}; tc2m{btrue; 'n +@ 1;
+      append{'dl; 'n :: nil}; subst{hd{tl{tl{tl{'st}}}}; a_cvar{'n}}}; inr{it}}; x. inr{it}}; inr{it}};
+      ifthenelse{is_same_op{'o; load_op}; ifthenelse{band{beq_int{length{'xs}; 2}; ty_eq2{hd{'st}; ty_int}};
+      decide{cvar_name{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl}; decide{tc2m{bfalse; 'n; nil; hd{tl{'xs}}}; tidx.
+      ifthenelse{ty_eq2{'tidx; ty_int}; tc2m{btrue; 'n +@ 1; 'dl; subst{hd{tl{tl{tl{'st}}}}; a_tvar{ty_int}}};
+      inr{it}}; x. inr{it}}; inr{it}}; x. inr{it}}; inr{it}}; ifthenelse{is_same_op{'o; store_op};
+      ifthenelse{band{beq_int{length{'xs}; 3}; ty_eq2{hd{'st}; ty_cap}}; decide{cvar_name{hd{'xs}}; k.
+      ifthenelse{lmem{'k; 'dl}; decide{tc2m{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. decide{tc2m{bfalse; 'n; nil;
+      hd{tl{tl{'xs}}}}; tval. ifthenelse{band{ty_eq2{'tidx; ty_int}; ty_eq2{'tval; ty_int}}; tc2m{btrue; 'n +@ 1;
+      append{lrem{'k; 'dl}; 'n :: nil}; subst{hd{tl{tl{tl{'st}}}}; a_cvar{'n}}}; inr{it}}; x. inr{it}}; x. inr{it}};
+      inr{it}}; x. inr{it}}; inr{it}}; ifthenelse{is_same_op{'o; free_op}; ifthenelse{band{beq_int{length{'xs}; 1};
+      ty_eq2{hd{'st}; ty_unit}}; decide{cvar_name{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl}; tc2m{btrue; 'n +@ 1;
+      lrem{'k; 'dl}; subst{hd{tl{tl{tl{'st}}}}; a_tvar{ty_unit}}}; inr{it}}; x. inr{it}}; inr{it}}; inr{it}}}}}; x.
+      inr{it}}}; inr{it}}}}}}
+
+interactive_rw tc2_atom_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   tc2m{bfalse; 'n; 'dl; mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_same_op{'op; tvar_op}; inl{hd{'st}}; ifthenelse{is_num_op{'op}; inl{ty_int};
+      ifthenelse{bor{is_same_op{'op; true_op}; is_same_op{'op; false_op}}; inl{ty_bool}; ifthenelse{is_same_op{'op;
+      unit_val_op}; inl{ty_unit}; ifthenelse{is_same_op{'op; lam_op}; ifthenelse{no_cap{hd{'st}}; decide{tc2m{btrue;
+      'n; nil; subst{hd{tl{'st}}; a_tvar{hd{'st}}}}; t2. ifthenelse{no_cap{'t2}; inl{ty_arrow{hd{'st}; 't2}};
+      inr{it}}; x. inr{it}}; inr{it}}; ifthenelse{is_same_op{'op; fix_op}; ifthenelse{band{no_cap{hd{'st}};
+      no_cap{hd{tl{'st}}}}; decide{tc2m{btrue; 'n; nil; subst{subst{hd{tl{tl{'st}}}; a_tvar{ty_arrow{hd{'st};
+      hd{tl{'st}}}}}; a_tvar{hd{'st}}}}; t2. ifthenelse{ty_eq2{'t2; hd{tl{'st}}}; inl{ty_arrow{hd{'st};
+      hd{tl{'st}}}}; inr{it}}; x. inr{it}}; inr{it}}; ifthenelse{is_same_op{'op; prim_op}; dest_bterm{hd{'st}; l1,
+      r1. inr{it}; d1, p, st1. tcArgs2{'p; 'n; hd{tl{'st}}}}; inr{it}}}}}}}}
+
+(* L2's type tests on a variable and on nodes, one unrolling each. *)
+interactive_rw ty_eq2_var :
+   ('l in nat) --> ('r in nat) --> ty_eq2{var{'l; 'r}; 't2} <--> bfalse
+
+interactive_rw ty_eq2_mk_var :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   ('l in nat) --> ('r in nat) -->
+   ty_eq2{mk_bterm{'d; 'op; 'st}; var{'l; 'r}} <--> bfalse
+
+interactive_rw ty_eq2_mk_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   ('d2 in nat) --> ('op2 in Operator) --> ('st2 in list{BTerm}) --> compatible_shapes{'d2; shape{'op2}; 'st2} -->
+   ty_eq2{mk_bterm{'d; 'op; 'st}; mk_bterm{'d2; 'op2; 'st2}} <-->
+      ifthenelse{is_same_op{'op; int_op}; is_same_op{'op2; int_op};
+      ifthenelse{is_same_op{'op; bool_op}; is_same_op{'op2; bool_op};
+      ifthenelse{is_same_op{'op; unit_op}; is_same_op{'op2; unit_op};
+      ifthenelse{is_same_op{'op; cap_op}; is_same_op{'op2; cap_op};
+      ifthenelse{is_same_op{'op; arrow_op};
+         band{is_same_op{'op2; arrow_op}; band{ty_eq2{hd{'st}; hd{'st2}}; ty_eq2{hd{tl{'st}}; hd{tl{'st2}}}}};
+      bfalse}}}}}
+
+interactive_rw no_cap_var :
+   ('l in nat) --> ('r in nat) --> no_cap{var{'l; 'r}} <--> bfalse
+
+interactive_rw no_cap_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   no_cap{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{bor{is_same_op{'op; int_op}; bor{is_same_op{'op; bool_op}; is_same_op{'op; unit_op}}}; btrue;
+      ifthenelse{is_same_op{'op; arrow_op}; band{no_cap{hd{'st}}; no_cap{hd{tl{'st}}}}; bfalse}}
+
+(* On a type term, L2's type equality is L1's, and cap occurs nowhere. *)
+interactive tyterm_l2 'a :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- is_tyterm{'a} = btrue in bool } -->
+   sequent { <H> >- (all b: BTerm. ty_eq2{'a; 'b} ~ ty_eq{'a; 'b}) & (no_cap{'a} ~ btrue & ty_eq2{'a; ty_cap} ~ bfalse) }
+
+interactive tyeq2_tyterm 'a :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- is_tyterm{'a} = btrue in bool } -->
+   sequent { <H> >- ty_eq2{'a; 'b} ~ ty_eq{'a; 'b} }
+
+interactive nocap_tyterm 'a :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- is_tyterm{'a} = btrue in bool } -->
+   sequent { <H> >- no_cap{'a} ~ btrue }
+
+interactive tyeq2_cap 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   sequent { <H> >- is_tyterm{'a} = btrue in bool } -->
+   sequent { <H> >- ty_eq2{'a; ty_cap} ~ bfalse }
+
+(* An atom L1 types is not a capability name. *)
+interactive cvar_name_tc 'R :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   sequent { <H> >- tc{bfalse; 'a} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- cvar_name{'a} ~ inr{it} }
+
+(* P1's result types are type terms. *)
+interactive is_tyterm_bool1 :
+   sequent { <H> >- is_tyterm{ty_bool} = btrue in bool }
+
+interactive pty_tyterm 'p 't1 't2 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   sequent { <H> >- pty{'p; 't1; 't2} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- is_tyterm{'R} = btrue in bool }
+
+interactive pty1_tyterm 'p 't1 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   sequent { <H> >- pty1{'p; 't1} = inl{'R} in BTerm{0} + unit } -->
+   sequent { <H> >- is_tyterm{'R} = btrue in bool }
+
+(* The induction (tsub's sub_tait shape) and CONS CLAUSE 1. *)
+interactive c1_tait :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- c1P{'t} & c1Rest{'t} & c1Args{'t} }
+
+interactive cons1 'tau :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'tau in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- tyok{'e} = btrue in bool } -->
+   sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2{'n; nil; 'e} ~ inl{'tau} }

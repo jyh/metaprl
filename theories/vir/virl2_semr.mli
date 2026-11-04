@@ -8,3 +8,6 @@ declare tyo{'y}
 declare omap{'rho; 'o}
 declare tokR{'rho; 'y; 'z}
 declare rtokR{'rho; 'tau; 'tau2}
+declare inS{'a; 'e; 'dl; 'n}
+declare injS{'rho; 'e; 'dl; 'n}
+declare renP{'rho; 't}

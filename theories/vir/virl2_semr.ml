@@ -466,3 +466,39 @@ interactive ren_tok 'rho :
    [wf] sequent { <H> >- 'z in BTerm{0} + (int + int) } -->
    sequent { <H> >- tokR{'rho; 'y; 'z} } -->
    sequent { <H> >- tc2r{'m; 'n2; 'dl2; tok2{'z}} ~ tc2r{'m; 'n; 'dl; tok2{'y}} }
+
+(* renP, the renaming motive (rho is a parameter; tau, tau2, the counters and the name list vary down the recursion).
+   injS: rho is injective on the names the instance mentions, the live names, and every name from the counter up. *)
+define unfold_inS : inS{'a; 'e; 'dl; 'n} <-->
+   ("assert"{bor{occ2{'a; 'e}; lmem{'a; 'dl}}} or 'n <= 'a)
+
+define unfold_injS : injS{'rho; 'e; 'dl; 'n} <-->
+   all a: int. all b: int. (inS{'a; 'e; 'dl; 'n} => (inS{'b; 'e; 'dl; 'n} => ('rho 'a = 'rho 'b in int => 'a = 'b in int)))
+
+define unfold_renP : renP{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all tau2: list{BTerm{0} + (int + int)}. all n: int. all n2: int.
+   all dl: list{int}. all m: bool. (length{'tau} = bdepth{'t} in int => (rtokR{'rho; 'tau; 'tau2} =>
+      (nlt{'t} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; 'dl; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+         tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; substl{'t; map{y. tok2{'y}; 'tau2}}} ~
+         tc2r{'m; 'n; 'dl; substl{'t; map{y. tok2{'y}; 'tau}}})))))
+
+interactive inS_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- inS{'a; 'e; 'dl; 'n} Type }
+
+interactive injS_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- injS{'rho; 'e; 'dl; 'n} Type }
+
+interactive renP_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- renP{'rho; var{'l; 'r}} }

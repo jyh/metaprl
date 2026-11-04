@@ -562,6 +562,13 @@ interactive srcArg_inst0 :
                x. inr{it}};
             inr{it}}} }
 
+(* A decide on a list-or-unit value, cased with the value's squiggle kept as a hypothesis
+   (list{BTerm} + unit is sqsimple, so the case equation is a squiggle). *)
+interactive decide_sq_eqn :
+   [wf] sequent { <H> >- 'X in list{BTerm} + unit } -->
+   sequent { <H>; xs: list{BTerm}; e: 'X ~ inl{'xs} >- 'F['xs] ~ 'G['xs] } -->
+   sequent { <H> >- decide{'X; xs. 'F['xs]; x. 'C['x]} ~ decide{'X; xs. 'G['xs]; x. 'C['x]} }
+
 (* src_cvf1 under a weaker depth premise (any depth past the instantiated binders). *)
 interactive src_cvf1g :
    [wf] sequent { <H> >- 'c in BTerm } -->

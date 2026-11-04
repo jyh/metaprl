@@ -53,7 +53,26 @@ interactive adq_app 'E :
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
    sequent { <H> >- 'E 'c in bar{adqS{'c}} }
 
-(* A result of the configuration c steps to is a result of c. *)
+(* A run of the configuration c steps to, one step longer, is a run of c (iter_front, read forwards). *)
+interactive reach_step 'c1 :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{fst{'c}} = bfalse in bool } -->
+   sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- reach{'c1; 'd} } -->
+   sequent { <H> >- reach{'c; 'd} }
+
+(* A result of the configuration c steps to is a result of c: the predicate, then its partial form. *)
+interactive adq_step 'c1 :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'r in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{fst{'c}} = bfalse in bool } -->
+   sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- adq{'c1; 'r} } -->
+   sequent { <H> >- adq{'c; 'r} }
+
 interactive adq_front 'c1 :
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
    [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
@@ -67,8 +86,61 @@ interactive adqk 'c :
    [wf] sequent { <H> >- 'E in bar{adqT} } -->
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
    sequent { <H> >- is_terminal{fst{'c}} = bfalse in bool } -->
-   sequent { <H> >- l2step{'c} ~ 'r } -->
+   sequent { <H> >- 'r ~ l2step{'c} } -->
    sequent { <H> >- den2k{'E; 'r} in bar{adqS{'c}} }
+
+(* A closed node is a closed term. *)
+interactive node0_wf :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op}; 'st} } -->
+   sequent { <H> >- mk_bterm{0; 'op; 'st} in BTerm{0} }
+
+(* The clauses at a closed node of their operator, into the results that node reaches (phi2n_*'s shape). *)
+interactive adqn_ret 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- decide{aeval2{hd{'st}}; v. ('v, 's); x. l1bot} in bar{adqS{(mk_bterm{0; ret_op; 'st}, 's)}} }
+
+interactive adqn_let 'st :
+   [wf] sequent { <H> >- 'E in bar{adqT} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- spread{'E (hd{tl{'st}}, 's); v, s1. 'E (subst{hd{tl{tl{'st}}}; 'v}, 's1)} in bar{adqS{(mk_bterm{0; let_op; 'st}, 's)}} }
+
+interactive adqn_app 'st :
+   [wf] sequent { <H> >- 'E in bar{adqT} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- den2k{'E; decide{aeval2{hd{'st}}; f. decide{aeval2{hd{tl{'st}}}; v.
+      decide{app_val{'f; 'v}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}}; x. inr{it}}} in bar{adqS{(mk_bterm{0; app_op; 'st}, 's)}} }
+
+interactive adqn_if 'st :
+   [wf] sequent { <H> >- 'E in bar{adqT} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- den2k{'E; decide{aeval2{hd{'st}}; v.
+      ifthenelse{is_true{'v}; inl{(hd{tl{'st}}, 's)}; ifthenelse{is_false{'v}; inl{(hd{tl{tl{'st}}}, 's)}; inr{it}}}; x. inr{it}}} in bar{adqS{(mk_bterm{0; if_op; 'st}, 's)}} }
+
+interactive adqn_eff 'st :
+   [wf] sequent { <H> >- 'E in bar{adqT} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
+   sequent { <H> >- dest_bterm{hd{tl{'st}}; l2, r2. l1bot; d2, o, st2.
+      den2k{'E; decide{argev{hd{tl{tl{'st}}}}; vs.
+         decide{effop{'o; 'vs; 's}; rs. inl{(subst{hd{tl{tl{tl{'st}}}}; fst{'rs}}, snd{'rs})}; x. inr{it}}; x. inr{it}}}} in bar{adqS{(mk_bterm{0; eff_op; 'st}, 's)}} }
+
+(* Phi2 maps a partial member of adqT to a partial result of every closed configuration (phi2_wf's dispatch). *)
+interactive adq_phi :
+   [wf] sequent { <H> >- 'E in bar{adqT} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- den2phi{'E; ('e, 's)} in bar{adqS{('e, 's)}} }
 
 (* THE FIXPOINT INDUCTION: den2's fix is a partial member of adqT. *)
 interactive den2_fix_adq : sequent { <H> >- fix{E. lambda{c. den2phi{'E; 'c}}} in bar{adqT} }
@@ -77,4 +149,4 @@ interactive den2_fix_adq : sequent { <H> >- fix{E. lambda{c. den2phi{'E; 'c}}} i
 interactive den2_adequate :
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
    sequent { <H> >- halts{den2c{'c}} } -->
-   sequent { <H> >- adq{'c; den2c{'c}} }
+   sequent { <H> >- squash{adq{'c; den2c{'c}}} }

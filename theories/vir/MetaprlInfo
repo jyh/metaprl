@@ -21,6 +21,7 @@ MPFILES[] =
     itt_bar_strict
     itt_bar_bset
     itt_bar_list
+    itt_bar_res
     virl1_den
     virl1_typing
     virl1_k2
@@ -41,7 +42,6 @@ MPFILES[] =
     virl1_induct
     virl2_sig
     virl2_store
-    itt_bar_res
     virl2_stok
     virl2_step
     virl2_typing

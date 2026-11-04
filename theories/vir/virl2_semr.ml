@@ -60,3 +60,55 @@ interactive lrem_ren :
    [wf] sequent { <H> >- 'rho in int -> int } -->
    sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int)) } -->
    sequent { <H> >- lrem{'rho 'k; map{x. 'rho 'x; 'dl}} ~ map{x. 'rho 'x; lrem{'k; 'dl}} }
+
+(* No literal capability name or type token in t: names and type tokens enter only through the instance's tokens. *)
+define unfold_nlt : nlt{'t} <-->
+   fix{f. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+      ifthenelse{bor{is_same_op{'op; tvar_op}; bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}}}; bfalse;
+         list_ind{map{x. 'f 'x; 'st}; btrue; h, tl, r. band{'h; 'r}}}}}} 't
+
+interactive nlt_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nlt{'t} in bool }
+
+interactive nlt_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nlt{'t} in bool }
+
+(* A token's name (either kind) and its type, and a renaming of an optional name. *)
+define unfold_nmo : nmo{'y} <--> decide{'y; ty. inr{it}; r. decide{'r; k. inl{'k}; p. inl{'p}}}
+define unfold_tyo : tyo{'y} <--> decide{'y; ty. inl{'ty}; r. inr{it}}
+define unfold_omap : omap{'rho; 'o} <--> decide{'o; k. inl{'rho 'k}; u. inr{it}}
+
+interactive nmo_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- nmo{'y} in int + unit }
+
+interactive tyo_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tyo{'y} in BTerm{0} + unit }
+
+interactive omap_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'o in int + unit } -->
+   sequent { <H> >- omap{'rho; 'o} in int + unit }
+
+(* The renaming on tokens: a type token is unchanged and name-free; a name token goes to a name token (either kind) named rho k. *)
+define unfold_tokR : tokR{'rho; 'y; 'z} <-->
+   ((tyo{'z} = tyo{'y} in BTerm{0} + unit) & ((nmo{'z} = omap{'rho; nmo{'y}} in int + unit) &
+      "assert"{decide{'y; ty. nlt{'ty}; r. btrue}}))
+
+define unfold_rtokR : rtokR{'rho; 'tau; 'tau2} <-->
+   (length{'tau2} = length{'tau} in int & all i: nat. ('i < length{'tau} => tokR{'rho; nth{'tau; 'i}; nth{'tau2; 'i}}))
+
+interactive tokR_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'z in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tokR{'rho; 'y; 'z} Type }
+
+interactive rtokR_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} Type }

@@ -2,3 +2,9 @@
 extends Virl2_sems
 
 declare ntv{'t}
+declare nlt{'t}
+declare nmo{'y}
+declare tyo{'y}
+declare omap{'rho; 'o}
+declare tokR{'rho; 'y; 'z}
+declare rtokR{'rho; 'tau; 'tau2}

@@ -341,3 +341,65 @@ interactive_rw decide_decide_c :
 interactive cvf_argl_aux :
    sequent { <H> >- all t: BTerm. ("assert"{cvf{'t}} =>
       decide{argl{'t}; xs. list_ind{map{x. cvf{'x}; 'xs}; btrue; h, tl, r. band{'h; 'r}}; x. btrue} = btrue in bool) }
+
+(* The head of a mapped list. *)
+interactive hd_map_sq :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- hd{map{x. 'f['x]; 'st}} ~ 'f[hd{'st}] }
+
+(* A kid's motive at the node's own instance (the node's depth equals the kid's: shape position 0). *)
+interactive src_inst0 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- srcP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} in int } -->
+   sequent { <H> >- cvf{substl{'c; map{y. tokS{'y}; 'tau}}} = btrue in bool } -->
+   sequent { <H> >- tc2m{'m; 'n; 'dl; substl{'c; map{y. tokS{'y}; 'tau}}} ~ tc2r{'m; 'n; 'dl; substl{'c; map{y. tokS{'y}; 'tau}}} }
+
+(* The node case of the prim branch's tail body. *)
+interactive srcRest_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. srcP{'c}} } -->
+   sequent { <H> >- srcRest{mk_bterm{'d; 'op; 'st}} }
+
+(* The second element of a mapped list. *)
+interactive hd_tl_map_sq :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- 2 <= length{'st} } -->
+   sequent { <H> >- hd{tl{map{x. 'f['x]; 'st}}} ~ 'f[hd{tl{'st}}] }
+
+(* A kid's prim-tail motive at the node's own instance. *)
+interactive srcRest_inst0 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- srcRest{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} in int } -->
+   sequent { <H> >- cvf{substl{'c; map{y. tokS{'y}; 'tau}}} = btrue in bool } -->
+   sequent { <H> >- dest_bterm{substl{'c; map{y. tokS{'y}; 'tau}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2m{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} ~
+         dest_bterm{substl{'c; map{y. tokS{'y}; 'tau}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+         ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} }
+
+(* The node case of the prim branch's argument body. *)
+interactive srcArg_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. srcP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. srcRest{'c}} } -->
+   sequent { <H> >- srcArg{mk_bterm{'d; 'op; 'st}} }

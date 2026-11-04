@@ -26,6 +26,11 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
   language. Both are `L2` definitions; L1Lang{sig2} ⊆ L2Src ⊆ L2Run.
 - Y1: everything below is DEFINED (`define` + `interactive`); no `prim` in any `virl2_*` theory. Partiality reuses the
   bar-type theories the L1 arm already uses (itt_bar, itt_bar_strict, itt_bar_bset), which are counted where L1 counted them.
+- **AMENDMENT 2026-11-03 (after the fifth non-author pass, read at 5203f3300; the text above is left as declared):** the
+  Y1 sentence's second half is false at that pin. L2's partiality ADDS `theories/vir/itt_bar_list.ml` (prims `adm_heap`
+  and `bar_spread`; the census of `prim` under theories/vir reads 33 = 31 + 2), and those 2 are counted in L2's prim figure,
+  reported beside L1's W6b figure. `itt_bar_bset` is NOT in L2's ancestry. Y1's letter (no `prim` in any `virl2_*`
+  theory) still holds, so a Y1 score read from the `virl2_*` theories alone does not show the 2; this note is where they are.
 
 ## D1. The store's representation (H, R)
 - `σ = (H, R)` with **H : list{int × int}** (address, value) and **R : list{int × int}** (base, length): FINITE ASSOCIATION
@@ -74,6 +79,15 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
 - `den2{e} : Store → bar{Val × Store}`: ONE least fixed point Φ₂ by the same mechanism `den` used in L1 (the bar type's
   `fix`; M-F5), store-passing; FAULT denotes ⊥ (`fault ∉ Val`). Unfolding, soundness and adequacy against ⟶₂ are
   theorems. Its admissibility side condition is reported beside L1's W6b figure.
+- **AMENDMENT 2026-11-03 (after the fifth non-author pass; the text above is left as declared):** D4 is realised as
+  `den2{e; s} ∈ bar{BTerm{0} × Store}`, ONE fix over CONFIGURATIONS (`den2c` at `x: (BTerm{0} × Store) → bar{BTerm{0} × Store}`,
+  uncurried); D4's `den2{e}` is `λs. den2{e; s}`. The codomain is `BTerm{0}`, WEAKER than D4's `Val` (L1 made the same
+  choice for `den`); `Val × Store` is OWED, reachable by adm_prod of adm_bterm_sub and adm_store once the module extends
+  itt_bar_bset. The let clause is STRICT (forced with `bar_spread`), as OBJECT-L1 §6's strict bind; app / if / eff are
+  l2step's own clause terms (a fault denotes ⊥). The two prims carry den2's TYPING only: of the module's 21 rules at the
+  pin, 16 rest on them (14 on adm_heap through the intro resource, 5 on bar_spread, 3 on both) and the 21 are withheld
+  together. ADEQUACY's halting direction is UNPRICED: it needs adm of a predicate subset coupled across BTerm{0} × Store,
+  which no rule at the pin gives, so expect a third admissibility rule or an encoding (posted as a design question first).
 
 ## D5. The assertion logic (OBJECT-L2 §5)
 - **Shallow:** an assertion is a predicate on a (partial) store, `Assn = Store → U`. `emp` (both lists empty, up to
@@ -88,6 +102,10 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
 - The frame rule, the four small axioms and the structural rules (consequence, let, if, app via the callee's triple) are
   THEOREMS about this definition. The frame rule is proved from ⟶₂ by one locality lemma per O₂ operation plus L1's
   steps leaving σ alone (Y4), and its proof uses no ⊢₂ (Y3).
+- **AMENDMENT 2026-11-03 (declared on the bus at 16:22 for the scorer; the text above is left as declared):** the frame
+  rule `triple_frame` is proved WITHOUT per-operation locality lemmas. The triple quantifies over every frame, so the
+  proof needs only associativity of the store union both ways; locality is paid per operation inside the four small
+  axioms, each proved at an arbitrary frame. Whether that meets Y4 is the scorer's reading.
 - **The bounds-tolerant triple of L2-E1 + L2-E2** is a second definition `{P} e {v. Q}ᵢ`, identical except that a reachable
   configuration stuck at an INDEX FAULT is permitted: a `load`/`store` on a LIVE region with index ∉ [0, R(p)), or an
   `alloc` whose size is ≤ 0. Semantic typing (Y5) is stated with it:

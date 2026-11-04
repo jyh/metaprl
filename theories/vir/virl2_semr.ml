@@ -140,6 +140,20 @@ interactive is_num_bind :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- is_num{bind{'m; 't}} ~ is_num{'t} }
 
+(* occ2's two list reads under bind: the name branch pointwise, the recursive branch from the kids' instances. *)
+interactive lind_name_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all l: list{BTerm}.
+      list_ind{map{y. bind{'m; 'y}; 'l}; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'k}; bfalse}} =
+      list_ind{'l; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'k}; bfalse}} in bool }
+
+interactive occ2_map_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. occ2{'k; bind{'m; 'c}} = occ2{'k; 'c} in bool} =>
+      map{y. occ2{'k; bind{'m; 'y}}; 'st} = map{x. occ2{'k; 'x}; 'st} in list{bool}) }
+
 interactive occ2_bind_aux :
    [wf] sequent { <H> >- 'm in nat } -->
    [wf] sequent { <H> >- 'k in int } -->

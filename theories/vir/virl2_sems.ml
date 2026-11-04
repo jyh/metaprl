@@ -534,6 +534,34 @@ interactive cvf_arrow :
    sequent { <H> >- "assert"{cvf{'b}} } -->
    sequent { <H> >- "assert"{cvf{ty_arrow{'a; 'b}}} }
 
+(* A kid's prim-argument motive at the node's own instance. *)
+interactive srcArg_inst0 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- srcArg{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} in int } -->
+   sequent { <H> >- cvf{substl{'c; map{y. tokS{'y}; 'tau}}} = btrue in bool } -->
+   sequent { <H> >- dest_bterm{substl{'c; map{y. tokS{'y}; 'tau}}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2m{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2m{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} ~
+         dest_bterm{substl{'c; map{y. tokS{'y}; 'tau}}; l2, r2. inr{it}; d2, c1, as1.
+         ifthenelse{is_same_op{'c1; cons_op};
+            decide{tc2r{bfalse; 'n; nil; hd{'as1}}; t1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}};
+            inr{it}}} }
+
 (* src_cvf1 under a weaker depth premise (any depth past the instantiated binders). *)
 interactive src_cvf1g :
    [wf] sequent { <H> >- 'c in BTerm } -->

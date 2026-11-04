@@ -251,3 +251,18 @@ interactive adq1n_let 'st :
    sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
    sequent { <H> >- weak_dest_terms{'E hd{tl{'st}}; 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}; y. 'E subst{hd{tl{tl{'st}}}; 'E hd{tl{'st}}}}
       in bar{adqS1{mk_bterm{0; let_op; 'st}}} }
+
+(* Phi maps a partial member of adqT1 to a partial result of every closed term (the dispatch over l1phi's clauses). *)
+interactive adq1_phi :
+   [wf] sequent { <H> >- 'E in bar{adqT1} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- l1phi{'E; 'e} in bar{adqS1{'e}} }
+
+(* THE FIXPOINT INDUCTION: den's fix is a partial member of adqT1. *)
+interactive den_fix_adq1 : sequent { <H> >- fix{E. lambda{e. l1phi{'E; 'e}}} in bar{adqT1} }
+
+(* L1 ADEQUACY, the halting direction: if den{e} halts, e's L1 run reaches a terminal that returns den{e}. *)
+interactive den_adequate :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- halts{den{'e}} } -->
+   sequent { <H> >- squash{adq1{'e; den{'e}}} }

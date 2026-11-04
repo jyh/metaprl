@@ -178,3 +178,12 @@ interactive tc2r_fix_case :
    sequent { <H> >- ifthenelse{band{no_cap{'ty1}; no_cap{'ty2}};
       decide{tc2r{btrue; 'n; nil; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}}; t2.
          ifthenelse{ty_eq2{'t2; 'ty2}; inl{ty_arrow{'ty1; 'ty2}}; inr{it}}; x. inr{it}}; inr{it}} in BTerm{0} + unit }
+
+(* The argument list reader is total on terms. *)
+interactive argl_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- argl{'t} in list{BTerm} + unit }
+
+interactive argl_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- argl{'t} in list{BTerm} + unit }

@@ -339,3 +339,22 @@ interactive effaP_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- effaP{var{'l; 'r}} }
+
+(* Case analysis through a conditional and through an injecting case. *)
+interactive_rw decide_ite :
+   ('b in bool) -->
+   decide{ifthenelse{'b; 'x; 'y}; u. 'A['u]; v. 'B['v]} <--> ifthenelse{'b; decide{'x; u. 'A['u]; v. 'B['v]}; decide{'y; u. 'A['u]; v. 'B['v]}}
+
+interactive_rw decide_decide :
+   ('X in list{BTerm} + unit) -->
+   decide{decide{'X; u. inl{'f['u]}; v. inr{it}}; a. 'A['a]; b. inr{it}} <--> decide{'X; u. 'A['f['u]]; v. inr{it}}
+
+(* One position past the head of an argument list. *)
+interactive effa_cons :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'a} in BTerm{0} + unit } -->
+   sequent { <H>; j: nat >- ifthenelse{lt_bool{'j; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'j}}; inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- ifthenelse{lt_bool{'k; length{'a :: 'xs}}; tc2r{bfalse; 'n; nil; nth{'a :: 'xs; 'k}}; inr{it}} in BTerm{0} + unit }

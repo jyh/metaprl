@@ -640,3 +640,82 @@ interactive triple_alloc :
    sequent { <H> >- 0 < 'n } -->
    sequent { <H>; q: int >- triple{star{region{'q; 'n}; 'P}; 'e[capv{'q}]; 'Q} } -->
    sequent { <H> >- triple{'P; e_eff{'ty; alloc_op; args_cons{venc{'n}; args_nil}; x. 'e['x]}; 'Q} }
+
+(* THE FRAME RULE (Y3/Y4).  The triple is quantified over every frame sf, so no per-operation locality is needed: a
+ * frame R is moved INTO the hypothesis's frame (s1 ⊎ (s2 ⊎ sf)) and back OUT of each terminal's piece
+ * ((s1' ⊎ s2) ⊎ sf).  What it needs is the associativity of the disjoint union, in both directions, below. *)
+
+(* Left-nested to right-nested: l0 = (l1 ⊎ l2) ⊎ lf gives l2 ⊎ lf (as append) and l0 = l1 ⊎ (l2 ⊎ lf). *)
+interactive ljoin_ra1 'l0 'l 'l1 :
+   [wf] sequent { <H> >- 'l0 in Heap } -->
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'lf in Heap } -->
+   sequent { <H> >- ljoin{'l0; 'l; 'lf} } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- ljoin{append{'l2; 'lf}; 'l2; 'lf} }
+
+interactive ljoin_ra2 'l :
+   [wf] sequent { <H> >- 'l0 in Heap } -->
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'lf in Heap } -->
+   sequent { <H> >- ljoin{'l0; 'l; 'lf} } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- ljoin{'l0; 'l1; append{'l2; 'lf}} }
+
+(* Right-nested to left-nested: c = x ⊎ (t1 ⊎ t2) gives x ⊎ t1 (as append) and c = (x ⊎ t1) ⊎ t2. *)
+interactive ljoin_la1 'c 't 't2 :
+   [wf] sequent { <H> >- 'c in Heap } -->
+   [wf] sequent { <H> >- 'x in Heap } -->
+   [wf] sequent { <H> >- 't in Heap } -->
+   [wf] sequent { <H> >- 't1 in Heap } -->
+   [wf] sequent { <H> >- 't2 in Heap } -->
+   sequent { <H> >- ljoin{'c; 'x; 't} } -->
+   sequent { <H> >- ljoin{'t; 't1; 't2} } -->
+   sequent { <H> >- ljoin{append{'x; 't1}; 'x; 't1} }
+
+interactive ljoin_la2 't :
+   [wf] sequent { <H> >- 'c in Heap } -->
+   [wf] sequent { <H> >- 'x in Heap } -->
+   [wf] sequent { <H> >- 't in Heap } -->
+   [wf] sequent { <H> >- 't1 in Heap } -->
+   [wf] sequent { <H> >- 't2 in Heap } -->
+   sequent { <H> >- ljoin{'c; 'x; 't} } -->
+   sequent { <H> >- ljoin{'t; 't1; 't2} } -->
+   sequent { <H> >- ljoin{'c; append{'x; 't1}; 't2} }
+
+(* The halves of a pair store. *)
+interactive_rw st_h_pair {| reduce |} : st_h{('a, 'b)} <--> 'a
+interactive_rw st_r_pair {| reduce |} : st_r{('a, 'b)} <--> 'b
+
+(* The same at stores, as the frame rule consumes them. *)
+interactive st_union_ra 's :
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's2 in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   sequent { <H> >- st_union{'s0; 's; 'sf} } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} } -->
+   sequent { <H> >- exst t: Store. (st_union{'t; 's2; 'sf} & st_union{'s0; 's1; 't}) }
+
+interactive st_union_la 't :
+   [wf] sequent { <H> >- 'c in Store } -->
+   [wf] sequent { <H> >- 'x in Store } -->
+   [wf] sequent { <H> >- 't in Store } -->
+   [wf] sequent { <H> >- 't1 in Store } -->
+   [wf] sequent { <H> >- 't2 in Store } -->
+   sequent { <H> >- st_union{'c; 'x; 't} } -->
+   sequent { <H> >- st_union{'t; 't1; 't2} } -->
+   sequent { <H> >- exst u: Store. (st_union{'u; 'x; 't1} & st_union{'c; 'u; 't2}) }
+
+interactive triple_frame :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- triple{'P; 'e; 'Q} } -->
+   sequent { <H> >- triple{star{'P; 'R}; 'e; lambda{v. star{'Q 'v; 'R}}} }

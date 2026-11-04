@@ -406,3 +406,13 @@ interactive tyterm2_tyop :
    [wf] sequent { <H> >- 'a in BTerm } -->
    sequent { <H> >- is_tyterm2{'a} = btrue in bool } -->
    sequent { <H> >- tyop{'a} = btrue in bool }
+
+interactive tyop_nlt_kids :
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. (tyop{'c} = btrue in bool => nlt{'c} = btrue in bool)} =>
+      ("assert"{list_ind{map{x. tyop{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+      "assert"{list_ind{map{x. nlt{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}})) }
+
+interactive tyop_nlt :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- tyop{'a} = btrue in bool } -->
+   sequent { <H> >- nlt{'a} = btrue in bool }

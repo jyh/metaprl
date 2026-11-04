@@ -318,3 +318,24 @@ interactive pargP_mk :
    sequent { <H> >- all_list{'st; c. tc2rP{'c}} } -->
    sequent { <H> >- all_list{'st; c. prestP{'c}} } -->
    sequent { <H> >- pargP{mk_bterm{'d; 'op; 'st}} }
+
+(* The eff branch reads its argument list by argl, which is RECURSIVE, so the motive carries every position:
+   the k-th argument, when it exists, is total under tc2r in argument mode. *)
+define unfold_effaP : effaP{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int =>
+      all n: int. all k: nat.
+         decide{argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
+            ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} in BTerm{0} + unit)
+
+(* No token is an argument list. *)
+interactive effa_tok {| intro [] |} :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- decide{argl{tok2{'y}}; xs.
+            ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} in BTerm{0} + unit }
+
+interactive effaP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- effaP{var{'l; 'r}} }

@@ -311,3 +311,7 @@ interactive sig1_ne_alloc : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_
 interactive sig1_ne_load : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; load_op} = bfalse in bool} }
 interactive sig1_ne_store : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; store_op} = bfalse in bool} }
 interactive sig1_ne_free : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; free_op} = bfalse in bool} }
+
+(* On a node of an L1 operator, L2's atom evaluator is L1's. *)
+interactive_rw aeval2_l1n : ('d in nat) --> ('op in SubOp{sig_ops{sig1}}) --> ('st in list{BTerm}) -->
+   compatible_shapes{'d; shape{'op}; 'st} --> aeval2{mk_bterm{'d; 'op; 'st}} <--> aeval{mk_bterm{'d; 'op; 'st}}

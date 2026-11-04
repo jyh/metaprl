@@ -332,3 +332,12 @@ interactive srcEffa_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- srcEffa{var{'l; 'r}} }
+
+interactive_rw decide_decide_c :
+   ('X in list{BTerm} + unit) -->
+   decide{decide{'X; u. inl{'f['u]}; v. inr{it}}; a. 'A['a]; b. 'B} <--> decide{'X; u. 'A['f['u]]; v. 'B}
+
+(* The argument list of a capv-free term is capv-free (eff's name reader reads its head). *)
+interactive cvf_argl_aux :
+   sequent { <H> >- all t: BTerm. ("assert"{cvf{'t}} =>
+      decide{argl{'t}; xs. list_ind{map{x. cvf{'x}; 'xs}; btrue; h, tl, r. band{'h; 'r}}; x. btrue} = btrue in bool) }

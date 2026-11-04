@@ -276,3 +276,16 @@ interactive sound2_let 'st :
    sequent { <H> >- l2step{(mk_bterm{0; let_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- den2c{(mk_bterm{0; let_op; 'st}, 's)} = den2c{'c1} in bar{BTerm{0} * Store} }
 
+
+(* THE SOUNDNESS THEOREM: by induction on the closed term (only let recurses, into its bound term). *)
+interactive sound2_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all s: Store. all c1: BTerm{0} * Store.
+      (l2step{('t, 's)} = inl{'c1} in (BTerm{0} * Store) + unit => den2c{('t, 's)} = den2c{'c1} in bar{BTerm{0} * Store}) }
+
+interactive den2_sound :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{('e, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2{'e; 's} = den2c{'c1} in bar{BTerm{0} * Store} }

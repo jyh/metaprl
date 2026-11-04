@@ -4,3 +4,4 @@ extends Virl2_semt
 declare cvf{'t}
 declare tokS{'y}
 declare occP{'t}
+declare srcP{'t}

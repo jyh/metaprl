@@ -206,3 +206,25 @@ interactive cvf_subst :
    sequent { <H> >- "assert"{cvf{'t}} } -->
    sequent { <H> >- "assert"{cvf{'v}} } -->
    sequent { <H> >- cvf{subst{'t; 'v}} = btrue in bool }
+
+(* The motive: on t with all its outer binders instantiated by SOURCE tokens, when the instance is
+   capv-free, the runtime checker computes what tc2m computes, for every mode, counter and name list.
+   The conclusion is a squiggle and never an antecedent (a squiggle is a Type only when it holds). *)
+define unfold_srcP : srcP{'t} <-->
+   all tau: list{BTerm{0} + int}. (length{'tau} = bdepth{'t} in int =>
+      (cvf{substl{'t; map{y. tokS{'y}; 'tau}}} = btrue in bool =>
+      all m: bool. all n: int. all dl: list{int}.
+         tc2m{'m; 'n; 'dl; substl{'t; map{y. tokS{'y}; 'tau}}} ~ tc2r{'m; 'n; 'dl; substl{'t; map{y. tokS{'y}; 'tau}}}))
+
+(* The two checkers agree on a source token. *)
+interactive src_tok :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
+   sequent { <H> >- tc2m{'m; 'n; 'dl; tokS{'y}} ~ tc2r{'m; 'n; 'dl; tokS{'y}} }
+
+interactive srcP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- srcP{var{'l; 'r}} }

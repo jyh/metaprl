@@ -183,3 +183,26 @@ interactive cvf_bindn :
    [wf] sequent { <H> >- 'n in nat } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- cvf{bind{'n; 't}} ~ cvf{'t} }
+
+(* Instantiating outer binders by capv-free closed terms keeps a capv-free term capv-free. *)
+interactive cvf_substl_kids :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'s} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (length{'s} <= bdepth{'c} => ("assert"{cvf{'c}} => cvf{substl{'c; 's}} = btrue in bool))} =>
+      (all_list{'st; c. "assert"{cvf{'c}}} =>
+      list_ind{map{x. cvf{'x}; map{y. substl{'y; 's}; 'st}}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool)))) }
+
+interactive cvf_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all_list{'s; y. "assert"{cvf{'y}}} } -->
+   sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => ("assert"{cvf{'x}} => cvf{substl{'x; 's}} = btrue in bool)) }
+
+(* One closed capv-free instantiation (the motive's token cases). *)
+interactive cvf_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 1 <= bdepth{'t} } -->
+   sequent { <H> >- "assert"{cvf{'t}} } -->
+   sequent { <H> >- "assert"{cvf{'v}} } -->
+   sequent { <H> >- cvf{subst{'t; 'v}} = btrue in bool }

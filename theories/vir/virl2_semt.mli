@@ -1,0 +1,2 @@
+(* O95 VIR L2: sem (Y5) part 2, tc2r totality, a LOCAL UNCOUNTED DRAFT. *)
+extends Virl2_semc

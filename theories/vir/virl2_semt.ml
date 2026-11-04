@@ -367,3 +367,67 @@ interactive effaP_mk :
    sequent { <H> >- all_list{'st; c. tc2rP{'c}} } -->
    sequent { <H> >- all_list{'st; c. effaP{'c}} } -->
    sequent { <H> >- effaP{mk_bterm{'d; 'op; 'st}} }
+
+(* A position of a named argument list, from the eff motive at that position. *)
+interactive effa_at 'A :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- 'k < length{'xs} } -->
+   sequent { <H> >- decide{argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2r{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; nth{'xs; 'k}} in BTerm{0} + unit }
+
+(* The eff code's band-guarded argument reads, from the eff motive. *)
+interactive effa_b1 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 1}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; hd{'xs}} in BTerm{0} + unit }
+
+interactive effa_b2 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 2}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; hd{tl{'xs}}} in BTerm{0} + unit }
+
+interactive effa_b3a 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; hd{tl{'xs}}} in BTerm{0} + unit }
+
+interactive effa_b3b 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}} in BTerm{0} + unit }
+
+(* The node case of the Tait induction. *)
+interactive tc2rP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. tc2rP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. pargP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. prestP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. effaP{'c}} } -->
+   sequent { <H> >- tc2rP{mk_bterm{'d; 'op; 'st}} }

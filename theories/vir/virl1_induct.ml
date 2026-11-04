@@ -291,6 +291,10 @@ interactive dest_true_elim 'H :
       'F['cd; 'cop; 'cst] = btrue in bool >- 'C['x] } -->
    sequent { <H>; x: dest_bterm{'t; l, r. bfalse; d, o, s. 'F['d; 'o; 's]} = btrue in bool; <J['x]> >- 'C['x] }
 
+(* The atoms of an L1 argument list are L1 terms (Pa is typed over L1Lang, and S's premises quantify Pa over argl). *)
+interactive argl_lang 'H :
+   sequent { <H>; t: L1Lang{sig1}; <J['t]> >- argl{'t} in list{L1Lang{sig1}} }
+
 (* A pure operator (P1) takes no subterms. *)
 interactive sigp_shape :
    [wf] sequent { <H> >- 'p in Operator } -->

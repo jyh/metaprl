@@ -557,3 +557,26 @@ interactive cells_zeros :
    [wf] sequent { <H> >- 'p in int } -->
    [wf] sequent { <H> >- 'n in nat } -->
    sequent { <H> >- holds{cells{'p; 'n}; (zeros{'p; 'n}, nil)} }
+
+(* Freshness at rend: at or past rend the heap is empty, and rend itself is no region's base. *)
+interactive fresh_h :
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- rend{st_r{'s}} <= 'a } -->
+   sequent { <H> >- lget{st_h{'s}; 'a} = inr{it} in int + unit }
+
+interactive fresh_r :
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- lget{st_r{'s}; rend{st_r{'s}}} = inr{it} in int + unit }
+
+(* The alloc step (n > 0): the region of n zero cells at rend. *)
+interactive step_alloc :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- 0 < 'n } -->
+   sequent { <H> >- l2step{(e_eff{'ty; alloc_op; args_cons{venc{'n}; args_nil}; x. 'e['x]}, 's)} =
+      inl{('e[capv{rend{st_r{'s}}}], (append{zeros{rend{st_r{'s}}; 'n}; st_h{'s}}, (rend{st_r{'s}}, 'n) :: st_r{'s}))} in (BTerm{0} * Store) + unit }

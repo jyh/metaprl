@@ -1,0 +1,93 @@
+(*
+ * O95 VIR L2, the MetaPRL arm: sem (Y5) part 3, LOCAL UNCOUNTED DRAFT.  On a term with no runtime
+ * capability capv (a source term), the runtime checker tc2r computes what tc2m computes (tc2r_src).
+ *)
+extends Virl2_semt
+
+open Basic_tactics
+
+(* No runtime capability occurs in t. *)
+define unfold_cvf : cvf{'t} <-->
+   fix{f. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+      ifthenelse{is_same_op{'op; capv_op}; bfalse;
+         list_ind{map{x. 'f 'x; 'st}; btrue; h, tl, r. band{'h; 'r}}}}}} 't
+
+(* The source tokens: a type token or a capability placeholder, never a runtime capability. *)
+define unfold_tokS : tokS{'y} <--> decide{'y; ty. a_tvar{'ty}; k. a_cvar{'k}}
+
+interactive cvf_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- cvf{'t} in bool }
+
+interactive cvf_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- cvf{'t} in bool }
+
+interactive tokS0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
+   sequent { <H> >- tokS{'y} in BTerm{0} }
+
+interactive toksS0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in list{BTerm{0} + int} } -->
+   sequent { <H> >- map{y. tokS{'y}; 'l} in list{BTerm{0}} }
+
+interactive substl_tokS0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- bdepth{'x} = length{'tau} in int } -->
+   sequent { <H> >- substl{'x; map{y. tokS{'y}; 'tau}} in BTerm{0} }
+
+(* A capv-free node's children are capv-free. *)
+interactive cvf_kids_aux :
+   sequent { <H> >- all st: list{BTerm}. ("assert"{list_ind{map{x. cvf{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+      all_list{'st; c. "assert"{cvf{'c}}}) }
+
+interactive cvf_kids :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. cvf{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} } -->
+   sequent { <H> >- all_list{'st; c. "assert"{cvf{'c}}} }
+
+(* A disjunction over a list, read through the map of its test. *)
+interactive_rw list_ind_bor_map :
+   ('l in list) -->
+   list_ind{'l; bfalse; h, t, r. bor{'g['h]; 'r}} <--> list_ind{map{x. 'g['x]; 'l}; bfalse; h, t, r. bor{'h; 'r}}
+
+(* L2's occurrence test is a boolean (tc2m's name filter reads it). *)
+interactive occ_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- occ{'k; 't} in bool }
+
+interactive occ_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- occ{'k; 't} in bool }
+
+(* On a capv-free term, tc2m's occurrence test and tc2r's agree. *)
+define unfold_occP : occP{'t} <--> all k: int. ("assert"{cvf{'t}} => occ{'k; 't} = occ2{'k; 't} in bool)
+
+interactive bnot_sq :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{bnot{'b}} } -->
+   sequent { <H> >- 'b ~ bfalse }
+
+interactive occ_map_aux :
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. occP{'c}} => (all_list{'st; c. "assert"{cvf{'c}}} =>
+      all k: int. map{x. occ{'k; 'x}; 'st} = map{x. occ2{'k; 'x}; 'st} in list{bool})) }
+
+(* A capability placeholder's name read two ways: at the head, and through the list. *)
+interactive cvar_occ_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. (1 <= length{'st} =>
+      ifthenelse{is_num{hd{'st}}; beq_int{vdec{hd{'st}}; 'k}; bfalse} =
+      list_ind{'st; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'k}; bfalse}} in bool) }
+
+interactive occ_occ2_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- occP{'t} }
+
+interactive occ_occ2 :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{cvf{'t}} } -->
+   sequent { <H> >- occ{'k; 't} ~ occ2{'k; 't} }

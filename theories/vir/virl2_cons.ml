@@ -73,3 +73,19 @@ interactive cons3_i 'tau :
    sequent { <H> >- tc{btrue; 'e} = inl{'tau} in BTerm{0} + unit } -->
    sequent { <H> >- halts{den2{'e; 's}} } -->
    sequent { <H> >- den{'e} = fst{den2{'e; 's}} in bar{BTerm{0}} & snd{den2{'e; 's}} = 's in Store }
+
+(* DIRECTION (ii), its L2 half: a run of (e, s) to a terminal (ret a, s1) makes den2 the value with s1.
+   den2 is constant along an L2 run (den2_sound at each step), and at a terminal it is (retv, store). *)
+interactive den2_iter :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- all n: nat. all c1: BTerm{0} * Store. (l2iter{'n; ('e, 's)} = inl{'c1} in (BTerm{0} * Store) + unit =>
+      den2c{('e, 's)} = den2c{'c1} in bar{BTerm{0} * Store}) }
+
+interactive den2_term :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- is_terminal{'e1} = btrue in bool } -->
+   sequent { <H> >- retv{'e1} = inl{'v} in BTerm + unit } -->
+   sequent { <H> >- den2c{('e1, 's1)} = ('v, 's1) in bar{BTerm{0} * Store} }

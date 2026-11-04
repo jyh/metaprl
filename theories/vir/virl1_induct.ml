@@ -28,6 +28,7 @@
  * node's sort selects).
  *)
 extends Virl1_subst
+extends Virl1_pres
 
 open Basic_tactics
 
@@ -73,16 +74,32 @@ define unfold_wfs : wfs{'k; 't} <-->
          ifthenelse{is_same_op{'o; if_op}; band{'q 0 hd{'s}; band{'q 2 hd{tl{'s}}; 'q 2 hd{tl{tl{'s}}}}};
          bfalse}}}}}}}}}}} 'k 't
 
-(* The operator split: an operator of a cons list is its head or in its tail; none is in nil. *)
-interactive subop_split 'H :
-   [wf] sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]> >- 'h in Operator } -->
-   [wf] sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]> >- 'ops in list{Operator} } -->
-   sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]>; 'op ~ 'h >- 'C['op] } -->
-   sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]>; 'op in SubOp{'ops} >- 'C['op] } -->
-   sequent { <H>; op: SubOp{'h :: 'ops}; <J['op]> >- 'C['op] }
+interactive_rw opmem_cons {| reduce |} : opmem{'o; 'h :: 't} <--> bor{is_same_op{'o; 'h}; opmem{'o; 't}}
+interactive_rw opmem_nil_rw {| reduce |} : opmem{'o; nil} <--> bfalse
 
-interactive subop_nil 'H :
-   sequent { <H>; op: SubOp{nil}; <J['op]> >- 'C['op] }
+(* The operator split, over the boolean opmem (an equation, so squash-stable): a member of SubOp{l} is opmem-true; an
+   operator opmem-true in a cons list is its head or opmem-true in its tail; none is in nil. *)
+interactive opmem_aux :
+   [wf] sequent { <H> >- 'l in list{Operator} } -->
+   sequent { <H> >- all op: Operator. (mem{'op; 'l; Operator} => opmem{'op; 'l} = btrue in bool) }
+
+interactive subop_opmem :
+   [wf] sequent { <H> >- 'l in list{Operator} } -->
+   [wf] sequent { <H> >- 'op in SubOp{'l} } -->
+   sequent { <H> >- opmem{'op; 'l} = btrue in bool }
+
+interactive opmem_split 'op 'h 'ops :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'h in Operator } -->
+   [wf] sequent { <H> >- 'ops in list{Operator} } -->
+   sequent { <H> >- opmem{'op; 'h :: 'ops} = btrue in bool } -->
+   sequent { <H>; 'op ~ 'h >- 'C } -->
+   sequent { <H>; opmem{'op; 'ops} = btrue in bool >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive opmem_nil 'op :
+   sequent { <H> >- opmem{'op; nil} = btrue in bool } -->
+   sequent { <H> >- 'C }
 
 (* STAGE U: the per-form rule over ONE sort, one premise per operator of L1's list (core_ops @ B1 @ P1; O1 = nil),
    each premise with its subterms unpacked at their binding depths and the IH on each. *)

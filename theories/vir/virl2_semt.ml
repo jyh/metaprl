@@ -198,3 +198,48 @@ interactive tc2r_argl_case :
    [wf] sequent { <H> >- 'A in BTerm } -->
    sequent { <H>; xs: list{BTerm}; w: argl{'A} = inl{'xs} in list{BTerm} + unit >- 'G['xs] in BTerm{0} + unit } -->
    sequent { <H> >- decide{argl{'A}; xs. 'G['xs]; x. inr{it}} in BTerm{0} + unit }
+
+(* The eff branch's body, over an abstract operator and argument list.  Each argument call is a premise
+   guarded EXACTLY by the code's own arity-and-type test; each continuation by the motive. *)
+interactive tc2r_eff_body :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H>; v: "assert"{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_cap}}} >- tc2r{bfalse; 'n; nil; hd{'xs}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'K; a_cvar{'n}}} in BTerm{0} + unit } -->
+   sequent { <H>; v: "assert"{band{beq_int{length{'xs}; 2}; ty_eq2{'ty; ty_int}}} >- tc2r{bfalse; 'n; nil; hd{tl{'xs}}} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; 'dl; subst{'K; a_tvar{ty_int}}} in BTerm{0} + unit } -->
+   sequent { <H>; v: "assert"{band{beq_int{length{'xs}; 3}; ty_eq2{'ty; ty_cap}}} >- tc2r{bfalse; 'n; nil; hd{tl{'xs}}} in BTerm{0} + unit } -->
+   sequent { <H>; v: "assert"{band{beq_int{length{'xs}; 3}; ty_eq2{'ty; ty_cap}}} >- tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}} in BTerm{0} + unit } -->
+   sequent { <H>; k: int >- tc2r{btrue; 'n +@ 1; append{lrem{'k; 'dl}; 'n :: nil}; subst{'K; a_cvar{'n}}} in BTerm{0} + unit } -->
+   sequent { <H>; k: int >- tc2r{btrue; 'n +@ 1; lrem{'k; 'dl}; subst{'K; a_tvar{ty_unit}}} in BTerm{0} + unit } -->
+   sequent { <H> >-
+         ifthenelse{is_same_op{'o; alloc_op};
+            ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_cap}};
+               decide{tc2r{bfalse; 'n; nil; hd{'xs}}; targ0. ifthenelse{ty_eq2{'targ0; ty_int};
+                  tc2r{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'K; a_cvar{'n}}}; inr{it}}; x. inr{it}};
+               inr{it}};
+         ifthenelse{is_same_op{'o; load_op};
+            ifthenelse{band{beq_int{length{'xs}; 2}; ty_eq2{'ty; ty_int}};
+               decide{cn2{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
+                  decide{tc2r{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. ifthenelse{ty_eq2{'tidx; ty_int};
+                     tc2r{btrue; 'n +@ 1; 'dl; subst{'K; a_tvar{ty_int}}}; inr{it}}; x. inr{it}};
+                  inr{it}}; x. inr{it}};
+               inr{it}};
+         ifthenelse{is_same_op{'o; store_op};
+            ifthenelse{band{beq_int{length{'xs}; 3}; ty_eq2{'ty; ty_cap}};
+               decide{cn2{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
+                  decide{tc2r{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. decide{tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}}; tval.
+                     ifthenelse{band{ty_eq2{'tidx; ty_int}; ty_eq2{'tval; ty_int}};
+                        tc2r{btrue; 'n +@ 1; append{lrem{'k; 'dl}; 'n :: nil}; subst{'K; a_cvar{'n}}}; inr{it}};
+                     x. inr{it}}; x. inr{it}};
+                  inr{it}}; x. inr{it}};
+               inr{it}};
+         ifthenelse{is_same_op{'o; free_op};
+            ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_unit}};
+               decide{cn2{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
+                  tc2r{btrue; 'n +@ 1; lrem{'k; 'dl}; subst{'K; a_tvar{ty_unit}}}; inr{it}}; x. inr{it}};
+               inr{it}};
+         inr{it}}}}} in BTerm{0} + unit }

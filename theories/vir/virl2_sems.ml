@@ -403,3 +403,31 @@ interactive srcArg_mk :
    sequent { <H> >- all_list{'st; c. srcP{'c}} } -->
    sequent { <H> >- all_list{'st; c. srcRest{'c}} } -->
    sequent { <H> >- srcArg{mk_bterm{'d; 'op; 'st}} }
+
+(* Squiggle congruence of a case split through its left branch, the branch variable typed. *)
+interactive decide_sq_br :
+   [wf] sequent { <H> >- 'X in list{BTerm} + unit } -->
+   sequent { <H>; xs: list{BTerm} >- 'G['xs] ~ 'G2['xs] } -->
+   sequent { <H> >- decide{'X; xs. 'G['xs]; x. 'C['x]} ~ decide{'X; xs. 'G2['xs]; x. 'C['x]} }
+
+(* Past the head of a cons, by position. *)
+interactive nth_cons_pred :
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- 'k <> 0 } -->
+   sequent { <H> >- nth{cons{'u; 'v}; 'k} ~ nth{'v; 'k -@ 1} }
+
+interactive lt_bool_pred :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'm in int } -->
+   sequent { <H> >- 'k <> 0 } -->
+   sequent { <H> >- lt_bool{'k; 'm +@ 1} ~ lt_bool{'k -@ 1; 'm} }
+
+(* The node case of the eff branch's argument-list body. *)
+interactive srcEffa_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. srcP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. srcEffa{'c}} } -->
+   sequent { <H> >- srcEffa{mk_bterm{'d; 'op; 'st}} }

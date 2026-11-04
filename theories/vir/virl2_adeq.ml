@@ -188,6 +188,39 @@ interactive node0_wf :
    sequent { <H> >- compatible_shapes{0; shape{'op}; 'st} } -->
    sequent { <H> >- mk_bterm{0; 'op; 'st} in BTerm{0} }
 
+(* THE LET CLAUSE'S RUNS.  A let node is its three children (let_eta); a let whose bound term is not terminal steps by
+ * the bound term's step, one whose bound term is terminal steps to the body at retv (step2_let_cong / step2_let_term,
+ * restated for a body that is any term, not only a bind); so a run of the bound term lifts to a run of the let. *)
+interactive len3_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 3 in int } -->
+   sequent { <H> >- 'l ~ cons{hd{'l}; cons{hd{tl{'l}}; cons{hd{tl{tl{'l}}}; nil}}} }
+
+interactive let_eta :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- mk_bterm{0; let_op; 'st} ~ mk_term{let_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: nil} }
+
+interactive_rw letm_cong :
+   ('e1 in BTerm) --> (is_terminal{'e1} = bfalse in bool) -->
+   l2step{(mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}, 's)} <-->
+   decide{l2step{('e1, 's)}; c1. inl{(mk_term{let_op; 'ty :: fst{'c1} :: 'b :: nil}, snd{'c1})}; x. inr{it}}
+
+interactive_rw letm_term :
+   ('e1 in BTerm) --> (is_terminal{'e1} = btrue in bool) -->
+   l2step{(mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}, 's)} <-->
+   decide{retv{'e1}; v. inl{(subst{'b; 'v}, 's)}; x. inr{it}}
+
+interactive let_lift 'n :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- l2iter{'n; ('e1, 's)} = inl{'c} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- reach{(mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}, 's); (mk_term{let_op; 'ty :: fst{'c} :: 'b :: nil}, snd{'c})} }
+
 (* The clauses at a closed node of their operator, into the results that node reaches (phi2n_*'s shape). *)
 interactive adqn_ret 'st :
    [wf] sequent { <H> >- 'st in list{BTerm} } -->

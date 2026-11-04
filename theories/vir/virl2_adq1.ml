@@ -14,9 +14,16 @@ extends Itt_bar_bset
 open Basic_tactics
 
 (* r is the result e reaches: an L1 run of e ends at a terminal e1 that returns r. *)
+(* e reaches e1: an L1 run of e ends at e1 (virl2_step's reach, at L1). *)
+define unfold_reach1 : reach1{'e; 'e1} <--> (exst n: nat. l1iter{'n; 'e} = inl{'e1} in BTerm{0} + unit)
+
+interactive reach1_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- reach1{'e; 'e1} in univ[1:l] }
+
 define unfold_adq1 : adq1{'e; 'r} <-->
-   (exst e1: BTerm{0}. ((exst n: nat. l1iter{'n; 'e} = inl{'e1} in BTerm{0} + unit) & is_terminal{'e1} = btrue in bool &
-      retval{'e1} = inl{'r} in BTerm{0} + unit))
+   (exst e1: BTerm{0}. (reach1{'e; 'e1} & is_terminal{'e1} = btrue in bool & retval{'e1} = inl{'r} in BTerm{0} + unit))
 
 (* The value a closed term returns is typed (retv0_wf's argument, for L1's retval). *)
 interactive retval0_wf :
@@ -46,3 +53,104 @@ interactive adm_adqT1 {| intro [] |} : sequent { <H> >- adm{adqT1} }
 interactive adq1_bot :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- l1bot in bar{adqS1{'e}} }
+
+(* THE L1 RUN KIT (virl2_adeq's, at L1: a configuration is a closed term, l1iter / l1step / is_terminal / retval). *)
+
+interactive adq1_app 'E :
+   [wf] sequent { <H> >- 'E in bar{adqT1} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- 'E 'e in bar{adqS1{'e}} }
+
+interactive reach1_refl :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- reach1{'e; 'e} }
+
+interactive iter1_front 'e :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- is_terminal{'e} = bfalse in bool } -->
+   sequent { <H> >- l1step{'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- l1iter{'n +@ 1; 'e} = l1iter{'n; 'e1} in BTerm{0} + unit }
+
+interactive reach1_step 'e1 :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} } -->
+   sequent { <H> >- is_terminal{'e} = bfalse in bool } -->
+   sequent { <H> >- l1step{'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- reach1{'e1; 'd} } -->
+   sequent { <H> >- reach1{'e; 'd} }
+
+interactive iter1_add :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- l1iter{'n; 'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- l1iter{'n +@ 'm; 'e} = l1iter{'m; 'e1} in BTerm{0} + unit }
+
+interactive reach1_trans 'e1 :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- reach1{'e; 'e1} } -->
+   sequent { <H> >- reach1{'e1; 'e2} } -->
+   sequent { <H> >- reach1{'e; 'e2} }
+
+interactive reach1_snoc 'e1 :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- reach1{'e; 'e1} } -->
+   sequent { <H> >- is_terminal{'e1} = bfalse in bool } -->
+   sequent { <H> >- l1step{'e1} = inl{'e2} in BTerm{0} + unit } -->
+   sequent { <H> >- reach1{'e; 'e2} }
+
+interactive iter1_term :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- is_terminal{'e1} = btrue in bool } -->
+   sequent { <H> >- l1iter{'k; 'e1} = inl{'e1} in BTerm{0} + unit }
+
+interactive inl_inj1 :
+   sequent { <H> >- inl{'a} = inl{'b} in BTerm{0} + unit } -->
+   sequent { <H> >- 'a = 'b in BTerm{0} }
+
+interactive det1_aux 'e 'n 'n1 :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'n1 in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- l1iter{'n; 'e} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- l1iter{'n1; 'e} = inl{'e2} in BTerm{0} + unit } -->
+   sequent { <H> >- is_terminal{'e1} = btrue in bool } -->
+   sequent { <H> >- 'n <= 'n1 } -->
+   sequent { <H> >- 'e1 = 'e2 in BTerm{0} }
+
+interactive reach1_det 'e :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- reach1{'e; 'e1} } -->
+   sequent { <H> >- reach1{'e; 'e2} } -->
+   sequent { <H> >- is_terminal{'e1} = btrue in bool } -->
+   sequent { <H> >- is_terminal{'e2} = btrue in bool } -->
+   sequent { <H> >- 'e1 = 'e2 in BTerm{0} }
+
+(* A result of a term e reaches is a result of e; then its partial form (one step, and many). *)
+interactive adq1_rstep 'e1 :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'r in BTerm{0} } -->
+   sequent { <H> >- reach1{'e; 'e1} } -->
+   sequent { <H> >- adq1{'e1; 'r} } -->
+   sequent { <H> >- adq1{'e; 'r} }
+
+interactive adq1_reach 'e1 :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in bar{adqS1{'e1}} } -->
+   sequent { <H> >- reach1{'e; 'e1} } -->
+   sequent { <H> >- 't in bar{adqS1{'e}} }

@@ -431,3 +431,94 @@ interactive srcEffa_mk :
    sequent { <H> >- all_list{'st; c. srcP{'c}} } -->
    sequent { <H> >- all_list{'st; c. srcEffa{'c}} } -->
    sequent { <H> >- srcEffa{mk_bterm{'d; 'op; 'st}} }
+
+(* Squiggle congruence through a case split (both branches, typed) and through a term destructor. *)
+interactive decide_sq_gen 'A 'B :
+   [wf] sequent { <H> >- 'X in 'A + 'B } -->
+   sequent { <H>; a: 'A >- 'F['a] ~ 'G['a] } -->
+   sequent { <H>; b: 'B >- 'F2['b] ~ 'G2['b] } -->
+   sequent { <H> >- decide{'X; a. 'F['a]; b. 'F2['b]} ~ decide{'X; a. 'G['a]; b. 'G2['b]} }
+
+interactive dest_sq_br :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H>; d: nat; o: Operator; s: list{BTerm} >- 'F['d; 'o; 's] ~ 'G['d; 'o; 's] } -->
+   sequent { <H> >- dest_bterm{'t; l, r. 'V['l; 'r]; d, o, s. 'F['d; 'o; 's]} ~ dest_bterm{'t; l, r. 'V['l; 'r]; d, o, s. 'G['d; 'o; 's]} }
+
+(* Source tokens as the checker writes them. *)
+interactive_rw tokS_tvar : a_tvar{'ty} <--> tokS{inl{'ty}}
+interactive_rw tokS_cvar : a_cvar{'k} <--> tokS{inr{'k}}
+
+(* Numerals are capv-free (a capability name token carries one). *)
+interactive cvf_numz :
+   sequent { <H> >- "assert"{cvf{num_z}} }
+
+interactive cvf_b0 :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{cvf{'t}} } -->
+   sequent { <H> >- "assert"{cvf{num_b0{'t}}} }
+
+interactive cvf_b1 :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{cvf{'t}} } -->
+   sequent { <H> >- "assert"{cvf{num_b1{'t}}} }
+
+interactive cvf_neg :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{cvf{'t}} } -->
+   sequent { <H> >- "assert"{cvf{num_neg{'t}}} }
+
+interactive cvf_vencn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- cvf{vencn{'n}} = btrue in bool }
+
+interactive cvf_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- "assert"{cvf{venc{'i}}} }
+
+(* Source tokens are capv-free (a type token when its type is). *)
+interactive cvf_tokS_tvar :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- "assert"{cvf{'T}} } -->
+   sequent { <H> >- "assert"{cvf{tokS{inl{'T}}}} }
+
+interactive cvf_tokS_cvar :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{cvf{tokS{inr{'k}}}} }
+
+(* A kid's motive under one or two more binders, instantiated by source tokens. *)
+interactive src_inst1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + int } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- srcP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- cvf{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}} = btrue in bool } -->
+   sequent { <H> >- tc2m{'m; 'n; 'dl; subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}} ~ tc2r{'m; 'n; 'dl; subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}} }
+
+interactive src_inst2 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + int} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + int } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + int } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- srcP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
+   sequent { <H> >- cvf{subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} = btrue in bool } -->
+   sequent { <H> >- tc2m{'m; 'n; 'dl; subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} ~ tc2r{'m; 'n; 'dl; subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} }
+
+(* The node case of the Tait induction for tc2r_src. *)
+interactive srcP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. srcP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. srcArg{'c}} } -->
+   sequent { <H> >- all_list{'st; c. srcRest{'c}} } -->
+   sequent { <H> >- all_list{'st; c. srcEffa{'c}} } -->
+   sequent { <H> >- srcP{mk_bterm{'d; 'op; 'st}} }

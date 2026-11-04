@@ -220,6 +220,10 @@ interactive opmem_wf :
    [wf] sequent { <H> >- 'l in list{Operator} } -->
    sequent { <H> >- opmem{'o; 'l} in bool }
 
+interactive l1lang_mem_bterm :
+   [wf] sequent { <H> >- 't in L1Lang{sig1} } -->
+   sequent { <H> >- 't in BTerm }
+
 interactive ar_wf :
    [wf] sequent { <H> >- 'p in Operator } -->
    sequent { <H> >- ar{'p} in int }

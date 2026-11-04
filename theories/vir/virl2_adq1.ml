@@ -266,3 +266,12 @@ interactive den_adequate :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- halts{den{'e}} } -->
    sequent { <H> >- squash{adq1{'e; den{'e}}} }
+
+(* THE BRIDGE: at a closed terminal L1 term, L2's retv returns what L1's retval returns (a2sq at its one child). *)
+interactive retv_of_retval :
+   [wf] sequent { <H> >- 'e1 in L1Lang{sig1} } -->
+   sequent { <H> >- bdepth{'e1} = 0 in int } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- is_terminal{'e1} = btrue in bool } -->
+   sequent { <H> >- retval{'e1} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- retv{'e1} = inl{'v} in BTerm + unit }

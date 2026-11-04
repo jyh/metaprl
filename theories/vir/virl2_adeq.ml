@@ -116,6 +116,24 @@ interactive reach_snoc 'c1 :
    sequent { <H> >- l2step{'c1} = inl{'c2} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- reach{'c; 'c2} }
 
+interactive iter_term_c :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{fst{'c1}} = btrue in bool } -->
+   sequent { <H> >- l2iter{'k; 'c1} = inl{'c1} in (BTerm{0} * Store) + unit }
+
+interactive det_aux 'c 'n 'n1 :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'n1 in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c2 in BTerm{0} * Store } -->
+   sequent { <H> >- l2iter{'n; 'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2iter{'n1; 'c} = inl{'c2} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- is_terminal{fst{'c1}} = btrue in bool } -->
+   sequent { <H> >- 'n <= 'n1 } -->
+   sequent { <H> >- 'c1 = 'c2 in BTerm{0} * Store }
+
 interactive reach_det 'c :
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
    [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->

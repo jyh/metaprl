@@ -141,3 +141,16 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
 - C1–C6 and Y1–Y8 are taken from the `virl2_*` theories at the sha the arm names when it posts L2 CLOSED; counts are by
   per-module REPLAY (`status_all` in a fresh session per module), never by stored status.
 - The arm's W3 work (products, sums) is on other branches and is NOT in L2's base.
+- **CONS clause 3, the AGREEMENT (amended 2026-11-04 02:14 PST, local, uncounted until L2 CLOSED).** For a closed typed L1 program e
+  (e ∈ L1Lang{sig1}, bdepth 0, tyok, tc{btrue; e} = inl{τ}) and any s ∈ Store, den and den2 agree in both directions:
+  (i) `cons3_i` (virl2_cons): halts{den2{e; s}} ⇒ den{e} = fst{den2{e; s}} in bar{BTerm{0}} and snd{den2{e; s}} = s;
+  (ii) `cons3_ii` (virl2_adq1): halts{den{e}} ⇒ den2{e; s} = (den{e}, s) in bar{BTerm{0} * Store}.
+  (ii) rests on L1 adequacy (`den_adequate`, virl2_adq1, by fixpoint induction at adqT1).
+- **REPRESENTATION DEVIATION (cons).** OBJECT-L2's clause states co-halting: ⟦e⟧₁ halts iff ⟦e⟧₂ halts at s. Here each
+  direction is ONE equality in a bar type, with no separate halts conjunct. In (ii) the conclusion is a bar equality whose
+  right side is a pair. Halting is part of that equality's PER, but no rule here moves halts{·} across it:
+  `bar_halts` needs valuetype{T}, and BTerm{0} * Store has none (no valuetype rule for a set type or a list). Adding one
+  would be a new framework prim, and none is added.
+- **Trusted base these two rest on**, beyond L1's: itt_bar_res `adm_res_set` (den2_adequate, pass 6 SOUND),
+  Itt_bar_bset `adm_bterm_sub` (ONE use, adm_adqS1; counted beside Y1 per vir's ruling), itt_bar_strict `bar_wdt`
+  (the L1 let clause, as in virl1_dent).

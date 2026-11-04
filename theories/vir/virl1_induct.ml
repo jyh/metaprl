@@ -151,10 +151,18 @@ interactive unpack_s0001 'd :
    sequent { <H> >- compatible_shapes{'d; 0 :: 0 :: 0 :: 1 :: nil; 'subs} } -->
    sequent { <H> >- ('subs ~ (hd{'subs} :: hd{tl{'subs}} :: hd{tl{tl{'subs}}} :: hd{tl{tl{tl{'subs}}}} :: nil)) & (hd{'subs} in Lang{SubOp{sig_ops{sig1}}}) & (hd{tl{'subs}} in Lang{SubOp{sig_ops{sig1}}}) & (hd{tl{tl{'subs}}} in Lang{SubOp{sig_ops{sig1}}}) & (hd{tl{tl{tl{'subs}}}} in Lang{SubOp{sig_ops{sig1}}}) & ('d +@ 0 = bdepth{hd{'subs}} in int) & ('d +@ 0 = bdepth{hd{tl{'subs}}} in int) & ('d +@ 0 = bdepth{hd{tl{tl{'subs}}}} in int) & ('d +@ 1 = bdepth{hd{tl{tl{tl{'subs}}}}} in int) }
 
+(* TWO WF HELPERS for U's cases (the subtype of L1's operator set, and bdepth on L1Lang). *)
+interactive subop_sig1_sub :
+   sequent { <H> >- SubOp{sig_ops{sig1}} subtype Operator }
+
+interactive l1lang_bdepth_wf :
+   [wf] sequent { <H> >- 't in L1Lang{sig1} } -->
+   sequent { <H> >- bdepth{'t} in int }
+
 (* STAGE U: the per-form rule over ONE sort, one premise per operator of L1's list (core_ops @ B1 @ P1; O1 = nil),
    each premise with its subterms unpacked at their binding depths and the IH on each. *)
 interactive l1_op_induction 'H :
-   [wf] sequent { <H>; t: L1Lang{sig1}; <J['t]>; x: BTerm >- 'P['x] Type } -->
+   [wf] sequent { <H>; t: L1Lang{sig1}; <J['t]>; x: L1Lang{sig1} >- 'P['x] Type } -->
    [var] sequent { <H>; t: L1Lang{sig1}; <J['t]>; l: nat; r: nat >- 'P[var{'l; 'r}] } -->
    [u_arrow] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat; ka: L1Lang{sig1}; kb: L1Lang{sig1}; 'd +@ 0 = bdepth{'ka} in int; 'd +@ 0 = bdepth{'kb} in int; 'P['ka]; 'P['kb] >- 'P[mk_bterm{'d; arrow_op; 'ka :: 'kb :: nil}] } -->
    [u_num_z] sequent { <H>; t: L1Lang{sig1}; <J['t]>; d: nat >- 'P[mk_bterm{'d; num_z_op; nil}] } -->

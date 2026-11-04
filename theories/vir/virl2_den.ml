@@ -183,3 +183,70 @@ interactive den2_wf :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- den2{'e; 's} in bar{BTerm{0} * Store} }
+
+(* SOUNDNESS against the small-step semantics: a step preserves the meaning, at every closed configuration (no typing
+ * premise).  Helpers first: the meaning of a configuration is typed and respects equality, and a continuation at a step
+ * that went to c1 is the meaning of c1. *)
+interactive den2c_wf :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- den2c{'c} in bar{BTerm{0} * Store} }
+
+interactive den2c_eq :
+   sequent { <H> >- 'c1 = 'c2 in BTerm{0} * Store } -->
+   sequent { <H> >- den2c{'c1} = den2c{'c2} in bar{BTerm{0} * Store} }
+
+interactive den2k_sound :
+   [wf] sequent { <H> >- 'r in (BTerm{0} * Store) + unit } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- 'r = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2k{lambda{c. den2c{'c}}; 'r} = den2c{'c1} in bar{BTerm{0} * Store} }
+
+(* Case analysis on a bterm, each case as a computational equality (so no case names are needed by a caller). *)
+interactive bterm_sq_cases 't :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [main] sequent { <H>; l: nat; r: nat; 't ~ var{'l; 'r} >- 'C } -->
+   [main] sequent { <H>; d: nat; op: Operator; st: list{BTerm}; compatible_shapes{'d; shape{'op}; 'st}; 't ~ mk_bterm{'d; 'op; 'st} >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* A step at a closed node of each form preserves the meaning; let carries the bound term's own soundness. *)
+interactive sound2_ret 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; ret_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2c{(mk_bterm{0; ret_op; 'st}, 's)} = den2c{'c1} in bar{BTerm{0} * Store} }
+
+interactive sound2_app 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; app_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2c{(mk_bterm{0; app_op; 'st}, 's)} = den2c{'c1} in bar{BTerm{0} * Store} }
+
+interactive sound2_if 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; if_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2c{(mk_bterm{0; if_op; 'st}, 's)} = den2c{'c1} in bar{BTerm{0} * Store} }
+
+interactive sound2_eff 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; eff_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2c{(mk_bterm{0; eff_op; 'st}, 's)} = den2c{'c1} in bar{BTerm{0} * Store} }
+
+interactive sound2_let 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- all s0: Store. all c0: BTerm{0} * Store. (l2step{(hd{tl{'st}}, 's0)} = inl{'c0} in (BTerm{0} * Store) + unit => den2c{(hd{tl{'st}}, 's0)} = den2c{'c0} in bar{BTerm{0} * Store}) } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2c{(mk_bterm{0; let_op; 'st}, 's)} = den2c{'c1} in bar{BTerm{0} * Store} }
+

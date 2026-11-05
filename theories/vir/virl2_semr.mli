@@ -17,3 +17,7 @@ declare rEffa{'e; 'n; 'k}
 declare renRest{'rho; 't}
 declare renArg{'rho; 't}
 declare renEffa{'rho; 't}
+declare tyop{'t}
+declare is_tyterm2{'t}
+declare alen{'e}
+declare renAl{'t}

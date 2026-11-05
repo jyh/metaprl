@@ -46,3 +46,67 @@ interactive litfix_wf {| intro [] |} :
    [wf] sequent { <H> >- 'rho in int -> int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- litfix{'rho; 't} in bool }
+
+(* A name-free term: no literal name anywhere (values substituted for type tokens carry no region). *)
+define unfold_nmf : nmf{'v} <--> (all k: int. occ2{'k; 'v} = bfalse in bool)
+
+interactive nmf_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nmf{'v} Type }
+
+(* s replaces the tokens of tau: a type token by a name-free ATOM typed (atom mode, any counter) at the token's
+   type; a name token (cvar or capv) by a name token of either kind whose name is rho of the old one. *)
+define unfold_agree2 : agree2{'rho; 's; 'tau} <-->
+   ((length{'s} = length{'tau} in int) &
+    all i: nat. ('i < length{'tau} =>
+      decide{nth{'tau; 'i};
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; nth{'s; 'i}} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; nth{'s; 'i}} = inr{it} in BTerm{0} + unit) &
+               ((alen{nth{'s; 'i}} = 0 in int) & nmf{nth{'s; 'i}})));
+         r. exst z: int + int. ((nth{'s; 'i} = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))}))
+
+interactive agree2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} Type }
+
+(* rsubP, the token-replacement motive on runtime terms: renP with tau2's tokens generalised to s (agree2) and
+   nlt generalised to litfix. *)
+define unfold_rsubP : rsubP{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all s: list{BTerm{0}}. all n: int. all n2: int.
+   all dl: list{int}. all m: bool. (length{'tau} = bdepth{'t} in int => (agree2{'rho; 's; 'tau} =>
+      (litfix{'rho; 't} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; 'dl; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+         tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; substl{'t; 's}} ~
+         tc2r{'m; 'n; 'dl; substl{'t; map{y. tok2{'y}; 'tau}}})))))
+
+define unfold_rsubRest : rsubRest{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all s: list{BTerm{0}}. all n: int. all n2: int.
+   (length{'tau} = bdepth{'t} in int => (agree2{'rho; 's; 'tau} =>
+      (litfix{'rho; 't} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; nil; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+      all p: Operator. all t1: BTerm{0}.
+         rRest{substl{'t; 's}; 'p; 't1; 'n2} ~ rRest{substl{'t; map{y. tok2{'y}; 'tau}}; 'p; 't1; 'n})))))
+
+define unfold_rsubArg : rsubArg{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all s: list{BTerm{0}}. all n: int. all n2: int.
+   (length{'tau} = bdepth{'t} in int => (agree2{'rho; 's; 'tau} =>
+      (litfix{'rho; 't} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; nil; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+      all p: Operator.
+         rArg{substl{'t; 's}; 'p; 'n2} ~ rArg{substl{'t; map{y. tok2{'y}; 'tau}}; 'p; 'n})))))
+
+define unfold_rsubEffa : rsubEffa{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all s: list{BTerm{0}}. all n: int. all n2: int.
+   (length{'tau} = bdepth{'t} in int => (agree2{'rho; 's; 'tau} =>
+      (litfix{'rho; 't} = btrue in bool => (injS{'rho; substl{'t; map{y. tok2{'y}; 'tau}}; nil; 'n} =>
+      ((all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int) =>
+      all k: nat.
+         rEffa{substl{'t; 's}; 'n2; 'k} ~ rEffa{substl{'t; map{y. tok2{'y}; 'tau}}; 'n; 'k})))))
+
+define unfold_rsubAl : rsubAl{'rho; 't} <-->
+   all tau: list{BTerm{0} + (int + int)}. all s: list{BTerm{0}}.
+   (length{'tau} = bdepth{'t} in int => (agree2{'rho; 's; 'tau} =>
+      alen{substl{'t; 's}} = alen{substl{'t; map{y. tok2{'y}; 'tau}}} in int))

@@ -2,3 +2,10 @@
 extends Virl2_semr
 declare nvar{'t}
 declare litfix{'rho; 't}
+declare nmf{'v}
+declare agree2{'rho; 's; 'tau}
+declare rsubP{'rho; 't}
+declare rsubRest{'rho; 't}
+declare rsubArg{'rho; 't}
+declare rsubEffa{'rho; 't}
+declare rsubAl{'rho; 't}

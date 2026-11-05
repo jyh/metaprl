@@ -719,3 +719,46 @@ interactive occ_rs0 'd 'op 'n :
    sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
    sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} =>
       occ2{'rho 'a; substl{nth{'st; 'i}; 's}} = occ2{'a; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}} in bool) }
+
+(* cnhd_ren's rsub form: eff's name read (the head argument of kid 2's list) moves by rho across the token replacement. *)
+interactive cnhd_rsub 'd 'op 'st 'tau 's :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'xs2 in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- litfix{'rho; nth{'st; 2}} = btrue in bool } -->
+   sequent { <H> >- argl{substl{nth{'st; 2}; 's}} ~ inl{'xs2} } -->
+   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
+   sequent { <H> >- 1 <= length{'xs} } -->
+   sequent { <H> >- cn2{hd{'xs2}} ~ omap{'rho; cn2{hd{'xs}}} }
+
+(* eff's name read occurs in kid 2's instance (for injS); cnhd_rsub's premises, so the two share one skeleton. *)
+interactive cnhd_occ2s 'd 'op 'st 'rho 's 'xs2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'xs2 in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- litfix{'rho; nth{'st; 2}} = btrue in bool } -->
+   sequent { <H> >- argl{substl{nth{'st; 2}; 's}} ~ inl{'xs2} } -->
+   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
+   sequent { <H> >- 1 <= length{'xs} } -->
+   sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
+      "assert"{occ2{'k; substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}}}) }

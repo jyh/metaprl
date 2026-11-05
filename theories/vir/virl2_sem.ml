@@ -681,3 +681,41 @@ interactive cn2_rsub 'd 'op 'st :
    sequent { <H> >- agree2{'rho; 's; 'tau} } -->
    sequent { <H> >- litfix{'rho; nth{'st; 0}} = btrue in bool } -->
    sequent { <H> >- cn2{substl{nth{'st; 0}; 's}} ~ omap{'rho; cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}}} }
+
+(* occ2_kid_inst with the node's not-a-name fact given directly (litfix, unlike nlt, does not carry it). *)
+interactive occ2_kid_instb 'd 'op 'st 'i :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- "assert"{occ2{'k; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}}} }
+
+(* occ_ren0's rsub form: a live name occurs in a binder-free kid's instance by s at rho a exactly when it occurs in the source
+   instance (rho injective on the node's name set); the node is no name, so its kid carries litfix. *)
+interactive occ_rs0 'd 'op 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} =>
+      occ2{'rho 'a; substl{nth{'st; 'i}; 's}} = occ2{'a; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}} in bool) }

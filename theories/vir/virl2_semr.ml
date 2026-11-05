@@ -1173,3 +1173,15 @@ interactive cn2_occ2 'd 'op 'st 'rho 'tau2 :
    sequent { <H> >- nlt{nth{'st; 0}} = btrue in bool } -->
    sequent { <H> >- all k: int. (cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}} = inl{'k} in int + unit =>
       "assert"{occ2{'k; substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}}}) }
+
+(* ret's body across the renaming, on variables: the name read moves by rho, the live list by map rho, and rho is injective
+   between the read name and the live names. *)
+interactive ret_ren :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- 'T2 ~ 'T } -->
+   sequent { <H> >- all dl: list{int}. all o: int + unit.
+      ((all k: int. ('o = inl{'k} in int + unit => all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int)))) =>
+      decide{omap{'rho; 'o}; k. ifthenelse{band{beq_int{length{'dl}; 1}; beq_int{hd{map{x. 'rho 'x; 'dl}}; 'k}}; inl{ty_cap}; inr{it}};
+         x. ifthenelse{beq_int{length{'dl}; 0}; 'T2; inr{it}}} ~
+      decide{'o; k. ifthenelse{band{beq_int{length{'dl}; 1}; beq_int{hd{'dl}; 'k}}; inl{ty_cap}; inr{it}};
+         x. ifthenelse{beq_int{length{'dl}; 0}; 'T; inr{it}}}) }

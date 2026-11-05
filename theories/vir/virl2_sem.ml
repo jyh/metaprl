@@ -1111,3 +1111,37 @@ interactive agr_ntyops 'rho 'tau :
    [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
    sequent { <H> >- agree2{'rho; 's; 'tau} } -->
    sequent { <H> >- all i: nat. ('i < length{'s} => tyop{nth{'s; 'i}} = bfalse in bool) }
+
+(* tyR_r / tyR_l / tyR_nc across the token replacement: a type-term instance reads no replaced variable on either side
+   (tyopS_substl from tau, tyopG from s, whose elements are no type terms by agree2). *)
+interactive tyRs_r 'rho :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'T in BTerm } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- ty_eq2{'T; substl{'x; 's}} = ty_eq2{'T; substl{'x; map{y. tok2{'y}; 'tau}}} in bool }
+
+interactive tyRs_l 'rho :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'T in BTerm } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- ty_eq2{substl{'x; 's}; 'T} = ty_eq2{substl{'x; map{y. tok2{'y}; 'tau}}; 'T} in bool }
+
+interactive tyRs_nc 'rho :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- no_cap{substl{'x; 's}} = no_cap{substl{'x; map{y. tok2{'y}; 'tau}}} in bool }

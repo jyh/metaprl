@@ -1387,3 +1387,16 @@ interactive renP_letn 'd 'op 'st 'T :
          subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}; a_tvar{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau2}}}}} ~
       tc2r{btrue; 'n +@ 1; lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl};
          subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}; a_tvar{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}}}} }
+
+(* let across the renaming, on variables: the bound kid's answer o is shared (renP_let1 rewrites it first); the annotation test
+   ty_eq2{t1; A} has one answer on both instances (tyR_r); then the cap arm by C2 ~ C and the non-cap arm by N2 ~ N, which
+   holds where the annotation reads as a type (renP_letn). *)
+interactive let_ren :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'A2 in BTerm } -->
+   sequent { <H> >- all t: BTerm. ty_eq2{'t; 'A2} = ty_eq2{'t; 'A} in bool } -->
+   sequent { <H> >- 'C2 ~ 'C } -->
+   sequent { <H>; t: BTerm; u: ty_eq2{'t; 'A} = btrue in bool >- 'N2 ~ 'N } -->
+   sequent { <H> >- all o: BTerm{0} + unit.
+      decide{'o; t1. ifthenelse{ty_eq2{'t1; 'A2}; ifthenelse{ty_eq2{'t1; ty_cap}; 'C2; 'N2}; inr{it}}; x. inr{it}} ~
+      decide{'o; t1. ifthenelse{ty_eq2{'t1; 'A}; ifthenelse{ty_eq2{'t1; ty_cap}; 'C; 'N}; inr{it}}; x. inr{it}} }

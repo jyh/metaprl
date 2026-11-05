@@ -1066,3 +1066,56 @@ interactive injS_bind2_ty 'd 'op 'st 'dl :
    sequent { <H> >- nlt{'A} = btrue in bool } -->
    sequent { <H> >- nlt{'B} = btrue in bool } -->
    sequent { <H> >- injS{'rho; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{inl{'A}}}; tok2{inl{'B}}}; nil; 'n} }
+
+(* The prim branch's argument body reads its operator only through pty1 / pty, which give inr on both name tokens' operators. *)
+interactive rArg_cv :
+   sequent { <H> >- rArg{'e; cvar_op; 'n} ~ rArg{'e; capv_op; 'n} }
+
+(* At a token head, the argument body across the renaming: tokR keeps a type token and sends a name token to a name token. *)
+interactive rArg_tokop :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all p: Operator. rArg{'X2; 'p; 'n2} ~ rArg{'X; 'p; 'n} } -->
+   sequent { <H> >- all y: BTerm{0} + (int + int). all z: BTerm{0} + (int + int). (tokR{'rho; 'y; 'z} =>
+      dest_bterm{tok2{'z}; l, r. inr{it}; d1, p, st2. rArg{'X2; 'p; 'n2}} ~
+      dest_bterm{tok2{'y}; l, r. inr{it}; d1, p, st2. rArg{'X; 'p; 'n}}) }
+
+(* The prim branch's head: kid 0's operator, read across the renaming, feeds the argument body. *)
+interactive renPrim0 'd 'op 'st 'rho :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 0 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- all p: Operator. rArg{'X2; 'p; 'n2} ~ rArg{'X; 'p; 'n} } -->
+   sequent { <H> >- dest_bterm{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau2}}; l, r. inr{it}; d1, p, st2. rArg{'X2; 'p; 'n2}} ~
+      dest_bterm{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}; l, r. inr{it}; d1, p, st2. rArg{'X; 'p; 'n}} }
+
+(* renArg's motive at a binder-free kid of a node, from the node's own hypotheses (renRest_kid0's shape). *)
+interactive renArg_kid0 'd 'op 'st 'rho :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 0 in int } -->
+   sequent { <H> >- all_list{'st; c. renArg{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; nil; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- rArg{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; 'p; 'n2} ~
+      rArg{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; 'p; 'n} }

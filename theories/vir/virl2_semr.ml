@@ -1433,3 +1433,24 @@ interactive argl_tok :
    [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
    sequent { <H> >- argl{tok2{'y}} ~ inr{it} }
 
+
+(* eff's name read: the head argument of kid 2's list moves by rho across the renaming (cn2_ren at the list's cons node). *)
+interactive cnhd_ren 'd 'op 'st 'tau 'tau2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'xs2 in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{nth{'st; 2}} = btrue in bool } -->
+   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}} ~ inl{'xs2} } -->
+   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
+   sequent { <H> >- 1 <= length{'xs} } -->
+   sequent { <H> >- cn2{hd{'xs2}} ~ omap{'rho; cn2{hd{'xs}}} }

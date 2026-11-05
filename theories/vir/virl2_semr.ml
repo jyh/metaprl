@@ -1667,3 +1667,24 @@ interactive renP_mk :
    sequent { <H> >- all_list{'st; c. renEffa{'rho; 'c}} } -->
    sequent { <H> >- all_list{'st; c. renAl{'c}} } -->
    sequent { <H> >- renP{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* The renaming lemma's Tait induction: the five motives hold on every term. *)
+interactive ren_tait :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- renP{'rho; 't} & renArg{'rho; 't} & renRest{'rho; 't} & renEffa{'rho; 't} & renAl{'t} }
+
+(* The renaming lemma: on a closed, label-free term, renaming the live names and shifting the fresh counter by an
+   injective rho commutes with the runtime checker. *)
+interactive tc2r_ren :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- nlt{'e} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; 'e; 'dl; 'n} } -->
+   sequent { <H> >- all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int } -->
+   sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; 'e} ~ tc2r{'m; 'n; 'dl; 'e} }

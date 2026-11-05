@@ -142,3 +142,66 @@ interactive rsubP_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- rsubP{'rho; var{'l; 'r}} }
+
+(* On an nlc term the three companions' readers give inr and the argument-list length is 0. *)
+interactive nlc_rRest :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nlc{'v} = btrue in bool } -->
+   sequent { <H> >- rRest{'v; 'p; 't1; 'n} ~ inr{it} }
+
+interactive nlc_rArg :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nlc{'v} = btrue in bool } -->
+   sequent { <H> >- rArg{'v; 'p; 'n} ~ inr{it} }
+
+interactive nlc_argl :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nlc{'v} = btrue in bool } -->
+   sequent { <H> >- Virl2_typing!argl{'v} ~ inr{it} }
+
+interactive nlc_rEffa :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nlc{'v} = btrue in bool } -->
+   sequent { <H> >- rEffa{'v; 'n; 'k} ~ inr{it} }
+
+interactive nlc_alen :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nlc{'v} = btrue in bool } -->
+   sequent { <H> >- alen{'v} ~ 0 }
+
+(* Every replacement agree2 allows is nlc: a value by agree2's own clause, a name token by its op. *)
+interactive agr_nlc 'rho 'y :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((nlc{'v} = btrue in bool) & nmf{'v})));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- nlc{'v} = btrue in bool }
+
+interactive rsubRest_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- rsubRest{'rho; var{'l; 'r}} }
+
+interactive rsubArg_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- rsubArg{'rho; var{'l; 'r}} }
+
+interactive rsubEffa_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- rsubEffa{'rho; var{'l; 'r}} }
+
+interactive rsubAl_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- rsubAl{'rho; var{'l; 'r}} }

@@ -878,3 +878,63 @@ interactive rsubP_letc 'd 'op 'st :
          subst{substl{nth{'st; 2}; 's}; a_cvar{'n2}}} ~
       tc2r{btrue; 'n +@ 1; append{lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl}; 'n :: nil};
          subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}; a_cvar{'n}}} }
+
+(* tyop_kids / tyop_substl_aux / tyop_substl with any closed list s in tau2's tokens: an instance that is all type operators reads
+   no substituted variable, so the substitution's other list does not matter. *)
+interactive tyopS_kids :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'tau} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (length{'tau} <= bdepth{'c} => ("assert"{tyop{substl{'c; map{y. tok2{'y}; 'tau}}}} =>
+         substl{'c; 's} = substl{'c; map{y. tok2{'y}; 'tau}} in BTerm))} =>
+      ("assert"{list_ind{map{x. tyop{'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}}; btrue; h, tl, r. band{'h; 'r}}} =>
+      map{y. substl{'y; 's}; 'st} = map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st} in list{BTerm})))) }
+
+interactive tyopS_substl_aux :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- all x: BTerm. (length{'tau} <= bdepth{'x} => ("assert"{tyop{substl{'x; map{y. tok2{'y}; 'tau}}}} =>
+      substl{'x; 's} = substl{'x; map{y. tok2{'y}; 'tau}} in BTerm)) }
+
+interactive tyopS_substl :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{tyop{substl{'x; map{y. tok2{'y}; 'tau}}}} } -->
+   sequent { <H> >- substl{'x; 's} ~ substl{'x; map{y. tok2{'y}; 'tau}} }
+
+(* renP_letn's rsub form: let-n's body (kid 2, one type binder) across the token replacement. *)
+interactive rsubP_letn 'd 'op 'st 'T :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 1} = 0 in int } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 1 in int } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   [wf] sequent { <H> >- 'T in BTerm } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- ty_eq2{'T; substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}} = btrue in bool } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- tc2r{btrue; 'n2 +@ 1; lfiltn2{substl{nth{'st; 1}; 's}; map{x. 'rho 'x; 'dl}};
+         subst{substl{nth{'st; 2}; 's}; a_tvar{substl{nth{'st; 0}; 's}}}} ~
+      tc2r{btrue; 'n +@ 1; lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl};
+         subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}; a_tvar{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}}}} }

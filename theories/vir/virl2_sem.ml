@@ -229,3 +229,32 @@ interactive litfix_kid 'd 'op :
    sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
    sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
    sequent { <H> >- litfix{'rho; nth{'st; 'i}} = btrue in bool }
+
+(* A binder's token pair related by tokR meets agree2's clause, the replacement being the new token itself. *)
+interactive agr_tokR 'y2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- tokR{'rho; 'y; 'y2} } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; tok2{'y2}} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; tok2{'y2}} = inr{it} in BTerm{0} + unit) &
+               ((nlc{tok2{'y2}} = btrue in bool) & nmf{tok2{'y2}})));
+         r. exst z: int + int. ((tok2{'y2} = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} }
+
+(* A binder extends both lists by one clause-related pair (agr_tokR's form). *)
+interactive agree2_snoc :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((nlc{'v} = btrue in bool) & nmf{'v})));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- agree2{'rho; append{'s; cons{'v; nil}}; append{'tau; cons{'y; nil}}} }

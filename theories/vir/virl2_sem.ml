@@ -1085,3 +1085,29 @@ interactive ret_injb 'd 'op 'st 's 'n :
    sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
    sequent { <H> >- all k: int. (cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}} = inl{'k} in int + unit =>
       all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int))) }
+
+(* A type term is no atom: tc2r's atom mode accepts none of the type operators (so no agree2 replacement is a type term). *)
+interactive tyop_atm_aux :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- all v: BTerm. ("assert"{tyop{'v}} => tc2r{bfalse; 'n; 'dl; 'v} ~ inr{it}) }
+
+(* No agree2 replacement is a type term: a type token's is an atom (tyop_atm_aux), a name token's a name token. *)
+interactive agr_ntyop 'rho 'y :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- tyop{'v} = bfalse in bool }
+
+interactive agr_ntyops 'rho 'tau :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- all i: nat. ('i < length{'s} => tyop{nth{'s; 'i}} = bfalse in bool) }

@@ -1145,3 +1145,145 @@ interactive tyRs_nc 'rho :
    sequent { <H> >- agree2{'rho; 's; 'tau} } -->
    [wf] sequent { <H> >- 'rho in int -> int } -->
    sequent { <H> >- no_cap{substl{'x; 's}} = no_cap{substl{'x; map{y. tok2{'y}; 'tau}}} in bool }
+
+(* An agree2 replacement's head is no eff operator: an atom (tc2r's atom mode accepts none) or a name token. So a body G that
+   ignores every non-eff operator reads one answer at it and at any token (rsubEff1's var case). *)
+interactive tok_effG :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; alloc_op} = bfalse in bool => (is_same_op{'p; load_op} = bfalse in bool =>
+      (is_same_op{'p; store_op} = bfalse in bool => (is_same_op{'p; free_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op])))) } -->
+   sequent { <H> >- dest_bterm{tok2{'y}; l, r. inr{it}; d1, p, st2. 'G2['p]} ~ dest_bterm{tok2{'y2}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+interactive atm_effG 'ty 'n :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; alloc_op} = bfalse in bool => (is_same_op{'p; load_op} = bfalse in bool =>
+      (is_same_op{'p; store_op} = bfalse in bool => (is_same_op{'p; free_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op])))) } -->
+   sequent { <H> >- dest_bterm{'v; l, r. inr{it}; d1, p, st2. 'G2['p]} ~ dest_bterm{tok2{'y2}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+interactive agr_effG 'rho 'y :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; alloc_op} = bfalse in bool => (is_same_op{'p; load_op} = bfalse in bool =>
+      (is_same_op{'p; store_op} = bfalse in bool => (is_same_op{'p; free_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op])))) } -->
+   sequent { <H> >- dest_bterm{'v; l, r. inr{it}; d1, p, st2. 'G2['p]} ~ dest_bterm{tok2{'y}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+(* The eff branch's body ignores every non-eff operator (rsubEff1's last premise at that body). *)
+interactive noeff_eff :
+   sequent { <H> >- all p: Operator. (is_same_op{'p; alloc_op} = bfalse in bool => (is_same_op{'p; load_op} = bfalse in bool =>
+      (is_same_op{'p; store_op} = bfalse in bool => (is_same_op{'p; free_op} = bfalse in bool =>
+      decide{'K; xs. ifthenelse{is_same_op{'p; alloc_op}; 'A['xs]; ifthenelse{is_same_op{'p; load_op}; 'B['xs];
+         ifthenelse{is_same_op{'p; store_op}; 'C['xs]; ifthenelse{is_same_op{'p; free_op}; 'D['xs]; inr{it}}}}}; x. inr{it}} ~
+      decide{'K; xs. ifthenelse{is_same_op{tvar_op; alloc_op}; 'A['xs]; ifthenelse{is_same_op{tvar_op; load_op}; 'B['xs];
+         ifthenelse{is_same_op{tvar_op; store_op}; 'C['xs]; ifthenelse{is_same_op{tvar_op; free_op}; 'D['xs]; inr{it}}}}}; x. inr{it}})))) }
+
+(* eff_inj's rsub form (ret_injb's at kid 2): s, agree2 and the not-a-name fact sit in eff_inj's tau2, rtokR and nlt slots. *)
+interactive eff_injb 'd 'op 'st 'tau 's 'n 'xs :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
+      "assert"{occ2{'k; substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}}}) } -->
+   sequent { <H> >- 1 <= length{'xs} } -->
+   sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
+      all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int))) }
+
+(* rsubEff1: eff's operator kid (kid 1, binder-free) read across the token replacement (renEff1's form). The two heads may
+   differ (an atom against a tvar token), so G must ignore every non-eff operator; the eff branch's body does. *)
+interactive rsubEff1 'd 'op 'st 'rho :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 1 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 1} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; alloc_op} = bfalse in bool => (is_same_op{'p; load_op} = bfalse in bool =>
+      (is_same_op{'p; store_op} = bfalse in bool => (is_same_op{'p; free_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op])))) } -->
+   sequent { <H> >- dest_bterm{substl{nth{'st; 1}; 's}; l, r. inr{it}; d1, p, st2. 'G2['p]} ~
+      dest_bterm{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+(* The prim analogues (kid 0, rArg's nine guards): r90p.py from the eff forms. *)
+interactive tok_primG :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; add_op} = bfalse in bool => (is_same_op{'p; sub_op} = bfalse in bool => (is_same_op{'p; mul_op} = bfalse in bool => (is_same_op{'p; lt_op} = bfalse in bool => (is_same_op{'p; le_op} = bfalse in bool => (is_same_op{'p; eq_op} = bfalse in bool => (is_same_op{'p; and_op} = bfalse in bool => (is_same_op{'p; or_op} = bfalse in bool => (is_same_op{'p; not_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op]))))))))) } -->
+   sequent { <H> >- dest_bterm{tok2{'y}; l, r. inr{it}; d1, p, st2. 'G2['p]} ~ dest_bterm{tok2{'y2}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+interactive atm_primG 'ty 'n :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; add_op} = bfalse in bool => (is_same_op{'p; sub_op} = bfalse in bool => (is_same_op{'p; mul_op} = bfalse in bool => (is_same_op{'p; lt_op} = bfalse in bool => (is_same_op{'p; le_op} = bfalse in bool => (is_same_op{'p; eq_op} = bfalse in bool => (is_same_op{'p; and_op} = bfalse in bool => (is_same_op{'p; or_op} = bfalse in bool => (is_same_op{'p; not_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op]))))))))) } -->
+   sequent { <H> >- dest_bterm{'v; l, r. inr{it}; d1, p, st2. 'G2['p]} ~ dest_bterm{tok2{'y2}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+interactive agr_primG 'rho 'y :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; add_op} = bfalse in bool => (is_same_op{'p; sub_op} = bfalse in bool => (is_same_op{'p; mul_op} = bfalse in bool => (is_same_op{'p; lt_op} = bfalse in bool => (is_same_op{'p; le_op} = bfalse in bool => (is_same_op{'p; eq_op} = bfalse in bool => (is_same_op{'p; and_op} = bfalse in bool => (is_same_op{'p; or_op} = bfalse in bool => (is_same_op{'p; not_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op]))))))))) } -->
+   sequent { <H> >- dest_bterm{'v; l, r. inr{it}; d1, p, st2. 'G2['p]} ~ dest_bterm{tok2{'y}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+interactive rsubPrim0 'd 'op 'st 'rho :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 0 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- all p: Operator. (is_same_op{'p; add_op} = bfalse in bool => (is_same_op{'p; sub_op} = bfalse in bool => (is_same_op{'p; mul_op} = bfalse in bool => (is_same_op{'p; lt_op} = bfalse in bool => (is_same_op{'p; le_op} = bfalse in bool => (is_same_op{'p; eq_op} = bfalse in bool => (is_same_op{'p; and_op} = bfalse in bool => (is_same_op{'p; or_op} = bfalse in bool => (is_same_op{'p; not_op} = bfalse in bool => 'G['p] ~ 'G[tvar_op]))))))))) } -->
+   sequent { <H> >- dest_bterm{substl{nth{'st; 0}; 's}; l, r. inr{it}; d1, p, st2. 'G2['p]} ~
+      dest_bterm{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+
+interactive noeff_prim :
+   sequent { <H> >- all p: Operator. (is_same_op{'p; add_op} = bfalse in bool => (is_same_op{'p; sub_op} = bfalse in bool => (is_same_op{'p; mul_op} = bfalse in bool => (is_same_op{'p; lt_op} = bfalse in bool => (is_same_op{'p; le_op} = bfalse in bool => (is_same_op{'p; eq_op} = bfalse in bool => (is_same_op{'p; and_op} = bfalse in bool => (is_same_op{'p; or_op} = bfalse in bool => (is_same_op{'p; not_op} = bfalse in bool => rArg{'e; 'p; 'n} ~ rArg{'e; tvar_op; 'n}))))))))) }

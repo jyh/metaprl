@@ -205,3 +205,27 @@ interactive rsubAl_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- rsubAl{'rho; var{'l; 'r}} }
+
+(* litfix descends: at a node that is neither a type token nor a name, every kid has litfix. *)
+interactive litfix_kids_aux :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all st: list{BTerm}. ("assert"{list_ind{map{x. litfix{'rho; 'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+      all_list{'st; c. "assert"{litfix{'rho; 'c}}}) }
+
+interactive litfix_kids :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. litfix{'rho; 'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} } -->
+   sequent { <H> >- all_list{'st; c. "assert"{litfix{'rho; 'c}}} }
+
+interactive litfix_kid 'd 'op :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- litfix{'rho; nth{'st; 'i}} = btrue in bool }

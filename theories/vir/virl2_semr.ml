@@ -905,3 +905,19 @@ interactive lfiltn2_ren_aux :
    [wf] sequent { <H> >- 'rho in int -> int } -->
    sequent { <H> >- all dl: list{int}. ((all a: int. ("assert"{lmem{'a; 'dl}} => occ2{'rho 'a; 'e2} = occ2{'a; 'e} in bool)) =>
       lfiltn2{'e2; map{x. 'rho 'x; 'dl}} = map{x. 'rho 'x; lfiltn2{'e; 'dl}} in list{int}) }
+
+(* A type position read true by no_cap (lam's and fix's annotations) is all type operators, so the two token instances are one
+   term, and it carries no literal name or type token. *)
+interactive ren_ty_sq :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'tau2} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- no_cap{substl{'x; map{y. tok2{'y}; 'tau}}} = btrue in bool } -->
+   sequent { <H> >- substl{'x; map{y. tok2{'y}; 'tau2}} ~ substl{'x; map{y. tok2{'y}; 'tau}} }
+
+interactive nc_nlt :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- no_cap{'a} = btrue in bool } -->
+   sequent { <H> >- nlt{'a} = btrue in bool }

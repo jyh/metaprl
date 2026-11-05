@@ -1427,3 +1427,9 @@ interactive renEff1 'd 'op 'st 'rho :
    sequent { <H> >- 'G[cvar_op] ~ 'G[capv_op] } -->
    sequent { <H> >- dest_bterm{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}; l, r. inr{it}; d1, p, st2. 'G2['p]} ~
       dest_bterm{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; l, r. inr{it}; d1, p, st2. 'G['p]} }
+
+(* A token's argument list reads inr (its operator is tvar, cvar or capv, never nil or cons). *)
+interactive argl_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- argl{tok2{'y}} ~ inr{it} }
+

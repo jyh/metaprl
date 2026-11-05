@@ -1598,3 +1598,9 @@ interactive renP_efft 'd 'op 'st 'dl :
          subst{substl{nth{'st; 3}; map{y. tok2{'y}; 'tau2}}; a_tvar{'Y}}} ~
       tc2r{btrue; 'n +@ 1; 'dl2;
          subst{substl{nth{'st; 3}; map{y. tok2{'y}; 'tau}}; a_tvar{'Y}}} }
+
+(* A name of lrem k dl is a name of dl (the subset premise of renP_effc / renP_efft for store and free). *)
+interactive lmem_lrem_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all dl: list{int}. ("assert"{lmem{'a; lrem{'k; 'dl}}} => "assert"{lmem{'a; 'dl}}) }

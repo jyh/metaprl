@@ -258,3 +258,48 @@ interactive agree2_snoc :
          r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
    sequent { <H> >- agree2{'rho; append{'s; cons{'v; nil}}; append{'tau; cons{'y; nil}}} }
+
+(* nvar descends: every kid of a var-free node is var-free (nlt_kids' shape, no operator test). *)
+interactive nvar_kids_aux :
+   sequent { <H> >- all st: list{BTerm}. ("assert"{list_ind{map{x. nvar{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+      all_list{'st; c. "assert"{nvar{'c}}}) }
+
+interactive nvar_kids :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. nvar{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} } -->
+   sequent { <H> >- all_list{'st; c. "assert"{nvar{'c}}} }
+
+interactive nvar_kid 'd 'op :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nvar{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- nvar{nth{'st; 'i}} = btrue in bool }
+
+(* A var-free term's numeral readers do not see a substitution (a literal's kid is read the same under substl). *)
+interactive is_num_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all t: BTerm. (length{'s} <= bdepth{'t} => (nvar{'t} = btrue in bool =>
+      is_num{substl{'t; 's}} = is_num{'t} in bool)) }
+
+interactive is_num_substl :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- length{'s} <= bdepth{'t} } -->
+   sequent { <H> >- nvar{'t} = btrue in bool } -->
+   sequent { <H> >- is_num{substl{'t; 's}} ~ is_num{'t} }
+
+interactive vdec_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all t: BTerm. (length{'s} <= bdepth{'t} => (nvar{'t} = btrue in bool =>
+      vdec{substl{'t; 's}} = vdec{'t} in int)) }
+
+interactive vdec_substl :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- length{'s} <= bdepth{'t} } -->
+   sequent { <H> >- nvar{'t} = btrue in bool } -->
+   sequent { <H> >- vdec{substl{'t; 's}} ~ vdec{'t} }

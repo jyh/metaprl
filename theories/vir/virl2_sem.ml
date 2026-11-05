@@ -1287,3 +1287,75 @@ interactive rsubPrim0 'd 'op 'st 'rho :
 
 interactive noeff_prim :
    sequent { <H> >- all p: Operator. (is_same_op{'p; add_op} = bfalse in bool => (is_same_op{'p; sub_op} = bfalse in bool => (is_same_op{'p; mul_op} = bfalse in bool => (is_same_op{'p; lt_op} = bfalse in bool => (is_same_op{'p; le_op} = bfalse in bool => (is_same_op{'p; eq_op} = bfalse in bool => (is_same_op{'p; and_op} = bfalse in bool => (is_same_op{'p; or_op} = bfalse in bool => (is_same_op{'p; not_op} = bfalse in bool => rArg{'e; 'p; 'n} ~ rArg{'e; tvar_op; 'n}))))))))) }
+
+(* The atom ladder's rsub forms (r90h.py): injS_bind2 / injS_bind2_ty with litfix, ren_ty_sq by tyopS_substl. *)
+interactive injS_bind2b 'd 'op 'st 'dl 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'dl2 in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 2 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; tok2{'y1}}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; tok2{'y2}}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl2}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ('n2 <= 'a => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}; 'dl2; 'n2} }
+
+interactive injS_bind2_tyb 'd 'op 'st 'dl :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   [wf] sequent { <H> >- 'B in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 2 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- nlt{'A} = btrue in bool } -->
+   sequent { <H> >- nlt{'B} = btrue in bool } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{inl{'A}}}; tok2{inl{'B}}}; nil; 'n} }
+
+interactive rsub_ty_sq :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- no_cap{substl{'x; map{y. tok2{'y}; 'tau}}} = btrue in bool } -->
+   sequent { <H> >- substl{'x; 's} ~ substl{'x; map{y. tok2{'y}; 'tau}} }
+
+(* The node case of the Tait induction for the token-replacement lemma (renP_mk's form, with the five rsub motives). *)
+interactive rsubP_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. rsubArg{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. rsubRest{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. rsubEffa{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. rsubAl{'rho; 'c}} } -->
+   sequent { <H> >- rsubP{'rho; mk_bterm{'d; 'op; 'st}} }

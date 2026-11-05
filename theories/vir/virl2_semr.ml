@@ -957,3 +957,43 @@ interactive injS_mono 'e 'dl 'n :
    sequent { <H> >- all a: int. (inS{'a; 'e2; 'dl2; 'n2} => inS{'a; 'e; 'dl; 'n}) } -->
    sequent { <H> >- injS{'rho; 'e2; 'dl2; 'n2} }
 
+
+(* An occurrence in a kid's instance is one in the node's instance (a node with nlt true is not a name). *)
+interactive occ2_kid_inst 'd 'op 'st 'i :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- "assert"{occ2{'k; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}}} }
+
+(* A kid under ONE binder (lam, fix's parameter, let, eff): its instance under the binder token y is injective on a name set the caller
+   includes in the node's. A name of the kid's instance is a name of y or of the kid, hence of the node. *)
+interactive injS_bind1 'd 'op 'st 'dl 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'dl2 in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 1 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; tok2{'y}}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl2}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ('n2 <= 'a => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- injS{'rho; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}; 'dl2; 'n2} }

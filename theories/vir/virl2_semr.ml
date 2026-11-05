@@ -704,3 +704,86 @@ interactive renArg_mk :
    sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
    sequent { <H> >- all_list{'st; c. renRest{'rho; 'c}} } -->
    sequent { <H> >- renArg{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* The argument list's length plus one, 0 when the term is not an argument list. argl reads only nil and cons nodes and a token is
+   neither, so two token instances of one term agree on it. *)
+define unfold_alen : alen{'e} <--> decide{argl{'e}; xs. length{'xs} +@ 1; x. 0}
+
+interactive alen_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- alen{'e} in int }
+
+interactive alen_tok :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- alen{tok2{'y}} ~ 0 }
+
+(* A case split on two argument lists of one shape, through their left branches. *)
+interactive decide_alen_sq :
+   [wf] sequent { <H> >- 'X in list{BTerm} + unit } -->
+   [wf] sequent { <H> >- 'X2 in list{BTerm} + unit } -->
+   sequent { <H> >- decide{'X2; xs. length{'xs} +@ 1; x. 0} = decide{'X; xs. length{'xs} +@ 1; x. 0} in int } -->
+   sequent { <H> >- all xs2: list{BTerm}. all xs: list{BTerm}. 'G2['xs2] ~ 'G['xs] } -->
+   sequent { <H> >- decide{'X2; xs. 'G2['xs]; x. inr{it}} ~ decide{'X; xs. 'G['xs]; x. inr{it}} }
+
+(* The fifth motive: the argument list's shape is the same on two token instances. *)
+define unfold_renAl : renAl{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. all tau2: list{BTerm{0} + (int + int)}.
+   (length{'tau} = bdepth{'t} in int => (length{'tau2} = length{'tau} in int =>
+      alen{substl{'t; map{y. tok2{'y}; 'tau2}}} = alen{substl{'t; map{y. tok2{'y}; 'tau}}} in int))
+
+interactive renAl_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- renAl{var{'l; 'r}} }
+
+(* One more atom at the head of both argument lists. *)
+interactive decide_alen_succ :
+   [wf] sequent { <H> >- 'X in list{BTerm} + unit } -->
+   [wf] sequent { <H> >- 'X2 in list{BTerm} + unit } -->
+   sequent { <H> >- decide{'X2; xs. length{'xs} +@ 1; x. 0} = decide{'X; xs. length{'xs} +@ 1; x. 0} in int } -->
+   sequent { <H> >- decide{'X2; xs. (length{'xs} +@ 1) +@ 1; x. 0} = decide{'X; xs. (length{'xs} +@ 1) +@ 1; x. 0} in int }
+
+(* The node case of the argument-list shape. *)
+interactive renAl_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. renAl{'c}} } -->
+   sequent { <H> >- renAl{mk_bterm{'d; 'op; 'st}} }
+
+(* renEffa's motive at a binder-free kid of a node, from the node's own hypotheses (renRest_kid0's shape). *)
+interactive renEffa_kid0 'd 'op 'st 'rho :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 0 in int } -->
+   sequent { <H> >- all_list{'st; c. renEffa{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; nil; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- rEffa{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; 'n2; 'k} ~
+      rEffa{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; 'n; 'k} }
+
+(* The node case of the eff branch's argument-list body, across the renaming. *)
+interactive renEffa_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. renEffa{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. renAl{'c}} } -->
+   sequent { <H> >- renEffa{'rho; mk_bterm{'d; 'op; 'st}} }

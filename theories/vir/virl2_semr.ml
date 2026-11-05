@@ -1129,3 +1129,30 @@ interactive injS_nil 'dl :
    sequent { <H> >- injS{'rho; 'e; 'dl; 'n} } -->
    sequent { <H> >- injS{'rho; 'e; nil; 'n} }
 
+
+(* ret's name read: a token's cn2 is its name (either kind), and kid 0's cn2 moves by rho across the renaming. *)
+interactive cn2_tok :
+   sequent { <H> >- all y: BTerm{0} + (int + int). cn2{tok2{'y}} ~ nmo{'y} }
+
+interactive cn2_ncv :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- cn2{mk_bterm{'d; 'op; 'st}} ~ inr{it} }
+
+interactive cn2_ren 'd 'op 'st :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 0 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{nth{'st; 0}} = btrue in bool } -->
+   sequent { <H> >- cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau2}}} ~ omap{'rho; cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}}} }

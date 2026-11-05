@@ -513,3 +513,46 @@ interactive rsubP_kid2z 'd 'op 'st 'y1 'y2 'z1 'z2 :
    sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
    sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; subst{subst{substl{nth{'st; 'i}; 's}; tok2{'z1}}; tok2{'z2}}} ~
       tc2r{'m; 'n; 'dl; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}} }
+
+(* The node case of the prim branch's tail body, across the token replacement (renRest_mk's form). *)
+interactive rsubRest_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- rsubRest{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* The node case of the prim branch's argument body, across the token replacement (renArg_mk's form). *)
+interactive rsubArg_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. rsubRest{'rho; 'c}} } -->
+   sequent { <H> >- rsubArg{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* The node case of eff's argument reader, across the token replacement (renEffa_mk's form). *)
+interactive rsubEffa_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. rsubEffa{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. rsubAl{'rho; 'c}} } -->
+   sequent { <H> >- rsubEffa{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* The node case of the argument-list length, across the token replacement (renAl_mk's form). *)
+interactive rsubAl_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. rsubAl{'rho; 'c}} } -->
+   sequent { <H> >- rsubAl{'rho; mk_bterm{'d; 'op; 'st}} }

@@ -827,3 +827,31 @@ interactive renP_kid1 'd 'op 'st 'y 'y2 :
    sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
    sequent { <H> >- tc2r{'m; 'n2 +@ 1; map{x. 'rho 'x; 'dl}; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; tok2{'y2}}} ~
       tc2r{'m; 'n +@ 1; 'dl; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }
+
+(* renP_kid1 with the counter unchanged (lam checks its body at n, under its parameter's type token). *)
+interactive renP_kid1z 'd 'op 'st 'y 'y2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 1 in int } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- tokR{'rho; 'y; 'y2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; tok2{'y2}}} ~
+      tc2r{'m; 'n; 'dl; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }

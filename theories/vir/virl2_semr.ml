@@ -1346,3 +1346,44 @@ interactive renP_letc 'd 'op 'st :
          subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}; a_cvar{'n2}}} ~
       tc2r{btrue; 'n +@ 1; append{lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl}; 'n :: nil};
          subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}; a_cvar{'n}}} }
+
+(* let's non-cap live list is lfiltn2{kid 1; dl}: each of its names is a name of the node's set at n. *)
+interactive inS_lfiltn2 'k :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'k in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- "assert"{lmem{'a; lfiltn2{'k; 'dl}}} } -->
+   sequent { <H> >- inS{'a; 'e; 'dl; 'n} }
+
+(* let's non-cap body (kid 2, one binder) across the renaming: the binder's token is the annotation's type token; the annotation
+   (kid 0) reads as a type (ty_eq2{T; K0} is true), so it is one term on both instances. *)
+interactive renP_letn 'd 'op 'st 'T :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 1} = 0 in int } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 1 in int } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- length{'tau2} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   [wf] sequent { <H> >- 'T in BTerm } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- ty_eq2{'T; substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}} = btrue in bool } -->
+   sequent { <H> >- tc2r{btrue; 'n2 +@ 1; lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}; map{x. 'rho 'x; 'dl}};
+         subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}; a_tvar{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau2}}}}} ~
+      tc2r{btrue; 'n +@ 1; lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl};
+         subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}; a_tvar{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}}}} }

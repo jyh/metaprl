@@ -54,6 +54,14 @@ interactive nmf_wf {| intro [] |} :
    [wf] sequent { <H> >- 'v in BTerm } -->
    sequent { <H> >- nmf{'v} Type }
 
+(* The top operator is not an argument-list constructor: rRest, rArg and argl all read inr on such a term. *)
+define unfold_nlc : nlc{'v} <-->
+   dest_bterm{'v; l, r. btrue; d, op, st. bnot{bor{is_same_op{'op; nil_op}; is_same_op{'op; cons_op}}}}
+
+interactive nlc_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nlc{'v} in bool }
+
 (* s replaces the tokens of tau: a type token by a name-free ATOM typed (atom mode, any counter) at the token's
    type; a name token (cvar or capv) by a name token of either kind whose name is rho of the old one. *)
 define unfold_agree2 : agree2{'rho; 's; 'tau} <-->
@@ -62,7 +70,7 @@ define unfold_agree2 : agree2{'rho; 's; 'tau} <-->
       decide{nth{'tau; 'i};
          ty. ((all n: int. tc2r{bfalse; 'n; nil; nth{'s; 'i}} = inl{'ty} in BTerm{0} + unit) &
               ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; nth{'s; 'i}} = inr{it} in BTerm{0} + unit) &
-               ((alen{nth{'s; 'i}} = 0 in int) & nmf{nth{'s; 'i}})));
+               ((nlc{nth{'s; 'i}} = btrue in bool) & nmf{nth{'s; 'i}})));
          r. exst z: int + int. ((nth{'s; 'i} = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))}))
 
@@ -124,7 +132,13 @@ interactive rsub_tok 'rho :
    sequent { <H> >- decide{'y;
          ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
               ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
-               ((alen{'v} = 0 in int) & nmf{'v})));
+               ((nlc{'v} = btrue in bool) & nmf{'v})));
          r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
    sequent { <H> >- tc2r{'m; 'n2; 'dl2; 'v} ~ tc2r{'m; 'n; 'dl; tok2{'y}} }
+
+interactive rsubP_var :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- rsubP{'rho; var{'l; 'r}} }

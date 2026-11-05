@@ -617,3 +617,17 @@ interactive occRs_aux :
    sequent { <H> >- all x: BTerm. (length{'tau} <= bdepth{'x} => ("assert"{litfix{'rho; 'x}} =>
       ((all b: int. ("assert"{occ2{'b; substl{'x; map{y. tok2{'y}; 'tau}}}} => ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
       occ2{'rho 'a; substl{'x; 's}} = occ2{'a; substl{'x; map{y. tok2{'y}; 'tau}}} in bool))) }
+
+(* cn2 names a name the term carries: a capability name read by cn2 occurs (no nlt needed: cn2 and occ2 read the same
+   first numeral kid of a cvar/capv node). *)
+interactive cn2_occ2g :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- cn2{'t} = inl{'k} in int + unit } -->
+   sequent { <H> >- "assert"{occ2{'k; 't}} }
+
+(* A name-free value reads no capability name. *)
+interactive cn2_nmf :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- nmf{'v} } -->
+   sequent { <H> >- cn2{'v} ~ inr{it} }

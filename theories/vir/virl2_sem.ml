@@ -423,3 +423,93 @@ interactive rsubAl_kid0 'd 'op 'st 'rho :
    sequent { <H> >- length{'tau} = 'd in int } -->
    sequent { <H> >- agree2{'rho; 's; 'tau} } -->
    sequent { <H> >- alen{substl{nth{'st; 'i}; 's}} = alen{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}} in int }
+
+(* The rsub motive at a kid under ONE binder of a node that is no name: the binder's token is y on the source side and its
+   tokR partner y2 on the replaced side (agree2_snoc with agr_tokR). renP_kid1's form. *)
+interactive rsubP_kid1 'd 'op 'st 'y 'y2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 1 in int } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- tokR{'rho; 'y; 'y2} } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}; 'dl; 'n +@ 1} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{'m; 'n2 +@ 1; map{x. 'rho 'x; 'dl}; subst{substl{nth{'st; 'i}; 's}; tok2{'y2}}} ~
+      tc2r{'m; 'n +@ 1; 'dl; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }
+
+(* rsubP_kid1 with the counters unchanged (a type binder), and the two-binder form (renP_kid1z / renP_kid2z's). *)
+interactive rsubP_kid1z 'd 'op 'st 'y 'y2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 1 in int } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- tokR{'rho; 'y; 'y2} } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; subst{substl{nth{'st; 'i}; 's}; tok2{'y2}}} ~
+      tc2r{'m; 'n; 'dl; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }
+
+interactive rsubP_kid2z 'd 'op 'st 'y1 'y2 'z1 'z2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'z1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'z2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 2 in int } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- tokR{'rho; 'y1; 'z1} } -->
+   sequent { <H> >- tokR{'rho; 'y2; 'z2} } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; subst{subst{substl{nth{'st; 'i}; 's}; tok2{'z1}}; tok2{'z2}}} ~
+      tc2r{'m; 'n; 'dl; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}} }

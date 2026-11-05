@@ -1365,3 +1365,30 @@ interactive rsub_tait :
    [wf] sequent { <H> >- 'rho in int -> int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- rsubP{'rho; 't} & rsubArg{'rho; 't} & rsubRest{'rho; 't} & rsubEffa{'rho; 't} & rsubAl{'rho; 't} }
+
+(* The token-replacement lemma at depth 0: on a closed term whose literal names rho fixes, renaming the live names
+   and shifting the fresh counter by an injective rho commutes with the runtime checker (tc2r_ren with litfix). *)
+interactive tc2r_rsub0 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- litfix{'rho; 'e} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; 'e; 'dl; 'n} } -->
+   sequent { <H> >- all i: nat. 'rho ('n +@ 'i) = 'n2 +@ 'i in int } -->
+   sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; 'e} ~ tc2r{'m; 'n; 'dl; 'e} }
+
+(* A map by rho over a list whose members rho fixes is that list. *)
+interactive map_fixl_aux :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all dl: list{int}. ((all a: int. ("assert"{lmem{'a; 'dl}} => 'rho 'a = 'a in int)) =>
+      map{x. 'rho 'x; 'dl} = 'dl in list{int}) }
+
+interactive map_fixl :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => 'rho 'a = 'a in int) } -->
+   sequent { <H> >- map{x. 'rho 'x; 'dl} ~ 'dl }

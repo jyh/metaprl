@@ -1359,3 +1359,9 @@ interactive rsubP_mk :
    sequent { <H> >- all_list{'st; c. rsubEffa{'rho; 'c}} } -->
    sequent { <H> >- all_list{'st; c. rsubAl{'rho; 'c}} } -->
    sequent { <H> >- rsubP{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* The token-replacement lemma's Tait induction: the five rsub motives hold on every term (ren_tait's form). *)
+interactive rsub_tait :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- rsubP{'rho; 't} & rsubArg{'rho; 't} & rsubRest{'rho; 't} & rsubEffa{'rho; 't} & rsubAl{'rho; 't} }

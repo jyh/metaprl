@@ -1119,3 +1119,13 @@ interactive renArg_kid0 'd 'op 'st 'rho :
    sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
    sequent { <H> >- rArg{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; 'p; 'n2} ~
       rArg{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; 'p; 'n} }
+
+(* Dropping the live-name list from injS (its name set only shrinks). *)
+interactive injS_nil 'dl :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- injS{'rho; 'e; 'dl; 'n} } -->
+   sequent { <H> >- injS{'rho; 'e; nil; 'n} }
+

@@ -1185,3 +1185,24 @@ interactive ret_ren :
          x. ifthenelse{beq_int{length{'dl}; 0}; 'T2; inr{it}}} ~
       decide{'o; k. ifthenelse{band{beq_int{length{'dl}; 1}; beq_int{hd{'dl}; 'k}}; inl{ty_cap}; inr{it}};
          x. ifthenelse{beq_int{length{'dl}; 0}; 'T; inr{it}}}) }
+
+(* ret's injectivity premise from the node's injS: a name ret reads from kid 0's instance is in the kid's name set, as is every
+   live name, so rho is injective between them. *)
+interactive ret_inj 'd 'op 'st 'tau2 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 0 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all k: int. (cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}} = inl{'k} in int + unit =>
+      all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int))) }

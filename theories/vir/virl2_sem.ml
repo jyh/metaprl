@@ -631,3 +631,53 @@ interactive cn2_nmf :
    [wf] sequent { <H> >- 'v in BTerm } -->
    sequent { <H> >- nmf{'v} } -->
    sequent { <H> >- cn2{'v} ~ inr{it} }
+
+(* cn2's variable case across the token replacement: a type token reads no name on either side (nmf / nmo), a name
+   token reads rho of its name (agree2's nmo equation). *)
+interactive cn2s_tok :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- cn2{'v} = omap{'rho; cn2{tok2{'y}}} in int + unit }
+
+(* cn2's literal case: a cvar/capv node whose first kid is a var-free numeral fixed by rho reads that numeral on both
+   sides of the token replacement. *)
+interactive cn2s_lit :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'e in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- all_list{'st; c. length{'tau} <= bdepth{'c}} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = btrue in bool } -->
+   sequent { <H> >- "assert"{list_ind{'st; bfalse; h, tl, r. ifthenelse{band{is_num{'h}; nvar{'h}}; beq_int{'rho vdec{'h}; vdec{'h}}; bfalse}}} } -->
+   sequent { <H> >- compatible_shapes{'e; shape{'op}; map{y. substl{'y; 's}; 'st}} } -->
+   sequent { <H> >- compatible_shapes{'e; shape{'op}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}} } -->
+   sequent { <H> >- map{y. substl{'y; 's}; 'st} in list{BTerm} } -->
+   sequent { <H> >- map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st} in list{BTerm} } -->
+   sequent { <H> >- cn2{mk_bterm{'e; 'op; map{y. substl{'y; 's}; 'st}}} =
+      omap{'rho; cn2{mk_bterm{'e; 'op; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}}}} in int + unit }
+
+(* cn2_ren's rsub form: kid 0's capability name moves by rho across the token replacement (litfix replaces nlt). *)
+interactive cn2_rsub 'd 'op 'st :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 0 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- litfix{'rho; nth{'st; 0}} = btrue in bool } -->
+   sequent { <H> >- cn2{substl{nth{'st; 0}; 's}} ~ omap{'rho; cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}}} }

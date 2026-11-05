@@ -110,3 +110,21 @@ define unfold_rsubAl : rsubAl{'rho; 't} <-->
    all tau: list{BTerm{0} + (int + int)}. all s: list{BTerm{0}}.
    (length{'tau} = bdepth{'t} in int => (agree2{'rho; 's; 'tau} =>
       alen{substl{'t; 's}} = alen{substl{'t; map{y. tok2{'y}; 'tau}}} in int))
+
+(* rsubP's variable case: a replacement related to its token by agree2 is checked like the token. *)
+interactive rsub_tok 'rho :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'dl2 in list{int} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((alen{'v} = 0 in int) & nmf{'v})));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- tc2r{'m; 'n2; 'dl2; 'v} ~ tc2r{'m; 'n; 'dl; tok2{'y}} }

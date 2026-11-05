@@ -1604,3 +1604,66 @@ interactive lmem_lrem_aux :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'a in int } -->
    sequent { <H> >- all dl: list{int}. ("assert"{lmem{'a; lrem{'k; 'dl}}} => "assert"{lmem{'a; 'dl}}) }
+
+(* renAl's motive at a binder-free kid of a node: the two token instances' argument lists have one shape (renEffa_kid0's form). *)
+interactive renAl_kid0 'd 'op 'st :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 0 in int } -->
+   sequent { <H> >- all_list{'st; c. renAl{'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- length{'tau2} = 'd in int } -->
+   sequent { <H> >- alen{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}} = alen{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}} in int }
+
+(* decide_alen_sq with the case equations: the two argument lists' left branches, each knowing which list it is. *)
+interactive decide_alen_sq2 :
+   [wf] sequent { <H> >- 'X in list{BTerm} + unit } -->
+   [wf] sequent { <H> >- 'X2 in list{BTerm} + unit } -->
+   sequent { <H> >- decide{'X2; xs. length{'xs} +@ 1; x. 0} = decide{'X; xs. length{'xs} +@ 1; x. 0} in int } -->
+   sequent { <H>; xs2: list{BTerm}; e2: 'X2 ~ inl{'xs2}; xs: list{BTerm}; e: 'X ~ inl{'xs} >- 'G2['xs2] ~ 'G['xs] } -->
+   sequent { <H> >- decide{'X2; xs. 'G2['xs]; x. inr{it}} ~ decide{'X; xs. 'G['xs]; x. inr{it}} }
+
+(* eff's injectivity premise from the node's injS (ret_inj at kid 2): a name read from the head of kid 2's argument list
+   occurs in the kid's instance (cnhd_occ2), so rho is injective between it and every live name. *)
+interactive eff_inj 'd 'op 'st 'tau 'tau2 'n 'xs :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
+      "assert"{occ2{'k; substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}}}) } -->
+   sequent { <H> >- 1 <= length{'xs} } -->
+   sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
+      all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int))) }
+
+(* The node case of the Tait induction for the renaming lemma (srcP_mk's shape, with the five motives). *)
+interactive renP_mk :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. renArg{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. renRest{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. renEffa{'rho; 'c}} } -->
+   sequent { <H> >- all_list{'st; c. renAl{'c}} } -->
+   sequent { <H> >- renP{'rho; mk_bterm{'d; 'op; 'st}} }

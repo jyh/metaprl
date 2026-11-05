@@ -787,3 +787,43 @@ interactive renEffa_mk :
    sequent { <H> >- all_list{'st; c. renEffa{'rho; 'c}} } -->
    sequent { <H> >- all_list{'st; c. renAl{'c}} } -->
    sequent { <H> >- renEffa{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* Extending both token lists by one R-related pair keeps them R-related (a binder's token). *)
+interactive rtokR_snoc :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- tokR{'rho; 'y; 'y2} } -->
+   sequent { <H> >- rtokR{'rho; append{'tau; cons{'y; nil}}; append{'tau2; cons{'y2; nil}}} }
+
+(* The renaming motive at a kid under ONE binder of a node (nth{shape{op}; i} = 1): the kid is checked at n + 1 under the binder's token,
+   y on the source side and y2 on the renamed side (tokR-related). The kid's dl and its injS are the caller's (each binder form builds its own). *)
+interactive renP_kid1 'd 'op 'st 'y 'y2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 1 in int } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- tokR{'rho; 'y; 'y2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}; 'dl; 'n +@ 1} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{'m; 'n2 +@ 1; map{x. 'rho 'x; 'dl}; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; tok2{'y2}}} ~
+      tc2r{'m; 'n +@ 1; 'dl; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }

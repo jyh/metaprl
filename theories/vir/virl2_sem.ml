@@ -1028,3 +1028,60 @@ interactive rsubP_efft 'd 'op 'st 'dl :
          subst{substl{nth{'st; 3}; 's}; a_tvar{'Y}}} ~
       tc2r{btrue; 'n +@ 1; 'dl2;
          subst{substl{nth{'st; 3}; map{y. tok2{'y}; 'tau}}; a_tvar{'Y}}} }
+
+(* tyop_substl over ANY two replacement lists: when no element of u is a type term, a type-term instance at u reads no
+   replaced variable, so it is the instance at w too (tyopS_substl's mirror, at u = s, needs it). *)
+interactive substl_map_p_wf :
+   [wf] sequent { <H> >- 'us in list{BTerm{0}} } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'us} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} => map{y. substl{'y; 'us}; 'st} in list{BTerm})) }
+
+interactive tyopG_kids :
+   [wf] sequent { <H> >- 'us in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'ws in list{BTerm{0}} } -->
+   sequent { <H> >- length{'ws} = length{'us} in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'us} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (length{'us} <= bdepth{'c} => ("assert"{tyop{substl{'c; 'us}}} =>
+         substl{'c; 'ws} = substl{'c; 'us} in BTerm))} =>
+      ("assert"{list_ind{map{x. tyop{'x}; map{y. substl{'y; 'us}; 'st}}; btrue; h, tl, r. band{'h; 'r}}} =>
+      map{y. substl{'y; 'ws}; 'st} = map{y. substl{'y; 'us}; 'st} in list{BTerm})))) }
+
+interactive tyopG_aux :
+   [wf] sequent { <H> >- 'us in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'ws in list{BTerm{0}} } -->
+   sequent { <H> >- length{'ws} = length{'us} in int } -->
+   sequent { <H> >- all i: nat. ('i < length{'us} => tyop{nth{'us; 'i}} = bfalse in bool) } -->
+   sequent { <H> >- all x: BTerm. (length{'us} <= bdepth{'x} => ("assert"{tyop{substl{'x; 'us}}} =>
+      substl{'x; 'ws} = substl{'x; 'us} in BTerm)) }
+
+interactive tyopG :
+   [wf] sequent { <H> >- 'us in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'ws in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'ws} = length{'us} in int } -->
+   sequent { <H> >- length{'us} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{tyop{substl{'x; 'us}}} } -->
+   sequent { <H> >- all i: nat. ('i < length{'us} => tyop{nth{'us; 'i}} = bfalse in bool) } -->
+   sequent { <H> >- substl{'x; 'ws} ~ substl{'x; 'us} }
+
+(* ret_inj's rsub form: the read name of ret's kid 0 is injective against dl (cn2_occ2g, so no nlt; s, agree2 and
+   the not-a-name fact sit in ret_inj's tau2, rtokR and nlt slots so the proof's hyp numbers stand). *)
+interactive ret_injb 'd 'op 'st 's 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 0 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 0} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all k: int. (cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}} = inl{'k} in int + unit =>
+      all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int))) }

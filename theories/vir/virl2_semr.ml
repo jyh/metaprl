@@ -1244,3 +1244,47 @@ interactive occ_ren0 'd 'op 'n :
    sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
    sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} =>
       occ2{'rho 'a; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}} = occ2{'a; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}} in bool) }
+
+interactive lmem_lfilt2_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all dl: list{int}. ("assert"{lmem{'a; lfilt2{'e; 'dl}}} => "assert"{lmem{'a; 'dl}}) }
+
+interactive lmem_lfiltn2_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all dl: list{int}. ("assert"{lmem{'a; lfiltn2{'e; 'dl}}} => "assert"{lmem{'a; 'dl}}) }
+
+(* A name of the filtered set (at n + 1) is a name of the unfiltered one (at n). *)
+interactive inS_lfilt2 'k :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'k in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- inS{'a; 'e; lfilt2{'k; 'dl}; 'n +@ 1} } -->
+   sequent { <H> >- inS{'a; 'e; 'dl; 'n} }
+
+(* let's bound kid (kid 1, binder-free) across the renaming: it is checked at n + 1 under the live names it reads, lfilt2{kid; dl}. *)
+interactive renP_let1 'd 'op 'st :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 1 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 1} = 0 in int } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- length{'tau2} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{btrue; 'n2 +@ 1; lfilt2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}; map{x. 'rho 'x; 'dl}}; substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}} ~
+      tc2r{btrue; 'n +@ 1; lfilt2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl}; substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}} }

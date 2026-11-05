@@ -1318,3 +1318,31 @@ interactive inS_cv :
    [wf] sequent { <H> >- 'dl in list{int} } -->
    [wf] sequent { <H> >- 'n in int } -->
    sequent { <H> >- all a: int. ("assert"{occ2{'a; tok2{inr{inl{'n}}}}} => inS{'a; 'e; 'dl; 'n}) }
+
+(* let-cap's body (kid 2, one binder) across the renaming: checked at n + 1 under the fresh name's cvar token, its live names
+   lfiltn2{kid 1; dl} with n appended (n2 = rho n on the renamed side). *)
+interactive renP_letc 'd 'op 'st :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 2 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 1} = 0 in int } -->
+   sequent { <H> >- nth{shape{'op}; 2} = 1 in int } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- length{'tau2} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{btrue; 'n2 +@ 1; append{lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}; map{x. 'rho 'x; 'dl}}; 'n2 :: nil};
+         subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}; a_cvar{'n2}}} ~
+      tc2r{btrue; 'n +@ 1; append{lfiltn2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl}; 'n :: nil};
+         subst{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}; a_cvar{'n}}} }

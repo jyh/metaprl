@@ -70,7 +70,7 @@ define unfold_agree2 : agree2{'rho; 's; 'tau} <-->
       decide{nth{'tau; 'i};
          ty. ((all n: int. tc2r{bfalse; 'n; nil; nth{'s; 'i}} = inl{'ty} in BTerm{0} + unit) &
               ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; nth{'s; 'i}} = inr{it} in BTerm{0} + unit) &
-               ((nlc{nth{'s; 'i}} = btrue in bool) & nmf{nth{'s; 'i}})));
+               ((nlc{nth{'s; 'i}} = btrue in bool) & (nmf{nth{'s; 'i}} & (nlt{'ty} = btrue in bool)))));
          r. exst z: int + int. ((nth{'s; 'i} = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))}))
 
@@ -132,7 +132,7 @@ interactive rsub_tok 'rho :
    sequent { <H> >- decide{'y;
          ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
               ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
-               ((nlc{'v} = btrue in bool) & nmf{'v})));
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
          r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
    sequent { <H> >- tc2r{'m; 'n2; 'dl2; 'v} ~ tc2r{'m; 'n; 'dl; tok2{'y}} }
@@ -177,7 +177,7 @@ interactive agr_nlc 'rho 'y :
    sequent { <H> >- decide{'y;
          ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
               ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
-               ((nlc{'v} = btrue in bool) & nmf{'v})));
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
          r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
    sequent { <H> >- nlc{'v} = btrue in bool }
@@ -239,7 +239,7 @@ interactive agr_tokR 'y2 :
    sequent { <H> >- decide{'y;
          ty. ((all n: int. tc2r{bfalse; 'n; nil; tok2{'y2}} = inl{'ty} in BTerm{0} + unit) &
               ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; tok2{'y2}} = inr{it} in BTerm{0} + unit) &
-               ((nlc{tok2{'y2}} = btrue in bool) & nmf{tok2{'y2}})));
+               ((nlc{tok2{'y2}} = btrue in bool) & (nmf{tok2{'y2}} & (nlt{'ty} = btrue in bool)))));
          r. exst z: int + int. ((tok2{'y2} = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} }
 
@@ -254,7 +254,7 @@ interactive agree2_snoc :
    sequent { <H> >- decide{'y;
          ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
               ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
-               ((nlc{'v} = btrue in bool) & nmf{'v})));
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
          r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
               (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
    sequent { <H> >- agree2{'rho; append{'s; cons{'v; nil}}; append{'tau; cons{'y; nil}}} }
@@ -556,3 +556,64 @@ interactive rsubAl_mk :
    sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
    sequent { <H> >- all_list{'st; c. rsubAl{'rho; 'c}} } -->
    sequent { <H> >- rsubAl{'rho; mk_bterm{'d; 'op; 'st}} }
+
+(* occRs's variable case: one token, its replacement related by agree2's clause, read at a name injective against
+   the token's name. A type token reads no name on either side (nmf / nlt); a name token reads rho of its name. *)
+interactive occRs_tok :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- decide{'y;
+         ty. ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+              ((all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+               ((nlc{'v} = btrue in bool) & (nmf{'v} & (nlt{'ty} = btrue in bool)))));
+         r. exst z: int + int. (('v = tok2{inr{'z}} in BTerm{0}) &
+              (nmo{inr{'z}} = omap{'rho; nmo{inr{'r}}} in int + unit))} } -->
+   sequent { <H> >- all b: int. ("assert"{occ2{'b; tok2{'y}}} => ('rho 'b = 'rho 'a in int => 'b = 'a in int)) } -->
+   sequent { <H> >- occ2{'rho 'a; 'v} = occ2{'a; tok2{'y}} in bool }
+
+(* occRs's literal node (cvar/capv): its numeral kid is var-free, so both instances read the same name p = vdec, and
+   rho fixes p (litfix); p = rho a forces p = a by the injectivity hypothesis at b = p. *)
+interactive occRs_lit :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- all_list{'st; c. length{'tau} <= bdepth{'c}} } -->
+   sequent { <H> >- "assert"{list_ind{'st; bfalse; h, tl, r. ifthenelse{band{is_num{'h}; nvar{'h}}; beq_int{'rho vdec{'h}; vdec{'h}}; bfalse}}} } -->
+   sequent { <H> >- all b: int. ("assert"{list_ind{map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'b}; bfalse}}} =>
+      ('rho 'b = 'rho 'a in int => 'b = 'a in int)) } -->
+   sequent { <H> >- list_ind{map{y. substl{'y; 's}; 'st}; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'rho 'a}; bfalse}} =
+      list_ind{map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'a}; bfalse}} in bool }
+
+(* occ2 across the token replacement, at a name injective against the instance's names (occS_kids/occS_aux's forms;
+   litfix in place of nlt, so a literal cvar/capv node reads a name rho fixes). *)
+interactive occRs_kids :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- length{'s} = length{'tau} in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'tau} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (length{'tau} <= bdepth{'c} => ("assert"{litfix{'rho; 'c}} =>
+         ((all b: int. ("assert"{occ2{'b; substl{'c; map{y. tok2{'y}; 'tau}}}} => ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
+         occ2{'rho 'a; substl{'c; 's}} = occ2{'a; substl{'c; map{y. tok2{'y}; 'tau}}} in bool)))} =>
+      (all_list{'st; c. "assert"{litfix{'rho; 'c}}} =>
+      ((all b: int. ("assert"{list_ind{map{x. occ2{'b; 'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}}; bfalse; h, tl, r. bor{'h; 'r}}} =>
+         ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
+      map{x. occ2{'rho 'a; 'x}; map{y. substl{'y; 's}; 'st}} =
+         map{x. occ2{'a; 'x}; map{y. substl{'y; map{z. tok2{'z}; 'tau}}; 'st}} in list{bool}))))) }
+
+interactive occRs_aux :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- all x: BTerm. (length{'tau} <= bdepth{'x} => ("assert"{litfix{'rho; 'x}} =>
+      ((all b: int. ("assert"{occ2{'b; substl{'x; map{y. tok2{'y}; 'tau}}}} => ('rho 'b = 'rho 'a in int => 'b = 'a in int))) =>
+      occ2{'rho 'a; substl{'x; 's}} = occ2{'a; substl{'x; map{y. tok2{'y}; 'tau}}} in bool))) }

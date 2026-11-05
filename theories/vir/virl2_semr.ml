@@ -1400,3 +1400,30 @@ interactive let_ren :
    sequent { <H> >- all o: BTerm{0} + unit.
       decide{'o; t1. ifthenelse{ty_eq2{'t1; 'A2}; ifthenelse{ty_eq2{'t1; ty_cap}; 'C2; 'N2}; inr{it}}; x. inr{it}} ~
       decide{'o; t1. ifthenelse{ty_eq2{'t1; 'A}; ifthenelse{ty_eq2{'t1; ty_cap}; 'C; 'N}; inr{it}}; x. inr{it}} }
+
+(* rArg_tokop for any body G that reads one answer on both name-token operators (eff's kid 1). *)
+interactive tokop_G :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- 'G[cvar_op] ~ 'G[capv_op] } -->
+   sequent { <H> >- all y: BTerm{0} + (int + int). all z: BTerm{0} + (int + int). (tokR{'rho; 'y; 'z} =>
+      dest_bterm{tok2{'z}; l, r. inr{it}; d1, p, st2. 'G2['p]} ~
+      dest_bterm{tok2{'y}; l, r. inr{it}; d1, p, st2. 'G['p]}) }
+
+(* eff's operator kid (kid 1, binder-free) read across the renaming: renPrim0 at kid 1 with any such body. *)
+interactive renEff1 'd 'op 'st 'rho :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 1 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 1} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- all p: Operator. 'G2['p] ~ 'G['p] } -->
+   sequent { <H> >- 'G[cvar_op] ~ 'G[capv_op] } -->
+   sequent { <H> >- dest_bterm{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}; l, r. inr{it}; d1, p, st2. 'G2['p]} ~
+      dest_bterm{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; l, r. inr{it}; d1, p, st2. 'G['p]} }

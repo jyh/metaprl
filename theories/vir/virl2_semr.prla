@@ -8,12 +8,12 @@ P	p	Number 80
 P	p6	Number 491
 O	o9	location p p6
 NSummary!id	id	id Summary
-P	p13	Number 1173103093
-O	o17	id p13
-T	t23	o17
-B	b23	t23
-T	t24	o9 b23
-B	b24	t24
+P	p1	Number 1173103093
+O	o1	id p1
+T	t	o1
+B	b	t
+T	t565	o9 b
+B	b1483	t565
 P	p3	Number 408
 P	p4	Number 426
 O	o4	location p3 p4
@@ -9317,15 +9317,15 @@ S	s3768	t457\\ h h3765 h3768\\ t3712
 B	b3769	s3768
 T	t3769	o472 b3769 b3762
 B	b3770	t3769
-T	t638	o494 b3770 b139
-B	b2454	t638
+T	t1950	o494 b3770 b486
+B	b2436	t1950
 T	t3771	o458 b463 b3767 b3767
 S	s3771	t457\\ h h3765 h3768\\ t3771
 B	b3772	s3771
 T	t3772	o472 b3772 b3762
 B	b3773	t3772
-T	t3029	o1364 b3773 b139
-B	b3314	t3029
+T	t3024	o1364 b3773 b486
+B	b3312	t3024
 T	t3774	o458 b463 b1209 b440
 H	h3774	x1 t3774
 T	t3775	o2427 b3767
@@ -9336,29 +9336,29 @@ S	s3776	t457\\ h h3765 h3774 h3776\\ t3712
 B	b3776	s3776
 T	t3777	o472 b3776 b3762
 B	b3777	t3777
-T	t3548	o494 b3777 b139
-B	b3548	t3548
-T	t3549	o b3548 b7
-B	b3549	t3549
-T	t3552	o b3314 b3549
-B	b3552	t3552
-T	t3553	o470 b2454 b3552
-B	b3553	t3553
+T	t3343	o494 b3777 b486
+B	b3343	t3343
+T	t3525	o b3343 b7
+B	b3526	t3525
+T	t3698	o b3312 b3526
+B	b3698	t3698
+T	t3699	o470 b2436 b3698
+B	b3699	t3699
 NSummary!ext_goal	ext_goal	ext_goal Summary
 O	o3781	ext_goal
-T	t3554	o3781 b3314
-B	b3554	t3554
+T	t3725	o3781 b3312
+B	b3726	t3725
 P	p3782	String "(eq_bfalse2assert thenT tryT (completeT autoT) thenMT (assert_bnot_intro thenT tryT (completeT autoT)) thenMT dT 4 thenMT (assert_bor_intro_right thenT tryT (completeT autoT)) thenMT onSomeHypT nthHypT)"
 O	o3782	ext_rule p3782
-T	t3570	o471 b3777 b139
-B	b3570	t3570
+T	t3726	o471 b3777 b486
+B	b3727	t3726
 T	t3784	o458 b463 b3712 b3712
 S	s3784	t457\\ h h3765 h3774 h3776\\ t3784
 B	b3784	s3784
 T	t3785	o472 b3784 b3762
 B	b3785	t3785
-T	t3571	o1364 b3785 b139
-B	b3571	t3571
+T	t3727	o1364 b3785 b486
+B	b3728	t3727
 T	t3787	o586 b3712
 H	h3787	x2 t3787
 T	t3788	o458 b463 b3766 b3766
@@ -9366,40 +9366,40 @@ S	s3788	t457\\ h h3765 h3774 h3787\\ t3788
 B	b3788	s3788
 T	t3789	o472 b3788 b3762
 B	b3789	t3789
-T	t3574	o1364 b3789 b139
-B	b3574	t3574
-T	t3575	o b3574 b7
-B	b3575	t3575
-T	t3576	o b3571 b3575
-B	b3576	t3576
-T	t3592	o470 b3570 b3576
-B	b3592	t3592
-T	t3593	o3781 b3571
-B	b3593	t3593
-T	t3594	o3781 b3574
-B	b3594	t3594
-T	t3595	o b3594 b7
-B	b3595	t3595
-T	t3596	o b3593 b3595
-B	b3596	t3596
-T	t3597	o3782 b469 b3592 b3596 b7
-B	b3597	t3597
-T	t3598	o b3597 b7
-B	b3598	t3598
-T	t3599	o b3554 b3598
-B	b3599	t3599
-T	t3600	o3765 b469 b3553 b3599 b7
-B	b3600	t3600
-T	t3601	o b3600 b7
-B	b3601	t3601
-T	t3602	o3757 b469 b3765 b7 b3601
-B	b3602	t3602
-T	t3603	o467 b3602
-B	b3603	t3603
-T	t3604	o3746 b3749 b3531 b3603 b7
-B	b3604	t3604
-T	t3605	o3527 b3604
-B	b3605	t3605
+T	t3728	o1364 b3789 b486
+B	b3729	t3728
+T	t3729	o b3729 b7
+B	b3730	t3729
+T	t3744	o b3728 b3730
+B	b3745	t3744
+T	t3745	o470 b3727 b3745
+B	b3746	t3745
+T	t3754	o3781 b3728
+B	b3755	t3754
+T	t3755	o3781 b3729
+B	b3756	t3755
+T	t3756	o b3756 b7
+B	b3757	t3756
+T	t3770	o b3755 b3757
+B	b3771	t3770
+T	t3773	o3782 b469 b3746 b3771 b7
+B	b3774	t3773
+T	t3778	o b3774 b7
+B	b3778	t3778
+T	t3779	o b3726 b3778
+B	b3779	t3779
+T	t3780	o3765 b469 b3699 b3779 b7
+B	b3780	t3780
+T	t3781	o b3780 b7
+B	b3781	t3781
+T	t3782	o3757 b469 b3765 b7 b3781
+B	b3782	t3782
+T	t3783	o467 b3782
+B	b3783	t3783
+T	t3786	o3746 b3749 b3531 b3783 b7
+B	b3786	t3786
+T	t3790	o3527 b3786
+B	b3790	t3790
 P	p3607	Number 31169
 P	p3608	Number 31849
 O	o3608	location p3607 p3608
@@ -11530,6 +11530,9 @@ T	t4558	o4637 b7 b4557 b4659 b7
 B	b4558	t4558
 T	t4559	o4555 b4558
 B	b4559	t4559
+P	p3802	Number 48005
+P	p3803	Number 48503
+O	o3803	location p3802 p3803
 P	p4559	String ren_ty_sq
 O	o4559	rule p4559
 T	t4590	o458 b463 b3072 b440
@@ -11543,12 +11546,12 @@ T	t4593	o455 b1231 b4593
 B	b4594	t4593
 T	t4594	o455 b1253 b4594
 B	b4595	t4594
-T	t4595	o455 b1227 b4595
-B	b4596	t4595
-T	t4596	o455 b881 b4596
-B	b4597	t4596
-T	t4597	o455 b878 b4597
-B	b4598	t4597
+T	t4201	o455 b1167 b4595
+B	b4522	t4201
+T	t4522	o455 b492 b4522
+B	b4538	t4522
+T	t4538	o455 b491 b4538
+B	b4548	t4538
 P	p4598	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT tyop_substl thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (substl_tok2_wf thenT tryT (completeT autoT) thenT tryT (completeT ((rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)])))) thenMT tryT (completeT (omegaT thenT autoT))))); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)]))))])) thenT rw unfold_assert 0 thenT tyterm2_tyop thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (substl_tok2_wf thenT tryT (completeT autoT) thenT tryT (completeT ((rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)])))) thenMT tryT (completeT (omegaT thenT autoT))))); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)]))))])) thenT no_cap_tyterm2 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (substl_tok2_wf thenT tryT (completeT autoT) thenT tryT (completeT ((rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)])))) thenMT tryT (completeT (omegaT thenT autoT))))); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)]))))])))"
 O	o4598	ext_rule p4598
 T	t4598	o b4591 b7
@@ -11573,16 +11576,19 @@ T	t4607	o4598 b469 b4607 b7 b7
 B	b4608	t4607
 T	t4608	o467 b4608
 B	b4609	t4608
-T	t4609	o4559 b7 b4598 b4609 b7
-B	b4625	t4609
-T	t4625	o453 b4625
-B	b4678	t4625
+T	t4548	o4559 b7 b4548 b4609 b7
+B	b4560	t4548
+T	t4617	o3803 b4560
+B	b4618	t4617
+P	p4618	Number 48505
+P	p4619	Number 48667
+O	o4619	location p4618 p4619
 P	p4678	String nc_nlt
 O	o4678	rule p4678
 T	t4678	o455 b2611 b2941
 B	b4679	t4678
-T	t4679	o455 b2333 b4679
-B	b4680	t4679
+T	t4619	o455 b1969 b4679
+B	b4619	t4619
 P	p4680	String "(assumT 1 thenT assumT 2 thenT tyop_nlt thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (substl_tok2_wf thenT tryT (completeT autoT) thenT tryT (completeT ((rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)])))) thenMT tryT (completeT (omegaT thenT autoT))))); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)]))))])) thenT tyterm2_tyop thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (substl_tok2_wf thenT tryT (completeT autoT) thenT tryT (completeT ((rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)])))) thenMT tryT (completeT (omegaT thenT autoT))))); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)]))))])) thenT no_cap_tyterm2 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (substl_tok2_wf thenT tryT (completeT autoT) thenT tryT (completeT ((rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)])))) thenMT tryT (completeT (omegaT thenT autoT))))); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); dT 0 thenT tryT (completeT autoT)]))))])))"
 O	o4680	ext_rule p4680
 T	t4680	o472 b2940 b2615
@@ -11595,250 +11601,877 @@ T	t4683	o4680 b469 b4683 b7 b7
 B	b4684	t4683
 T	t4684	o467 b4684
 B	b4685	t4684
-T	t4685	o4678 b7 b4680 b4685 b7
-B	b4686	t4685
-T	t4686	o453 b4686
-B	b4687	t4686
-T	t4687	o b4687 b7
-B	b4688	t4687
-T	t4688	o b4678 b4688
-B	b4689	t4688
-T	t4689	o b4559 b4689
-B	b4690	t4689
-T	t4690	o b4554 b4690
-B	b4691	t4690
-T	t4691	o b4547 b4691
-B	b4692	t4691
-T	t4692	o b4546 b4692
-B	b4693	t4692
-T	t4693	o b4504 b4693
-B	b4694	t4693
-T	t4694	o b4451 b4694
-B	b4695	t4694
-T	t4695	o b4228 b4695
-B	b4696	t4695
-T	t4696	o b4303 b4696
-B	b4697	t4696
-T	t4697	o b4188 b4697
-B	b4698	t4697
-T	t4698	o b4182 b4698
-B	b4699	t4698
-T	t4699	o b4072 b4699
-B	b4700	t4699
-T	t4700	o b4026 b4700
-B	b4701	t4700
-T	t4701	o b3945 b4701
-B	b4702	t4701
-T	t4702	o b4260 b4702
-B	b4703	t4702
-T	t4703	o b3936 b4703
-B	b4704	t4703
-T	t4704	o b3905 b4704
-B	b4705	t4704
-T	t4705	o b3902 b4705
-B	b4706	t4705
-T	t4706	o b4009 b4706
-B	b4707	t4706
-T	t4707	o b3956 b4707
-B	b4708	t4707
-T	t4708	o b3681 b4708
-B	b4709	t4708
-T	t4709	o b3874 b4709
-B	b4710	t4709
-T	t4710	o b3820 b4710
-B	b4711	t4710
-T	t4711	o b3796 b4711
-B	b4712	t4711
-T	t4712	o b3616 b4712
-B	b4713	t4712
-T	t4713	o b3605 b4713
-B	b4714	t4713
-T	t4714	o b3525 b4714
-B	b4715	t4714
-T	t4715	o b3310 b4715
-B	b4716	t4715
-T	t4716	o b3331 b4716
-B	b4717	t4716
-T	t4717	o b3292 b4717
-B	b4718	t4717
-T	t4718	o b3276 b4718
-B	b4719	t4718
-T	t4719	o b3253 b4719
-B	b4720	t4719
-T	t4720	o b3215 b4720
-B	b4721	t4720
-T	t4721	o b3032 b4721
-B	b4722	t4721
-T	t4722	o b3467 b4722
-B	b4723	t4722
-T	t4723	o b3447 b4723
-B	b4724	t4723
-T	t4724	o b3427 b4724
-B	b4725	t4724
-T	t4725	o b3230 b4725
-B	b4726	t4725
-T	t4726	o b3214 b4726
-B	b4727	t4726
-T	t4727	o b3189 b4727
-B	b4728	t4727
-T	t4728	o b3163 b4728
-B	b4729	t4728
-T	t4729	o b3029 b4729
-B	b4730	t4729
-T	t4730	o b3010 b4730
-B	b4731	t4730
-T	t4731	o b3246 b4731
-B	b4732	t4731
-T	t4732	o b3133 b4732
-B	b4733	t4732
-T	t4733	o b3115 b4733
-B	b4734	t4733
-T	t4734	o b3097 b4734
-B	b4735	t4734
-T	t4735	o b3077 b4735
-B	b4736	t4735
-T	t4736	o b2937 b4736
-B	b4737	t4736
-T	t4737	o b2141 b4737
-B	b4738	t4737
-T	t4738	o b1848 b4738
-B	b4739	t4738
-T	t4739	o b2812 b4739
-B	b4740	t4739
-T	t4740	o b2791 b4740
-B	b4741	t4740
-T	t4741	o b2914 b4741
-B	b4742	t4741
-T	t4742	o b2877 b4742
-B	b4743	t4742
-T	t4743	o b2840 b4743
-B	b4744	t4743
-T	t4744	o b2204 b4744
-B	b4745	t4744
-T	t4745	o b1965 b4745
-B	b4746	t4745
-T	t4746	o b1950 b4746
-B	b4747	t4746
-T	t4747	o b1657 b4747
-B	b4748	t4747
-T	t4748	o b1462 b4748
-B	b4749	t4748
-T	t4749	o b1883 b4749
-B	b4750	t4749
-T	t4750	o b1853 b4750
-B	b4751	t4750
-T	t4751	o b2783 b4751
-B	b4752	t4751
-T	t4752	o b2691 b4752
-B	b4753	t4752
-T	t4753	o b1764 b4753
-B	b4754	t4753
-T	t4754	o b1699 b4754
-B	b4755	t4754
-T	t4755	o b1670 b4755
-B	b4756	t4755
-T	t4756	o b2319 b4756
-B	b4757	t4756
-T	t4757	o b1627 b4757
-B	b4758	t4757
-T	t4758	o b1586 b4758
-B	b4759	t4758
-T	t4759	o b1915 b4759
-B	b4760	t4759
-T	t4760	o b1547 b4760
-B	b4761	t4760
-T	t4761	o b1523 b4761
-B	b4762	t4761
-T	t4762	o b1388 b4762
-B	b4763	t4762
-T	t4763	o b1239 b4763
-B	b4764	t4763
-T	t4764	o b1578 b4764
-B	b4765	t4764
-T	t4765	o b1432 b4765
-B	b4766	t4765
-T	t4766	o b1171 b4766
-B	b4767	t4766
-T	t4767	o b1166 b4767
-B	b4768	t4767
-T	t4768	o b1162 b4768
-B	b4769	t4768
-T	t4769	o b1061 b4769
-B	b4770	t4769
-T	t4770	o b1039 b4770
-B	b4771	t4770
-T	t4771	o b922 b4771
-B	b4772	t4771
-T	t4772	o b689 b4772
-B	b4773	t4772
-T	t4773	o b1120 b4773
-B	b4774	t4773
-T	t4774	o b1055 b4774
-B	b4775	t4774
-T	t4775	o b1047 b4775
-B	b4879	t4775
-T	t4880	o b1001 b4879
-B	b4880	t4880
-T	t4881	o b12 b4880
-B	b4881	t4881
-T	t4882	o b794 b4881
-B	b4882	t4882
-T	t4883	o b769 b4882
-B	b4883	t4883
-T	t4884	o b493 b4883
-B	b4884	t4884
-T	t4885	o b265 b4884
-B	b4885	t4885
-T	t4886	o b114 b4885
-B	b4886	t4886
-T	t4887	o b532 b4886
-B	b4887	t4887
-T	t4888	o b467 b4887
-B	b4888	t4888
-T	t4889	o b850 b4888
-B	b4889	t4889
-T	t4890	o b829 b4889
-B	b4890	t4890
-T	t4891	o b315 b4890
-B	b4891	t4891
-T	t4892	o b256 b4891
-B	b4892	t4892
-T	t4893	o b103 b4892
-B	b4893	t4893
-T	t4894	o b743 b4893
-B	b4894	t4894
-T	t4895	o b729 b4894
-B	b4895	t4895
-T	t4896	o b718 b4895
-B	b4896	t4896
-T	t4897	o b53 b4896
-B	b4897	t4897
-T	t4898	o b32 b4897
-B	b4898	t4898
-T	t4899	o b362 b4898
-B	b4899	t4899
-T	t4900	o b707 b4899
-B	b4900	t4900
-T	t4901	o b250 b4900
-B	b4901	t4901
-T	t4902	o b684 b4901
-B	b4902	t4902
-T	t4903	o b167 b4902
-B	b4903	t4903
-T	t4904	o b108 b4903
-B	b4904	t4904
-T	t4905	o b98 b4904
-B	b4905	t4905
-T	t4906	o b90 b4905
-B	b4906	t4906
-T	t4907	o b62 b4906
-B	b4907	t4907
-T	t4908	o b49 b4907
-B	b4908	t4908
-T	t4909	o b453 b4908
-B	b4909	t4909
-T	t4910	o b410 b4909
-B	b4910	t4910
-T	t4911	o b402 b4910
-B	b4911	t4911
-T	t4912	o b24 b4911
+T	t4624	o4678 b7 b4619 b4685 b7
+B	b4636	t4624
+T	t4636	o4619 b4636
+B	b4637	t4636
+P	p4638	String occ2_snoc_kids
+O	o4638	rule p4638
+T	t4644	o606 b1229 b3968
+B	b4645	t4644
+T	t4645	o1227 b1255 b4645
+B	b4646	t4645
+T	t4646	o1227 b1262 b4645
+B	b4647	t4646
+T	t4649	o434 b1275 b4195
+B	b4660	t4649
+T	t4660	o1231 b927 b4660
+B	b4661	t4660
+T	t4661	o953 b508 b4661
+B	b4662	t4661
+T	t4662	o1231 b927 b1281
+B	b4663	t4662
+T	t4663	o953 b508 b4663
+B	b4664	t4663
+T	t4664	o458 b463 b4662 b4664
+B	b4665	t4664
+T	t4665	o519 b940 b4665
+B	b4666	t4665
+T	t4666	o519 b4647 b4666
+B	b4667	t4666 c
+T	t4667	o923 b438 b4667
+B	b4668	t4667
+T	t4668	o1231 b1074 b4660
+B	b4669	t4668 v
+T	t4669	o434 b4669 b438
+B	b4670	t4669
+T	t4670	o434 b1280 b4670
+B	b4671	t4670
+T	t4671	o1231 b1074 b1281
+B	b4672	t4671 v
+T	t4672	o434 b4672 b438
+B	b4673	t4672
+T	t4673	o434 b1280 b4673
+B	b4674	t4673
+T	t4674	o458 b1014 b4671 b4674
+B	b4675	t4674
+T	t4675	o519 b1063 b4675
+B	b4676	t4675
+T	t4676	o519 b4668 b4676
+B	b4677	t4676
+T	t4677	o519 b1261 b4677
+B	b4776	t4677
+T	t4776	o519 b4646 b4776
+B	b4777	t4776 d
+T	t4777	o584 b839 b4777
+B	b4778	t4777 sh
+T	t4778	o584 b1254 b4778
+B	b4779	t4778 st
+T	t4779	o584 b795 b4779
+S	s4779	t457\\ h\\ t4779
+B	b4780	s4779
+T	t4780	o456 b4780
+B	b4781	t4780
+T	t4781	o455 b510 b4781
+B	b4782	t4781
+T	t4782	o455 b751 b4782
+B	b4783	t4782
+T	t4783	o455 b878 b4783
+B	b4784	t4783
+T	t4784	o b509 b7
+B	b4785	t4784
+T	t4785	o b750 b4785
+B	b4786	t4785
+T	t4786	o b877 b4786
+B	b4787	t4786
+T	t4787	o472 b4780 b4787
+B	b4788	t4787
+T	t4788	o494 b4788 b486
+B	b4789	t4788
+H	h4789	x1 t749
+H	h4790	x2 t508
+S	s4790	t457\\ h h1589 h4789 h4790 h1027\\ t4778
+B	b4790	s4790
+T	t4790	o472 b4790 b4787
+B	b4791	t4790
+T	t4791	o494 b4791 b486
+B	b4792	t4791
+T	t4792	o b4792 b7
+B	b4793	t4792
+T	t4793	o470 b4789 b4793
+B	b4794	t4793
+T	t4794	o923 b1314 b4667
+B	b4795	t4794
+T	t4795	o434 b4669 b1314
+B	b4796	t4795
+T	t4796	o434 b1280 b4796
+B	b4797	t4796
+T	t4797	o434 b4672 b1314
+B	b4798	t4797
+T	t4798	o434 b1280 b4798
+B	b4799	t4798
+T	t4799	o458 b1014 b4797 b4799
+B	b4800	t4799
+T	t4800	o519 b1317 b4800
+B	b4801	t4800
+T	t4801	o519 b4795 b4801
+B	b4802	t4801
+T	t4802	o519 b1315 b4802
+B	b4803	t4802
+T	t4803	o519 b4646 b4803
+B	b4804	t4803 d
+T	t4804	o584 b839 b4804
+B	b4805	t4804 sh
+T	t4805	o584 b1254 b4805
+S	s4805	t457\\ h h1589 h4789 h4790\\ t4805
+B	b4806	s4805
+T	t4806	o472 b4806 b4787
+B	b4807	t4806
+T	t4807	o494 b4807 b486
+B	b4808	t4807
+T	t4808	o923 b1074 b4667
+B	b4809	t4808
+T	t4809	o434 b4669 b1074
+B	b4810	t4809
+T	t4810	o434 b1280 b4810
+B	b4811	t4810
+T	t4811	o434 b4672 b1074
+B	b4812	t4811
+T	t4812	o434 b1280 b4812
+B	b4813	t4812
+T	t4813	o458 b1014 b4811 b4813
+B	b4814	t4813
+T	t4814	o519 b1078 b4814
+B	b4815	t4814
+T	t4815	o519 b4809 b4815
+B	b4816	t4815
+T	t4816	o519 b1331 b4816
+B	b4817	t4816
+T	t4817	o519 b4646 b4817
+B	b4818	t4817 d
+T	t4818	o584 b839 b4818
+B	b4819	t4818 sh
+T	t4819	o584 b1254 b4819
+H	h4819	w t4819
+T	t4820	o923 b1081 b4667
+B	b4820	t4820
+T	t4821	o434 b4669 b1081
+B	b4821	t4821
+T	t4822	o434 b1280 b4821
+B	b4822	t4822
+T	t4823	o434 b4672 b1081
+B	b4823	t4823
+T	t4824	o434 b1280 b4823
+B	b4824	t4824
+T	t4825	o458 b1014 b4822 b4824
+B	b4825	t4825
+T	t4826	o519 b1085 b4825
+B	b4826	t4826
+T	t4827	o519 b4820 b4826
+B	b4827	t4827
+T	t4828	o519 b1343 b4827
+B	b4828	t4828
+T	t4829	o519 b4646 b4828
+B	b4829	t4829 d
+T	t4830	o584 b839 b4829
+B	b4830	t4830 sh
+T	t4831	o584 b1254 b4830
+S	s4831	t457\\ h h1589 h4789 h4790 h1073 h1074 h4819\\ t4831
+B	b4831	s4831
+T	t4832	o472 b4831 b4787
+B	b4832	t4832
+T	t4833	o494 b4832 b486
+B	b4833	t4833
+T	t4834	o b4833 b7
+B	b4834	t4834
+T	t4835	o b4808 b4834
+B	b4835	t4835
+T	t4836	o470 b4792 b4835
+B	b4836	t4836
+T	t4837	o471 b4807 b486
+B	b4837	t4837
+T	t4838	o470 b4837 b7
+B	b4838	t4838
+T	t4839	o1360 b469 b4838 b7 b7
+B	b4839	t4839
+P	p4839	String "(dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenMT dT (-1) thenLT [(dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (rw reduceC 10 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT dT 10; (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (rw reduceC 13 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (rw reduceC 14 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (rw reduceC 15 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT dT 15 thenMT dT 14 thenMT dT 13 thenMT (rw reduceC 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT dT 0 thenT tryT (completeT (dT 15 thenLT [tryT (completeT (firstT [completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); dT (-1) thenLT [(onSomeHypT nthHypT); (onSomeHypT nthHypT)]])) thenT tryT (completeT (tryT (rw reduceC 16 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT tryT (rw reduceC 7 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (instHypT [<< 'v1 >>; << 'd >>] 7 thenT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT (-1) thenLT [(onSomeHypT nthHypT); dT (-1) thenLT [(onSomeHypT nthHypT); dT (-1) thenLT [(onSomeHypT nthHypT); dT (-1) thenLT [(onSomeHypT nthHypT); (onSomeHypT nthHypT)]]]])))])"
+O	o4839	ext_rule p4839
+T	t4840	o471 b4832 b486
+B	b4840	t4840
+T	t4841	o519 b1366 b4827
+B	b4841	t4841
+T	t4842	o519 b4646 b4841
+B	b4842	t4842 d
+T	t4843	o584 b839 b4842
+H	h4843	w1 t4843
+H	h4844	x3 t4645
+H	h4845	x4 t1373
+T	t4845	o853 b4820
+S	s4845	t457\\ h h1589 h4789 h4790 h1073 h1074 h4819 h1364 h1365 h4843 h1370 h4844 h4845\\ t4845
+B	b4845	s4845
+T	t4846	o472 b4845 b4787
+B	b4846	t4846
+T	t4847	o1364 b4846 b486
+B	b4847	t4847
+T	t4848	o b4847 b7
+B	b4848	t4848
+T	t4849	o470 b4840 b4848
+B	b4849	t4849
+P	p4849	String "(dT 0 thenLT [tryT (completeT autoT); dT 0 thenLT [tryT (completeT autoT); dT 0 thenLT [tryT (completeT autoT); dT 0 thenT occ2_wf thenT tryT substl_tok2_wf thenT tryT (completeT autoT) thenT tryT (completeT (nthHypT 15)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT ((rw reduceC 0 thenAT tryT (completeT autoT)) thenMT nthHypT 15))]]])"
+O	o4849	ext_rule p4849
+NItt_list2!Index	Index	Index Itt_list2
+O	o4850	Index
+T	t4850	o4850 b1081
+H	h4850	i t4850
+T	t4851	o608 b3376
+B	b4851	t4851
+T	t4852	o1227 b4851 b4645
+H	h4852	"" t4852
+T	t4853	o299 b3376
+B	b4853	t4853
+T	t4854	o586 b4853
+H	h4854	_1 t4854
+T	t4855	o836 b4195
+B	b4855	t4855
+T	t4856	o1227 b4851 b4855
+S	s4856	t457\\ h h1589 h4789 h4790 h1073 h1074 h4819 h1364 h1365 h4843 h1370 h4844 h4845 h4850 h4852 h4854\\ t4856
+B	b4856	s4856
+T	t4857	o472 b4856 b4787
+B	b4857	t4857
+T	t4858	o1364 b4857 b486
+B	b4858	t4858
+T	t4859	o1227 b4851 b1229
+S	s4859	t457\\ h h1589 h4789 h4790 h1073 h1074 h4819 h1364 h1365 h4843 h1370 h4844 h4845 h4850 h4852 h4854\\ t4859
+B	b4859	s4859
+T	t4860	o472 b4859 b4787
+B	b4860	t4860
+T	t4861	o1364 b4860 b486
+B	b4861	t4861
+T	t4862	o b4861 b7
+B	b4862	t4862
+T	t4863	o b4858 b4862
+B	b4863	t4863
+T	t4864	o470 b4847 b4863
+B	b4864	t4864
+P	p4864	String "((rw (higherC length_of_append) 0 thenAT tryT (completeT autoT)) thenMT (assertT << length{'y :: nil} = 1 in int >> thenAT (rw reduceC 0 thenT tryT (completeT autoT))) thenMT (hypSubstT (-1) 0 thenAT tryT (completeT autoT)) thenMT nthHypT 15)"
+O	o4864	ext_rule p4864
+T	t4865	o471 b4857 b486
+B	b4865	t4865
+T	t4866	o470 b4865 b7
+B	b4866	t4866
+T	t4867	o4864 b469 b4866 b7 b7
+B	b4867	t4867
+P	p4867	String "(ge_Transit << length{'tau} +@ 1 >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 15); completeT (omegaT thenT tryT (completeT autoT))])))"
+O	o4867	ext_rule p4867
+T	t4868	o470 b4861 b7
+B	b4868	t4868
+T	t4869	o4867 b469 b4868 b7 b7
+B	b4869	t4869
+T	t4870	o b4869 b7
+B	b4870	t4870
+T	t4871	o b4867 b4870
+B	b4871	t4871
+T	t4872	o4849 b469 b4864 b4871 b7
+B	b4872	t4872
+T	t4873	o b4872 b7
+B	b4873	t4873
+P	p4873	String "(tryT (rw reduceC 7 thenAT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (instHypT [<< 'v1 >>; << 'd >>] 7 thenT tryT (completeT (firstT [completeT autoT; completeT (all2_wf2 << nat >> << BTerm >> thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (onSomeHypT nthHypT); completeT (rw reduceC 0 thenT autoT)]))) thenMT (dT (-1) thenLT [(onSomeHypT nthHypT); dT (-1) thenLT [(onSomeHypT nthHypT); dT (-1) thenLT [(onSomeHypT nthHypT); dT (-1) thenLT [(onSomeHypT nthHypT); (onSomeHypT nthHypT)]]]]))"
+O	o4873	ext_rule p4873
+T	t4874	o606 b1255 b1371
+B	b4874	t4874
+T	t4875	o608 b1080
+B	b4875	t4875
+T	t4876	o458 b507 b4874 b4875
+H	h4876	y3 t4876
+T	t4877	o1256 b1365 b1074 b1260
+H	h4877	z2 t4877
+T	t4878	o1227 b4875 b4645
+B	b4878	t4878
+T	t4879	o299 b1080
+B	b4912	t4879
+T	t4913	o586 b4912
+B	b4913	t4913
+T	t4914	o546 b1101 b1314
+B	b4914	t4914
+T	t4915	o4193 b1281 b4914
+B	b4915	t4915
+T	t4916	o1231 b1080 b4915
+B	b4916	t4916
+T	t4917	o953 b508 b4916
+B	b4917	t4917
+T	t4918	o1231 b1080 b1281
+B	b4918	t4918
+T	t4919	o953 b508 b4918
+B	b4919	t4919
+T	t4920	o458 b463 b4917 b4919
+B	b4920	t4920
+T	t4921	o519 b4913 b4920
+B	b4921	t4921
+T	t4922	o519 b4878 b4921
+H	h4922	y2 t4922
+T	t4923	o1231 b927 b4915
+B	b4923	t4923
+T	t4924	o953 b508 b4923
+B	b4924	t4924
+T	t4925	o458 b463 b4924 b4664
+B	b4925	t4925
+T	t4926	o519 b940 b4925
+B	b4926	t4926
+T	t4927	o519 b4647 b4926
+B	b4927	t4927 c
+T	t4928	o923 b1074 b4927
+H	h4928	z1 t4928
+H	h4929	y1 t4913
+H	h4930	z t1078
+P	p4930	Var v2
+O	o4930	var p4930
+T	t4930	o4930
+B	b4930	t4930
+P	p4931	Var z3
+O	o4931	var p4931
+T	t4931	o4931
+B	b4931	t4931
+T	t4932	o1100 b4931
+B	b4932	t4932 z3
+T	t4933	o434 b4932 b876
+B	b4933	t4933
+T	t4934	o4193 b4933 b4914
+B	b4934	t4934
+T	t4935	o1231 b4930 b4934
+B	b4935	t4935 v2
+T	t4936	o434 b4935 b1074
+B	b4936	t4936
+T	t4937	o434 b1280 b4936
+B	b4937	t4937
+T	t4938	o1231 b1365 b1281
+B	b4938	t4938 v1
+T	t4939	o434 b4938 b1074
+B	b4939	t4939
+T	t4940	o434 b1280 b4939
+B	b4940	t4940
+T	t4941	o458 b1014 b4937 b4940
+S	s4941	t457\\ h h1589 h4789 h4790 h1073 h1074 h4819 h1364 h1365 h4843 h1370 h4844 h4876 h4877 h4922 h4928 h4929 h4930\\ t4941
+B	b4941	s4941
+T	t4942	o472 b4941 b4787
+B	b4942	t4942
+T	t4943	o471 b4942 b486
+B	b4943	t4943
+T	t4944	o470 b4943 b7
+B	b4944	t4944
+T	t4945	o4873 b469 b4944 b7 b7
+B	b4945	t4945
+T	t4946	o b4945 b7
+B	b4946	t4946
+T	t4947	o4839 b469 b4849 b4873 b4946
+B	b4947	t4947
+T	t4948	o b4947 b7
+B	b4948	t4948
+T	t4949	o b4839 b4948
+B	b4949	t4949
+T	t4950	o1073 b469 b4836 b4949 b7
+B	b4950	t4950
+T	t4951	o b4950 b7
+B	b4951	t4951
+T	t4952	o2020 b469 b4794 b4951 b7
+B	b4952	t4952
+T	t4953	o467 b4952
+B	b4953	t4953
+T	t4954	o4638 b7 b4784 b4953 b7
+B	b4954	t4954
+T	t4955	o453 b4954
+B	b4955	t4955
+P	p4955	String occ2_snoc_aux
+O	o4955	rule p4955
+T	t4956	o458 b463 b1102 b433
+S	s4956	t457\\ h\\ t4956
+B	b4956	s4956
+T	t4957	o456 b4956
+B	b4957	t4957
+T	t4958	o1227 b1402 b4645
+B	b4958	t4958
+T	t4959	o1231 b436 b4660
+B	b4959	t4959
+T	t4960	o953 b508 b4959
+B	b4960	t4960
+T	t4961	o1231 b436 b1281
+B	b4961	t4961
+T	t4962	o953 b508 b4961
+B	b4962	t4962
+T	t4963	o458 b463 b4960 b4962
+B	b4963	t4963
+T	t4964	o519 b1405 b4963
+B	b4964	t4964
+T	t4965	o519 b4958 b4964
+B	b4965	t4965 x
+T	t4966	o584 b459 b4965
+S	s4966	t457\\ h\\ t4966
+B	b4966	s4966
+T	t4967	o456 b4966
+B	b4967	t4967
+T	t4968	o455 b4957 b4967
+B	b4968	t4968
+T	t4969	o455 b510 b4968
+B	b4969	t4969
+T	t4970	o455 b751 b4969
+B	b4970	t4970
+T	t4971	o455 b878 b4970
+B	b4971	t4971
+P	p4971	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT dT 0 thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))"
+O	o4971	ext_rule p4971
+T	t4972	o b4956 b7
+B	b4972	t4972
+T	t4973	o b509 b4972
+B	b4973	t4973
+T	t4974	o b750 b4973
+B	b4974	t4974
+T	t4975	o b877 b4974
+B	b4975	t4975
+T	t4976	o472 b4966 b4975
+B	b4976	t4976
+T	t4977	o494 b4976 b486
+B	b4977	t4977
+H	h4977	x3 t4956
+T	t4978	o1227 b1434 b4645
+B	b4978	t4978
+T	t4979	o1231 b1433 b4660
+B	b4979	t4979
+T	t4980	o953 b508 b4979
+B	b4980	t4980
+T	t4981	o1231 b1433 b1281
+B	b4981	t4981
+T	t4982	o953 b508 b4981
+B	b4982	t4982
+T	t4983	o458 b463 b4980 b4982
+B	b4983	t4983
+T	t4984	o519 b1437 b4983
+B	b4984	t4984
+T	t4985	o519 b4978 b4984
+S	s4985	t457\\ h h1589 h4789 h4790 h4977 h1433\\ t4985
+B	b4985	s4985
+T	t4986	o472 b4985 b4975
+B	b4986	t4986
+T	t4987	o494 b4986 b486
+B	b4987	t4987
+T	t4988	o b4987 b7
+B	b4988	t4988
+T	t4989	o470 b4977 b4988
+B	b4989	t4989
+T	t4990	o1227 b1450 b4645
+H	h4990	x5 t4990
+T	t4991	o1231 b1449 b4660
+B	b4991	t4991
+T	t4992	o953 b508 b4991
+B	b4992	t4992
+T	t4993	o1231 b1449 b1281
+B	b4993	t4993
+T	t4994	o953 b508 b4993
+B	b4994	t4994
+T	t4995	o458 b463 b4992 b4994
+B	b4995	t4995
+T	t4996	o519 b1453 b4995
+S	s4996	t457\\ h h1589 h4789 h4790 h4977 h1433 h1448 h1449 h4990\\ t4996
+B	b4996	s4996
+T	t4997	o472 b4996 b4975
+B	b4997	t4997
+T	t4998	o494 b4997 b486
+B	b4998	t4998
+T	t4999	o1227 b1807 b4645
+B	b4999	t4999
+T	t5000	o1231 b1806 b4660
+B	b5000	t5000
+T	t5001	o953 b508 b5000
+B	b5001	t5001
+T	t5002	o1231 b1806 b1281
+B	b5002	t5002
+T	t5003	o953 b508 b5002
+B	b5003	t5003
+T	t5004	o458 b463 b5001 b5003
+B	b5004	t5004
+T	t5005	o519 b1810 b5004
+B	b5005	t5005
+T	t5006	o519 b4999 b5005
+B	b5006	t5006 x5
+T	t5007	o923 b1466 b5006
+H	h5007	_1 t5007
+T	t5008	o1227 b1482 b4645
+H	h5008	x5 t5008
+T	t5009	o1231 b1481 b4660
+B	b5009	t5009
+T	t5010	o953 b508 b5009
+B	b5010	t5010
+T	t5011	o1231 b1481 b1281
+B	b5011	t5011
+T	t5012	o953 b508 b5011
+B	b5012	t5012
+T	t5013	o458 b463 b5010 b5012
+B	b5013	t5013
+T	t5014	o519 b1485 b5013
+S	s5014	t457\\ h h1589 h4789 h4790 h4977 h1433 h1461 h1462 h1463 h1467 h5007 h5008\\ t5014
+B	b5014	s5014
+T	t5015	o472 b5014 b4975
+B	b5015	t5015
+T	t5016	o494 b5015 b486
+B	b5016	t5016
+T	t5017	o b5016 b7
+B	b5017	t5017
+T	t5018	o b4998 b5017
+B	b5018	t5018
+T	t5019	o470 b4987 b5018
+B	b5019	t5019
+P	p5019	String "(dT 0 thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenMT (rw reduceC 9 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT ((decideT << 'l < length{'tau} >> thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenLT [tryT ((assertT << all ss: list. ('l < length{'ss} => (length{'ss} <= 'l +@ 'r +@ 1 => substl{var{'l; 'r}; 'ss} ~ bind{('l +@ 'r +@ 1) -@ length{'ss}; nth{'ss; 'l}})) >> thenAT (substl_var_hi thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))) thenMT (instHypT [<< map{z. tok2{'z}; append{'tau; 'y :: nil}} >>] (-1) thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT rw (higherC (hypC (-1))) 0 thenMT (assertT << all ss: list. ('l < length{'ss} => (length{'ss} <= 'l +@ 'r +@ 1 => substl{var{'l; 'r}; 'ss} ~ bind{('l +@ 'r +@ 1) -@ length{'ss}; nth{'ss; 'l}})) >> thenAT (substl_var_hi thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))) thenMT (instHypT [<< map{z. tok2{'z}; 'tau} >>] (-1) thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT rw (higherC (hypC (-1))) 0 thenMT (sqSubstT << occ2{'a; bind{('l +@ 'r +@ 1) -@ length{map{z. tok2{'z}; append{'tau; 'y :: nil}}}; nth{map{z. tok2{'z}; append{'tau; 'y :: nil}}; 'l}}} ~ occ2{'a; nth{map{z. tok2{'z}; append{'tau; 'y :: nil}}; 'l}} >> 0 thenAT (occ2_bind thenT tryT (completeT (firstT [completeT autoT; completeT (dT 0 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])) thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (tryT (completeT (firstT [completeT autoT; completeT (subtypeT << BTerm{0} >> thenT tryT (completeT autoT) thenT tok20_wf thenT tryT (completeT autoT)); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))]))); completeT (rw (higherC nth_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))])) thenMT subtypeT << BTerm{0} >> thenT tryT (completeT autoT) thenT tok20_wf thenT tryT (completeT autoT) thenT nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))])))])))])))) thenMT (sqSubstT << occ2{'a; bind{('l +@ 'r +@ 1) -@ length{map{z. tok2{'z}; 'tau}}; nth{map{z. tok2{'z}; 'tau}; 'l}}} ~ occ2{'a; nth{map{z. tok2{'z}; 'tau}; 'l}} >> 0 thenAT (occ2_bind thenT tryT (completeT (firstT [completeT autoT; completeT (dT 0 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])) thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (tryT (completeT (firstT [completeT autoT; completeT (subtypeT << BTerm{0} >> thenT tryT (completeT autoT) thenT tok20_wf thenT tryT (completeT autoT)); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))]))); completeT (rw (higherC nth_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))])) thenMT subtypeT << BTerm{0} >> thenT tryT (completeT autoT) thenT tok20_wf thenT tryT (completeT autoT) thenT nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))])))])))])))) thenMT (rw (sweepDnC nth_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))]))) thenMT (rw (sweepDnC nth_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT (sqSubstT << lt_bool{'l; length{'tau}} ~ btrue >> 0 thenAT (slt_bool_true thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenMT tryT (completeT (occ2_wf thenT tryT (completeT autoT) thenT subtypeT << BTerm{0} >> thenT tryT (completeT autoT) thenT tok20_wf thenT tryT (completeT autoT) thenT nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))]))))); (decideT << 'l = length{'tau} in int >> thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenLT [tryT ((assertT << all ss: list. ('l < length{'ss} => (length{'ss} <= 'l +@ 'r +@ 1 => substl{var{'l; 'r}; 'ss} ~ bind{('l +@ 'r +@ 1) -@ length{'ss}; nth{'ss; 'l}})) >> thenAT (substl_var_hi thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))) thenMT (instHypT [<< map{z. tok2{'z}; append{'tau; 'y :: nil}} >>] (-1) thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT rw (higherC (hypC (-1))) 0 thenMT (assertT << all ss: list. (length{'ss} <= 'l => substl{var{'l; 'r}; 'ss} ~ var{'l -@ length{'ss}; 'r}) >> thenAT (substl_var_lo thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))) thenMT (instHypT [<< map{z. tok2{'z}; 'tau} >>] (-1) thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT rw (higherC (hypC (-1))) 0 thenMT (sqSubstT << occ2{'a; bind{('l +@ 'r +@ 1) -@ length{map{z. tok2{'z}; append{'tau; 'y :: nil}}}; nth{map{z. tok2{'z}; append{'tau; 'y :: nil}}; 'l}}} ~ occ2{'a; nth{map{z. tok2{'z}; append{'tau; 'y :: nil}}; 'l}} >> 0 thenAT (occ2_bind thenT tryT (completeT (firstT [completeT autoT; completeT (dT 0 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])) thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (tryT (completeT (firstT [completeT autoT; completeT (subtypeT << BTerm{0} >> thenT tryT (completeT autoT) thenT tok20_wf thenT tryT (completeT autoT)); completeT (nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))]))); completeT (rw (higherC nth_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))])) thenMT subtypeT << BTerm{0} >> thenT tryT (completeT autoT) thenT tok20_wf thenT tryT (completeT autoT) thenT nth_wf thenT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))])))])))])))) thenMT (rw (sweepDnC nth_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (index_mem thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))]))) thenMT (rw (sweepDnC nth_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT (sqSubstT << lt_bool{'l; length{'tau}} ~ bfalse >> 0 thenAT (slt_bool_false thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT (rw (higherC reduce_nth_cons) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT (sqSubstT << beq_int{'l -@ length{'tau}; 0} ~ btrue >> 0 thenAT (rw (higherC beq_int_is_trueC) 0 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT (hypSubstT 5 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (rw (higherC unfold_occ2 thenC higherC reduce_fix thenC higherC (makeFoldC << occ2{'k<||>; 't<||>} >> unfold_occ2) thenC reduceC) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))); tryT ((assertT << all ss: list. (length{'ss} <= 'l => substl{var{'l; 'r}; 'ss} ~ var{'l -@ length{'ss}; 'r}) >> thenAT (substl_var_lo thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))) thenMT (instHypT [<< map{z. tok2{'z}; append{'tau; 'y :: nil}} >>] (-1) thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT rw (higherC (hypC (-1))) 0 thenMT (assertT << all ss: list. (length{'ss} <= 'l => substl{var{'l; 'r}; 'ss} ~ var{'l -@ length{'ss}; 'r}) >> thenAT (substl_var_lo thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))) thenMT (instHypT [<< map{z. tok2{'z}; 'tau} >>] (-1) thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [(rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])); idT]) thenMT rw (higherC (hypC (-1))) 0 thenMT (rw (higherC unfold_occ2 thenC higherC reduce_fix thenC higherC (makeFoldC << occ2{'k<||>; 't<||>} >> unfold_occ2) thenC reduceC) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))]]))"
+O	o5019	ext_rule p5019
+T	t5020	o471 b4997 b486
+B	b5020	t5020
+T	t5021	o470 b5020 b7
+B	b5021	t5021
+T	t5022	o5019 b469 b5021 b7 b7
+B	b5022	t5022
+P	p5022	String "(dT 0 thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenMT (rw reduceC 12 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (rw (higherC unfold_nlt thenC higherC reduce_fix thenC higherC (makeFoldC << nlt{'t<||>} >> unfold_nlt) thenC reduceC) 13 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (compat_bindn << 'm >> thenT tryT (completeT autoT) thenT all_list_intro thenT tryT (completeT autoT) thenT bindn_wf thenT tryT (completeT autoT))]))) thenMT splitITE 13 thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenMT (sqSubstT << substl{mk_bterm{'bdepth; 'op; 'subterms}; map{z. tok2{'z}; append{'tau; 'y :: nil}}} ~ mk_bterm{'bdepth -@ length{map{z. tok2{'z}; append{'tau; 'y :: nil}}}; 'op; map{x. substl{'x; map{z. tok2{'z}; append{'tau; 'y :: nil}}}; 'subterms}} >> 0 thenAT (substl_nodep << 'bdepth -@ length{map{z. tok2{'z}; append{'tau; 'y :: nil}}} >> thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))) thenMT (sqSubstT << substl{mk_bterm{'bdepth; 'op; 'subterms}; map{z. tok2{'z}; 'tau}} ~ mk_bterm{'bdepth -@ length{map{z. tok2{'z}; 'tau}}; 'op; map{x. substl{'x; map{z. tok2{'z}; 'tau}}; 'subterms}} >> 0 thenAT (substl_nodep << 'bdepth -@ length{map{z. tok2{'z}; 'tau}} >> thenT tryT (completeT autoT) thenT tryT (completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)])))))) thenMT ((rw (higherC unfold_occ2 thenC higherC reduce_fix thenC higherC (makeFoldC << occ2{'k<||>; 't<||>} >> unfold_occ2) thenC reduceC) 0 thenAT tryT (firstT [completeT (tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))); completeT (substl_node_listp << 'bdepth >> << 'op >> << 'bdepth -@ length{map{z. tok2{'z}; append{'tau; 'y :: nil}}} >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))]))); completeT (substl_node_listp << 'bdepth >> << 'op >> << 'bdepth -@ length{map{z. tok2{'z}; 'tau}} >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))]))); completeT (substl_node_shapesp << 'bdepth >> << 'bdepth -@ length{map{z. tok2{'z}; append{'tau; 'y :: nil}}} >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))]))); completeT (substl_node_shapesp << 'bdepth >> << 'bdepth -@ length{map{z. tok2{'z}; 'tau}} >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))]))); completeT (substl_node_shapesp << 'bdepth >> << 'bdepth -@ (length{'tau} +@ 1) >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))]))); completeT (substl_node_shapesp << 'bdepth >> << 'bdepth -@ length{'tau} >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))]))); completeT (substl_node_listp << 'bdepth >> << 'op >> << 'bdepth -@ (length{'tau} +@ 1) >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))]))); completeT (substl_node_listp << 'bdepth >> << 'op >> << 'bdepth -@ length{'tau} >> thenT tryT (completeT (firstT [completeT autoT; completeT (nthHypT 12); completeT ((rw (sweepDnC length_map2) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (rw (sweepDnC length_of_append) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))) thenMT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT (rw reduceC 0 thenT omegaT thenT autoT)]))); completeT (dT 0 thenT tryT (completeT (omegaT thenT autoT)) thenT tryT (completeT autoT))])))])) thenMT (sqSubstT << bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} ~ bfalse >> 0 thenAT (bnot_sq thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenMT tryT ((dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (assertT << \"assert\"{bor{is_same_op{'op; tvar_op}; bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}}}} >> thenAT (assert_bor_intro_right thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenT (onSomeHypT nthHypT))) thenMT dT 14 thenMT (onSomeHypT nthHypT)))) thenMT (rw reduceC 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (assertT << all st: list{BTerm}. all sh: list{nat}. all d: nat. ((length{'tau} +@ 1) <= 'd => (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} => (all_list{'st; c. ((length{'tau} +@ 1) <= bdepth{'c} => (\"assert\"{nlt{'c}} => occ2{'a; substl{'c; map{z. tok2{'z}; append{'tau; 'y :: nil}}}} = occ2{'a; substl{'c; map{z. tok2{'z}; 'tau}}} in bool))} => (all_list{'st; c. \"assert\"{nlt{'c}}} => map{x. occ2{'a; 'x}; map{v. substl{'v; map{z. tok2{'z}; append{'tau; 'y :: nil}}}; 'st}} = map{x. occ2{'a; 'x}; map{v. substl{'v; map{z. tok2{'z}; 'tau}}; 'st}} in list{bool})))) >> thenAT (occ2_snoc_kids thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))) thenMT (instHypT [<< 'subterms >>; << shape{'op} >>; << 'bdepth >>] (-1) thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT (omegaT thenT autoT); completeT autoT])); dT (-1) thenLT [rw (higherC unfold_compatible_shapes) 10 thenT nthHypT 10; dT (-1) thenLT [nthHypT 11; dT (-1) thenLT [nlt_kids thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])) thenT nthHypT 13; idT]]]]) thenMT tryT (rw reduceC (-1) thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (hypSubstT (-1) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT tryT (list_indEquality << Perv!bind{z. bool} >> << list{bool} >> thenT tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_cvar_op orelseC unfold_capv_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])))))"
+O	o5022	ext_rule p5022
+T	t5023	o471 b5015 b486
+B	b5023	t5023
+T	t5024	o470 b5023 b7
+B	b5024	t5024
+T	t5025	o5022 b469 b5024 b7 b7
+B	b5025	t5025
+T	t5026	o b5025 b7
+B	b5026	t5026
+T	t5027	o b5022 b5026
+B	b5027	t5027
+T	t5028	o1448 b469 b5019 b5027 b7
+B	b5028	t5028
+T	t5029	o b5028 b7
+B	b5029	t5029
+T	t5030	o4971 b469 b4989 b5029 b7
+B	b5030	t5030
+T	t5031	o467 b5030
+B	b5031	t5031
+T	t5032	o4955 b7 b4971 b5031 b7
+B	b5032	t5032
+T	t5033	o453 b5032
+B	b5033	t5033
+P	p5033	String injS_mono
+O	o5033	rule p5033
+T	t5034	o1630 b3247
+B	b5034	t5034
+T	t5035	o1630 b625
+B	b5035	t5035
+T	t5036	o1630 b2980
+B	b5036	t5036
+T	t5037	o b5036 b7
+B	b5037	t5037
+T	t5038	o b5035 b5037
+B	b5038	t5038
+T	t5039	o b5034 b5038
+B	b5039	t5039
+S	s5039	t457\\ h\\ t3273
+B	b5040	s5039
+T	t5040	o456 b5040
+B	b5041	t5040
+T	t5041	o3099 b587 b4539 b3018 b3015
+B	b5042	t5041
+T	t5042	o3099 b587 b3247 b625 b2980
+B	b5043	t5042
+T	t5043	o519 b5042 b5043
+B	b5044	t5043 a
+T	t5044	o584 b507 b5044
+S	s5044	t457\\ h\\ t5044
+B	b5045	s5044
+T	t5045	o456 b5045
+B	b5046	t5045
+T	t5046	o3117 b517 b4539 b3018 b3015
+S	s5046	t457\\ h\\ t5046
+B	b5047	s5046
+T	t5047	o456 b5047
+B	b5048	t5047
+T	t5048	o455 b5046 b5048
+B	b5049	t5048
+T	t5049	o455 b5041 b5049
+B	b5050	t5049
+T	t5050	o455 b3017 b5050
+B	b5051	t5050
+T	t5051	o455 b2982 b5051
+B	b5052	t5051
+T	t5052	o455 b3020 b5052
+B	b5053	t5052
+T	t5053	o455 b627 b5053
+B	b5054	t5053
+T	t5054	o455 b4541 b5054
+B	b5055	t5054
+T	t5055	o455 b3249 b5055
+B	b5056	t5055
+T	t5056	o455 b519 b5056
+B	b5057	t5056
+P	p5057	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT assumT 9 thenT (rw (higherC unfold_injS) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (rw (higherC unfold_injS) 9 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (dT 0 thenAT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (instHypT [<< 'a >>; << 'b >>] 9 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (instHypT [<< 'a >>] 10 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [nthHypT 13; idT]) thenMT (instHypT [<< 'b >>] 10 thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))) thenMT (dT (-1) thenLT [nthHypT 14; idT]) thenMT (dT 16 thenLT [nthHypT (-2); dT (-1) thenLT [nthHypT (-1); dT (-1) thenLT [nthHypT 15; nthHypT (-1)]]]))"
+O	o5057	ext_rule p5057
+T	t5057	o b5045 b7
+B	b5058	t5057
+T	t5058	o b5040 b5058
+B	b5059	t5058
+T	t5059	o b3016 b5059
+B	b5060	t5059
+T	t5060	o b2981 b5060
+B	b5061	t5060
+T	t5061	o b3019 b5061
+B	b5062	t5061
+T	t5062	o b626 b5062
+B	b5063	t5062
+T	t5063	o b4540 b5063
+B	b5064	t5063
+T	t5064	o b3248 b5064
+B	b5065	t5064
+T	t5065	o b518 b5065
+B	b5066	t5065
+T	t5066	o472 b5047 b5066
+B	b5067	t5066
+T	t5067	o471 b5067 b486
+B	b5068	t5067
+T	t5068	o470 b5068 b7
+B	b5069	t5068
+T	t5069	o5057 b469 b5069 b7 b7
+B	b5070	t5069
+T	t5070	o467 b5070
+B	b5071	t5070
+T	t5071	o5033 b5039 b5057 b5071 b7
+B	b5072	t5071
+T	t5072	o453 b5072
+B	b5073	t5072
+T	t5073	o b5073 b7
+B	b5074	t5073
+T	t5074	o b5033 b5074
+B	b5075	t5074
+T	t5075	o b4955 b5075
+B	b5076	t5075
+T	t5076	o b4637 b5076
+B	b5077	t5076
+T	t5077	o b4618 b5077
+B	b5078	t5077
+T	t5078	o b4559 b5078
+B	b5079	t5078
+T	t5079	o b4554 b5079
+B	b5080	t5079
+T	t5080	o b4547 b5080
+B	b5081	t5080
+T	t5081	o b4546 b5081
+B	b5082	t5081
+T	t5082	o b4504 b5082
+B	b5083	t5082
+T	t5083	o b4451 b5083
+B	b5084	t5083
+T	t5084	o b4228 b5084
+B	b5085	t5084
+T	t5085	o b4303 b5085
+B	b5086	t5085
+T	t5086	o b4188 b5086
+B	b5087	t5086
+T	t5087	o b4182 b5087
+B	b5088	t5087
+T	t5088	o b4072 b5088
+B	b5089	t5088
+T	t5089	o b4026 b5089
+B	b5090	t5089
+T	t5090	o b3945 b5090
+B	b5091	t5090
+T	t5091	o b4260 b5091
+B	b5092	t5091
+T	t5092	o b3936 b5092
+B	b5093	t5092
+T	t5093	o b3905 b5093
+B	b5094	t5093
+T	t5094	o b3902 b5094
+B	b5095	t5094
+T	t5095	o b4009 b5095
+B	b5096	t5095
+T	t5096	o b3956 b5096
+B	b5097	t5096
+T	t5097	o b3681 b5097
+B	b5098	t5097
+T	t5098	o b3874 b5098
+B	b5099	t5098
+T	t5099	o b3820 b5099
+B	b5100	t5099
+T	t5100	o b3796 b5100
+B	b5101	t5100
+T	t5101	o b3616 b5101
+B	b5102	t5101
+T	t5102	o b3790 b5102
+B	b5103	t5102
+T	t5103	o b3525 b5103
+B	b5104	t5103
+T	t5104	o b3310 b5104
+B	b5105	t5104
+T	t5105	o b3331 b5105
+B	b5106	t5105
+T	t5106	o b3292 b5106
+B	b5107	t5106
+T	t5107	o b3276 b5107
+B	b5108	t5107
+T	t5108	o b3253 b5108
+B	b5109	t5108
+T	t5109	o b3215 b5109
+B	b5110	t5109
+T	t5110	o b3032 b5110
+B	b5111	t5110
+T	t5111	o b3467 b5111
+B	b5112	t5111
+T	t5112	o b3447 b5112
+B	b5113	t5112
+T	t5113	o b3427 b5113
+B	b5114	t5113
+T	t5114	o b3230 b5114
+B	b5115	t5114
+T	t5115	o b3214 b5115
+B	b5116	t5115
+T	t5116	o b3189 b5116
+B	b5117	t5116
+T	t5117	o b3163 b5117
+B	b5118	t5117
+T	t5118	o b3029 b5118
+B	b5119	t5118
+T	t5119	o b3010 b5119
+B	b5120	t5119
+T	t5120	o b3246 b5120
+B	b5121	t5120
+T	t5121	o b3133 b5121
+B	b5122	t5121
+T	t5122	o b3115 b5122
+B	b5123	t5122
+T	t5123	o b3097 b5123
+B	b5124	t5123
+T	t5124	o b3077 b5124
+B	b5125	t5124
+T	t5125	o b2937 b5125
+B	b5126	t5125
+T	t5126	o b2141 b5126
+B	b5127	t5126
+T	t5127	o b1848 b5127
+B	b5128	t5127
+T	t5128	o b2812 b5128
+B	b5129	t5128
+T	t5129	o b2791 b5129
+B	b5130	t5129
+T	t5130	o b2914 b5130
+B	b5131	t5130
+T	t5131	o b2877 b5131
+B	b5132	t5131
+T	t5132	o b2840 b5132
+B	b5133	t5132
+T	t5133	o b2204 b5133
+B	b5134	t5133
+T	t5134	o b1965 b5134
+B	b5135	t5134
+T	t5135	o b1950 b5135
+B	b5136	t5135
+T	t5136	o b1657 b5136
+B	b5137	t5136
+T	t5137	o b1462 b5137
+B	b5138	t5137
+T	t5138	o b1883 b5138
+B	b5139	t5138
+T	t5139	o b1853 b5139
+B	b5140	t5139
+T	t5140	o b2783 b5140
+B	b5141	t5140
+T	t5141	o b2691 b5141
+B	b5142	t5141
+T	t5142	o b1764 b5142
+B	b5143	t5142
+T	t5143	o b1699 b5143
+B	b5144	t5143
+T	t5144	o b1670 b5144
+B	b5145	t5144
+T	t5145	o b2319 b5145
+B	b5146	t5145
+T	t5146	o b1627 b5146
+B	b5147	t5146
+T	t5147	o b1586 b5147
+B	b5148	t5147
+T	t5148	o b1915 b5148
+B	b5149	t5148
+T	t5149	o b1547 b5149
+B	b5150	t5149
+T	t5150	o b1523 b5150
+B	b5151	t5150
+T	t5151	o b1388 b5151
+B	b5152	t5151
+T	t5152	o b1239 b5152
+B	b5153	t5152
+T	t5153	o b1578 b5153
+B	b5154	t5153
+T	t5154	o b1432 b5154
+B	b5155	t5154
+T	t5155	o b1171 b5155
+B	b5156	t5155
+T	t5156	o b1166 b5156
+B	b5157	t5156
+T	t5157	o b1162 b5157
+B	b5158	t5157
+T	t5158	o b1061 b5158
+B	b5159	t5158
+T	t5159	o b1039 b5159
+B	b5160	t5159
+T	t5160	o b922 b5160
+B	b5161	t5160
+T	t5161	o b689 b5161
+B	b5162	t5161
+T	t5162	o b1120 b5162
+B	b5163	t5162
+T	t5163	o b1055 b5163
+B	b5164	t5163
+T	t5164	o b1047 b5164
+B	b5165	t5164
+T	t5165	o b1001 b5165
+B	b5166	t5165
+T	t5166	o b12 b5166
+B	b5167	t5166
+T	t5167	o b794 b5167
+B	b5168	t5167
+T	t5168	o b769 b5168
+B	b5169	t5168
+T	t5169	o b493 b5169
+B	b5170	t5169
+T	t5170	o b265 b5170
+B	b5171	t5170
+T	t5171	o b114 b5171
+B	b5172	t5171
+T	t5172	o b532 b5172
+B	b5173	t5172
+T	t5173	o b467 b5173
+B	b5174	t5173
+T	t5174	o b850 b5174
+B	b5175	t5174
+T	t5175	o b829 b5175
+B	b5176	t5175
+T	t5176	o b315 b5176
+B	b5177	t5176
+T	t5177	o b256 b5177
+B	b5178	t5177
+T	t5178	o b103 b5178
+B	b5179	t5178
+T	t5179	o b743 b5179
+B	b5180	t5179
+T	t5180	o b729 b5180
+B	b5181	t5180
+T	t5181	o b718 b5181
+B	b5182	t5181
+T	t5182	o b53 b5182
+B	b5183	t5182
+T	t5183	o b32 b5183
+B	b5184	t5183
+T	t5184	o b362 b5184
+B	b5185	t5184
+T	t5185	o b707 b5185
+B	b5186	t5185
+T	t5186	o b250 b5186
+B	b5187	t5186
+T	t5187	o b684 b5187
+B	b5188	t5187
+T	t5188	o b167 b5188
+B	b5189	t5188
+T	t5189	o b108 b5189
+B	b5190	t5189
+T	t5190	o b98 b5190
+B	b5191	t5190
+T	t5191	o b90 b5191
+B	b5192	t5191
+T	t5192	o b62 b5192
+B	b5193	t5192
+T	t5193	o b49 b5193
+B	b5194	t5193
+T	t5194	o b453 b5194
+B	b5195	t5194
+T	t5195	o b410 b5195
+B	b5196	t5195
+T	t5196	o b402 b5196
+B	b5197	t5196
+T	t5197	o b1483 b5197

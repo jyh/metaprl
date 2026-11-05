@@ -921,3 +921,39 @@ interactive nc_nlt :
    [wf] sequent { <H> >- 'a in BTerm } -->
    sequent { <H> >- no_cap{'a} = btrue in bool } -->
    sequent { <H> >- nlt{'a} = btrue in bool }
+
+(* The binder kids' injS: a last token with no occurrence of a adds none (occR's shape: induction on the nlt term, the kids by
+   a map equation), so an occurrence in a kid's instance under a binder is an occurrence in the kid, hence in the node. *)
+interactive occ2_snoc_kids :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. ((length{'tau} +@ 1) <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. ((length{'tau} +@ 1) <= bdepth{'c} => ("assert"{nlt{'c}} =>
+         occ2{'a; substl{'c; map{z. tok2{'z}; append{'tau; 'y :: nil}}}} = occ2{'a; substl{'c; map{z. tok2{'z}; 'tau}}} in bool))} =>
+      (all_list{'st; c. "assert"{nlt{'c}}} =>
+      map{x. occ2{'a; 'x}; map{v. substl{'v; map{z. tok2{'z}; append{'tau; 'y :: nil}}}; 'st}} =
+         map{x. occ2{'a; 'x}; map{v. substl{'v; map{z. tok2{'z}; 'tau}}; 'st}} in list{bool})))) }
+
+interactive occ2_snoc_aux :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- occ2{'a; tok2{'y}} = bfalse in bool } -->
+   sequent { <H> >- all x: BTerm. ((length{'tau} +@ 1) <= bdepth{'x} => ("assert"{nlt{'x}} =>
+      occ2{'a; substl{'x; map{z. tok2{'z}; append{'tau; 'y :: nil}}}} = occ2{'a; substl{'x; map{z. tok2{'z}; 'tau}}} in bool)) }
+
+(* injS over a smaller name set. *)
+interactive injS_mono 'e 'dl 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'dl2 in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   sequent { <H> >- injS{'rho; 'e; 'dl; 'n} } -->
+   sequent { <H> >- all a: int. (inS{'a; 'e2; 'dl2; 'n2} => inS{'a; 'e; 'dl; 'n}) } -->
+   sequent { <H> >- injS{'rho; 'e2; 'dl2; 'n2} }
+

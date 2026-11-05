@@ -1206,3 +1206,41 @@ interactive ret_inj 'd 'op 'st 'tau2 'n :
    sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
    sequent { <H> >- all k: int. (cn2{substl{nth{'st; 0}; map{y. tok2{'y}; 'tau}}} = inl{'k} in int + unit =>
       all a: int. ("assert"{lmem{'a; 'dl}} => ('rho 'a = 'rho 'k in int => 'a = 'k in int))) }
+
+interactive lfilt2_ren :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => occ2{'rho 'a; 'e2} = occ2{'a; 'e} in bool) } -->
+   sequent { <H> >- lfilt2{'e2; map{x. 'rho 'x; 'dl}} ~ map{x. 'rho 'x; lfilt2{'e; 'dl}} }
+
+interactive lfiltn2_ren :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => occ2{'rho 'a; 'e2} = occ2{'a; 'e} in bool) } -->
+   sequent { <H> >- lfiltn2{'e2; map{x. 'rho 'x; 'dl}} ~ map{x. 'rho 'x; lfiltn2{'e; 'dl}} }
+
+(* The occurrence agreement a filter over a binder-free kid needs (let's lfilt2/lfiltn2 read kid 1): a live name occurs in the kid's
+   renamed instance at rho a exactly when it occurs in the source instance, since rho is injective on the node's name set. *)
+interactive occ_ren0 'd 'op 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 0 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} =>
+      occ2{'rho 'a; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}} = occ2{'a; substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}} in bool) }

@@ -1392,3 +1392,31 @@ interactive map_fixl :
    [wf] sequent { <H> >- 'dl in list{int} } -->
    sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => 'rho 'a = 'a in int) } -->
    sequent { <H> >- map{x. 'rho 'x; 'dl} ~ 'dl }
+
+(* litfix depends on rho only at the names the term carries: rho fixing every name keeps litfix of the identity. *)
+interactive litfix_fix_kids :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. ("assert"{litfix{lambda{z. 'z}; 'c}} =>
+         ((all k: int. ("assert"{occ2{'k; 'c}} => 'rho 'k = 'k in int)) => "assert"{litfix{'rho; 'c}}))} =>
+      ("assert"{list_ind{map{x. litfix{lambda{z. 'z}; 'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+      ((all k: int. ("assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}} => 'rho 'k = 'k in int)) =>
+      "assert"{list_ind{map{x. litfix{'rho; 'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}}))) }
+
+interactive litfix_fix_lit :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all st: list{BTerm}.
+      ("assert"{list_ind{'st; bfalse; h, tl, r. ifthenelse{band{is_num{'h}; nvar{'h}}; beq_int{vdec{'h}; vdec{'h}}; bfalse}}} =>
+      ((all k: int. ("assert"{list_ind{'st; bfalse; h, tl, r. ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'k}; bfalse}}} => 'rho 'k = 'k in int)) =>
+      "assert"{list_ind{'st; bfalse; h, tl, r. ifthenelse{band{is_num{'h}; nvar{'h}}; beq_int{'rho vdec{'h}; vdec{'h}}; bfalse}}})) }
+
+interactive litfix_fix_aux :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all t: BTerm. ("assert"{litfix{lambda{z. 'z}; 't}} =>
+      ((all k: int. ("assert"{occ2{'k; 't}} => 'rho 'k = 'k in int)) => "assert"{litfix{'rho; 't}})) }
+
+interactive litfix_fix :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 't} = btrue in bool } -->
+   sequent { <H> >- all k: int. ("assert"{occ2{'k; 't}} => 'rho 'k = 'k in int) } -->
+   sequent { <H> >- litfix{'rho; 't} = btrue in bool }

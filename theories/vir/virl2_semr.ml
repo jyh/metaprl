@@ -1288,3 +1288,33 @@ interactive renP_let1 'd 'op 'st :
    sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
    sequent { <H> >- tc2r{btrue; 'n2 +@ 1; lfilt2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}; map{x. 'rho 'x; 'dl}}; substl{nth{'st; 1}; map{y. tok2{'y}; 'tau2}}} ~
       tc2r{btrue; 'n +@ 1; lfilt2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl}; substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}} }
+
+(* A cvar token pair across the renaming. *)
+interactive tokR_cv :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'k2 in int } -->
+   sequent { <H> >- 'rho 'k = 'k2 in int } -->
+   sequent { <H> >- tokR{'rho; inr{inl{'k}}; inr{inl{'k2}}} }
+
+(* let-cap's live list is lfiltn2{kid 1; dl} with the fresh n appended: each of its names is a name of the node's set at n. *)
+interactive lmem_snoc_aux :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{lmem{'a; append{'l; 'n :: nil}}} => ("assert"{lmem{'a; 'l}} or 'n <= 'a)) }
+
+interactive inS_lfiltn2c 'k :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'k in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- "assert"{lmem{'a; append{lfiltn2{'k; 'dl}; 'n :: nil}}} } -->
+   sequent { <H> >- inS{'a; 'e; 'dl; 'n} }
+
+(* The name a cvar token carries is the fresh n, so it is in the node's name set at n. *)
+interactive inS_cv :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; tok2{inr{inl{'n}}}}} => inS{'a; 'e; 'dl; 'n}) }

@@ -1420,3 +1420,20 @@ interactive litfix_fix :
    sequent { <H> >- litfix{lambda{z. 'z}; 't} = btrue in bool } -->
    sequent { <H> >- all k: int. ("assert"{occ2{'k; 't}} => 'rho 'k = 'k in int) } -->
    sequent { <H> >- litfix{'rho; 't} = btrue in bool }
+
+(* The counter shift on a closed term: any two fresh counters above every name of the term and the live list
+   check alike (tc2r_rsub0 at rho = id below N, the shift above). *)
+interactive shift0 'N :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'e} = btrue in bool } -->
+   sequent { <H> >- all k: int. ("assert"{occ2{'k; 'e}} => 'k < 'N) } -->
+   sequent { <H> >- all k: int. ("assert"{lmem{'k; 'dl}} => 'k < 'N) } -->
+   sequent { <H> >- 'N <= 'n } -->
+   sequent { <H> >- 'N <= 'n2 } -->
+   sequent { <H> >- tc2r{'m; 'n2; 'dl; 'e} ~ tc2r{'m; 'n; 'dl; 'e} }

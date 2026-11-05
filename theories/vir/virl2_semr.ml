@@ -887,3 +887,21 @@ interactive renP_kid2z 'd 'op 'st 'y1 'y2 'z1 'z2 :
    sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
    sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; tok2{'z1}}; tok2{'z2}}} ~
       tc2r{'m; 'n; 'dl; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}} }
+
+(* The let and eff branches' kid name lists: the occurrence filters commute with a renaming on which the two instances' occurrences agree. *)
+interactive_rw lfilt2_cons : lfilt2{'e; 'h :: 't} <--> ifthenelse{occ2{'h; 'e}; 'h :: lfilt2{'e; 't}; lfilt2{'e; 't}}
+interactive_rw lfiltn2_cons : lfiltn2{'e; 'h :: 't} <--> ifthenelse{occ2{'h; 'e}; lfiltn2{'e; 't}; 'h :: lfiltn2{'e; 't}}
+
+interactive lfilt2_ren_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all dl: list{int}. ((all a: int. ("assert"{lmem{'a; 'dl}} => occ2{'rho 'a; 'e2} = occ2{'a; 'e} in bool)) =>
+      lfilt2{'e2; map{x. 'rho 'x; 'dl}} = map{x. 'rho 'x; lfilt2{'e; 'dl}} in list{int}) }
+
+interactive lfiltn2_ren_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   sequent { <H> >- all dl: list{int}. ((all a: int. ("assert"{lmem{'a; 'dl}} => occ2{'rho 'a; 'e2} = occ2{'a; 'e} in bool)) =>
+      lfiltn2{'e2; map{x. 'rho 'x; 'dl}} = map{x. 'rho 'x; lfiltn2{'e; 'dl}} in list{int}) }

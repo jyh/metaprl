@@ -855,3 +855,35 @@ interactive renP_kid1z 'd 'op 'st 'y 'y2 :
    sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
    sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; tok2{'y2}}} ~
       tc2r{'m; 'n; 'dl; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }
+
+(* The renaming motive at a kid under TWO binders (fix's body: nth{shape{op}; i} = 2), counter unchanged; y1 y2 the source tokens, z1 z2
+   the renamed ones, each pair tokR-related. *)
+interactive renP_kid2z 'd 'op 'st 'y1 'y2 'z1 'z2 :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'tau2 in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'z1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'z2 in BTerm{0} + (int + int) } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 2 in int } -->
+   sequent { <H> >- all_list{'st; c. renP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
+   sequent { <H> >- tokR{'rho; 'y1; 'z1} } -->
+   sequent { <H> >- tokR{'rho; 'y2; 'z2} } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- tc2r{'m; 'n2; map{x. 'rho 'x; 'dl}; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau2}}; tok2{'z1}}; tok2{'z2}}} ~
+      tc2r{'m; 'n; 'dl; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}} }

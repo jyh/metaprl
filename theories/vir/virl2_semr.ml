@@ -1010,3 +1010,37 @@ interactive occ2_tvar_tok :
    [wf] sequent { <H> >- 'A in BTerm{0} } -->
    sequent { <H> >- nlt{'A} = btrue in bool } -->
    sequent { <H> >- occ2{'a; tok2{inl{'A}}} ~ bfalse }
+
+(* fix's first binder token is an arrow over its two annotations. *)
+interactive no_cap_arrow :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'B in BTerm } -->
+   sequent { <H> >- no_cap{'A} = btrue in bool } -->
+   sequent { <H> >- no_cap{'B} = btrue in bool } -->
+   sequent { <H> >- no_cap{ty_arrow{'A; 'B}} = btrue in bool }
+
+(* A kid under TWO binders (fix's body): injS_bind1 with both tokens' names. *)
+interactive injS_bind2 'd 'op 'st 'dl 'n :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'dl2 in list{int} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'i < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 'i} = 2 in int } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- nlt{mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; tok2{'y1}}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; tok2{'y2}}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl2}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- all a: int. ('n2 <= 'a => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
+   sequent { <H> >- injS{'rho; subst{subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}; 'dl2; 'n2} }

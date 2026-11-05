@@ -997,3 +997,16 @@ interactive injS_bind1 'd 'op 'st 'dl 'n :
    sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl2}} => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
    sequent { <H> >- all a: int. ('n2 <= 'a => inS{'a; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n}) } -->
    sequent { <H> >- injS{'rho; subst{substl{nth{'st; 'i}; map{y. tok2{'y}; 'tau}}; tok2{'y}}; 'dl2; 'n2} }
+
+(* A type token under a binder (lam, fix): related to itself, and naming no name. *)
+interactive tokR_ty :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   sequent { <H> >- nlt{'A} = btrue in bool } -->
+   sequent { <H> >- tokR{'rho; inl{'A}; inl{'A}} }
+
+interactive occ2_tvar_tok :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   sequent { <H> >- nlt{'A} = btrue in bool } -->
+   sequent { <H> >- occ2{'a; tok2{inl{'A}}} ~ bfalse }

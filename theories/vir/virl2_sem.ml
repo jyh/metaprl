@@ -762,3 +762,28 @@ interactive cnhd_occ2s 'd 'op 'st 'rho 's 'xs2 :
    sequent { <H> >- 1 <= length{'xs} } -->
    sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
       "assert"{occ2{'k; substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}}}) }
+
+(* renP_let1's rsub form: let's bound kid (kid 1, binder-free) across the token replacement, checked at n + 1 under lfilt2{kid; dl}. *)
+interactive rsubP_let1 'd 'op 'st :
+   [wf] sequent { <H> >- 'rho in int -> int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 1 < length{'st} } -->
+   sequent { <H> >- nth{shape{'op}; 1} = 0 in int } -->
+   sequent { <H> >- all_list{'st; c. rsubP{'rho; 'c}} } -->
+   sequent { <H> >- length{'tau} = 'd in int } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- agree2{'rho; 's; 'tau} } -->
+   sequent { <H> >- litfix{'rho; mk_bterm{'d; 'op; 'st}} = btrue in bool } -->
+   sequent { <H> >- injS{'rho; substl{mk_bterm{'d; 'op; 'st}; map{y. tok2{'y}; 'tau}}; 'dl; 'n} } -->
+   sequent { <H> >- all j: nat. 'rho ('n +@ 'j) = 'n2 +@ 'j in int } -->
+   sequent { <H> >- bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}} = bfalse in bool } -->
+   sequent { <H> >- tc2r{btrue; 'n2 +@ 1; lfilt2{substl{nth{'st; 1}; 's}; map{x. 'rho 'x; 'dl}}; substl{nth{'st; 1}; 's}} ~
+      tc2r{btrue; 'n +@ 1; lfilt2{substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}; 'dl}; substl{nth{'st; 1}; map{y. tok2{'y}; 'tau}}} }

@@ -20,3 +20,4 @@ declare pargN{'t}
 declare prestN{'t}
 declare nilN{'t}
 declare effN{'t}
+declare nmok{'t}

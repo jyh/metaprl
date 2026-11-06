@@ -2193,3 +2193,47 @@ interactive occ2_numinst :
    sequent { <H> >- length{'tau} <= bdepth{'x} } -->
    sequent { <H> >- "assert"{isNum2{'x}} } -->
    sequent { <H> >- occ2{'k; substl{'x; map{y. tok2{'y}; 'tau}}} = bfalse in bool }
+
+(* Part 95: occ2 is monotone under one more token on a term whose name atoms read a var-free kid (the binder kids of step 7). *)
+interactive isNum2_nvar :
+   sequent { <H> >- all t: BTerm. ("assert"{isNum2{'t}} => nvar{'t} = btrue in bool) }
+
+(* Every name atom's first kid is var-free (so substitution leaves its reading alone); occ2's name branch, read as a guard. *)
+define unfold_nmok : nmok{'t} <-->
+   fix{f. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+      ifthenelse{bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}};
+         list_ind{'st; btrue; h, tl, r. nvar{'h}};
+         list_ind{map{x. 'f 'x; 'st}; btrue; h, tl, r. band{'h; 'r}}}}}} 't
+
+interactive nmok_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nmok{'t} in bool }
+
+interactive nmok_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nmok{'t} in bool }
+
+(* An nmok node that is no name atom has nmok children (nlt_kids' shape). *)
+interactive nmok_kids_aux :
+   sequent { <H> >- all st: list{BTerm}. ("assert"{list_ind{map{x. nmok{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+      all_list{'st; c. "assert"{nmok{'c}}}) }
+
+(* The node case's kid obligation (occ2_snoc_kids' shape, an implication). *)
+interactive occ2_mono_kids :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. ((length{'tau} +@ 1) <= 'd => (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. ((length{'tau} +@ 1) <= bdepth{'c} => ("assert"{nmok{'c}} =>
+         ("assert"{occ2{'a; substl{'c; map{z. tok2{'z}; 'tau}}}} => "assert"{occ2{'a; substl{'c; map{z. tok2{'z}; append{'tau; 'y :: nil}}}}})))} =>
+      (all_list{'st; c. "assert"{nmok{'c}}} =>
+      ("assert"{list_ind{map{x. occ2{'a; 'x}; map{v. substl{'v; map{z. tok2{'z}; 'tau}}; 'st}}; bfalse; h, tl, r. bor{'h; 'r}}} =>
+       "assert"{list_ind{map{x. occ2{'a; 'x}; map{v. substl{'v; map{z. tok2{'z}; append{'tau; 'y :: nil}}}; 'st}}; bfalse; h, tl, r. bor{'h; 'r}}}))))) }
+
+(* occ2 is monotone under one more token: a name the open instance holds, the instance at one more binder holds. *)
+interactive occ2_mono_aux :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all x: BTerm. ((length{'tau} +@ 1) <= bdepth{'x} => ("assert"{nmok{'x}} =>
+      ("assert"{occ2{'a; substl{'x; map{z. tok2{'z}; 'tau}}}} => "assert"{occ2{'a; substl{'x; map{z. tok2{'z}; append{'tau; 'y :: nil}}}}}))) }

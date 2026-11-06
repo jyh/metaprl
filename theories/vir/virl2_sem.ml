@@ -1499,3 +1499,98 @@ interactive valR :
    sequent { <H> >- nmf{'v} } -->
    sequent { <H> >- nlt{'ty} = btrue in bool } -->
    sequent { <H> >- tc2r{'m; 'n2; 'dl; subst{'b; 'v}} ~ tc2r{'m; 'n; 'dl; subst{'b; a_tvar{'ty}}} }
+
+(* A numeral (L1's isNum, virl1_induct, which that theory does not export). *)
+define unfold_isNum2 : isNum2{'t} <-->
+   fix{q. lambda{t. dest_bterm{'t; l, r. bfalse; d, o, s.
+      ifthenelse{is_same_op{'o; num_z_op}; btrue;
+      ifthenelse{bor{is_same_op{'o; num_b0_op}; bor{is_same_op{'o; num_b1_op}; is_same_op{'o; num_neg_op}}}; 'q hd{'s};
+      bfalse}}}}} 't
+
+interactive_rw isNum2_var :
+   ('l in nat) --> ('r in nat) -->
+   isNum2{var{'l; 'r}} <--> bfalse
+
+interactive_rw isNum2_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   isNum2{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; num_z_op}; btrue;
+      ifthenelse{bor{is_same_op{'op; num_b0_op}; bor{is_same_op{'op; num_b1_op}; is_same_op{'op; num_neg_op}}}; isNum2{hd{'st}};
+      bfalse}}
+
+interactive isNum2_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isNum2{'t} in bool }
+
+interactive isNum2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isNum2{'t} in bool }
+
+(* L2's sort recogniser: L1's wfs (virl1_induct) over sig2, plus the constant unit and the two name forms, each with a
+   numeral child.  BTerm is larger than OBJECT-L2's grammar (a name may sit in a numeral's, a type's or an operator's
+   children); a prim's and an eff's operator node has no children (every operator of sig2 is nullary).
+   wfs2{2; e} is the arm's reading of "e is an L2 program" (declared, DECLARATIONS-L2). *)
+define unfold_wfs2 : wfs2{'k; 't} <-->
+   fix{q. lambda{k. lambda{t. dest_bterm{'t; l, r. beq_int{'k; 0}; d, o, s.
+      ifthenelse{beq_int{'k; 0};
+         ifthenelse{bor{is_same_op{'o; num_z_op}; bor{is_same_op{'o; num_b0_op}; bor{is_same_op{'o; num_b1_op}; is_same_op{'o; num_neg_op}}}}; isNum2{'t};
+         ifthenelse{bor{is_same_op{'o; true_op}; is_same_op{'o; false_op}}; btrue;
+         ifthenelse{is_same_op{'o; unit_val_op}; btrue;
+         ifthenelse{is_same_op{'o; cvar_op}; isNum2{hd{'s}};
+         ifthenelse{is_same_op{'o; capv_op}; isNum2{hd{'s}};
+         ifthenelse{is_same_op{'o; prim_op};
+            dest_bterm{hd{'s}; l1, r1. bfalse; d1, p, s1. band{beq_int{length{'s1}; 0}; 'q 1 hd{tl{'s}}}};
+         ifthenelse{is_same_op{'o; lam_op}; band{is_tyterm2{hd{'s}}; 'q 2 hd{tl{'s}}};
+         ifthenelse{is_same_op{'o; fix_op}; band{is_tyterm2{hd{'s}}; band{is_tyterm2{hd{tl{'s}}}; 'q 2 hd{tl{tl{'s}}}}};
+         bfalse}}}}}}}};
+      ifthenelse{beq_int{'k; 1};
+         ifthenelse{is_same_op{'o; nil_op}; btrue;
+         ifthenelse{is_same_op{'o; cons_op}; band{'q 0 hd{'s}; 'q 1 hd{tl{'s}}}; bfalse}};
+         ifthenelse{is_same_op{'o; ret_op}; 'q 0 hd{'s};
+         ifthenelse{is_same_op{'o; let_op}; band{is_tyterm2{hd{'s}}; band{'q 2 hd{tl{'s}}; 'q 2 hd{tl{tl{'s}}}}};
+         ifthenelse{is_same_op{'o; eff_op};
+            band{is_tyterm2{hd{'s}}; dest_bterm{hd{tl{'s}}; l2, r2. bfalse; d2, o2, s2.
+               band{beq_int{length{'s2}; 0}; band{'q 1 hd{tl{tl{'s}}}; 'q 2 hd{tl{tl{tl{'s}}}}}}}};
+         ifthenelse{is_same_op{'o; app_op}; band{'q 0 hd{'s}; 'q 0 hd{tl{'s}}};
+         ifthenelse{is_same_op{'o; if_op}; band{'q 0 hd{'s}; band{'q 2 hd{tl{'s}}; 'q 2 hd{tl{tl{'s}}}}};
+         bfalse}}}}}}}}}}} 'k 't
+
+interactive_rw wfs2_var :
+   ('l in nat) --> ('r in nat) -->
+   wfs2{'k; var{'l; 'r}} <--> beq_int{'k; 0}
+
+interactive_rw wfs2_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   wfs2{'k; mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{beq_int{'k; 0};
+         ifthenelse{bor{is_same_op{'op; num_z_op}; bor{is_same_op{'op; num_b0_op}; bor{is_same_op{'op; num_b1_op}; is_same_op{'op; num_neg_op}}}}; isNum2{mk_bterm{'d; 'op; 'st}};
+         ifthenelse{bor{is_same_op{'op; true_op}; is_same_op{'op; false_op}}; btrue;
+         ifthenelse{is_same_op{'op; unit_val_op}; btrue;
+         ifthenelse{is_same_op{'op; cvar_op}; isNum2{hd{'st}};
+         ifthenelse{is_same_op{'op; capv_op}; isNum2{hd{'st}};
+         ifthenelse{is_same_op{'op; prim_op};
+            dest_bterm{hd{'st}; l1, r1. bfalse; d1, p, s1. band{beq_int{length{'s1}; 0}; wfs2{1; hd{tl{'st}}}}};
+         ifthenelse{is_same_op{'op; lam_op}; band{is_tyterm2{hd{'st}}; wfs2{2; hd{tl{'st}}}};
+         ifthenelse{is_same_op{'op; fix_op}; band{is_tyterm2{hd{'st}}; band{is_tyterm2{hd{tl{'st}}}; wfs2{2; hd{tl{tl{'st}}}}}};
+         bfalse}}}}}}}};
+      ifthenelse{beq_int{'k; 1};
+         ifthenelse{is_same_op{'op; nil_op}; btrue;
+         ifthenelse{is_same_op{'op; cons_op}; band{wfs2{0; hd{'st}}; wfs2{1; hd{tl{'st}}}}; bfalse}};
+         ifthenelse{is_same_op{'op; ret_op}; wfs2{0; hd{'st}};
+         ifthenelse{is_same_op{'op; let_op}; band{is_tyterm2{hd{'st}}; band{wfs2{2; hd{tl{'st}}}; wfs2{2; hd{tl{tl{'st}}}}}};
+         ifthenelse{is_same_op{'op; eff_op};
+            band{is_tyterm2{hd{'st}}; dest_bterm{hd{tl{'st}}; l2, r2. bfalse; d2, o2, s2.
+               band{beq_int{length{'s2}; 0}; band{wfs2{1; hd{tl{tl{'st}}}}; wfs2{2; hd{tl{tl{tl{'st}}}}}}}}};
+         ifthenelse{is_same_op{'op; app_op}; band{wfs2{0; hd{'st}}; wfs2{0; hd{tl{'st}}}};
+         ifthenelse{is_same_op{'op; if_op}; band{wfs2{0; hd{'st}}; band{wfs2{2; hd{tl{'st}}}; wfs2{2; hd{tl{tl{'st}}}}}};
+         bfalse}}}}}}}
+
+interactive wfs2_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- wfs2{'k; 't} in bool }
+
+interactive wfs2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- wfs2{'k; 't} in bool }

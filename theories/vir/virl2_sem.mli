@@ -10,3 +10,5 @@ declare rsubRest{'rho; 't}
 declare rsubArg{'rho; 't}
 declare rsubEffa{'rho; 't}
 declare rsubAl{'rho; 't}
+declare isNum2{'t}
+declare wfs2{'k; 't}

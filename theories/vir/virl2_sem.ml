@@ -3544,3 +3544,24 @@ interactive letret_c_body 'R 'a 'ty 'k :
    sequent { <H> >- all j: int. ("assert"{occ2{'j; 'b}} => 'j < 'R) } -->
    sequent { <H> >- all n2: int. ('R <= 'n2 => tc2r{btrue; 'n2; append{lfiltn2{e_ret{'a}; 'dl}; 'k :: nil}; subst{'b; capv{'k}}} = inl{'T} in BTerm{0} + unit) }
 
+
+(* part 118f: the cap let-ret's kids are canonical (letret_kids_lit's unfold, read by capcan). *)
+interactive letret_kids_capcan 'ty :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{capcan{'a}} & "assert"{capcan{'b}} }
+
+(* The cap let-ret's value: a canonical named atom evaluates to the capability it names, and the stepped body stays
+   canonical (capcan_subst at capv k). *)
+interactive letret_c_val 'ty 'k 'a :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- cn2{'a} = inl{'k} in int + unit } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
+   sequent { <H> >- 'v = capv{'k} in BTerm{0} & capcan{subst{'b; capv{'k}}} = btrue in bool }

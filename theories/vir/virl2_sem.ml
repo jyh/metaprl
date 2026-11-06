@@ -3610,3 +3610,25 @@ interactive pres2_letret 'ty 'a 'b 's 'dl :
    sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
    [wf] sequent { <H> >- mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} }
+
+(* O95 Y5 step 8 (part 119): THE app CASE. A step of app(a1, a2) evaluates both atoms and applies the closure, at the same
+   store (step2_app). *)
+interactive step_app_inv :
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{(e_app{'a1; 'a2}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst f: BTerm{0}. exst v: BTerm{0}. exst e1: BTerm{0}. (aeval2{'a1} = inl{'f} in BTerm{0} + unit &
+      aeval2{'a2} = inl{'v} in BTerm{0} + unit & app_val{'f; 'v} = inl{'e1} in BTerm{0} + unit & 'c1 = ('e1, 's) in BTerm{0} * Store) }
+
+(* A typed app is typed with an EMPTY live list, its function atom at an arrow its argument's type matches. *)
+interactive tc2r_app_inv :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; e_app{'a1; 'a2}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- length{'dl} = 0 in int & exst tfn: BTerm{0}. exst targ: BTerm{0}. (tc2r{bfalse; 'n; nil; 'a1} = inl{'tfn} in BTerm{0} + unit &
+      tc2r{bfalse; 'n; nil; 'a2} = inl{'targ} in BTerm{0} + unit & tc_arrow2{'tfn; 'targ} = inl{'T} in BTerm + unit) }

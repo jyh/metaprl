@@ -3419,3 +3419,20 @@ interactive capcan_subst :
    sequent { <H> >- "assert"{capcan{'v}} } -->
    sequent { <H> >- capcan{subst{'t; 'v}} = btrue in bool }
 
+(* The encoder's numerals are canonical, so a capability value capv{k} is (part 118, the values' capcan). *)
+interactive isCanN_vencn_c :
+   sequent { <H> >- all n: nat. ("assert"{isCanN{vencn{'n}}} & (1 <= 'n => isZ{vencn{'n}} = bfalse in bool)) }
+
+interactive isCanN_isCan :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{isCanN{'t}} } -->
+   sequent { <H> >- "assert"{isCan{'t}} }
+
+interactive isCan_venc_c :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- "assert"{isCan{venc{'i}}} }
+
+interactive capcan_capv :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- capcan{capv{'k}} = btrue in bool }
+

@@ -3127,3 +3127,48 @@ interactive letret_nc_inv 'v :
    sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- length{lfilt2{e_ret{'a}; 'dl}} = 0 in int & tc2r{bfalse; 'n +@ 1; nil; 'a} = inl{'ty} in BTerm{0} + unit &
       tc2r{btrue; 'n +@ 1; lfiltn2{e_ret{'a}; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit }
+
+(* O95 Y5 step 8 (part 113): the non-cap let-ret's value and body, at every counter above the store's end. *)
+interactive occ2_letb 'ty 'a :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'b}} } -->
+   sequent { <H> >- "assert"{occ2{'x; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} }
+
+interactive letret_nc_val 'R 'dl 'b 'T 'a :
+   [wf] sequent { <H> >- 'R in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- cn2{'a} = inr{it} in int + unit } -->
+   sequent { <H> >- "assert"{is_tyterm2{'ty}} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a}} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'a} = btrue in bool } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- all n: int. ('R <= 'n => tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit) } -->
+   sequent { <H> >- valok{'v; 'ty} }
+
+(* The non-cap let-ret's stepped body: valR at the next counter, at every counter from there up. *)
+interactive letret_nc_body 'R 'a 'ty :
+   [wf] sequent { <H> >- 'R in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- cn2{'a} = inr{it} in int + unit } -->
+   sequent { <H> >- "assert"{is_tyterm2{'ty}} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a}} } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- valok{'v; 'ty} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- all x: int. ("assert"{occ2{'x; 'b}} => 'x < 'R +@ 1) } -->
+   sequent { <H> >- all x: int. ("assert"{lmem{'x; 'dl}} => 'x < 'R +@ 1) } -->
+   sequent { <H> >- tc2r{btrue; 'R; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all n2: int. ('R +@ 1 <= 'n2 => tc2r{btrue; 'n2; 'dl; subst{'b; 'v}} = inl{'T} in BTerm{0} + unit) }

@@ -2713,3 +2713,57 @@ interactive atom_alln 'N :
    sequent { <H> >- nmf{'a} } -->
    sequent { <H> >- all n: int. ('N <= 'n => tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit) } -->
    sequent { <H> >- all n: int. tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit }
+
+(* O95 Y5 step 8 (part 104): numerals are isNum2 (cvf's induction, ported), so every value interp returns is grammatical. *)
+interactive isNum2_numz :
+   sequent { <H> >- "assert"{isNum2{num_z}} }
+
+interactive isNum2_b0 :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{isNum2{'t}} } -->
+   sequent { <H> >- "assert"{isNum2{num_b0{'t}}} }
+
+interactive isNum2_b1 :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{isNum2{'t}} } -->
+   sequent { <H> >- "assert"{isNum2{num_b1{'t}}} }
+
+interactive isNum2_neg :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{isNum2{'t}} } -->
+   sequent { <H> >- "assert"{isNum2{num_neg{'t}}} }
+
+interactive isNum2_vencn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- isNum2{vencn{'n}} = btrue in bool }
+
+interactive isNum2_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- "assert"{isNum2{venc{'i}}} }
+
+(* Numerals fix every literal name (they hold none): the same induction. *)
+interactive litfix_numz :
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; num_z}} }
+
+interactive litfix_b0 :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 't}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; num_b0{'t}}} }
+
+interactive litfix_b1 :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 't}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; num_b1{'t}}} }
+
+interactive litfix_neg :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 't}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; num_neg{'t}}} }
+
+interactive litfix_vencn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; vencn{'n}} = btrue in bool }
+
+interactive litfix_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; venc{'i}}} }

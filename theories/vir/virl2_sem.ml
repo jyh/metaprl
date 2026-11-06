@@ -1594,3 +1594,25 @@ interactive wfs2_wf {| intro [] |} :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- wfs2{'k; 't} in bool }
+
+(* Binding keeps the grammar: n binders over a term change none of isNum2, is_tyterm2, wfs2 (the substitution lemma's
+   high-variable case reaches bind{n; v}). *)
+interactive isNum2_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isNum2{bind{'m; 't}} = isNum2{'t} in bool }
+
+interactive isNum2_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isNum2{bind{'m; 't}} ~ isNum2{'t} }
+
+interactive is_tyterm2_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_tyterm2{bind{'m; 't}} = is_tyterm2{'t} in bool }
+
+interactive is_tyterm2_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_tyterm2{bind{'m; 't}} ~ is_tyterm2{'t} }

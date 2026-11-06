@@ -3172,3 +3172,26 @@ interactive letret_nc_body 'R 'a 'ty :
    sequent { <H> >- all x: int. ("assert"{lmem{'x; 'dl}} => 'x < 'R +@ 1) } -->
    sequent { <H> >- tc2r{btrue; 'R; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- all n2: int. ('R +@ 1 <= 'n2 => tc2r{btrue; 'n2; 'dl; subst{'b; 'v}} = inl{'T} in BTerm{0} + unit) }
+
+interactive bt0_depth :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} = 0 in int }
+
+(* O95 Y5 step 8 (part 114): THE NON-CAP let-ret CASE of preservation. a names nothing, so its value carries valR's premises
+   (letret_nc_val), the body steps under it at the next counter (letret_nc_body) and shift0 brings the typing down to the store's
+   end; the store, the live list and the frame are unchanged. *)
+interactive pres2_letret_nc 'ty 'a 'b 's :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- cn2{'a} = inr{it} in int + unit } -->
+   sequent { <H> >- l2step{(mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   [wf] sequent { <H> >- mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- inv2f{fst{'c1}; snd{'c1}; 'T; 'dl; 'fr} }

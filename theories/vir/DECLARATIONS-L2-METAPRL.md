@@ -154,3 +154,22 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
 - **Trusted base these two rest on**, beyond L1's: itt_bar_res `adm_res_set` (den2_adequate, pass 6 SOUND),
   Itt_bar_bset `adm_bterm_sub` (ONE use, adm_adqS1; counted beside Y1 per vir's ruling), itt_bar_strict `bar_wdt`
   (the L1 let clause, as in virl1_dent).
+
+## D8. Y5's domain: the grammar carving wfs2 (declared 2026-11-05, vir's ruling (A) @97,423,855; file hash before d8e336313f96c125 at 5b1bd7a7f)
+- **The gap.** A HOAS `BTerm` is larger than OBJECT-L2 §2's grammar: a name (`a_cvar{k}` / `capv{p}`) can sit where the
+  grammar has none — a numeral's child (`num_b0{a_cvar{0}}`), a type's children, a prim's or an eff's operator node.
+  `tc2` / `tc2r` never read those positions (an `is_num_op` atom is `int`, its children unread), but `occ2` walks every
+  child and `tc2r`'s let split (`lfilt2` / `lfiltn2`) reads `occ2`, so such a name counts as a USE.
+- **Why it matters (M-F9).** On such a term route (A)'s invariant is not preserved: when the allocated region equals the
+  stray name, the let split sends the region to a `ret` of a non-name, and `tc2r` reads `inr`. RUN: DRIVEN for the STEPPED term (`cex_step`, a scratch lemma never exported or committed: `tc2r{btrue; 7; [0]; let y: int = ret num_b0{a_cvar 0} in free capv 0; ret ()} ~ inr`, complete proof, 2026-11-05 19:1x PST; script vir-arm-tools l2/sem/mf9/cex_step.mp sha256/16 1172e19200b00724, transcript mf9/cex_step-run.raw 677b633fe5b03568). HAND-WORKED, not driven: that the pre-step source term types `inl ty_unit` at counter 5, dl nil, and that alloc steps it to the stepped term at region 0 (the brute-force drive of the source side timed out at 900 s).
+- **The carving.** `wfs2{k; t}` (virl2_sem): L1's `wfs` (virl1_induct) over L2's operators — the constant `unit`, and
+  `a_cvar` / `capv` each with an `isNum2` child; types read by `is_tyterm2`. Y5 WILL BE stated for `wfs2{2; e} = btrue`, and
+  `inv2` will carry `wfs2{2; e}`. At this entry ONLY the definitions and their well-formedness are proved (`isNum2`,
+  `wfs2`, their var/mk rewrites and wf rules); preservation by `l2step` is OWED.
+- **Departures from L1's `wfs`, each a weakening:** (1) `isNum2` is a copy of L1's `isNum`, which `virl1_induct` does
+  not export (its interface declares nothing, and no `virl1_*` file is edited); (2) a prim's and an eff's operator node
+  is required to have NO CHILDREN (`beq_int{length{s}; 0}`) instead of L1's `opmem{p; sig_p{…}}` + arity; operator
+  membership and arity are checked by `tc2r` itself, so `wfs2` asks only what typing does not.
+- **Scoring (vir's, fixed before any wfs2 proof):** wfs2, its preservation and its use in `tc2r_names`'s motive are
+  COUNTED in Y5's C5 and reported as their own line, "grammar carving" (the L2 analogue of amend-19's stage S).
+- **Open, not owed:** Y5 over raw `BTerm` (arm B). Y5 probably holds there too; no route is priced.

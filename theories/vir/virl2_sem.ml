@@ -2113,3 +2113,56 @@ interactive nm_free_case 'ty 'xs 'b 'T :
    sequent { <H> >- all j: int. (cn2{hd{'xs}} = inl{'j} in int + unit => ("assert"{occ2{'k; hd{'xs}}} => 'j = 'k in int)) } -->
    sequent { <H> >- "assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_tvar{ty_unit}}}} } -->
    sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+(* A list of BTerms is nil or a cons, with the cons's head and tail NAMED (hx, tx) so later steps can cite them. *)
+interactive list_cases_bt 'l :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   [main] sequent { <H>; 'l = nil in list{BTerm} >- 'C } -->
+   [main] sequent { <H>; hx: BTerm; tx: list{BTerm}; 'l = cons{'hx; 'tx} in list{BTerm} >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive len0_nil :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- length{'l} = 0 in int } -->
+   sequent { <H> >- 'l = nil in list{BTerm} }
+
+interactive occl_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- list_ind{map{x. occ2{'k; 'x}; 'l}; bfalse; h, tl, r. bor{'h; 'r}} in bool }
+
+interactive hdt0_wf :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'l} } -->
+   sequent { <H> >- hd{'l} in BTerm }
+
+interactive hdt1_wf :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- 2 <= length{'l} } -->
+   sequent { <H> >- hd{tl{'l}} in BTerm }
+
+interactive hdt2_wf :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- 3 <= length{'l} } -->
+   sequent { <H> >- hd{tl{tl{'l}}} in BTerm }
+
+(* An occurrence in a list of kids is an occurrence in one kid (the node decomposition, by the kid count). *)
+interactive occ2_l1 :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. (length{'st} = 1 in int =>
+      ("assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}} => "assert"{occ2{'k; nth{'st; 0}}})) }
+
+interactive occ2_l2 :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. (length{'st} = 2 in int =>
+      ("assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}} => ("assert"{occ2{'k; nth{'st; 0}}} or "assert"{occ2{'k; nth{'st; 1}}}))) }
+
+interactive occ2_l3 :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. (length{'st} = 3 in int =>
+      ("assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}} => ("assert"{occ2{'k; nth{'st; 0}}} or ("assert"{occ2{'k; nth{'st; 1}}} or "assert"{occ2{'k; nth{'st; 2}}})))) }
+
+interactive occ2_l4 :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. (length{'st} = 4 in int =>
+      ("assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}} => ("assert"{occ2{'k; nth{'st; 0}}} or ("assert"{occ2{'k; nth{'st; 1}}} or ("assert"{occ2{'k; nth{'st; 2}}} or "assert"{occ2{'k; nth{'st; 3}}}))))) }

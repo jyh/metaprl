@@ -2947,3 +2947,70 @@ interactive num_litfix :
 (* wfs2 => litfix at the identity: a grammatical term has no type token and every name atom reads a var-free numeral. *)
 interactive wfs2_litfix :
    sequent { <H> >- all x: BTerm. all k: int. ("assert"{wfs2{'k; 'x}} => "assert"{litfix{lambda{z. 'z}; 'x}}) }
+
+(* O95 Y5 step 8 (part 109): the let-ret inversions. A step of let(ret a) substitutes a's value into the body at the same
+   store; a typed let(ret a) types its body under a_cvar n (a names region k, the live list's only name a reaches) or under
+   a_tvar ty (a names nothing, typed ty as an atom). *)
+(* ret's name test reads the head of a one-element live list. *)
+interactive hdi_wf_aux :
+   sequent { <H> >- all l: list{int}. ("assert"{beq_int{length{'l}; 1}} => hd{'l} in int) }
+
+interactive hdi_wf :
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- "assert"{beq_int{length{'dl}; 1}} } -->
+   sequent { <H> >- hd{'dl} in int }
+
+interactive ty_cap_bt :
+   sequent { <H> >- ty_cap in BTerm }
+
+interactive e_ret0_bt :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   sequent { <H> >- e_ret{'a} in BTerm{0} }
+
+interactive step_letret_inv 'ty :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{(mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst v: BTerm{0}. (aeval2{'a} = inl{'v} in BTerm{0} + unit & 'c1 = (subst{'b; 'v}, 's) in BTerm{0} * Store) }
+
+interactive tc2r_letret_inv :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- exst t1: BTerm{0}. (tc2r{btrue; 'n +@ 1; lfilt2{e_ret{'a}; 'dl}; e_ret{'a}} = inl{'t1} in BTerm{0} + unit &
+      ty_eq2{'t1; 'ty} = btrue in bool &
+      ((ty_eq2{'t1; ty_cap} = btrue in bool &
+          tc2r{btrue; 'n +@ 1; append{lfiltn2{e_ret{'a}; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) or
+       (ty_eq2{'t1; ty_cap} = bfalse in bool &
+          tc2r{btrue; 'n +@ 1; lfiltn2{e_ret{'a}; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit))) }
+
+(* A typed ret: a names the live list's only region (type cap), or names nothing and is typed as an atom at nil. *)
+interactive tc2r_ret_inv :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; e_ret{'a}} = inl{'t} in BTerm{0} + unit } -->
+   sequent { <H> >- (exst k: int. (cn2{'a} = inl{'k} in int + unit & length{'dl} = 1 in int & hd{'dl} = 'k in int & 't = ty_cap in BTerm{0})) or
+      (cn2{'a} = inr{it} in int + unit & length{'dl} = 0 in int & tc2r{bfalse; 'n; nil; 'a} = inl{'t} in BTerm{0} + unit) }
+
+interactive letret_kids_lit 'ty :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'a} = btrue in bool & litfix{lambda{z. 'z}; 'b} = btrue in bool }
+
+interactive letret_kids_wfs :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{wfs2{2; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{is_tyterm2{'ty}} & "assert"{wfs2{0; 'a}} & "assert"{wfs2{2; 'b}} }

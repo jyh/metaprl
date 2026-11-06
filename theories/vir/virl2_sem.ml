@@ -3765,3 +3765,41 @@ interactive app_fix_typed 'ty1 'ty2 'b 'tf 'targ :
    sequent { <H> >- valok{'v; 'targ} } -->
    sequent { <H> >- tc_arrow2{'tf; 'targ} = inl{'T} in BTerm + unit } -->
    sequent { <H> >- all n2: int. tc2r{btrue; 'n2; nil; subst{subst{'b; mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}}; 'v}} = inl{'T} in BTerm{0} + unit }
+
+(* part 119h: the app case's small facts. An empty int list is nil; app's kids (occ2_letb / letret_kids_* at app_op);
+   a fix's body is grammatical. *)
+interactive len0_nil_int_aux :
+   sequent { <H> >- all l: list{int}. (length{'l} = 0 in int => 'l = nil in list{int}) }
+
+interactive occ2_app1 'a2 :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'a1}} } -->
+   sequent { <H> >- "assert"{occ2{'x; e_app{'a1; 'a2}}} }
+
+interactive occ2_app2 'a1 :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'a2}} } -->
+   sequent { <H> >- "assert"{occ2{'x; e_app{'a1; 'a2}}} }
+
+interactive app_kids_lit :
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; e_app{'a1; 'a2}} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'a1} = btrue in bool & litfix{lambda{z. 'z}; 'a2} = btrue in bool }
+
+interactive app_kids_wfs :
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{2; e_app{'a1; 'a2}}} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a1}} & "assert"{wfs2{0; 'a2}} }
+
+interactive fix_kids_wfs 'ty1 'ty2 :
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{2} } -->
+   sequent { <H> >- "assert"{wfs2{0; mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{wfs2{2; 'b}} }

@@ -3096,3 +3096,34 @@ interactive lfiltn2_nil_len :
    [wf] sequent { <H> >- 'l in list{int} } -->
    sequent { <H> >- length{lfilt2{'e; 'l}} = 0 in int } -->
    sequent { <H> >- lfiltn2{'e; 'l} = 'l in list{int} }
+
+(* O95 Y5 step 8 (part 112): the non-cap let-ret's typing at one counter, and a name of a prefix is a name of the list. *)
+interactive lmem_appl_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- all l: list{int}. ("assert"{lmem{'k; 'l}} => "assert"{lmem{'k; append{'l; 'fr}}}) }
+
+interactive lmem_appl 'l :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'l}} } -->
+   sequent { <H> >- "assert"{lmem{'k; append{'l; 'fr}}} }
+
+(* A let(ret a) whose a names nothing: a filter that keeps nothing, a typed ty at the next counter, the body typed under
+   a_tvar ty (tc2r_ret_inv's inr arm; atom_nocap rules out the cap branch; ty_eq2_sound makes t1 = ty). *)
+interactive letret_nc_inv 'v :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- cn2{'a} = inr{it} in int + unit } -->
+   sequent { <H> >- "assert"{is_tyterm2{'ty}} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a}} } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- length{lfilt2{e_ret{'a}; 'dl}} = 0 in int & tc2r{bfalse; 'n +@ 1; nil; 'a} = inl{'ty} in BTerm{0} + unit &
+      tc2r{btrue; 'n +@ 1; lfiltn2{e_ret{'a}; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit }

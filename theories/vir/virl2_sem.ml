@@ -1642,3 +1642,8 @@ interactive wfs2_bind :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- wfs2{'k; bind{'m; 't}} ~ wfs2{'k; 't} }
+
+(* Instantiating outer binders keeps the grammar's leaves (they hold no variable). *)
+interactive isNum2_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => ("assert"{isNum2{'x}} => "assert"{isNum2{substl{'x; 's}}})) }

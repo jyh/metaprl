@@ -3696,3 +3696,32 @@ interactive app_lam_typed 'ty 'b 'tf 'targ :
    sequent { <H> >- valok{'v; 'targ} } -->
    sequent { <H> >- tc_arrow2{'tf; 'targ} = inl{'T} in BTerm + unit } -->
    sequent { <H> >- all n2: int. tc2r{btrue; 'n2; nil; subst{'b; 'v}} = inl{'T} in BTerm{0} + unit }
+
+(* part 119f: valR at TWO binders (the fix closure: its body takes the closure itself, then the argument). rsubP at
+   tau = [inl ty1; inl ty2], s = [f; v]; substl over two values is the nested subst. *)
+interactive valR2 :
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- bdepth{'b} = 2 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; 'b}} => 'a < 'n) } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => 'a < 'n) } -->
+   sequent { <H> >- 'n <= 'n2 } -->
+   sequent { <H> >- all n: int. tc2r{bfalse; 'n; nil; 'f} = inl{'ty1} in BTerm{0} + unit } -->
+   sequent { <H> >- all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'f} = inr{it} in BTerm{0} + unit } -->
+   sequent { <H> >- nlc{'f} = btrue in bool } -->
+   sequent { <H> >- nmf{'f} } -->
+   sequent { <H> >- nlt{'ty1} = btrue in bool } -->
+   sequent { <H> >- all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty2} in BTerm{0} + unit } -->
+   sequent { <H> >- all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit } -->
+   sequent { <H> >- nlc{'v} = btrue in bool } -->
+   sequent { <H> >- nmf{'v} } -->
+   sequent { <H> >- nlt{'ty2} = btrue in bool } -->
+   sequent { <H> >- tc2r{'m; 'n2; 'dl; subst{subst{'b; 'f}; 'v}} ~ tc2r{'m; 'n; 'dl; subst{subst{'b; a_tvar{'ty1}}; a_tvar{'ty2}}} }

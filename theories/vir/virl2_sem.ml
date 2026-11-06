@@ -1647,3 +1647,24 @@ interactive wfs2_bind :
 interactive isNum2_substl_aux :
    [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
    sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => ("assert"{isNum2{'x}} => "assert"{isNum2{substl{'x; 's}}})) }
+
+interactive is_tyterm2_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => ("assert"{is_tyterm2{'x}} => "assert"{is_tyterm2{substl{'x; 's}}})) }
+
+(* An operator node's no-children test: its inner fact, and the test across instantiation. *)
+interactive dest_len0_W 'c :
+   [wf] sequent { <H> >- 'W in bool } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- "assert"{dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}}} } -->
+   sequent { <H> >- "assert"{'W} }
+
+interactive dest_len0_substl 'W :
+   [wf] sequent { <H> >- 'sv in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'W in bool } -->
+   [wf] sequent { <H> >- 'W2 in bool } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- length{'sv} <= bdepth{'c} } -->
+   sequent { <H> >- "assert"{dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}}} } -->
+   sequent { <H> >- "assert"{'W2} } -->
+   sequent { <H> >- "assert"{dest_bterm{substl{'c; 'sv}; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W2}}} }

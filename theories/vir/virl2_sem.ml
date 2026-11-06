@@ -1476,3 +1476,26 @@ interactive storeR :
    sequent { <H> >- 'n <= 'n2 } -->
    sequent { <H> >- tc2r{'m; 'n2; append{'dl; 'k :: nil}; subst{'b; capv{'k}}} ~
       tc2r{'m; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} }
+
+(* a value across a type token: the placeholder a_tvar ty becomes a value v of that type (name-free, typed at every counter,
+   no computation, no literal name or type token), and the counter n becomes any n2 >= n
+   (rsub_tait at depth 1, tau = [inl ty], s = [v]: rho = id below n, n + i |-> n2 + i). *)
+interactive valR :
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- bdepth{'b} = 1 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; 'b}} => 'a < 'n) } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => 'a < 'n) } -->
+   sequent { <H> >- 'n <= 'n2 } -->
+   sequent { <H> >- all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit } -->
+   sequent { <H> >- nlc{'v} = btrue in bool } -->
+   sequent { <H> >- nmf{'v} } -->
+   sequent { <H> >- nlt{'ty} = btrue in bool } -->
+   sequent { <H> >- tc2r{'m; 'n2; 'dl; subst{'b; 'v}} ~ tc2r{'m; 'n; 'dl; subst{'b; a_tvar{'ty}}} }

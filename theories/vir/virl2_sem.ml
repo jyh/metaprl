@@ -2767,3 +2767,57 @@ interactive litfix_vencn :
 interactive litfix_venc :
    [wf] sequent { <H> >- 'i in int } -->
    sequent { <H> >- "assert"{litfix{lambda{z. 'z}; venc{'i}}} }
+
+(* O95 Y5 step 8 (part 105): what valR asks of a value, in one define, and the values interp returns carry it. *)
+interactive tc2r_vencn :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; 'dl; vencn{'m}} = inl{ty_int} in BTerm{0} + unit }
+
+interactive tc2r_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; 'dl; venc{'i}} = inl{ty_int} in BTerm{0} + unit }
+
+interactive wfs2_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- "assert"{wfs2{0; venc{'i}}} }
+
+interactive tc2r_vbool :
+   [wf] sequent { <H> >- 'b in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; 'dl; vbool{'b}} = inl{ty_bool} in BTerm{0} + unit }
+
+interactive wfs2_vbool :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{wfs2{0; vbool{'b}}} }
+
+interactive litfix_vbool :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; vbool{'b}} = btrue in bool }
+
+interactive occ2_vbool :
+   [wf] sequent { <H> >- 'b in bool } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- occ2{'k; vbool{'b}} = bfalse in bool }
+
+define unfold_valok : valok{'v; 'ty} <-->
+   ((all n: int. tc2r{bfalse; 'n; nil; 'v} = inl{'ty} in BTerm{0} + unit) &
+    (all n: int. all dl: list{int}. tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit) &
+    (nlc{'v} = btrue in bool) & nmf{'v} & (litfix{lambda{z. 'z}; 'v} = btrue in bool) & "assert"{wfs2{0; 'v}})
+
+interactive valok_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- valok{'v; 'ty} Type }
+
+interactive valok_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- valok{venc{'i}; ty_int} }
+
+interactive valok_vbool :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- valok{vbool{'b}; ty_bool} }

@@ -1807,3 +1807,175 @@ interactive nilN_var :
    [wf] sequent { <H> >- 'l in nat } -->
    [wf] sequent { <H> >- 'r in nat } -->
    sequent { <H> >- nilN{var{'l; 'r}} }
+
+(* L1's union_split / res_sq at int + unit (cn2's type). *)
+interactive union_split_iu :
+   [wf] sequent { <H> >- 'x in int + unit } -->
+   sequent { <H> >- (exst j: int. 'x = inl{'j} in int + unit) or (exst u: unit. 'x = inr{'u} in int + unit) }
+
+interactive res_sq_iu :
+   sequent { <H> >- 'x = 'y in int + unit } -->
+   sequent { <H> >- 'x ~ 'y }
+
+interactive cn2_cases 'a :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [main] sequent { <H>; jx: int; cn2{'a} = inl{'jx} in int + unit >- 'C } -->
+   [main] sequent { <H>; ux: unit; cn2{'a} = inr{'ux} in int + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* ret's name test: a one-element list whose head is j holds j. *)
+interactive lmem_hd :
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{band{beq_int{length{'l}; 1}; beq_int{hd{'l}; 'j}}} => "assert"{lmem{'j; 'l}}) }
+
+(* Reading nmC at one typing and one occurrence. *)
+interactive nmC_use 'e 'T :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- nmC{'m; 'n; 'dl; 'e} } -->
+   sequent { <H> >- tc2r{'m; 'n; 'dl; 'e} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{occ2{'k; 'e}} } -->
+   sequent { <H> >- ("assert"{'m} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nmC_use0 'dl 'e 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- nmC{bfalse; 'n; 'dl; 'e} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; 'dl; 'e} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{occ2{'k; 'e}} } -->
+   sequent { <H> >- 'n <= 'k }
+
+(* A child's goal at a bigger counter with a child list transfers to the parent's goal when every name of the child list
+   is the parent's or at least n. *)
+interactive nm_mono 'l :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'l}}) or 'n +@ 1 <= 'k } -->
+   sequent { <H> >- "assert"{lmem{'k; 'l}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+(* The child lists tc2r builds, each inside dl plus n. *)
+interactive lm_lfilt2 :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{lmem{'k; lfilt2{'e; 'dl}}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
+
+interactive lm_lfiltn2 :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{lmem{'k; lfiltn2{'e; 'dl}}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
+
+interactive lm_lfiltn2s :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{lmem{'k; append{lfiltn2{'e; 'dl}; 'n :: nil}}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
+
+interactive lm_snoc :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{lmem{'k; append{'dl; 'n :: nil}}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
+
+interactive lm_lrem :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{lmem{'k; lrem{'j; 'dl}}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
+
+interactive lm_lrems :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{lmem{'k; append{lrem{'j; 'dl}; 'n :: nil}}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
+
+interactive lm_self :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
+
+(* step 7's branch lemmas, each over abstract children (tc2r_*_case's shape): an occurrence in a child gives the goal. *)
+interactive nm_ret_case 'a 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- decide{cn2{'a};
+      j. ifthenelse{band{beq_int{length{'dl}; 1}; beq_int{hd{'dl}; 'j}}; inl{ty_cap}; inr{it}};
+      x. ifthenelse{beq_int{length{'dl}; 0}; tc2r{bfalse; 'n; nil; 'a}; inr{it}}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; 'a} } -->
+   sequent { <H> >- all j: int. (cn2{'a} = inl{'j} in int + unit => 'j = 'k in int) } -->
+   sequent { <H> >- "assert"{occ2{'k; 'a}} } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_let_case 'ty 'e1 'b 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_cvar{'n}} in BTerm{0} } -->
+   [wf] sequent { <H> >- subst{'b; a_tvar{'ty}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- decide{tc2r{btrue; 'n +@ 1; lfilt2{'e1; 'dl}; 'e1}; t1.
+      ifthenelse{ty_eq2{'t1; 'ty};
+         ifthenelse{ty_eq2{'t1; ty_cap};
+            tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}};
+            tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}}};
+         inr{it}}; x. inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{btrue; 'n +@ 1; lfilt2{'e1; 'dl}; 'e1} } -->
+   sequent { <H> >- nmC{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} } -->
+   sequent { <H> >- nmC{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; 'e1}} or ("assert"{occ2{'k; subst{'b; a_cvar{'n}}}} & "assert"{occ2{'k; subst{'b; a_tvar{'ty}}}}) } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_app_case 'a1 'a2 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{beq_int{length{'dl}; 0};
+      decide{tc2r{bfalse; 'n; nil; 'a1}; tfun. decide{tc2r{bfalse; 'n; nil; 'a2}; targ.
+         tc_arrow2{'tfun; 'targ}; x. inr{it}}; x. inr{it}}; inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; 'a1} } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; 'a2} } -->
+   sequent { <H> >- "assert"{occ2{'k; 'a1}} or "assert"{occ2{'k; 'a2}} } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_if_case 'a 'e1 'e2 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- decide{tc2r{bfalse; 'n; nil; 'a}; tb. decide{tc2r{btrue; 'n; 'dl; 'e1}; t1. decide{tc2r{btrue; 'n; 'dl; 'e2}; t2.
+      ifthenelse{band{ty_eq2{'tb; ty_bool}; ty_eq2{'t1; 't2}}; inl{'t1}; inr{it}};
+      x. inr{it}}; x. inr{it}}; x. inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; 'a} } -->
+   sequent { <H> >- nmC{btrue; 'n; 'dl; 'e1} } -->
+   sequent { <H> >- nmC{btrue; 'n; 'dl; 'e2} } -->
+   sequent { <H> >- "assert"{occ2{'k; 'a}} or ("assert"{occ2{'k; 'e1}} or "assert"{occ2{'k; 'e2}}) } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }

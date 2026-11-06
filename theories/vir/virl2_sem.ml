@@ -3363,3 +3363,59 @@ interactive capcan_named 'k 'a :
    sequent { <H> >- cn2{'a} = inl{'k} in int + unit } -->
    sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- 'v = capv{'k} in BTerm{0} }
+
+(* A canonical node's children are canonical (cvf_kids_aux / cvf_kids). *)
+interactive capcan_kids_aux :
+   sequent { <H> >- all st: list{BTerm}. ("assert"{list_ind{map{x. capcan{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+      all_list{'st; c. "assert"{capcan{'c}}}) }
+
+interactive capcan_kids :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. capcan{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} } -->
+   sequent { <H> >- all_list{'st; c. "assert"{capcan{'c}}} }
+
+(* capcan under binding and instantiation (the cvf family of virl2_sems, with the name branch read by isCan). *)
+interactive isCan_bind1 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCan{bind{x. 't}} ~ isCan{'t} }
+
+define unfold_capcanB : capcanB{'c} <--> capcan{bind{x. 'c}} = capcan{'c} in bool
+
+interactive capcanB_map_aux :
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. capcanB{'c}} =>
+      map{x. capcan{'x}; bind_list{'st}} = map{x. capcan{'x}; 'st} in list{bool}) }
+
+interactive capcan_bind_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- capcanB{'t} }
+
+interactive capcan_bind_sq :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- capcan{bind{x. 't}} ~ capcan{'t} }
+
+interactive capcan_bindn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- capcan{bind{'n; 't}} ~ capcan{'t} }
+
+interactive capcan_substl_kids :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (length{'s} <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (length{'s} <= bdepth{'c} => ("assert"{capcan{'c}} => capcan{substl{'c; 's}} = btrue in bool))} =>
+      (all_list{'st; c. "assert"{capcan{'c}}} =>
+      list_ind{map{x. capcan{'x}; map{y. substl{'y; 's}; 'st}}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool)))) }
+
+interactive capcan_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all_list{'s; y. "assert"{capcan{'y}}} } -->
+   sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => ("assert"{capcan{'x}} => capcan{substl{'x; 's}} = btrue in bool)) }
+
+interactive capcan_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 1 <= bdepth{'t} } -->
+   sequent { <H> >- "assert"{capcan{'t}} } -->
+   sequent { <H> >- "assert"{capcan{'v}} } -->
+   sequent { <H> >- capcan{subst{'t; 'v}} = btrue in bool }
+

@@ -2493,3 +2493,76 @@ interactive namP_mk :
    sequent { <H> >- all_list{'st; c. nilN{'c}} } -->
    sequent { <H> >- all_list{'st; c. effN{'c}} } -->
    sequent { <H> >- namP{mk_bterm{'d; 'op; 'st}} }
+(* Part 99 (LEFT 4 of step 7): the node steps of the list motives (sorts 5, 4, 3, 1), the five-motive Tait, tc2r_names. *)
+(* effN's occurrence reader at a position is a boolean (the guard makes the position an index). *)
+interactive occat_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- decide{argl{'A}; xs. ifthenelse{lt_bool{'i; length{'xs}}; occ2{'k; nth{'xs; 'i}}; bfalse}; x. bfalse} in bool }
+
+(* lt_bool_pred as a conditional rewrite: usable under a binder without naming its variable. *)
+interactive_rw lt_bool_pred_rw :
+   ('k in nat) --> ('m in int) --> ('k <> 0) --> lt_bool{'k; 'm +@ 1} <--> lt_bool{'k -@ 1; 'm}
+
+interactive nilN_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. namP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. pargN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. prestN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. nilN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. effN{'c}} } -->
+   sequent { <H> >- nilN{mk_bterm{'d; 'op; 'st}} }
+
+interactive prestN_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. namP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. pargN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. prestN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. nilN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. effN{'c}} } -->
+   sequent { <H> >- prestN{mk_bterm{'d; 'op; 'st}} }
+
+interactive pargN_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. namP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. pargN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. prestN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. nilN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. effN{'c}} } -->
+   sequent { <H> >- pargN{mk_bterm{'d; 'op; 'st}} }
+
+interactive effN_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. namP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. pargN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. prestN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. nilN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. effN{'c}} } -->
+   sequent { <H> >- effN{mk_bterm{'d; 'op; 'st}} }
+
+(* The induction: all five motives at once (tc2r_tait's shape). *)
+interactive tc2r_names_tait :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- namP{'t} & pargN{'t} & prestN{'t} & nilN{'t} & effN{'t} }
+
+(* O95 Y5 step 7: on a grammatical closed term, every name a typing reads is live in its context or at or above the counter. *)
+interactive tc2r_names :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'e}} } -->
+   sequent { <H> >- nmC{'m; 'n; 'dl; 'e} }

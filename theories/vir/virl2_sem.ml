@@ -1668,3 +1668,19 @@ interactive dest_len0_substl 'W :
    sequent { <H> >- "assert"{dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}}} } -->
    sequent { <H> >- "assert"{'W2} } -->
    sequent { <H> >- "assert"{dest_bterm{substl{'c; 'sv}; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W2}}} }
+
+(* Instantiating outer binders by grammatical atoms keeps a term grammatical: the substitution lemma for wfs2. *)
+interactive wfs2_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all_list{'s; v. "assert"{wfs2{0; 'v}}} } -->
+   sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => all k: int. ("assert"{wfs2{'k; 'x}} => "assert"{wfs2{'k; substl{'x; 's}}})) }
+
+(* One closed grammatical atom for one binder (l2step's substitutions): the term stays grammatical. *)
+interactive wfs2_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- 1 <= bdepth{'t} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'v}} } -->
+   sequent { <H> >- "assert"{wfs2{'k; 't}} } -->
+   sequent { <H> >- "assert"{wfs2{'k; subst{'t; 'v}}} }

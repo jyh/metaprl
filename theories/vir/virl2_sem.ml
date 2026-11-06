@@ -3632,3 +3632,14 @@ interactive tc2r_app_inv :
    sequent { <H> >- tc2r{btrue; 'n; 'dl; e_app{'a1; 'a2}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- length{'dl} = 0 in int & exst tfn: BTerm{0}. exst targ: BTerm{0}. (tc2r{bfalse; 'n; nil; 'a1} = inl{'tfn} in BTerm{0} + unit &
       tc2r{bfalse; 'n; nil; 'a2} = inl{'targ} in BTerm{0} + unit & tc_arrow2{'tfn; 'targ} = inl{'T} in BTerm + unit) }
+
+(* part 119b: canonical forms for application. A closure applies only if it is a lam or a fix node; its result is the body
+   instantiated (app_val's two arms). *)
+interactive app_val_cases :
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   sequent { <H> >- app_val{'f; 'v} = inl{'e1} in BTerm{0} + unit } -->
+   sequent { <H> >- (exst ty: BTerm{0}. exst b: BTerm{1}. ('f = mk_term{lam_op; 'ty :: 'b :: nil} in BTerm{0} & 'e1 = subst{'b; 'v} in BTerm{0})) or
+      (exst ty1: BTerm{0}. exst ty2: BTerm{0}. exst b: BTerm{2}. ('f = mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil} in BTerm{0} &
+         'e1 = subst{subst{'b; 'f}; 'v} in BTerm{0})) }

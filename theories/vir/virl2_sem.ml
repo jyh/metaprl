@@ -2609,3 +2609,27 @@ interactive liveb_free :
    [wf] sequent { <H> >- 'k in int } -->
    sequent { <H> >- store_ok{'s} } -->
    sequent { <H> >- liveb{('h, ldel{st_r{'s}; 'p}); 'k} = band{bnot{beq_int{'p; 'k}}; liveb{'s; 'k}} in bool }
+
+(* O95 Y5 step 8 (part 101): ty_eq2 is equality on closed type terms (ty_eq_sound's L2 form), and the invariant. *)
+interactive ty_eq2_sound :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   sequent { <H> >- is_tyterm2{'a} = btrue in bool } -->
+   sequent { <H> >- ty_eq2{'a; 'b} = btrue in bool } -->
+   sequent { <H> >- 'a = 'b in BTerm{0} }
+
+(* The preservation invariant: a closed grammatical term whose live list dl and a frame fr name EXACTLY the store's live
+   regions (distinct), typed T at every counter at or above the store's end. *)
+define unfold_inv2f : inv2f{'e; 's; 'T; 'dl; 'fr} <-->
+   ((bdepth{'e} = 0 in int) & (litfix{lambda{z. 'z}; 'e} = btrue in bool) & "assert"{wfs2{2; 'e}} &
+    (ldist{append{'dl; 'fr}} = btrue in bool) &
+    (all k: int. liveb{'s; 'k} = lmem{'k; append{'dl; 'fr}} in bool) &
+    (all n: int. (rend{st_r{'s}} <= 'n => tc2r{btrue; 'n; 'dl; 'e} = inl{'T} in BTerm{0} + unit)))
+
+interactive inv2f_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- inv2f{'e; 's; 'T; 'dl; 'fr} Type }

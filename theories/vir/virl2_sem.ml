@@ -1437,3 +1437,23 @@ interactive shift0 'N :
    sequent { <H> >- 'N <= 'n } -->
    sequent { <H> >- 'N <= 'n2 } -->
    sequent { <H> >- tc2r{'m; 'n2; 'dl; 'e} ~ tc2r{'m; 'n; 'dl; 'e} }
+
+
+(* alloc's body across the fresh name: the placeholder a_cvar n, live at the end of dl, becomes the region capv p
+   (p fresh against the body and dl, p <= n), and the counter n + 1 becomes any n2 above p (rsub_tait at depth 1:
+   rho = id below p, n |-> p, n + 1 + i |-> n2 + i). *)
+interactive allocR :
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- bdepth{'b} = 1 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- all k: int. ("assert"{occ2{'k; 'b}} => 'k < 'p) } -->
+   sequent { <H> >- all k: int. ("assert"{lmem{'k; 'dl}} => 'k < 'p) } -->
+   sequent { <H> >- 'p <= 'n } -->
+   sequent { <H> >- 'p < 'n2 } -->
+   sequent { <H> >- tc2r{'m; 'n2; append{'dl; 'p :: nil}; subst{'b; capv{'p}}} ~
+      tc2r{'m; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} }

@@ -3200,11 +3200,100 @@ interactive pres2_letret_nc 'ty 'a 'b 's :
    the numeral only through vdec, so a named atom need not BE capv{k} (num_b0{num_z} is 0 and is not venc 0). capcan says every
    name node's numeral is the canonical venc of its value, lifted to the node's depth (a name under d binders reads
    bind{d; venc k}: substitution keeps that shape); it rides beside inv2f as a side invariant (the 11-06 05:07 fork, arm A). *)
+(* Canonical numerals, read structurally (any depth): the shapes venc produces. isCanN: z, b1 over a canonical natural,
+   b0 over a canonical POSITIVE natural; isCan: those, or neg over a canonical positive natural. *)
+define unfold_isZ : isZ{'t} <--> dest_bterm{'t; l, r. bfalse; d, o, s. is_same_op{'o; num_z_op}}
+
+define unfold_isCanN : isCanN{'t} <-->
+   fix{q. lambda{t. dest_bterm{'t; l, r. bfalse; d, o, s.
+      ifthenelse{is_same_op{'o; num_z_op}; btrue;
+      ifthenelse{is_same_op{'o; num_b1_op}; 'q hd{'s};
+      ifthenelse{is_same_op{'o; num_b0_op}; band{'q hd{'s}; bnot{isZ{hd{'s}}}};
+      bfalse}}}}}} 't
+
+define unfold_isCan : isCan{'t} <-->
+   dest_bterm{'t; l, r. bfalse; d, o, s.
+      ifthenelse{is_same_op{'o; num_neg_op}; list_ind{'s; bfalse; h, tl, r. band{isCanN{'h}; bnot{isZ{'h}}}}; isCanN{'t}}}
+
 define unfold_capcan : capcan{'t} <-->
    fix{f. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
       ifthenelse{bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}};
-         list_ind{'st; bfalse; h, tl, r. beq_bterm{'h; bind{bdepth{'h}; venc{vdec{'h}}}}};
+         list_ind{'st; bfalse; h, tl, r. isCan{'h}};
          list_ind{map{x. 'f 'x; 'st}; btrue; h, tl, r. band{'h; 'r}}}}}} 't
+
+interactive_rw isCanN_var :
+   ('l in nat) --> ('r in nat) -->
+   isCanN{var{'l; 'r}} <--> bfalse
+
+interactive_rw isCanN_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   isCanN{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; num_z_op}; btrue;
+      ifthenelse{is_same_op{'op; num_b1_op}; isCanN{hd{'st}};
+      ifthenelse{is_same_op{'op; num_b0_op}; band{isCanN{hd{'st}}; bnot{isZ{hd{'st}}}};
+      bfalse}}}
+
+interactive_rw vdec_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   vdec{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; num_b0_op}; 2 *@ vdec{hd{'st}};
+      ifthenelse{is_same_op{'op; num_b1_op}; (2 *@ vdec{hd{'st}}) +@ 1;
+      ifthenelse{is_same_op{'op; num_neg_op}; (- vdec{hd{'st}});
+      0}}}
+
+interactive isZ_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isZ{'t} in bool }
+
+interactive isCanN_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCanN{'t} in bool }
+
+interactive isCanN_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCanN{'t} in bool }
+
+interactive isCan_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCan{'t} in bool }
+
+(* L1's unpack_s / unpack_s0 at list{BTerm}: a node's kid list at shape nil / [0]. *)
+interactive bunpack_s 'd :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'subs in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; nil; 'subs} } -->
+   sequent { <H> >- ('subs ~ (nil)) }
+
+interactive bunpack_s0 'd :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'subs in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; 0 :: nil; 'subs} } -->
+   sequent { <H> >- ('subs ~ (hd{'subs} :: nil)) & (hd{'subs} in BTerm) & ('d +@ 0 = bdepth{hd{'subs}} in int) }
+
+(* vencn's two digit steps. *)
+interactive vencn_b1 :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- vencn{(2 *@ 'n) +@ 1} = num_b1{vencn{'n}} in BTerm }
+
+interactive vencn_b0 :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- 1 <= 'n } -->
+   sequent { <H> >- vencn{2 *@ 'n} = num_b0{vencn{'n}} in BTerm }
+
+(* A closed canonical numeral IS venc of its value (vencn_unroll + shalf2_spec, on the numeral's structure). *)
+interactive isCanN_nonneg :
+   sequent { <H> >- all t: BTerm. ("assert"{isCanN{'t}} => 0 <= vdec{'t}) }
+
+interactive isCanN_pos :
+   sequent { <H> >- all t: BTerm. ("assert"{isCanN{'t}} => ("assert"{bnot{isZ{'t}}} => 1 <= vdec{'t})) }
+
+interactive isCanN_vencn :
+   sequent { <H> >- all t: BTerm. (bdepth{'t} = 0 in int => ("assert"{isCanN{'t}} => 't = vencn{vdec{'t}} in BTerm)) }
+
+interactive isCan_venc :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- "assert"{isCan{'t}} } -->
+   sequent { <H> >- 't = venc{vdec{'t}} in BTerm }
 
 interactive capcan_aux :
    [wf] sequent { <H> >- 't in BTerm } -->

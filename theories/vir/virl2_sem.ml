@@ -3662,3 +3662,37 @@ interactive tc_arrow2_arrow :
    [wf] sequent { <H> >- 'T in BTerm{0} } -->
    sequent { <H> >- tc_arrow2{ty_arrow{'ty; 't2}; 'targ} = inl{'T} in BTerm + unit } -->
    sequent { <H> >- ty_eq2{'ty; 'targ} = btrue in bool & 'T = 't2 in BTerm{0} }
+
+(* part 119d: a lam's kids (letret_kids_lit / _wfs, occ2_letb at lam_op). *)
+interactive occ2_lamb 'ty :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'b}} } -->
+   sequent { <H> >- "assert"{occ2{'x; mk_term{lam_op; 'ty :: 'b :: nil}}} }
+
+interactive lam_kids_lit 'ty :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; mk_term{lam_op; 'ty :: 'b :: nil}} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool }
+
+interactive lam_kids_wfs :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{wfs2{0; mk_term{lam_op; 'ty :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{is_tyterm2{'ty}} & "assert"{wfs2{2; 'b}} }
+
+(* part 119e: THE lam CLOSURE. A typed lam applied to a value of its argument type: the instantiated body is typed at the
+   arrow's result at every counter (tc2r_lam_inv + tc_arrow2_arrow, then valR at the same counter). *)
+interactive app_lam_typed 'ty 'b 'tf 'targ :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'targ in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'tf in BTerm{0} } -->
+   sequent { <H> >- valok{mk_term{lam_op; 'ty :: 'b :: nil}; 'tf} } -->
+   sequent { <H> >- valok{'v; 'targ} } -->
+   sequent { <H> >- tc_arrow2{'tf; 'targ} = inl{'T} in BTerm + unit } -->
+   sequent { <H> >- all n2: int. tc2r{btrue; 'n2; nil; subst{'b; 'v}} = inl{'T} in BTerm{0} + unit }

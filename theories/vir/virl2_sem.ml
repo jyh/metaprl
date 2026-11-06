@@ -3643,3 +3643,22 @@ interactive app_val_cases :
    sequent { <H> >- (exst ty: BTerm{0}. exst b: BTerm{1}. ('f = mk_term{lam_op; 'ty :: 'b :: nil} in BTerm{0} & 'e1 = subst{'b; 'v} in BTerm{0})) or
       (exst ty1: BTerm{0}. exst ty2: BTerm{0}. exst b: BTerm{2}. ('f = mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil} in BTerm{0} &
          'e1 = subst{subst{'b; 'f}; 'v} in BTerm{0})) }
+
+(* part 119c: a typed lam atom is an arrow from its parameter type to its body's type (tc2r's lam clause), and tc_arrow2
+   at an arrow checks the argument and returns the result. *)
+interactive tc2r_lam_inv :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'tf in BTerm{0} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; mk_term{lam_op; 'ty :: 'b :: nil}} = inl{'tf} in BTerm{0} + unit } -->
+   sequent { <H> >- exst t2: BTerm{0}. (tc2r{btrue; 'n; nil; subst{'b; a_tvar{'ty}}} = inl{'t2} in BTerm{0} + unit &
+      'tf = ty_arrow{'ty; 't2} in BTerm{0}) }
+
+interactive tc_arrow2_arrow :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 't2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'targ in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- tc_arrow2{ty_arrow{'ty; 't2}; 'targ} = inl{'T} in BTerm + unit } -->
+   sequent { <H> >- ty_eq2{'ty; 'targ} = btrue in bool & 'T = 't2 in BTerm{0} }

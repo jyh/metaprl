@@ -3515,3 +3515,32 @@ interactive occ2_subst_cvar :
    sequent { <H> >- "assert"{occ2{'x; 'b}} } -->
    sequent { <H> >- "assert"{occ2{'x; subst{'b; a_cvar{'n}}}} }
 
+
+interactive lfiltn2_mem_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{lmem{'x; lfiltn2{'e; 'l}}} => "assert"{lmem{'x; 'l}}) }
+
+interactive wfs2_acvar :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{wfs2{0; a_cvar{'k}}} }
+
+(* part 118e: the cap let-ret's body at the store's end and above. storeR at n = R (the let's own counter) moves the body
+   from the placeholder a_cvar R to the region capv k it names, with k moved to the end of the live list. *)
+interactive letret_c_body 'R 'a 'ty 'k :
+   [wf] sequent { <H> >- 'R in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- cn2{'a} = inl{'k} in int + unit } -->
+   sequent { <H> >- bdepth{'b} = 1 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- "assert"{wfs2{2; 'b}} } -->
+   sequent { <H> >- tc2r{btrue; 'R; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all j: int. ("assert"{lmem{'j; 'dl}} => 'j < 'R) } -->
+   sequent { <H> >- all j: int. ("assert"{occ2{'j; 'b}} => 'j < 'R) } -->
+   sequent { <H> >- all n2: int. ('R <= 'n2 => tc2r{btrue; 'n2; append{lfiltn2{e_ret{'a}; 'dl}; 'k :: nil}; subst{'b; capv{'k}}} = inl{'T} in BTerm{0} + unit) }
+

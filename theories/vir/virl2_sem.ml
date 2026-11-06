@@ -2326,3 +2326,51 @@ interactive occ2_mono 'k :
    sequent { <H> >- "assert"{wfs2{'k; 'x}} } -->
    sequent { <H> >- "assert"{occ2{'a; substl{'x; map{z. tok2{'z}; 'tau}}}} } -->
    sequent { <H> >- "assert"{occ2{'a; substl{'x; map{z. tok2{'z}; append{'tau; 'y :: nil}}}}} }
+
+(* Part 97 (LEFT 2 of step 7): the motive at a node's kid instances (tc2rP_inst0/1/2's shapes), and tokN under one more token. *)
+interactive tokN_snoc :
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   sequent { <H> >- "assert"{decide{'y; ty. nlt{'ty}; r. btrue}} } -->
+   sequent { <H> >- all tau: list{BTerm{0} + (int + int)}. (tokN{'tau} => tokN{append{'tau; 'y :: nil}}) }
+
+interactive namP_inst0 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- namP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} in int } -->
+   sequent { <H> >- tokN{'tau} } -->
+   sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'c}} } -->
+   sequent { <H> >- nmC{'m; 'n; 'dl; substl{'c; map{y. tok2{'y}; 'tau}}} }
+
+interactive namP_inst1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- namP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- tokN{'tau} } -->
+   sequent { <H> >- "assert"{decide{'y; ty. nlt{'ty}; r. btrue}} } -->
+   sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'c}} } -->
+   sequent { <H> >- nmC{'m; 'n; 'dl; subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }
+
+interactive namP_inst2 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- namP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
+   sequent { <H> >- tokN{'tau} } -->
+   sequent { <H> >- "assert"{decide{'y1; ty. nlt{'ty}; r. btrue}} } -->
+   sequent { <H> >- "assert"{decide{'y2; ty. nlt{'ty}; r. btrue}} } -->
+   sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'c}} } -->
+   sequent { <H> >- nmC{'m; 'n; 'dl; subst{subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}} }

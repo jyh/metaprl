@@ -3295,6 +3295,57 @@ interactive isCan_venc :
    sequent { <H> >- "assert"{isCan{'t}} } -->
    sequent { <H> >- 't = venc{vdec{'t}} in BTerm }
 
+(* Binding keeps canonical numerals (capcan's name branch reads isCan through binders). *)
+interactive isZ_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isZ{bind{'m; 't}} = isZ{'t} in bool }
+
+interactive isZ_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isZ{bind{'m; 't}} ~ isZ{'t} }
+
+interactive isCanN_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCanN{bind{'m; 't}} = isCanN{'t} in bool }
+
+interactive isCanN_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCanN{bind{'m; 't}} ~ isCanN{'t} }
+
+interactive isCan_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCan{bind{'m; 't}} = isCan{'t} in bool }
+
+interactive isCan_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- isCan{bind{'m; 't}} ~ isCan{'t} }
+
+(* Instantiating outer binders keeps canonical numerals (a numeral holds no variable; isZ is read only on a canonical one,
+   since a variable may instantiate to num_z). *)
+interactive isZ_substl :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'s} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{isCanN{'x}} } -->
+   sequent { <H> >- isZ{substl{'x; 's}} = isZ{'x} in bool }
+
+interactive isCanN_substl_aux :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   sequent { <H> >- all x: BTerm. (length{'s} <= bdepth{'x} => ("assert"{isCanN{'x}} => "assert"{isCanN{substl{'x; 's}}})) }
+
+interactive isCan_substl :
+   [wf] sequent { <H> >- 's in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'s} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{isCan{'x}} } -->
+   sequent { <H> >- "assert"{isCan{substl{'x; 's}}} }
+
 interactive capcan_aux :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- capcan{'t} in bool }

@@ -2682,3 +2682,34 @@ interactive pres2_if 'a 'e1 'e2 's :
    sequent { <H> >- l2step{(e_if{'a; 'e1; 'e2}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- inv2f{e_if{'a; 'e1; 'e2}; 's; 'T; 'dl; 'fr} } -->
    sequent { <H> >- inv2f{fst{'c1}; snd{'c1}; 'T; 'dl; 'fr} }
+
+(* O95 Y5 step 8 (part 103): a closed grammatical atom is no expression, no list cell, and (typed at every counter above
+   some N) names nothing and is typed at EVERY counter: the value premises valR asks for. *)
+interactive wfs0_expr_inr :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'v}} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; 'v} = inr{it} in BTerm{0} + unit }
+
+interactive wfs0_nlc :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'v}} } -->
+   sequent { <H> >- nlc{'v} = btrue in bool }
+
+interactive atom_nmf 'N 'ty :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a}} } -->
+   sequent { <H> >- all n: int. ('N <= 'n => tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit) } -->
+   sequent { <H> >- nmf{'a} }
+
+interactive atom_alln 'N :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'a} = btrue in bool } -->
+   sequent { <H> >- nmf{'a} } -->
+   sequent { <H> >- all n: int. ('N <= 'n => tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit) } -->
+   sequent { <H> >- all n: int. tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit }

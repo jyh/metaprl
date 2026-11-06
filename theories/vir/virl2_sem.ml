@@ -2884,3 +2884,66 @@ interactive aeval2_valok 'a 'N :
    sequent { <H> >- all n: int. ('N <= 'n => tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit) } -->
    sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- valok{'v; 'ty} }
+
+(* Part 108: wfs2 => litfix at the identity (wfs2_nmok's walk, litfix in nmok's place), so the litfix half of inv2f for
+   subst{b; v} comes from wfs2_subst. Type and numeral leaves go through nlt (no tvar, cvar or capv node). *)
+interactive nlt_litfix_laux :
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. (nlt{'c} = btrue in bool => litfix{lambda{z. 'z}; 'c} = btrue in bool)} =>
+      ("assert"{list_ind{map{x. nlt{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+       "assert"{list_ind{map{x. litfix{lambda{z. 'z}; 'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}})) }
+
+interactive nlt_litfix :
+   sequent { <H> >- all t: BTerm. (nlt{'t} = btrue in bool => litfix{lambda{z. 'z}; 't} = btrue in bool) }
+
+interactive isNum2_is_num :
+   sequent { <H> >- all t: BTerm. ("assert"{isNum2{'t}} => is_num{'t} = btrue in bool) }
+
+interactive nokids_litfix :
+   [wf] sequent { <H> >- 'W in bool } -->
+   sequent { <H> >- all c: BTerm. ("assert"{dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}}} => "assert"{litfix{lambda{z. 'z}; 'c}}) }
+
+interactive lf_nil :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- length{'st} = 0 in int } -->
+   sequent { <H> >- "assert"{list_ind{map{x. litfix{lambda{z. 'z}; 'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} }
+
+interactive lf_step :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; hd{'st}}} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. litfix{lambda{z. 'z}; 'x}; tl{'st}}; btrue; h, tl, r. band{'h; 'r}}} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. litfix{lambda{z. 'z}; 'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} }
+
+interactive lf_name :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- "assert"{isNum2{hd{'st}}} } -->
+   sequent { <H> >- "assert"{list_ind{'st; bfalse; h, tl, r. ifthenelse{band{is_num{'h}; nvar{'h}}; beq_int{vdec{'h}; vdec{'h}}; bfalse}}} }
+
+interactive lihd 'k :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- all_list{'st; c. all k: int. ("assert"{wfs2{'k; 'c}} => "assert"{litfix{lambda{z. 'z}; 'c}})} } -->
+   sequent { <H> >- "assert"{wfs2{'k; hd{'st}}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; hd{'st}}} }
+
+interactive litl :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- all_list{'st; c. all k: int. ("assert"{wfs2{'k; 'c}} => "assert"{litfix{lambda{z. 'z}; 'c}})} } -->
+   sequent { <H> >- all_list{tl{'st}; c. all k: int. ("assert"{wfs2{'k; 'c}} => "assert"{litfix{lambda{z. 'z}; 'c}})} }
+
+interactive ty_litfix :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- "assert"{is_tyterm2{'c}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 'c}} }
+
+interactive num_litfix :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- "assert"{isNum2{'c}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 'c}} }
+
+(* wfs2 => litfix at the identity: a grammatical term has no type token and every name atom reads a var-free numeral. *)
+interactive wfs2_litfix :
+   sequent { <H> >- all x: BTerm. all k: int. ("assert"{wfs2{'k; 'x}} => "assert"{litfix{lambda{z. 'z}; 'x}}) }

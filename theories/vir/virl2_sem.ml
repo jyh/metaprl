@@ -2633,3 +2633,52 @@ interactive inv2f_wf {| intro [] |} :
    [wf] sequent { <H> >- 'dl in list{int} } -->
    [wf] sequent { <H> >- 'fr in list{int} } -->
    sequent { <H> >- inv2f{'e; 's; 'T; 'dl; 'fr} Type }
+
+(* O95 Y5 step 8 (part 102): the if case. A typed if types both branches at its own type; a step of an if is a branch
+   at the same store. *)
+interactive tc2r_if_inv 'a :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; e_if{'a; 'e1; 'e2}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; 'e1} = inl{'T} in BTerm{0} + unit & tc2r{btrue; 'n; 'dl; 'e2} = inl{'T} in BTerm{0} + unit }
+
+interactive step_if_inv 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{(e_if{'a; 'e1; 'e2}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- ('c1 = ('e1, 's) in BTerm{0} * Store) or ('c1 = ('e2, 's) in BTerm{0} * Store) }
+
+interactive if_kids_lit 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; e_if{'a; 'e1; 'e2}} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'e1} = btrue in bool & litfix{lambda{z. 'z}; 'e2} = btrue in bool }
+
+interactive if_kids_wfs 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{2; e_if{'a; 'e1; 'e2}}} } -->
+   sequent { <H> >- "assert"{wfs2{2; 'e1}} & "assert"{wfs2{2; 'e2}} }
+
+(* THE if CASE of preservation: the same live list, the same frame, the same store. *)
+interactive pres2_if 'a 'e1 'e2 's :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{(e_if{'a; 'e1; 'e2}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{e_if{'a; 'e1; 'e2}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- inv2f{fst{'c1}; snd{'c1}; 'T; 'dl; 'fr} }

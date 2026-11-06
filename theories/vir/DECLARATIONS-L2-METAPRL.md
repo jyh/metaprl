@@ -169,7 +169,9 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
 - **Departures from L1's `wfs`, each a weakening:** (1) `isNum2` is a copy of L1's `isNum`, which `virl1_induct` does
   not export (its interface declares nothing, and no `virl1_*` file is edited); (2) a prim's and an eff's operator node
   is required to have NO CHILDREN (`beq_int{length{s}; 0}`) instead of L1's `opmem{p; sig_p{…}}` + arity; operator
-  membership and arity are checked by `tc2r` itself, so `wfs2` asks only what typing does not.
+  membership is checked by `tc2r` itself, so `wfs2` asks only what typing does not. ⛔ *Corrected by D8a (M-F11): this
+  line read "membership and arity are checked by `tc2r` itself", which is false for the argument list's LENGTH; the
+  arity now lives in wfs2's sorts 3-5.*
 - **Scoring (vir's, fixed before any wfs2 proof):** wfs2, its preservation and its use in `tc2r_names`'s motive are
   COUNTED in Y5's C5 and reported as their own line, "grammar carving" (the L2 analogue of amend-19's stage S).
 - **Open, not owed:** Y5 over raw `BTerm` (arm B). Y5 probably holds there too; no route is priced.
@@ -193,3 +195,20 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
   line, reported on their OWN sub-line (scoping) so the scoping cost reads apart from the grammar cost. At scoring
   RESULTS-7 quotes this file's hash before and after D9, as for D8.
 - **Carried to vir's row 149, new (C):** a sorted language with scoped capability names removes BOTH D8 and D9.
+
+## D8a. Amendment to D8: a prim's argument list has the object's arity (declared 2026-11-05, M-F11, rec (A'') proceeded on; file hash before d8c0eedca3f1d203 at abbebbd36)
+- **The gap (M-F11).** `tc2r` and `aeval` read at most TWO prim arguments and never the list's tail, so in
+  `cons(a1, cons(a2, T))` T is never typed and never evaluated. D8's `wfs2{1; _}` admits an argument list of any length,
+  so a literal name in T was in the D8 + D9 domain. D8's departure (2) said *"operator membership and arity are checked by
+  tc2r itself"*. That is FALSE for the argument list's LENGTH, and this amendment corrects it.
+- **Why it matters (HAND-WORKED, not driven).** `let x:int = (eff unit free [a_cvar 3] (y. ret 0)) in ret prim(add, [0, 0,
+  a_cvar 3])` at counter 4 with dl = [3] types int, and it is wfs2 and scoped. After the free and the let step,
+  `ret prim(add, [0, 0, a_cvar 3])` with dl' = [] is NOT scoped, and its name 3 is freed. So no invariant that ties term
+  names to dl or to the store is preserved. Y5's conclusion holds on this run (ret 0, int, dl []), so the gap is at the
+  level of the invariant, like M-F9.
+- **The carving.** OBJECT-L1 §2: *"every operator has its arity's number of arguments"*. `wfs2`'s prim branch now reads
+  its argument list at sort 3: sort 3 := cons(atom, sort 4); sort 4 := nil | cons(atom, sort 5); sort 5 := nil. That is one
+  or two atoms. A binary operator given one argument stays inside the carving, and tc2r types it inr, so it adds no unread
+  position. wfs2's rewrites and wf and its bind and substl lemmas are re-proved over the five sorts. No other proof read
+  wfs2's prim branch.
+- **Scoring:** counted on the grammar-carving line with D8 (vir's ruling on the fork is owed; I proceeded on (A'')).

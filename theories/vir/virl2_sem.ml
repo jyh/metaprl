@@ -1528,7 +1528,8 @@ interactive isNum2_wf {| intro [] |} :
 
 (* L2's sort recogniser: L1's wfs (virl1_induct) over sig2, plus the constant unit and the two name forms, each with a
    numeral child.  BTerm is larger than OBJECT-L2's grammar (a name may sit in a numeral's, a type's or an operator's
-   children); a prim's and an eff's operator node has no children (every operator of sig2 is nullary).
+   children); a prim's and an eff's operator node has no children (every operator of sig2 is nullary), and a prim's
+   argument list has one or two atoms (sorts 3, 4, 5: tc2r and aeval read two arguments and never the list's tail).
    wfs2{2; e} is the arm's reading of "e is an L2 program" (declared, DECLARATIONS-L2). *)
 define unfold_wfs2 : wfs2{'k; 't} <-->
    fix{q. lambda{k. lambda{t. dest_bterm{'t; l, r. beq_int{'k; 0}; d, o, s.
@@ -1539,13 +1540,20 @@ define unfold_wfs2 : wfs2{'k; 't} <-->
          ifthenelse{is_same_op{'o; cvar_op}; isNum2{hd{'s}};
          ifthenelse{is_same_op{'o; capv_op}; isNum2{hd{'s}};
          ifthenelse{is_same_op{'o; prim_op};
-            dest_bterm{hd{'s}; l1, r1. bfalse; d1, p, s1. band{beq_int{length{'s1}; 0}; 'q 1 hd{tl{'s}}}};
+            dest_bterm{hd{'s}; l1, r1. bfalse; d1, p, s1. band{beq_int{length{'s1}; 0}; 'q 3 hd{tl{'s}}}};
          ifthenelse{is_same_op{'o; lam_op}; band{is_tyterm2{hd{'s}}; 'q 2 hd{tl{'s}}};
          ifthenelse{is_same_op{'o; fix_op}; band{is_tyterm2{hd{'s}}; band{is_tyterm2{hd{tl{'s}}}; 'q 2 hd{tl{tl{'s}}}}};
          bfalse}}}}}}}};
       ifthenelse{beq_int{'k; 1};
          ifthenelse{is_same_op{'o; nil_op}; btrue;
          ifthenelse{is_same_op{'o; cons_op}; band{'q 0 hd{'s}; 'q 1 hd{tl{'s}}}; bfalse}};
+      ifthenelse{beq_int{'k; 3};
+         ifthenelse{is_same_op{'o; cons_op}; band{'q 0 hd{'s}; 'q 4 hd{tl{'s}}}; bfalse};
+      ifthenelse{beq_int{'k; 4};
+         ifthenelse{is_same_op{'o; nil_op}; btrue;
+         ifthenelse{is_same_op{'o; cons_op}; band{'q 0 hd{'s}; 'q 5 hd{tl{'s}}}; bfalse}};
+      ifthenelse{beq_int{'k; 5};
+         ifthenelse{is_same_op{'o; nil_op}; btrue; bfalse};
          ifthenelse{is_same_op{'o; ret_op}; 'q 0 hd{'s};
          ifthenelse{is_same_op{'o; let_op}; band{is_tyterm2{hd{'s}}; band{'q 2 hd{tl{'s}}; 'q 2 hd{tl{tl{'s}}}}};
          ifthenelse{is_same_op{'o; eff_op};
@@ -1553,7 +1561,7 @@ define unfold_wfs2 : wfs2{'k; 't} <-->
                band{beq_int{length{'s2}; 0}; band{'q 1 hd{tl{tl{'s}}}; 'q 2 hd{tl{tl{tl{'s}}}}}}}};
          ifthenelse{is_same_op{'o; app_op}; band{'q 0 hd{'s}; 'q 0 hd{tl{'s}}};
          ifthenelse{is_same_op{'o; if_op}; band{'q 0 hd{'s}; band{'q 2 hd{tl{'s}}; 'q 2 hd{tl{tl{'s}}}}};
-         bfalse}}}}}}}}}}} 'k 't
+         bfalse}}}}}}}}}}}}}} 'k 't
 
 interactive_rw wfs2_var :
    ('l in nat) --> ('r in nat) -->
@@ -1569,13 +1577,20 @@ interactive_rw wfs2_mk :
          ifthenelse{is_same_op{'op; cvar_op}; isNum2{hd{'st}};
          ifthenelse{is_same_op{'op; capv_op}; isNum2{hd{'st}};
          ifthenelse{is_same_op{'op; prim_op};
-            dest_bterm{hd{'st}; l1, r1. bfalse; d1, p, s1. band{beq_int{length{'s1}; 0}; wfs2{1; hd{tl{'st}}}}};
+            dest_bterm{hd{'st}; l1, r1. bfalse; d1, p, s1. band{beq_int{length{'s1}; 0}; wfs2{3; hd{tl{'st}}}}};
          ifthenelse{is_same_op{'op; lam_op}; band{is_tyterm2{hd{'st}}; wfs2{2; hd{tl{'st}}}};
          ifthenelse{is_same_op{'op; fix_op}; band{is_tyterm2{hd{'st}}; band{is_tyterm2{hd{tl{'st}}}; wfs2{2; hd{tl{tl{'st}}}}}};
          bfalse}}}}}}}};
       ifthenelse{beq_int{'k; 1};
          ifthenelse{is_same_op{'op; nil_op}; btrue;
          ifthenelse{is_same_op{'op; cons_op}; band{wfs2{0; hd{'st}}; wfs2{1; hd{tl{'st}}}}; bfalse}};
+      ifthenelse{beq_int{'k; 3};
+         ifthenelse{is_same_op{'op; cons_op}; band{wfs2{0; hd{'st}}; wfs2{4; hd{tl{'st}}}}; bfalse};
+      ifthenelse{beq_int{'k; 4};
+         ifthenelse{is_same_op{'op; nil_op}; btrue;
+         ifthenelse{is_same_op{'op; cons_op}; band{wfs2{0; hd{'st}}; wfs2{5; hd{tl{'st}}}}; bfalse}};
+      ifthenelse{beq_int{'k; 5};
+         ifthenelse{is_same_op{'op; nil_op}; btrue; bfalse};
          ifthenelse{is_same_op{'op; ret_op}; wfs2{0; hd{'st}};
          ifthenelse{is_same_op{'op; let_op}; band{is_tyterm2{hd{'st}}; band{wfs2{2; hd{tl{'st}}}; wfs2{2; hd{tl{tl{'st}}}}}};
          ifthenelse{is_same_op{'op; eff_op};
@@ -1583,7 +1598,7 @@ interactive_rw wfs2_mk :
                band{beq_int{length{'s2}; 0}; band{wfs2{1; hd{tl{tl{'st}}}}; wfs2{2; hd{tl{tl{tl{'st}}}}}}}}};
          ifthenelse{is_same_op{'op; app_op}; band{wfs2{0; hd{'st}}; wfs2{0; hd{tl{'st}}}};
          ifthenelse{is_same_op{'op; if_op}; band{wfs2{0; hd{'st}}; band{wfs2{2; hd{tl{'st}}}; wfs2{2; hd{tl{tl{'st}}}}}};
-         bfalse}}}}}}}
+         bfalse}}}}}}}}}}
 
 interactive wfs2_aux :
    [wf] sequent { <H> >- 'k in int } -->

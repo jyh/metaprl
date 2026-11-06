@@ -2374,3 +2374,122 @@ interactive namP_inst2 :
    sequent { <H> >- "assert"{decide{'y2; ty. nlt{'ty}; r. btrue}} } -->
    sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'c}} } -->
    sequent { <H> >- nmC{'m; 'n; 'dl; subst{subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}} }
+
+(* Part 98: occ2 on an open binder kid's instance is occ2 on the kid's one- and two-token instance (occ2_mono, namP_inst1/2's sqSubst). *)
+interactive occ2_inst1 'k :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- (length{'tau} +@ 1) <= bdepth{'c} } -->
+   sequent { <H> >- "assert"{wfs2{'k; 'c}} } -->
+   sequent { <H> >- "assert"{occ2{'a; substl{'c; map{y. tok2{'y}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{occ2{'a; subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y}}}} }
+
+interactive occ2_inst2 'k :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- (length{'tau} +@ 2) <= bdepth{'c} } -->
+   sequent { <H> >- "assert"{wfs2{'k; 'c}} } -->
+   sequent { <H> >- "assert"{occ2{'a; substl{'c; map{y. tok2{'y}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{occ2{'a; subst{subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}}}} }
+
+(* Part 98: a type annotation's instance has no name; a binder kid's one- and two-token instances are closed. *)
+interactive ty_inst_nlt :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{is_tyterm2{'x}} } -->
+   sequent { <H> >- "assert"{nlt{substl{'x; map{y. tok2{'y}; 'tau}}}} }
+
+interactive nlt_arrow :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   sequent { <H> >- "assert"{nlt{'a}} } -->
+   sequent { <H> >- "assert"{nlt{'b}} } -->
+   sequent { <H> >- "assert"{nlt{ty_arrow{'a; 'b}}} }
+
+(* A checker branch over a node's operator that returned inl came from some operator (prim's and eff's dest_bterm). *)
+interactive dest_inl 't 'T :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H>; o: Operator >- 'F['o] in BTerm{0} + unit } -->
+   sequent { <H> >- dest_bterm{'t; l, r. inr{it}; d, o, st. 'F['o]} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- exst o: Operator. 'F['o] = inl{'T} in BTerm{0} + unit }
+
+(* A childless node holds no name; nor does the instance of an operator leaf (prim's operator, eff's effect). *)
+interactive occ2_node0 :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all u: BTerm. ("assert"{dest_bterm{'u; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; btrue}}} => occ2{'k; 'u} = bfalse in bool) }
+
+interactive occ2_op0 'W :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'W in bool } -->
+   sequent { <H> >- length{'tau} <= bdepth{'c} } -->
+   sequent { <H> >- "assert"{dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}}} } -->
+   sequent { <H> >- occ2{'k; substl{'c; map{y. tok2{'y}; 'tau}}} = bfalse in bool }
+
+interactive substl_tok21_wf :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y}} in BTerm{0} }
+
+interactive substl_tok22_wf :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y1 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'y2 in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 2 in int } -->
+   sequent { <H> >- subst{subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y1}}; tok2{'y2}} in BTerm{0} }
+
+(* Part 98b: eff's two list steps — argl's union, named (union_cases / dec_cases at list{BTerm} + unit), and an occurrence in
+   an argument list is an occurrence in one of its arguments. *)
+interactive union_split_lu :
+   [wf] sequent { <H> >- 'x in list{BTerm} + unit } -->
+   sequent { <H> >- (exst xs: list{BTerm}. 'x = inl{'xs} in list{BTerm} + unit) or (exst u: unit. 'x = inr{'u} in list{BTerm} + unit) }
+
+interactive union_cases_l 'x :
+   [wf] sequent { <H> >- 'x in list{BTerm} + unit } -->
+   [main] sequent { <H>; dxs: list{BTerm}; 'x = inl{'dxs} in list{BTerm} + unit >- 'C } -->
+   [main] sequent { <H>; dv: unit; 'x = inr{'dv} in list{BTerm} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive res_sq_l :
+   sequent { <H> >- 'x = 'y in list{BTerm} + unit } -->
+   sequent { <H> >- 'x ~ 'y }
+
+interactive decl_cases 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in list{BTerm} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in BTerm{0} + unit } -->
+   [main] sequent { <H>; dxs: list{BTerm}; 'x = inl{'dxs} in list{BTerm} + unit; 'F['dxs] = inl{'R} in BTerm{0} + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive occ2_argl :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all A: BTerm. all xs: list{BTerm}. (argl{'A} = inl{'xs} in list{BTerm} + unit =>
+      ("assert"{occ2{'k; 'A}} => "assert"{list_ind{map{x. occ2{'k; 'x}; 'xs}; bfalse; h, tl, r. bor{'h; 'r}}})) }
+
+interactive argl_cl :
+   sequent { <H> >- all A: BTerm. all xs: list{BTerm}. (bdepth{'A} = 0 in int => (argl{'A} = inl{'xs} in list{BTerm} + unit => 'xs in list{BTerm{0}})) }
+
+(* Part 98 (LEFT 3 of step 7): the node step of the five-motive Tait for tc2r_names (tc2rP_mk's shape). *)
+interactive namP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. namP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. pargN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. prestN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. nilN{'c}} } -->
+   sequent { <H> >- all_list{'st; c. effN{'c}} } -->
+   sequent { <H> >- namP{mk_bterm{'d; 'op; 'st}} }

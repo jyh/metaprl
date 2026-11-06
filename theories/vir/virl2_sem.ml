@@ -3565,3 +3565,30 @@ interactive letret_c_val 'ty 'k 'a :
    sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
    sequent { <H> >- 'v = capv{'k} in BTerm{0} & capcan{subst{'b; capv{'k}}} = btrue in bool }
+
+(* part 118g: a capability value is a grammatical atom (wfs2_acvar at capv). *)
+interactive wfs2_capv :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{wfs2{0; capv{'k}}} }
+
+(* O95 Y5 step 8 (part 118g): THE CAP let-ret CASE of preservation. a names k (cn2), so its value is capv k (letret_c_val)
+   and the body, typed under the placeholder at the let's counter, moves to capv k with k at the END of the live list
+   (letret_c_body, storeR at n = rend). The store and the frame are unchanged; the live list is permuted
+   (lfiltn2 @ [k] = lfiltn2 @ lfilt2, lperm_mem_aux / lperm_dist_aux), and canonical names survive the step. *)
+interactive pres2_letret_c 'ty 'a 'b 's 'k 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- cn2{'a} = inl{'k} in int + unit } -->
+   sequent { <H> >- l2step{(mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

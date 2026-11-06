@@ -2237,3 +2237,92 @@ interactive occ2_mono_aux :
    [wf] sequent { <H> >- 'a in int } -->
    sequent { <H> >- all x: BTerm. ((length{'tau} +@ 1) <= bdepth{'x} => ("assert"{nmok{'x}} =>
       ("assert"{occ2{'a; substl{'x; map{z. tok2{'z}; 'tau}}}} => "assert"{occ2{'a; substl{'x; map{z. tok2{'z}; append{'tau; 'y :: nil}}}}}))) }
+
+(* Part 96: a grammatical term satisfies nmok (wfs2 => nmok), so occ2 is monotone on wfs2 terms under one more token. *)
+interactive isNum2_nlt :
+   sequent { <H> >- all t: BTerm. ("assert"{isNum2{'t}} => nlt{'t} = btrue in bool) }
+
+interactive nlt_nmok_laux :
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. (nlt{'c} = btrue in bool => nmok{'c} = btrue in bool)} =>
+      ("assert"{list_ind{map{x. nlt{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} =>
+       "assert"{list_ind{map{x. nmok{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}})) }
+
+(* A term with no literal name has no name atom to guard. *)
+interactive nlt_nmok :
+   sequent { <H> >- all t: BTerm. (nlt{'t} = btrue in bool => nmok{'t} = btrue in bool) }
+
+(* A node with no children (an operator node of a prim or an eff) is nmok. *)
+interactive nokids_nmok :
+   [wf] sequent { <H> >- 'W in bool } -->
+   sequent { <H> >- all c: BTerm. ("assert"{dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}}} => "assert"{nmok{'c}}) }
+
+(* The kid-list readers of nmok, one head at a time (the wfs2 tree names its kids as hd{tl{..}}). *)
+interactive ll_nil :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- length{'st} = 0 in int } -->
+   sequent { <H> >- "assert"{list_ind{map{x. nmok{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} }
+
+interactive ll_step :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- "assert"{nmok{hd{'st}}} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. nmok{'x}; tl{'st}}; btrue; h, tl, r. band{'h; 'r}}} } -->
+   sequent { <H> >- "assert"{list_ind{map{x. nmok{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}} }
+
+interactive ll_name :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- "assert"{isNum2{hd{'st}}} } -->
+   sequent { <H> >- "assert"{list_ind{'st; btrue; h, tl, r. nvar{'h}}} }
+
+(* The walk's induction hypothesis at the head, and down the tail. *)
+interactive ihd 'k :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- all_list{'st; c. all k: int. ("assert"{wfs2{'k; 'c}} => "assert"{nmok{'c}})} } -->
+   sequent { <H> >- "assert"{wfs2{'k; hd{'st}}} } -->
+   sequent { <H> >- "assert"{nmok{hd{'st}}} }
+
+interactive itl :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'st} } -->
+   sequent { <H> >- all_list{'st; c. all k: int. ("assert"{wfs2{'k; 'c}} => "assert"{nmok{'c}})} } -->
+   sequent { <H> >- all_list{tl{'st}; c. all k: int. ("assert"{wfs2{'k; 'c}} => "assert"{nmok{'c}})} }
+
+(* The walk's list helpers: a nonempty kid list's tail, its length, and the two leaf kinds (an annotation, a numeral). *)
+interactive tl_wfb :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'l} } -->
+   sequent { <H> >- tl{'l} in list{BTerm} }
+
+interactive lenk :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- 1 <= length{'l} } -->
+   sequent { <H> >- length{tl{'l}} = length{'l} -@ 1 in int }
+
+interactive ty_nmok :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- "assert"{is_tyterm2{'c}} } -->
+   sequent { <H> >- "assert"{nmok{'c}} }
+
+interactive num_nmok :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- "assert"{isNum2{'c}} } -->
+   sequent { <H> >- "assert"{nmok{'c}} }
+
+(* wfs2 => nmok: every name atom of a grammatical term has a numeral, hence var-free, kid. *)
+interactive wfs2_nmok :
+   sequent { <H> >- all x: BTerm. all k: int. ("assert"{wfs2{'k; 'x}} => "assert"{nmok{'x}}) }
+
+(* LEFT 1 of step 7: occ2 is monotone under one more token on a grammatical open term. *)
+interactive occ2_mono 'k :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- (length{'tau} +@ 1) <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{wfs2{'k; 'x}} } -->
+   sequent { <H> >- "assert"{occ2{'a; substl{'x; map{z. tok2{'z}; 'tau}}}} } -->
+   sequent { <H> >- "assert"{occ2{'a; substl{'x; map{z. tok2{'z}; append{'tau; 'y :: nil}}}}} }

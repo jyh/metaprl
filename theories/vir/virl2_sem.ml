@@ -3195,3 +3195,31 @@ interactive pres2_letret_nc 'ty 'a 'b 's :
    sequent { <H> >- inv2f{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
    [wf] sequent { <H> >- mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- inv2f{fst{'c1}; snd{'c1}; 'T; 'dl; 'fr} }
+
+(* O95 Y5 step 8 (part 115): canonical names. A literal name is a cvar/capv node over a numeral, and grammar and litfix read
+   the numeral only through vdec, so a named atom need not BE capv{k} (num_b0{num_z} is 0 and is not venc 0). capcan says every
+   name node's numeral is the canonical venc of its value, lifted to the node's depth (a name under d binders reads
+   bind{d; venc k}: substitution keeps that shape); it rides beside inv2f as a side invariant (the 11-06 05:07 fork, arm A). *)
+define unfold_capcan : capcan{'t} <-->
+   fix{f. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+      ifthenelse{bor{is_same_op{'op; cvar_op}; is_same_op{'op; capv_op}};
+         list_ind{'st; bfalse; h, tl, r. beq_bterm{'h; bind{bdepth{'h}; venc{vdec{'h}}}}};
+         list_ind{map{x. 'f 'x; 'st}; btrue; h, tl, r. band{'h; 'r}}}}}} 't
+
+interactive capcan_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- capcan{'t} in bool }
+
+interactive capcan_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- capcan{'t} in bool }
+
+(* A canonical named atom's value is the canonical capability itself. *)
+interactive capcan_named 'k 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- "assert"{capcan{'a}} } -->
+   sequent { <H> >- cn2{'a} = inl{'k} in int + unit } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- 'v = capv{'k} in BTerm{0} }

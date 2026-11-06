@@ -3074,3 +3074,25 @@ interactive atom_nocap 'a 'n 'v :
    sequent { <H> >- tc2r{bfalse; 'n; nil; 'a} = inl{'t} in BTerm{0} + unit } -->
    sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- ty_eq2{'t; ty_cap} = bfalse in bool }
+
+(* O95 Y5 step 8 (part 111): the name and list facts the let-ret cases read. A grammatical closed term typed at every counter
+   from R up holds only names live in its context (tc2r_names at a counter above the name); a filter that keeps nothing drops
+   nothing from its complement. *)
+interactive typed_names 'R 'T :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in int } -->
+   sequent { <H> >- "assert"{wfs2{2; 'e}} } -->
+   sequent { <H> >- all n: int. ('R <= 'n => tc2r{btrue; 'n; 'dl; 'e} = inl{'T} in BTerm{0} + unit) } -->
+   sequent { <H> >- all k: int. ("assert"{occ2{'k; 'e}} => "assert"{lmem{'k; 'dl}}) }
+
+interactive lfiltn2_nil_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- all l: list{int}. (length{lfilt2{'e; 'l}} = 0 in int => lfiltn2{'e; 'l} = 'l in list{int}) }
+
+interactive lfiltn2_nil_len :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- length{lfilt2{'e; 'l}} = 0 in int } -->
+   sequent { <H> >- lfiltn2{'e; 'l} = 'l in list{int} }

@@ -2844,3 +2844,43 @@ interactive interp1_valok 'p 'v1 't1 :
    sequent { <H> >- interp{'p; 'v1; 'v1} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- pty1{'p; 't1} = inl{'ty} in BTerm{0} + unit } -->
    sequent { <H> >- valok{'v; 'ty} }
+
+(* O95 Y5 step 8 (part 107): an atom that is its own value carries valok at its type; aeval2's value of any typed atom does. *)
+interactive valok_atom 'N :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a}} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'a} = btrue in bool } -->
+   sequent { <H> >- all n: int. ('N <= 'n => tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit) } -->
+   sequent { <H> >- valok{'a; 'ty} }
+
+(* a prim node's typing clause and its evaluation clause, read off the same kids, give its value valok at its type. *)
+interactive prim_valok 'x 'y 'N :
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- dest_bterm{'x; l1, r1. inr{it}; d1, p, st1. dest_bterm{'y; l2, r2. inr{it}; d2, c1, as1.
+      ifthenelse{is_same_op{'c1; cons_op}; decide{tc2r{bfalse; 'N; nil; hd{'as1}}; t1. dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1}; ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2r{bfalse; 'N; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}}; x. inr{it}}; inr{it}}}} =
+      inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- dest_bterm{'x; l1, r1. inr{it}; d1, p, st1. dest_bterm{'y; l2, r2. inr{it}; d2, c1, as1.
+      ifthenelse{is_same_op{'c1; cons_op}; decide{aeval{hd{'as1}}; v1. dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1}; ifthenelse{is_same_op{'c2; cons_op};
+            decide{aeval{hd{'as2}}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}}; x. inr{it}}; inr{it}}}} =
+      inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- valok{'v; 'ty} }
+
+interactive aeval2_valok 'a 'N :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a}} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'a} = btrue in bool } -->
+   sequent { <H> >- all n: int. ('N <= 'n => tc2r{bfalse; 'n; nil; 'a} = inl{'ty} in BTerm{0} + unit) } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- valok{'v; 'ty} }

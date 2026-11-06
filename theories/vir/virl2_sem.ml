@@ -3014,3 +3014,63 @@ interactive letret_kids_wfs :
    [wf] sequent { <H> >- 'b in BTerm{1} } -->
    sequent { <H> >- "assert"{wfs2{2; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
    sequent { <H> >- "assert"{is_tyterm2{'ty}} & "assert"{wfs2{0; 'a}} & "assert"{wfs2{2; 'b}} }
+
+(* O95 Y5 step 8 (part 110): a closed grammatical atom typed at nil is never a capability (cap enters a type only through
+   a name in the live list), so a let(ret a) whose a names nothing takes the non-cap branch. *)
+interactive tecap_int :
+   sequent { <H> >- ty_eq2{ty_int; ty_cap} = bfalse in bool }
+
+interactive tecap_bool :
+   sequent { <H> >- ty_eq2{ty_bool; ty_cap} = bfalse in bool }
+
+interactive tecap_unit :
+   sequent { <H> >- ty_eq2{ty_unit; ty_cap} = bfalse in bool }
+
+interactive tecap_arrow :
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'y in BTerm } -->
+   sequent { <H> >- ty_eq2{ty_arrow{'x; 'y}; ty_cap} = bfalse in bool }
+
+interactive pty_nocap 'p 't1 't2 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- pty{'p; 't1; 't2} = inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- ty_eq2{'ty; ty_cap} = bfalse in bool }
+
+interactive pty1_nocap 'p 't1 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- pty1{'p; 't1} = inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- ty_eq2{'ty; ty_cap} = bfalse in bool }
+
+(* prim_valok's two premises, read for the result type only: a prim's type is int or bool. *)
+interactive prim_nocap 'x 'y 'N 'v :
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- dest_bterm{'x; l1, r1. inr{it}; d1, p, st1. dest_bterm{'y; l2, r2. inr{it}; d2, c1, as1.
+      ifthenelse{is_same_op{'c1; cons_op}; decide{tc2r{bfalse; 'N; nil; hd{'as1}}; t1. dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1}; ifthenelse{is_same_op{'c2; cons_op};
+            decide{tc2r{bfalse; 'N; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}}; x. inr{it}}; inr{it}}}} =
+      inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- dest_bterm{'x; l1, r1. inr{it}; d1, p, st1. dest_bterm{'y; l2, r2. inr{it}; d2, c1, as1.
+      ifthenelse{is_same_op{'c1; cons_op}; decide{aeval{hd{'as1}}; v1. dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1}; ifthenelse{is_same_op{'c2; cons_op};
+            decide{aeval{hd{'as2}}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}}; x. inr{it}}; inr{it}}}} =
+      inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- ty_eq2{'ty; ty_cap} = bfalse in bool }
+
+interactive atom_nocap 'a 'n 'v :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{0; 'a}} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; 'a} = inl{'t} in BTerm{0} + unit } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- ty_eq2{'t; ty_cap} = bfalse in bool }

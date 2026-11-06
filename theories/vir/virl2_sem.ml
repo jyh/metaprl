@@ -1712,3 +1712,98 @@ interactive scoped_wf {| intro [] |} :
    [wf] sequent { <H> >- 'dl in list{int} } -->
    [wf] sequent { <H> >- 'e in BTerm } -->
    sequent { <H> >- scoped{'n; 'dl; 'e} Type }
+
+(* O95 Y5 step 7 (tc2r_names): every name a typed term holds is live in its context or at or above the counter.
+   The conclusion at one term: on a typing, a name of e is in dl (expression mode) or is not below n. *)
+define unfold_nmC : nmC{'m; 'n; 'dl; 'e} <-->
+   (all T: BTerm{0}. (tc2r{'m; 'n; 'dl; 'e} = inl{'T} in BTerm{0} + unit =>
+      all k: int. ("assert"{occ2{'k; 'e}} => (("assert"{'m} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k))))
+
+(* Type tokens are name-free. *)
+define unfold_tokN : tokN{'tau} <--> all_list{'tau; y. "assert"{decide{'y; ty. nlt{'ty}; r. btrue}}}
+
+(* The motive: on a grammatical OPEN t (wfs2 at the mode's sort), every token instance satisfies nmC. *)
+define unfold_namP : namP{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int => tokN{'tau} =>
+      all m: bool. ("assert"{wfs2{ifthenelse{'m; 2; 0}; 't}} =>
+         all n: int. all dl: list{int}. nmC{'m; 'n; 'dl; substl{'t; map{y. tok2{'y}; 'tau}}}))
+
+(* The prim branch's two list readers (pargP's and prestP's bodies), on a sort-3 and a sort-4 argument list. *)
+define unfold_pargN : pargN{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int => tokN{'tau} => "assert"{wfs2{3; 't}} =>
+      all p: Operator. all n: int. all T: BTerm{0}.
+         (dest_bterm{substl{'t; map{y. tok2{'y}; 'tau}}; l2, r2. inr{it}; d2, c1, as1.
+            ifthenelse{is_same_op{'c1; cons_op};
+               decide{tc2r{bfalse; 'n; nil; hd{'as1}}; t1.
+                  dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                     ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+                     ifthenelse{is_same_op{'c2; cons_op};
+                        decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}};
+                  x. inr{it}};
+               inr{it}}} = inl{'T} in BTerm{0} + unit =>
+         all k: int. ("assert"{occ2{'k; substl{'t; map{y. tok2{'y}; 'tau}}}} => 'n <= 'k)))
+
+define unfold_prestN : prestN{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int => tokN{'tau} => "assert"{wfs2{4; 't}} =>
+      all p: Operator. all t1: BTerm{0}. all n: int. all T: BTerm{0}.
+         (dest_bterm{substl{'t; map{y. tok2{'y}; 'tau}}; l3, r3. inr{it}; d3, c2, as2.
+            ifthenelse{is_same_op{'c2; nil_op}; pty1{'p; 't1};
+            ifthenelse{is_same_op{'c2; cons_op};
+               decide{tc2r{bfalse; 'n; nil; hd{'as2}}; t2. pty{'p; 't1; 't2}; x. inr{it}}; inr{it}}}} = inl{'T} in BTerm{0} + unit =>
+         all k: int. ("assert"{occ2{'k; substl{'t; map{y. tok2{'y}; 'tau}}}} => 'n <= 'k)))
+
+(* A sort-5 list (nil) holds no name. *)
+define unfold_nilN : nilN{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int => "assert"{wfs2{5; 't}} =>
+      all k: int. occ2{'k; substl{'t; map{y. tok2{'y}; 'tau}}} = bfalse in bool)
+
+(* The eff branch's argument list (effaP's shape): a typed position holds no name below the counter. *)
+define unfold_effN : effN{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int => tokN{'tau} => "assert"{wfs2{1; 't}} =>
+      all n: int. all i: nat. all T: BTerm{0}.
+         (decide{argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
+            ifthenelse{lt_bool{'i; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'i}}; inr{it}}; x. inr{it}} = inl{'T} in BTerm{0} + unit =>
+         all k: int. ("assert"{decide{argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
+            ifthenelse{lt_bool{'i; length{'xs}}; occ2{'k; nth{'xs; 'i}}; bfalse}; x. bfalse}} => 'n <= 'k)))
+
+interactive nmC_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- nmC{'m; 'n; 'dl; 'e} Type }
+
+interactive tokN_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   sequent { <H> >- tokN{'tau} Type }
+
+(* A token in atom mode: a type token is name-free, a name token is not an atom (tok_val, occ_tok). *)
+interactive nmC_tok :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- all y: BTerm{0} + (int + int). ("assert"{decide{'y; ty. nlt{'ty}; r. btrue}} => nmC{bfalse; 'n; 'dl; tok2{'y}}) }
+
+interactive namP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- namP{var{'l; 'r}} }
+
+interactive pargN_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- pargN{var{'l; 'r}} }
+
+interactive prestN_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- prestN{var{'l; 'r}} }
+
+interactive effN_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- effN{var{'l; 'r}} }
+
+interactive nilN_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- nilN{var{'l; 'r}} }

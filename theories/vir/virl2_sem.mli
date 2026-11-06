@@ -13,3 +13,10 @@ declare rsubAl{'rho; 't}
 declare isNum2{'t}
 declare wfs2{'k; 't}
 declare scoped{'n; 'dl; 'e}
+declare nmC{'m; 'n; 'dl; 'e}
+declare tokN{'tau}
+declare namP{'t}
+declare pargN{'t}
+declare prestN{'t}
+declare nilN{'t}
+declare effN{'t}

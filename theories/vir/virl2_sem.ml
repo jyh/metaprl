@@ -3487,3 +3487,31 @@ interactive letret_c_inv 'k 'ty :
    sequent { <H> >- lfilt2{e_ret{'a}; 'dl} = 'k :: nil in list{int} &
       tc2r{btrue; 'n +@ 1; append{lfiltn2{e_ret{'a}; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit }
 
+
+(* part 118d: the cap let-ret's name facts. A name kept by lfiltn2 does not occur in the filter's term; a named ret
+   mentions its name. *)
+interactive lfiltn2_nocc_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{lmem{'x; lfiltn2{'e; 'l}}} => "assert"{bnot{occ2{'x; 'e}}}) }
+
+interactive lfilt2_mem_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{lmem{'x; lfilt2{'e; 'l}}} => "assert"{lmem{'x; 'l}}) }
+
+interactive lfilt2_occ_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{lmem{'x; lfilt2{'e; 'l}}} => "assert"{occ2{'x; 'e}}) }
+
+(* A literal name of a body survives instantiating its binder by the placeholder (occ2_inst1 at tau = nil). *)
+interactive occ2_subst_cvar :
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- 1 <= bdepth{'b} } -->
+   sequent { <H> >- "assert"{wfs2{2; 'b}} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'b}} } -->
+   sequent { <H> >- "assert"{occ2{'x; subst{'b; a_cvar{'n}}}} }
+

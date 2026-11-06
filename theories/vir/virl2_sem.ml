@@ -3470,3 +3470,20 @@ interactive lperm_dist_aux :
    [wf] sequent { <H> >- 'e in BTerm } -->
    sequent { <H> >- all l: list{int}. all fr: list{int}. ldist{append{append{lfiltn2{'e; 'l}; lfilt2{'e; 'l}}; 'fr}} = ldist{append{'l; 'fr}} in bool }
 
+
+(* O95 Y5 step 8 (part 118c): the CAP let-ret. A let(ret a) whose a names k: the ret's filter is exactly [k], and the body
+   is typed at the next counter under the placeholder a_cvar n with n appended to the rest of the live list
+   (tc2r_ret_inv's named arm; t1 = cap selects the cap branch). *)
+interactive letret_c_inv 'k 'ty :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- cn2{'a} = inl{'k} in int + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- lfilt2{e_ret{'a}; 'dl} = 'k :: nil in list{int} &
+      tc2r{btrue; 'n +@ 1; append{lfiltn2{e_ret{'a}; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit }
+

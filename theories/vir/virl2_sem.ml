@@ -1684,3 +1684,16 @@ interactive wfs2_subst :
    sequent { <H> >- "assert"{wfs2{0; 'v}} } -->
    sequent { <H> >- "assert"{wfs2{'k; 't}} } -->
    sequent { <H> >- "assert"{wfs2{'k; subst{'t; 'v}}} }
+
+(* O95 Y5 domain, vir's ruling (A') @97,501,252, declared D9 (DECLARATIONS-L2): the object's scoping read in the arm's
+   placeholder encoding. OBJECT-L2 §4's Delta is a linear context of capability VARIABLES, so every literal name of e is
+   in dl, and every name in dl is below the checker's counter n (the counter's freshness, which tc2 and tc2r never check). *)
+define unfold_scoped : scoped{'n; 'dl; 'e} <-->
+   ((all k: int. ("assert"{occ2{'k; 'e}} => "assert"{lmem{'k; 'dl}})) &
+    (all k: int. ("assert"{lmem{'k; 'dl}} => 'k < 'n)))
+
+interactive scoped_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- scoped{'n; 'dl; 'e} Type }

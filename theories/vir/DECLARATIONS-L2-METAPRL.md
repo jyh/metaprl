@@ -173,3 +173,23 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
 - **Scoring (vir's, fixed before any wfs2 proof):** wfs2, its preservation and its use in `tc2r_names`'s motive are
   COUNTED in Y5's C5 and reported as their own line, "grammar carving" (the L2 analogue of amend-19's stage S).
 - **Open, not owed:** Y5 over raw `BTerm` (arm B). Y5 probably holds there too; no route is priced.
+
+## D9. Y5's domain: the scoping carving scoped (declared 2026-11-05, vir's ruling (A') @97,501,252; file hash before 41035d70dee6ac8e at 9065db501)
+- **The gap (M-F10).** D3 says a capability variable becomes `a_cvar{k}`, "fresh by a counter threaded through the
+  checker". Neither `tc2` nor `tc2r` CHECKS that freshness: a let-cap names its new capability by the counter n, so a
+  LITERAL `a_cvar{n}` already in the body is captured as that name.
+- **Why it matters.** `let x : cap = alloc 1 (y. ret y) in ret a_cvar{5}`, at counter 5 with Δ = [], TYPES (the let-cap
+  names its capability 5, and the literal is read as its use) and RUNS to `ret a_cvar{5}`, a placeholder rather than a
+  region (the allocated region leaks). So Y5 ITSELF is false on such a term, not only the invariant. HAND-WORKED, not
+  driven: by vir's ruling the drive of M-F10 waits until Y5 closes or the 11-08 cap passes (stepped half first, by
+  `cex_step`'s method, at a committed tools sha).
+- **The carving.** `scoped{n; dl; e}` (virl2_sem) := every name k with `occ2{k; e}` is in `dl`, and every name in `dl`
+  is below n. In the object (OBJECT-L2 §4) Δ is a linear context of capability VARIABLES, so a literal name outside Δ is
+  an unbound variable and the term is outside Y5's domain; `scoped` reads that scoping in the arm's placeholder encoding
+  and does not narrow the theorem (vir: Lean has it by construction, a capability being a de Bruijn Γ entry). Y5 WILL
+  BE stated with `scoped{n; Δ; e}` as a hypothesis beside `wfs2{2; e}`, and `inv2` will carry it. At this entry ONLY
+  the definition and its well-formedness (`scoped_wf`) are proved; preservation by `l2step` is OWED.
+- **Scoring (vir's, @97,501,252):** `scoped` and its preservation are COUNTED in Y5's C5 and in the "grammar carving"
+  line, reported on their OWN sub-line (scoping) so the scoping cost reads apart from the grammar cost. At scoring
+  RESULTS-7 quotes this file's hash before and after D9, as for D8.
+- **Carried to vir's row 149, new (C):** a sorted language with scoped capability names removes BOTH D8 and D9.

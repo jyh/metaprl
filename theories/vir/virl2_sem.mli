@@ -12,3 +12,4 @@ declare rsubEffa{'rho; 't}
 declare rsubAl{'rho; 't}
 declare isNum2{'t}
 declare wfs2{'k; 't}
+declare scoped{'n; 'dl; 'e}

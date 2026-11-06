@@ -2821,3 +2821,26 @@ interactive valok_venc :
 interactive valok_vbool :
    [wf] sequent { <H> >- 'b in bool } -->
    sequent { <H> >- valok{vbool{'b}; ty_bool} }
+
+(* O95 Y5 step 8 (part 106): a prim's value carries valok at the type pty (pty1) gives it. *)
+interactive interp_valok 'p 'v1 'v2 't1 't2 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- interp{'p; 'v1; 'v2} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- pty{'p; 't1; 't2} = inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- valok{'v; 'ty} }
+
+interactive interp1_valok 'p 'v1 't1 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   sequent { <H> >- interp{'p; 'v1; 'v1} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- pty1{'p; 't1} = inl{'ty} in BTerm{0} + unit } -->
+   sequent { <H> >- valok{'v; 'ty} }

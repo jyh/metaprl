@@ -2566,3 +2566,46 @@ interactive tc2r_names :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'e}} } -->
    sequent { <H> >- nmC{'m; 'n; 'dl; 'e} }
+
+(* O95 Y5 step 8 (part 100): the live set of a store, distinct name lists, and the live set across each region operation. *)
+define unfold_liveb : liveb{'s; 'k} <--> decide{lget{st_r{'s}; 'k}; m. btrue; x. bfalse}
+define unfold_ldist : ldist{'l} <--> list_ind{'l; btrue; h, t, r. band{bnot{lmem{'h; 't}}; 'r}}
+
+interactive liveb_wf {| intro [] |} :
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- liveb{'s; 'k} in bool }
+
+interactive ldist_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- ldist{'l} in bool }
+
+(* a live name is below the store's end *)
+interactive live_rend :
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- liveb{'s; 'k} = btrue in bool } -->
+   sequent { <H> >- 'k < rend{st_r{'s}} }
+
+interactive liveb_alloc :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- 0 < 'n } -->
+   sequent { <H> >- liveb{(append{zeros{rend{st_r{'s}}; 'n}; st_h{'s}}, (rend{st_r{'s}}, 'n) :: st_r{'s}); 'k} =
+      bor{beq_int{rend{st_r{'s}}; 'k}; liveb{'s; 'k}} in bool }
+
+interactive liveb_store :
+   [wf] sequent { <H> >- 'h in Heap } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- liveb{('h, st_r{'s}); 'k} = liveb{'s; 'k} in bool }
+
+interactive liveb_free :
+   [wf] sequent { <H> >- 'h in Heap } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- liveb{('h, ldel{st_r{'s}; 'p}); 'k} = band{bnot{beq_int{'p; 'k}}; liveb{'s; 'k}} in bool }

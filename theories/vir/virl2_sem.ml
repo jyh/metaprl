@@ -1616,3 +1616,29 @@ interactive is_tyterm2_bind :
    [wf] sequent { <H> >- 'm in nat } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- is_tyterm2{bind{'m; 't}} ~ is_tyterm2{'t} }
+
+(* An operator node's no-children test reads through binders. *)
+interactive dest_len0_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'W in bool } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- dest_bterm{bind{'m; 'c}; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}} =
+      dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}} in bool }
+
+interactive dest_len0_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'W in bool } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- dest_bterm{bind{'m; 'c}; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}} ~
+      dest_bterm{'c; l, r. bfalse; d, p, s. band{beq_int{length{'s}; 0}; 'W}} }
+
+interactive wfs2_bind_aux :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- all k: int. wfs2{'k; bind{'m; 't}} = wfs2{'k; 't} in bool }
+
+interactive wfs2_bind :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- wfs2{'k; bind{'m; 't}} ~ wfs2{'k; 't} }

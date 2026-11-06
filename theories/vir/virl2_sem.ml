@@ -3436,3 +3436,37 @@ interactive capcan_capv :
    [wf] sequent { <H> >- 'k in int } -->
    sequent { <H> >- capcan{capv{'k}} = btrue in bool }
 
+
+(* The cap let-ret's live list is a permutation of dl: dl' = lfiltn2{e; dl} @ lfilt2{e; dl}. Membership and distinctness,
+   with any frame appended, do not see the order. *)
+interactive_rw lmem_nil2 : lmem{'k; nil} <--> bfalse
+interactive_rw lmem_cons2 : lmem{'k; 'h :: 't} <--> bor{beq_int{'h; 'k}; lmem{'k; 't}}
+interactive_rw ldist_nil2 : ldist{nil} <--> btrue
+interactive_rw ldist_cons2 : ldist{'h :: 't} <--> band{bnot{lmem{'h; 't}}; ldist{'t}}
+interactive_rw lfilt2_nil2 : lfilt2{'e; nil} <--> nil
+interactive_rw lfiltn2_nil2 : lfiltn2{'e; nil} <--> nil
+
+interactive lmem_app_aux :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'b in list{int} } -->
+   sequent { <H> >- all a: list{int}. lmem{'x; append{'a; 'b}} = bor{lmem{'x; 'a}; lmem{'x; 'b}} in bool }
+
+interactive ldist_mid_aux :
+   [wf] sequent { <H> >- 'h in int } -->
+   [wf] sequent { <H> >- 'b in list{int} } -->
+   sequent { <H> >- all a: list{int}. ldist{append{'a; 'h :: 'b}} = ldist{'h :: append{'a; 'b}} in bool }
+
+interactive append_assoc2 :
+   [wf] sequent { <H> >- 'b in list{int} } -->
+   [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- all a: list{int}. append{append{'a; 'b}; 'c} = append{'a; append{'b; 'c}} in list{int} }
+
+interactive lperm_mem_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- all l: list{int}. lmem{'x; append{lfiltn2{'e; 'l}; lfilt2{'e; 'l}}} = lmem{'x; 'l} in bool }
+
+interactive lperm_dist_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- all l: list{int}. all fr: list{int}. ldist{append{append{lfiltn2{'e; 'l}; lfilt2{'e; 'l}}; 'fr}} = ldist{append{'l; 'fr}} in bool }
+

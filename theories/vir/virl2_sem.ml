@@ -1457,3 +1457,22 @@ interactive allocR :
    sequent { <H> >- 'p < 'n2 } -->
    sequent { <H> >- tc2r{'m; 'n2; append{'dl; 'p :: nil}; subst{'b; capv{'p}}} ~
       tc2r{'m; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} }
+
+(* store's body across the consumed name: the placeholder a_cvar n, live at the end of dl, becomes the region capv k it
+   stored through (k below n and named by neither the body nor dl), and the counter n + 1 becomes any n2 >= n
+   (rsub_tait at depth 1: rho = id below n, n |-> k, n + 1 + i |-> n2 + i). *)
+interactive storeR :
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'n2 in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- bdepth{'b} = 1 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- all a: int. ("assert"{occ2{'a; 'b}} => ('a < 'n & ('a < 'k or 'k < 'a))) } -->
+   sequent { <H> >- all a: int. ("assert"{lmem{'a; 'dl}} => ('a < 'n & ('a < 'k or 'k < 'a))) } -->
+   sequent { <H> >- 'k < 'n } -->
+   sequent { <H> >- 'n <= 'n2 } -->
+   sequent { <H> >- tc2r{'m; 'n2; append{'dl; 'k :: nil}; subst{'b; capv{'k}}} ~
+      tc2r{'m; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} }

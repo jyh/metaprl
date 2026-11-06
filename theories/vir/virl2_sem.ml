@@ -3725,3 +3725,43 @@ interactive valR2 :
    sequent { <H> >- nmf{'v} } -->
    sequent { <H> >- nlt{'ty2} = btrue in bool } -->
    sequent { <H> >- tc2r{'m; 'n2; 'dl; subst{subst{'b; 'f}; 'v}} ~ tc2r{'m; 'n; 'dl; subst{subst{'b; a_tvar{'ty1}}; a_tvar{'ty2}}} }
+
+(* part 119g: THE fix CLOSURE. A typed fix atom is the arrow it declares, its body (under itself, then the argument) typed
+   at the declared result; applied, the doubly instantiated body is typed at the arrow's result (valR2). *)
+interactive tc2r_fix_inv :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{2} } -->
+   [wf] sequent { <H> >- 'tf in BTerm{0} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; nil; mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}} = inl{'tf} in BTerm{0} + unit } -->
+   sequent { <H> >- exst t2: BTerm{0}. (tc2r{btrue; 'n; nil; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}} = inl{'t2} in BTerm{0} + unit &
+      ty_eq2{'t2; 'ty2} = btrue in bool & 'tf = ty_arrow{'ty1; 'ty2} in BTerm{0}) }
+
+interactive occ2_fixb 'ty1 'ty2 :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{2} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'b}} } -->
+   sequent { <H> >- "assert"{occ2{'x; mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}}} }
+
+interactive fix_kids_lit 'ty1 'ty2 :
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{2} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool }
+
+interactive app_fix_typed 'ty1 'ty2 'b 'tf 'targ :
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{2} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'targ in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'tf in BTerm{0} } -->
+   sequent { <H> >- valok{mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}; 'tf} } -->
+   sequent { <H> >- valok{'v; 'targ} } -->
+   sequent { <H> >- tc_arrow2{'tf; 'targ} = inl{'T} in BTerm + unit } -->
+   sequent { <H> >- all n2: int. tc2r{btrue; 'n2; nil; subst{subst{'b; mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}}; 'v}} = inl{'T} in BTerm{0} + unit }

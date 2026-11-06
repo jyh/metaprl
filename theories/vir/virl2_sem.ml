@@ -2166,3 +2166,30 @@ interactive occ2_l4 :
    [wf] sequent { <H> >- 'k in int } -->
    sequent { <H> >- all st: list{BTerm}. (length{'st} = 4 in int =>
       ("assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}} => ("assert"{occ2{'k; nth{'st; 0}}} or ("assert"{occ2{'k; nth{'st; 1}}} or ("assert"{occ2{'k; nth{'st; 2}}} or "assert"{occ2{'k; nth{'st; 3}}}))))) }
+
+(* A name atom carries one name: cn2 and occ2 read the same first numeral kid (cvar_name / capbase / occ2's name branch). *)
+interactive cn2_occ2_eq :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all t: BTerm. all j: int. (cn2{'t} = inl{'j} in int + unit => ("assert"{occ2{'k; 't}} => 'j = 'k in int)) }
+
+(* A numeral holds no name (its operators are not name operators, and its one kid is a numeral). *)
+interactive isNum2_occ2 :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all t: BTerm. ("assert"{isNum2{'t}} => occ2{'k; 't} = bfalse in bool) }
+
+(* An annotation and a numeral stay name-free under token instantiation. *)
+interactive occ2_tyinst :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{is_tyterm2{'x}} } -->
+   sequent { <H> >- occ2{'k; substl{'x; map{y. tok2{'y}; 'tau}}} = bfalse in bool }
+
+interactive occ2_numinst :
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- length{'tau} <= bdepth{'x} } -->
+   sequent { <H> >- "assert"{isNum2{'x}} } -->
+   sequent { <H> >- occ2{'k; substl{'x; map{y. tok2{'y}; 'tau}}} = bfalse in bool }

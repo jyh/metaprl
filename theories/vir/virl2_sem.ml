@@ -1911,6 +1911,28 @@ interactive lm_self :
    [wf] sequent { <H> >- 'k in int } -->
    sequent { <H> >- "assert"{lmem{'k; 'dl}} => ("assert"{lmem{'k; 'dl}} or 'n <= 'k) }
 
+(* The eff branch's later arguments exist once the length test passed. *)
+interactive hd1_wf_aux :
+   sequent { <H> >- all xs: list{BTerm{0}}. ("assert"{beq_int{length{'xs}; 2}} => hd{tl{'xs}} in BTerm{0}) }
+
+interactive hd1_wf :
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{beq_int{length{'xs}; 2}} } -->
+   sequent { <H> >- hd{tl{'xs}} in BTerm{0} }
+
+interactive len_tl_aux :
+   sequent { <H> >- all xs: list{BTerm{0}}. (1 <= length{'xs} => length{tl{'xs}} = length{'xs} -@ 1 in int) }
+
+interactive hd2_wf :
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{beq_int{length{'xs}; 3}} } -->
+   sequent { <H> >- hd{tl{tl{'xs}}} in BTerm{0} }
+
+interactive hd1c_wf :
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{beq_int{length{'xs}; 3}} } -->
+   sequent { <H> >- hd{tl{'xs}} in BTerm{0} }
+
 (* step 7's branch lemmas, each over abstract children (tc2r_*_case's shape): an occurrence in a child gives the goal. *)
 interactive nm_ret_case 'a 'T :
    [wf] sequent { <H> >- 'n in int } -->
@@ -1978,4 +2000,116 @@ interactive nm_if_case 'a 'e1 'e2 'T :
    sequent { <H> >- nmC{btrue; 'n; 'dl; 'e1} } -->
    sequent { <H> >- nmC{btrue; 'n; 'dl; 'e2} } -->
    sequent { <H> >- "assert"{occ2{'k; 'a}} or ("assert"{occ2{'k; 'e1}} or "assert"{occ2{'k; 'e2}}) } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_lam_case 'ty 'b 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_tvar{'ty}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{no_cap{'ty};
+      decide{tc2r{btrue; 'n; nil; subst{'b; a_tvar{'ty}}}; t2.
+         ifthenelse{no_cap{'t2}; inl{ty_arrow{'ty; 't2}}; inr{it}}; x. inr{it}}; inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{btrue; 'n; nil; subst{'b; a_tvar{'ty}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; subst{'b; a_tvar{'ty}}}} } -->
+   sequent { <H> >- ("assert"{bfalse} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_fix_case 'ty1 'ty2 'b 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{no_cap{'ty1}; no_cap{'ty2}};
+      decide{tc2r{btrue; 'n; nil; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}}; t2.
+         ifthenelse{ty_eq2{'t2; 'ty2}; inl{ty_arrow{'ty1; 'ty2}}; inr{it}}; x. inr{it}}; inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{btrue; 'n; nil; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; subst{subst{'b; a_tvar{ty_arrow{'ty1; 'ty2}}}; a_tvar{'ty1}}}} } -->
+   sequent { <H> >- ("assert"{bfalse} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_alloc_case 'ty 'xs 'b 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_cvar{'n}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_cap}};
+      decide{tc2r{bfalse; 'n; nil; hd{'xs}}; targ0. ifthenelse{ty_eq2{'targ0; ty_int};
+         tc2r{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}}; inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; hd{'xs}} } -->
+   sequent { <H> >- nmC{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_cvar{'n}}}} } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_load_case 'ty 'xs 'b 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_tvar{ty_int}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 2}; ty_eq2{'ty; ty_int}};
+      decide{cn2{hd{'xs}}; j. ifthenelse{lmem{'j; 'dl};
+         decide{tc2r{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. ifthenelse{ty_eq2{'tidx; ty_int};
+            tc2r{btrue; 'n +@ 1; 'dl; subst{'b; a_tvar{ty_int}}}; inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; hd{tl{'xs}}} } -->
+   sequent { <H> >- nmC{btrue; 'n +@ 1; 'dl; subst{'b; a_tvar{ty_int}}} } -->
+   sequent { <H> >- all j: int. (cn2{hd{'xs}} = inl{'j} in int + unit => ("assert"{occ2{'k; hd{'xs}}} => 'j = 'k in int)) } -->
+   sequent { <H> >- "assert"{occ2{'k; hd{'xs}}} or ("assert"{occ2{'k; hd{tl{'xs}}}} or "assert"{occ2{'k; subst{'b; a_tvar{ty_int}}}}) } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_store_case 'ty 'xs 'b 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_cvar{'n}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 3}; ty_eq2{'ty; ty_cap}};
+      decide{cn2{hd{'xs}}; j. ifthenelse{lmem{'j; 'dl};
+         decide{tc2r{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. decide{tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}}; tval.
+            ifthenelse{band{ty_eq2{'tidx; ty_int}; ty_eq2{'tval; ty_int}};
+               tc2r{btrue; 'n +@ 1; append{lrem{'j; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}}; inr{it}};
+            x. inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; hd{tl{'xs}}} } -->
+   sequent { <H> >- nmC{bfalse; 'n; nil; hd{tl{tl{'xs}}}} } -->
+   sequent { <H> >- all j: int. nmC{btrue; 'n +@ 1; append{lrem{'j; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} } -->
+   sequent { <H> >- all j: int. (cn2{hd{'xs}} = inl{'j} in int + unit => ("assert"{occ2{'k; hd{'xs}}} => 'j = 'k in int)) } -->
+   sequent { <H> >- "assert"{occ2{'k; hd{'xs}}} or ("assert"{occ2{'k; hd{tl{'xs}}}} or ("assert"{occ2{'k; hd{tl{tl{'xs}}}}} or "assert"{occ2{'k; subst{'b; a_cvar{'n}}}})) } -->
+   sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }
+
+interactive nm_free_case 'ty 'xs 'b 'T :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_tvar{ty_unit}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_unit}};
+      decide{cn2{hd{'xs}}; j. ifthenelse{lmem{'j; 'dl};
+         tc2r{btrue; 'n +@ 1; lrem{'j; 'dl}; subst{'b; a_tvar{ty_unit}}}; inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all j: int. nmC{btrue; 'n +@ 1; lrem{'j; 'dl}; subst{'b; a_tvar{ty_unit}}} } -->
+   sequent { <H> >- all j: int. (cn2{hd{'xs}} = inl{'j} in int + unit => ("assert"{occ2{'k; hd{'xs}}} => 'j = 'k in int)) } -->
+   sequent { <H> >- "assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_tvar{ty_unit}}}} } -->
    sequent { <H> >- ("assert"{btrue} & "assert"{lmem{'k; 'dl}}) or 'n <= 'k }

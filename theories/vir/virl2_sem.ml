@@ -4197,3 +4197,50 @@ interactive lrem_snoc_dist :
    sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
    sequent { <H> >- "assert"{ldist{append{'dl; 'fr}}} } -->
    sequent { <H> >- "assert"{ldist{append{append{lrem{'k; 'dl}; 'k :: nil}; 'fr}}} }
+
+(* part 124b: store's stepped body (letret_c_body's recipe with lfiltn2 -> lrem{k; dl}): storeR at the store's counter R moves
+   the body from the placeholder a_cvar R to the region capv k it stored through, with k moved to the end of the live list. *)
+interactive store_body 'R 'k :
+   [wf] sequent { <H> >- 'R in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- bdepth{'b} = 1 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- "assert"{wfs2{2; 'b}} } -->
+   sequent { <H> >- tc2r{btrue; 'R +@ 1; append{lrem{'k; 'dl}; 'R :: nil}; subst{'b; a_cvar{'R}}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all j: int. ("assert"{lmem{'j; 'dl}} => 'j < 'R) } -->
+   sequent { <H> >- all j: int. ("assert"{occ2{'j; 'b}} => 'j < 'R) } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- all n2: int. ('R <= 'n2 => tc2r{btrue; 'n2; append{lrem{'k; 'dl}; 'k :: nil}; subst{'b; capv{'k}}} = inl{'T} in BTerm{0} + unit) }
+
+(* part 124c: what a successful store did to the store: it names the region it was given, and keeps the region table (so the
+   live set and rend are unchanged). *)
+interactive st_store_facts 'p 'i 'v :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'r in int * Store } -->
+   sequent { <H> >- st_store{'p; 'i; 'v; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- fst{'r} = 'p in int & (all k: int. liveb{snd{'r}; 'k} = liveb{'s; 'k} in bool) & rend{st_r{snd{'r}}} = rend{st_r{'s}} in int }
+
+(* part 124d: THE store CASE of preservation. The capability's value is the region its name names (argev_hd, argl_hd_capcan,
+   capcan_named), so the store writes through kc; kc moves to the end of the live list (lrem_snoc_mem / lrem_snoc_dist) and the
+   body is typed under capv kc (store_body); the region table, so the live set and rend, are unchanged (st_store_facts). *)
+interactive pres2_store 'ty 'al 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{store_op; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{store_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{store_op; nil} :: 'al :: 'b :: nil}}} } -->
+   [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{store_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

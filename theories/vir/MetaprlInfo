@@ -59,3 +59,5 @@ MPFILES[] =
     virl2_sems
     virl2_semr
     virl2_sem
+    vir_walk
+    vir_walk_test

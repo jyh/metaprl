@@ -3922,3 +3922,32 @@ interactive effop_alloc_inv :
    sequent { <H> >- effop{alloc_op; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- exst n: BTerm{0}. exst r: int * Store. ('vs = cons{'n; nil} in list{BTerm{0}} & "assert"{is_num{'n}} &
       st_alloc{vdec{'n}; 's} = inl{'r} in (int * Store) + unit & 'rs = (capv{fst{'r}}, snd{'r}) in BTerm{0} * Store) }
+
+(* part 120d: load / store / free's effop inverted: the arity, the guard, the capability's base, the store operation. *)
+interactive effop_load_inv :
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'rs in BTerm{0} * Store } -->
+   sequent { <H> >- effop{load_op; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst c: BTerm{0}. exst i: BTerm{0}. exst p: int. exst r: int * Store. ('vs = cons{'c; cons{'i; nil}} in list{BTerm{0}} &
+      "assert"{is_num{'i}} & capbase{'c} = inl{'p} in int + unit & st_load{'p; vdec{'i}; 's} = inl{'r} in (int * Store) + unit &
+      'rs = (venc{fst{'r}}, snd{'r}) in BTerm{0} * Store) }
+
+interactive effop_store_inv :
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'rs in BTerm{0} * Store } -->
+   sequent { <H> >- effop{store_op; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst c: BTerm{0}. exst i: BTerm{0}. exst v: BTerm{0}. exst p: int. exst r: int * Store.
+      ('vs = cons{'c; cons{'i; cons{'v; nil}}} in list{BTerm{0}} & "assert"{band{is_num{'i}; is_num{'v}}} &
+      capbase{'c} = inl{'p} in int + unit & st_store{'p; vdec{'i}; vdec{'v}; 's} = inl{'r} in (int * Store) + unit &
+      'rs = (capv{fst{'r}}, snd{'r}) in BTerm{0} * Store) }
+
+interactive effop_free_inv :
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'rs in BTerm{0} * Store } -->
+   sequent { <H> >- effop{free_op; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst c: BTerm{0}. exst p: int. exst r: int * Store. ('vs = cons{'c; nil} in list{BTerm{0}} &
+      capbase{'c} = inl{'p} in int + unit & st_free{'p; 's} = inl{'r} in (int * Store) + unit &
+      'rs = (a_unit, snd{'r}) in BTerm{0} * Store) }

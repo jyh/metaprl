@@ -4549,3 +4549,83 @@ interactive us_app_case 'a1 'a2 'T 'dl :
             tc_arrow2{'tfun; 'targ}; x. inr{it}}; x. inr{it}}; inr{it}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
    sequent { <H> >- ("assert"{occ2{'k; 'a1}} or "assert"{occ2{'k; 'a2}}) or 'n <= 'k }
+
+(* O95 Y5 step 8 (part 131): a one-element argument list's head is a closed term. *)
+interactive hd0_wf_aux :
+   sequent { <H> >- all xs: list{BTerm{0}}. (1 <= length{'xs} => hd{'xs} in BTerm{0}) }
+
+(* O95 Y5 step 8 (part 131): the linear half's effect cases. The capability's name is read by the first argument; every
+   other live name is handed to the body. *)
+interactive us_alloc_case 'ty 'xs 'b 'T 'dl :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_cvar{'n}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_cap}};
+      decide{tc2r{bfalse; 'n; nil; hd{'xs}}; targ0. ifthenelse{ty_eq2{'targ0; ty_int};
+         tc2r{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}}; inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- usC{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_cvar{'n}}}}) or 'n <= 'k }
+
+interactive us_load_case 'ty 'xs 'b 'T 'dl :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_tvar{ty_int}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 2}; ty_eq2{'ty; ty_int}};
+      decide{cn2{hd{'xs}}; j. ifthenelse{lmem{'j; 'dl};
+         decide{tc2r{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. ifthenelse{ty_eq2{'tidx; ty_int};
+            tc2r{btrue; 'n +@ 1; 'dl; subst{'b; a_tvar{ty_int}}}; inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- usC{btrue; 'n +@ 1; 'dl; subst{'b; a_tvar{ty_int}}} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or ("assert"{occ2{'k; hd{tl{'xs}}}} or "assert"{occ2{'k; subst{'b; a_tvar{ty_int}}}})) or 'n <= 'k }
+
+interactive us_store_case 'ty 'xs 'b 'T 'dl :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_cvar{'n}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 3}; ty_eq2{'ty; ty_cap}};
+      decide{cn2{hd{'xs}}; j. ifthenelse{lmem{'j; 'dl};
+         decide{tc2r{bfalse; 'n; nil; hd{tl{'xs}}}; tidx. decide{tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}}; tval.
+            ifthenelse{band{ty_eq2{'tidx; ty_int}; ty_eq2{'tval; ty_int}};
+               tc2r{btrue; 'n +@ 1; append{lrem{'j; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}}; inr{it}};
+            x. inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all j: int. usC{btrue; 'n +@ 1; append{lrem{'j; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or ("assert"{occ2{'k; hd{tl{'xs}}}} or ("assert"{occ2{'k; hd{tl{tl{'xs}}}}} or "assert"{occ2{'k; subst{'b; a_cvar{'n}}}}))) or 'n <= 'k }
+
+interactive us_free_case 'ty 'xs 'b 'T 'dl :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- subst{'b; a_tvar{ty_unit}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{'ty; ty_unit}};
+      decide{cn2{hd{'xs}}; j. ifthenelse{lmem{'j; 'dl};
+         tc2r{btrue; 'n +@ 1; lrem{'j; 'dl}; subst{'b; a_tvar{ty_unit}}}; inr{it}}; x. inr{it}};
+      inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all j: int. usC{btrue; 'n +@ 1; lrem{'j; 'dl}; subst{'b; a_tvar{ty_unit}}} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_tvar{ty_unit}}}}) or 'n <= 'k }

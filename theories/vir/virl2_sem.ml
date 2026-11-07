@@ -5088,3 +5088,82 @@ interactive p2eff_eta :
    [wf] sequent { <H> >- 'st in list{BTerm} } -->
    sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
    sequent { <H> >- mk_bterm{0; eff_op; 'st} ~ mk_term{eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: hd{tl{tl{tl{'st}}}} :: nil} }
+
+(* O95 Y5 step 8 (part 147): an L2 program's effect node names its operator by a childless node (wfs2's eff clause). *)
+interactive p2eff_opkid 'st :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
+   sequent { <H> >- "assert"{wfs2{2; mk_bterm{0; eff_op; 'st}}} } -->
+   [main] sequent { <H>; o: Operator; hd{tl{'st}} ~ mk_term{'o; nil} >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* The preservation cases at a closed NODE (the form sound2_aux's induction meets), by the bridges onto the named cases. *)
+interactive pres2n_if 'st 's 'dl :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; if_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_bterm{0; if_op; 'st}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_bterm{0; if_op; 'st}}} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+interactive pres2n_app 'st 's 'dl :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; app_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_bterm{0; app_op; 'st}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_bterm{0; app_op; 'st}}} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+interactive pres2n_eff 'st 's 'dl :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; eff_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_bterm{0; eff_op; 'st}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_bterm{0; eff_op; 'st}}} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* the let carries its bound kid's preservation at the same store (pres2_aux's IH). *)
+interactive pres2n_let 'st 's 'dl :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'st}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_bterm{0; let_op; 'st}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_bterm{0; let_op; 'st}}} } -->
+   sequent { <H> >- all T1: BTerm{0}. all dl1: list{int}. all fr1: list{int}. all c2: BTerm{0} * Store.
+      (l2step{(hd{tl{'st}}, 's)} = inl{'c2} in (BTerm{0} * Store) + unit =>
+       inv2f{hd{tl{'st}}; 's; 'T1; 'dl1; 'fr1} => "assert"{capcan{hd{tl{'st}}}} =>
+       exst dl2: list{int}. (inv2f{fst{'c2}; snd{'c2}; 'T1; 'dl2; 'fr1} & "assert"{capcan{fst{'c2}}})) } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* PRESERVATION (Y5 step 8): one step of a closed, typed, canonical L2 program under an ok store keeps the invariant at the
+   same type and frame, for some new live list, and keeps the program canonical. By induction on the term: only let recurses,
+   into its bound term (sound2_aux's skeleton). *)
+interactive pres2_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all s: Store. (store_ok{'s} => all T: BTerm{0}. all dl: list{int}. all fr: list{int}.
+      all c1: BTerm{0} * Store. (l2step{('t, 's)} = inl{'c1} in (BTerm{0} * Store) + unit => inv2f{'t; 's; 'T; 'dl; 'fr} =>
+      "assert"{capcan{'t}} => exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}))) }

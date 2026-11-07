@@ -37,10 +37,9 @@ define unfold_sshape : sshape{'e} <--> snd{snd{'e}}
 (* The binding depths of a sorted shape. *)
 define unfold_sdepths : sdepths{'sh} <--> list_ind{'sh; nil; h, t, r. fst{'h} :: 'r}
 
-(* Well formed: each entry's depths are its operator's shape, and no operator has two entries. *)
+(* Well formed (amend-20): each entry's depths are its operator's shape. An operator may have several entries (D-S5). *)
 define unfold_ssig_wf : ssig_wf{'ssig} <-->
-   (all e: listmem_set{'ssig; SEntry}. sdepths{sshape{'e}} = shape{sop{'e}} in list{int})
-   & (all a: listmem_set{'ssig; SEntry}. all b: listmem_set{'ssig; SEntry}. ((sop{'a} = sop{'b} in Operator) => ('a = 'b in SEntry)))
+   all e: listmem_set{'ssig; SEntry}. sdepths{sshape{'e}} = shape{sop{'e}} in list{int}
 
 define unfold_SKids : SKids{s. 'X['s]; 'sh; 'd} <-->
    list_ind{'sh; unit; h, t, r. ({k: 'X[snd{'h}] | bdepth{'k} = 'd +@ fst{'h} in int} * 'r)}

@@ -2,3 +2,4 @@
 extends Vir_l1slang
 
 declare sl6m{'a; 't}
+declare sl6b{'t}

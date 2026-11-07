@@ -4963,3 +4963,43 @@ interactive aeval2_capcan 'a :
    sequent { <H> >- "assert"{capcan{'a}} } -->
    sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- "assert"{capcan{'v}} }
+
+(* O95 Y5 step 8 (part 143): capcan preservation for if (the step selects a branch, which is a canonical kid). *)
+interactive if_kids_capcan 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- "assert"{capcan{e_if{'a; 'e1; 'e2}}} } -->
+   sequent { <H> >- "assert"{capcan{'e1}} & "assert"{capcan{'e2}} }
+
+interactive pres2_if_c 'a 'e1 'e2 's 'dl :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{(e_if{'a; 'e1; 'e2}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{e_if{'a; 'e1; 'e2}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{e_if{'a; 'e1; 'e2}}} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* part 144: the let-ret case WITH capcan (pres2_letret_c's arm as is; the non-cap arm's value is canonical by aeval2_capcan, so
+   the stepped body subst{b; v} is by capcan_subst). *)
+interactive pres2_letret_cc 'ty 'a 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
+   [wf] sequent { <H> >- mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

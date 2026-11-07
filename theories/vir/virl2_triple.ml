@@ -34,14 +34,19 @@ define unfold_ifault_op : ifault_op{'o; 'vs; 's} <-->
             bfalse}}};
    bfalse}}
 
-(* A configuration stuck at an index fault: an effect node whose operation is index-faulting there. *)
-define unfold_is_ifault : is_ifault{'c} <-->
-   spread{'c; e, sg. dest_bterm{'e; l, r. bfalse; d, op, st.
+(* A configuration stuck at an index fault: an effect node whose operation is index-faulting there, OR a let whose bound
+   term is (D6's "stuck at an INDEX FAULT"; the Lean arm's IndexFault.letE). ifault2 is the term-level recursion through the
+   let congruence l2step takes; is_ifault reads it at the configuration's store. Until 2026-11-07 is_ifault had NO let case
+   (it read bfalse at every let), which made triple_i stronger than D6 and Y5 false as defined (mojave, against itself). *)
+define unfold_ifault2 : ifault2{'e; 'sg} <-->
+   fix{f. lambda{e. dest_bterm{'e; l, r. bfalse; d, op, st.
       ifthenelse{is_same_op{'op; eff_op};
          list_ind{'st; bfalse; h0, t0, r0. list_ind{'t0; bfalse; h1, t1, r1.
             dest_bterm{'h1; l1, r1x. bfalse; d1, o, st1.
                list_ind{'t1; bfalse; h2, t2, r2. decide{argev{'h2}; vs. ifault_op{'o; 'vs; 'sg}; x. bfalse}}}}};
-         bfalse}}}
+      ifthenelse{is_same_op{'op; let_op}; 'f hd{tl{'st}}; bfalse}}}}} 'e
+
+define unfold_is_ifault : is_ifault{'c} <--> spread{'c; e, sg. ifault2{'e; 'sg}}
 
 define unfold_triple : triple{'P; 'e; 'Q} <-->
    (all sf: Store. all s: Store. all s0: Store.
@@ -81,9 +86,23 @@ interactive ifault_op_wf {| intro [] |} :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- ifault_op{'o; 'vs; 's} in bool }
 
+(* ifault2 is total on BTerm (bterm induction: only let recurses, into its bound term). *)
+interactive ifault2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'sg in Store } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- ifault2{'t; 'sg} in bool }
+
 interactive is_ifault0_wf {| intro [] |} :
    [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
    sequent { <H> >- is_ifault{'c} in bool }
+
+(* THE LET CONGRUENCE of the index fault (Lean's IndexFault.letE): a let is index-faulting exactly when its bound term is. *)
+interactive is_ifault_let :
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'e1 in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- is_ifault{(mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}, 's)} = is_ifault{('e1, 's)} in bool }
 
 interactive triple_wf {| intro [] |} :
    [wf] sequent { <H> >- 'P in Assn } -->

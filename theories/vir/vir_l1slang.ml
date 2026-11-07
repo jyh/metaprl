@@ -112,3 +112,25 @@ interactive sbt1_lang_all :
 interactive l1slang_lang {| intro [] |} :
    [wf] sequent { <H> >- 's in nat } -->
    sequent { <H> >- L1SLang{'s} subtype L1Lang{sig1} }
+
+(* Act 4c: splitting a property over the entries of a concrete signature, one entry at a time (the property is typed over
+   the WHOLE list L, so the substitution at an entry is in listmem_set{L; SEntry}). *)
+interactive lmset_split bind{x. 'Q['x]} 'L 'h 't :
+   [wf] sequent { <H> >- 'L in list{SEntry} } -->
+   [wf] sequent { <H> >- 'h in listmem_set{'L; SEntry} } -->
+   [wf] sequent { <H> >- 't in list{SEntry} } -->
+   [wf] sequent { <H>; x: listmem_set{'L; SEntry} >- 'Q['x] Type } -->
+   sequent { <H> >- squash{'Q['h]} } -->
+   sequent { <H> >- all x: listmem_set{'L; SEntry}. (mem{'x; 't; SEntry} => squash{'Q['x]}) } -->
+   sequent { <H> >- all x: listmem_set{'L; SEntry}. (mem{'x; 'h :: 't; SEntry} => squash{'Q['x]}) }
+
+interactive lmset_nil bind{x. 'Q['x]} 'L :
+   [wf] sequent { <H> >- 'L in list{SEntry} } -->
+   [wf] sequent { <H>; x: listmem_set{'L; SEntry} >- 'Q['x] Type } -->
+   sequent { <H> >- all x: listmem_set{'L; SEntry}. (mem{'x; nil; SEntry} => squash{'Q['x]}) }
+
+interactive lmset_all bind{x. 'Q['x]} 'L :
+   [wf] sequent { <H> >- 'L in list{SEntry} } -->
+   [wf] sequent { <H>; x: listmem_set{'L; SEntry} >- 'Q['x] Type } -->
+   sequent { <H> >- all x: listmem_set{'L; SEntry}. (mem{'x; 'L; SEntry} => squash{'Q['x]}) } -->
+   sequent { <H> >- all x: listmem_set{'L; SEntry}. squash{'Q['x]} }

@@ -2071,6 +2071,9 @@ T	t768	o755 b7 b757 b762 b767
 B	b768	t768
 T	t70	o67 b768
 B	b70	t70
+P	p18	Number 3081
+P	p19	Number 3580
+O	o19	location p18 p19
 P	p72	String skids_kidl_all
 O	o72	rule p72
 NSummary!term_param	term_param	term_param Summary
@@ -2094,6 +2097,8 @@ S	s88	t643\\ h\\ t88
 B	b90	s88
 T	t90	o642 b90
 B	b98	t90
+T	t32	o18 b98
+B	b32	t32
 Vd	d	d\\ H\\
 B	b100	d
 T	t100	o644 b681 b100 b100
@@ -2101,6 +2106,8 @@ S	s100	t643\\ h\\ t100
 B	b101	s100
 T	t101	o642 b101
 B	b106	t101
+T	t42	o18 b106
+B	b42	t42
 NItt_logic	Itt_logic	Itt_logic NIL
 NItt_logic!all	all	all Itt_logic
 O	o106	all
@@ -2134,6 +2141,8 @@ S	s140	t643\\ h\\ t140
 B	b140	s140
 T	t144	o642 b140
 B	b144	t144
+T	t45	o18 b144
+B	b45	t45
 NItt_subtype	Itt_subtype	Itt_subtype NIL
 NItt_subtype!subtype	subtype	subtype Itt_subtype
 O	o144	subtype
@@ -2146,6 +2155,8 @@ S	s157	t643\\ h\\ t157
 B	b157	s157
 T	t158	o642 b157
 B	b158	t158
+T	t64	o18 b158
+B	b64	t64
 NVirl1_hoas_lang	Virl1_hoas_lang	Virl1_hoas_lang NIL
 NVirl1_hoas_lang!Lang	Lang	Lang Virl1_hoas_lang
 O	o160	Lang
@@ -2195,14 +2206,14 @@ T	t213	o642 b204
 B	b213	t213
 T	t215	o680 b168 b213
 B	b215	t215
-T	t221	o680 b158 b215
-B	b221	t221
-T	t222	o680 b144 b221
-B	b222	t222
-T	t225	o680 b106 b222
-B	b225	t225
-T	t226	o680 b98 b225
-B	b226	t226
+T	t77	o680 b64 b215
+B	b107	t77
+T	t107	o680 b45 b107
+B	b119	t107
+T	t119	o680 b42 b119
+B	b145	t119
+T	t145	o680 b32 b145
+B	b147	t145
 P	p231	String "(assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 1 thenT genAssumT [1] thenT dT (-1) thenT rw reduceC 0 thenT tryT (completeT autoT) thenMT (dT 0 thenLT [instHypT [<< snd{'u} >>] 3 thenT tryT (completeT autoT) thenMT (dT (-1) thenT dT 0 thenT tryT (completeT autoT) thenT (dT 0 thenLT [nthHypT 10; instHypT [<< 'k >>] 11 thenT autoT])); dT 10 thenT rw reduceC 0 thenT dT 10 thenT instHypT [<< 'v >>] 9 thenT tryT (completeT autoT) thenMT (dT (-1) thenT instHypT [<< snd{'u} >>] 5 thenT tryT (completeT autoT) thenMT (dT 0 thenT tryT (completeT autoT)))]))"
 O	o231	ext_rule p231
 P	p232	String ""
@@ -2227,10 +2238,13 @@ T	t277	o231 b649 b276 b7 b7
 B	b277	t277
 T	t279	o647 b277
 B	b279	t279
-T	t287	o72 b77 b226 b279 b7
-B	b287	t287
-T	t288	o640 b287
-B	b288	t288
+T	t147	o72 b77 b147 b279 b7
+B	b169	t147
+T	t169	o19 b169
+B	b185	t169
+P	p207	Number 3582
+P	p208	Number 3740
+O	o208	location p207 p208
 P	p302	String ssig_ops_nil
 O	o302	rule p302
 T	t304	o722 b153
@@ -2242,6 +2256,8 @@ S	s315	t643\\ h\\ t315
 B	b319	s315
 T	t319	o642 b319
 B	b320	t319
+T	t290	o18 b320
+B	b290	t290
 NItt_list2!listmem_set	listmem_set	listmem_set Itt_list2
 O	o322	listmem_set
 T	t322	o322 b448 b716
@@ -2261,8 +2277,8 @@ S	s347	t643\\ h\\ t347
 B	b347	s347
 T	t355	o642 b347
 B	b355	t355
-T	t356	o680 b320 b355
-B	b356	t356
+T	t291	o680 b290 b355
+B	b291	t291
 P	p359	String "(dT 0 thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) (-1) thenT dT (-1) thenT rw reduceC (-1) thenT dT (-1))"
 O	o359	ext_rule p359
 T	t364	o b319 b7
@@ -2277,10 +2293,13 @@ T	t389	o359 b649 b381 b7 b7
 B	b389	t389
 T	t390	o647 b389
 B	b390	t390
-T	t422	o302 b7 b356 b390 b7
-B	b422	t422
-T	t423	o640 b422
-B	b423	t423
+T	t295	o302 b7 b291 b390 b7
+B	b295	t295
+T	t296	o208 b295
+B	b296	t296
+P	p307	Number 3742
+P	p308	Number 4122
+O	o308	location p307 p308
 P	p425	String ssig_ops_cons
 O	o426	rule p425
 T	t430	o644 b323 b727 b727
@@ -2306,12 +2325,12 @@ T	t630	o680 b440 b624
 B	b635	t630
 T	t635	o680 b431 b635
 B	b641	t635
-T	t641	o680 b320 b641
-B	b642	t641
-T	t642	o680 b722 b642
-B	b643	t642
-T	t644	o680 b719 b643
-B	b644	t644
+T	t320	o680 b290 b641
+B	b424	t320
+T	t424	o680 b50 b424
+B	b679	t424
+T	t679	o680 b49 b679
+B	b688	t679
 P	p644	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT rw (higherC unfold_SSig) 3 thenT dT 0 thenT tryT (completeT autoT) thenT (rw (higherC unfold_listmem_set) 7 thenT dT 7 thenT rw reduceC 8 thenT dT 8 thenT dT 8 thenLT [rw (higherC unfold_listmem_set) 0 thenT rw (higherC unfold_listmem_set) 5 thenT dT 5 thenT dT 0 thenT tryT (completeT autoT) thenT hypSubstT 10 0 thenT autoT; instHypT [<< 'e >>] 6 thenT autoT]))"
 O	o646	ext_rule p644
 T	t648	o b438 b7
@@ -2334,10 +2353,13 @@ T	t694	o646 b649 b680 b7 b7
 B	b695	t694
 T	t695	o647 b695
 B	b709	t695
-T	t709	o426 b7 b644 b709 b7
-B	b749	t709
-T	t749	o640 b749
-B	b763	t749
+T	t700	o426 b7 b688 b709 b7
+B	b700	t700
+T	t701	o308 b700
+B	b701	t701
+P	p702	Number 4179
+P	p704	Number 4291
+O	o704	location p702 p704
 P	p765	String ssig1_ops
 O	o765	rule p765
 T	t783	o322 b441 b716
@@ -2373,8 +2395,11 @@ T	t794	o647 b793
 B	b794	t794
 T	t795	o765 b7 b789 b794 b7
 B	b795	t795
-T	t796	o640 b795
-B	b796	t796
+T	t715	o704 b795
+B	b715	t715
+P	p716	Number 4293
+P	p717	Number 4440
+O	o717	location p716 p717
 P	p796	String sbt1_lang_all
 O	o796	rule p796
 Vn	n	n\\ H\\
@@ -2384,6 +2409,8 @@ S	s797	t643\\ h\\ t797
 B	b798	s797
 T	t798	o642 b798
 B	b799	t798
+T	t722	o18 b799
+B	b738	t722
 NVir_slang!SBT	SBT	SBT Vir_slang
 O	o799	SBT
 B	b800	t177
@@ -2400,8 +2427,8 @@ S	s803	t643\\ h\\ t803
 B	b804	s803
 T	t804	o642 b804
 B	b805	t804
-T	t805	o680 b799 b805
-B	b806	t805
+T	t738	o680 b738 b805
+B	b739	t738
 P	p806	String "(assumT 1 thenT genAssumT [1] thenT dT (-1) thenT tryT (completeT (rw reduceC 0 thenT autoT)) thenMT (dT 0 thenT tryT (completeT autoT) thenMT (rw (higherC sbt_reduce_step) 0 thenAT tryT (completeT autoT))) thenMT (dT 0 thenT tryT (completeT autoT) thenMT (dT 6 thenT rw (higherC unfold_SDom thenC higherC unfold_SDomV thenC higherC unfold_SDomN) (-1) thenT dT (-1) thenT rw (higherC unfold_smk thenC reduceC) 0 thenLT [dT 6 thenT dT 6 thenT rw (reduceC thenC higherC unfold_L1Lang) 0 thenT tryT (completeT autoT); dT 6 thenT dT 7 thenT dT 8 thenT rw (reduceC thenC higherC unfold_L1Lang) 0 thenT assertT << all e: listmem_set{ssig1; SEntry}. sop{'e} in SubOp{sig_ops{sig1}} >> thenAT ssig1_ops thenMT (instHypT [<< 'e >>] 10 thenT tryT (completeT autoT) thenMT (assertT << ssig_wf{ssig1} >> thenAT ssig1_ok thenMT (rw (higherC unfold_ssig_wf) (-1) thenT instHypT [<< 'e >>] (-1) thenT tryT (completeT autoT) thenMT (rw (higherC unfold_L1Lang) 4 thenT assertT << all kids: SKids{s. SBT{ssig1; 2; 'm; 's}; sshape{'e}; 'd}. (kidl{'kids; sshape{'e}} in list{Lang{SubOp{sig_ops{sig1}}}} & compatible_shapes{'d; sdepths{sshape{'e}}; kidl{'kids; sshape{'e}}}) >> thenAT (skids_kidl_all << SubOp{sig_ops{sig1}} >> thenT tryT (completeT autoT))))) thenMT (instHypT [<< 'y >>] 14 thenT tryT (completeT autoT) thenMT (dT (-1) thenT lang_intro_mk_bterm_wf1 thenT tryT (completeT autoT)) thenMT (rw (higherC Virl1_hoas_lang.unfold_compatible_shapes) 0 thenT rw (higherC Itt_hoas_bterm.unfold_compatible_shapes) 16 thenT revHypSubstT 13 0 thenT autoT)))])))"
 O	o806	ext_rule p806
 T	t806	o b798 b7
@@ -2416,10 +2443,13 @@ T	t810	o806 b649 b810 b7 b7
 B	b811	t810
 T	t811	o647 b811
 B	b812	t811
-T	t812	o796 b7 b806 b812 b7
-B	b813	t812
-T	t813	o640 b813
-B	b814	t813
+T	t739	o796 b7 b739 b812 b7
+B	b754	t739
+T	t754	o717 b754
+B	b755	t754
+P	p756	Number 4442
+P	p758	Number 4579
+O	o758	location p756 p758
 P	p814	String l1slang_lang
 O	o814	rule p814
 T	t814	o144 b685 b802
@@ -2427,8 +2457,8 @@ S	s814	t643\\ h\\ t814
 B	b815	s814
 T	t815	o642 b815
 B	b816	t815
-T	t816	o680 b684 b816
-B	b817	t816
+T	t763	o680 b23 b816
+B	b769	t763
 P	p817	String "(assumT 1 thenT rw (higherC unfold_L1SLang thenC higherC unfold_SLang) 0 thenT dT 0 thenT tryT (completeT autoT) thenMT (dT 3 thenT assertT << all s: nat. (SBT{ssig1; 2; 'n; 's} subtype L1Lang{sig1}) >> thenAT (sbt1_lang_all thenT autoT) thenMT (instHypT [<< 's >>] (-1) thenT tryT (completeT autoT) thenMT (dT (-1) thenT autoT))))"
 O	o817	ext_rule p817
 T	t817	o652 b815 b689
@@ -2454,44 +2484,265 @@ T	t826	o823 b620 b825
 B	b826	t826
 T	t827	o b826 b7
 B	b827	t827
-T	t828	o814 b7 b817 b822 b827
-B	b828	t828
-T	t829	o640 b828
-B	b829	t829
-T	t830	o b829 b7
-B	b830	t830
-T	t831	o b814 b830
-B	b831	t831
-T	t832	o b796 b831
-B	b832	t832
-T	t833	o b763 b832
-B	b833	t833
-T	t834	o b423 b833
-B	b834	t834
-T	t835	o b288 b834
-B	b835	t835
-T	t836	o b70 b835
-B	b836	t836
-T	t837	o b62 b836
-B	b837	t837
-T	t838	o b41 b837
-B	b838	t838
-T	t839	o b28 b838
-B	b839	t839
-T	t840	o b9 b839
-B	b840	t840
-T	t841	o b640 b840
-B	b841	t841
-T	t842	o b634 b841
-B	b842	t842
-T	t843	o b623 b842
-B	b843	t843
-T	t844	o b437 b843
-B	b844	t844
-T	t845	o b429 b844
-B	b845	t845
-T	t846	o b421 b845
-B	b846	t846
-T	t847	o b272 b846
-B	b847	t847
-T	t848	o b2 b847
+T	t769	o814 b7 b769 b822 b827
+B	b770	t769
+T	t770	o758 b770
+B	b771	t770
+P	p771	String lmset_split
+O	o771	rule p771
+NItt_hoas_base	Itt_hoas_base	Itt_hoas_base NIL
+NItt_hoas_base!bind	bind	bind Itt_hoas_base
+O	o772	bind
+P	p772	Var x
+O	o773	var p772
+T	t773	o773
+VQ	Q	Q\\ H\\ t773
+B	b773	Q x
+T	t774	o772 b773
+B	b774	t774
+T	t775	o74 b774
+B	b775	t775
+VL	L	L\\ H\\
+B	b776	L
+T	t776	o74 b776
+B	b777	t776
+T	t777	o74 b717
+B	b778	t777
+T	t778	o74 b720
+B	b779	t778
+T	t779	o b779 b7
+B	b780	t779
+T	t780	o b778 b780
+B	b781	t780
+T	t781	o b777 b781
+B	b782	t781
+T	t782	o b775 b782
+B	b823	t782
+T	t823	o722 b716
+B	b848	t823
+T	t849	o644 b848 b776 b776
+S	s849	t643\\ h\\ t849
+B	b849	s849
+T	t850	o642 b849
+B	b850	t850
+T	t851	o322 b776 b716
+B	b851	t851
+T	t852	o644 b851 b717 b717
+S	s852	t643\\ h\\ t852
+B	b852	s852
+T	t853	o642 b852
+B	b853	t853
+T	t854	o644 b848 b720 b720
+S	s854	t643\\ h\\ t854
+B	b854	s854
+T	t855	o642 b854
+B	b855	t855
+H	h855	x t851
+B	b856	Q
+T	t856	o684 b856
+S	s856	t643\\ h h855\\ t856
+B	b857	s856
+T	t857	o642 b857
+B	b858	t857
+NItt_squash	Itt_squash	Itt_squash NIL
+NItt_squash!squash	squash	squash Itt_squash
+O	o858	squash
+VQ	Q858	Q\\ H\\ h716
+B	b859	Q858
+T	t859	o858 b859
+S	s859	t643\\ h\\ t859
+B	b860	s859
+T	t860	o642 b860
+B	b861	t860
+NItt_logic!implies	implies	implies Itt_logic
+O	o861	implies
+NItt_list2!mem	mem	mem Itt_list2
+O	o862	mem
+B	b862	t773
+T	t862	o862 b862 b720 b716
+B	b863	t862
+T	t863	o858 b856
+B	b864	t863
+T	t864	o861 b863 b864
+B	b865	t864 x
+T	t865	o106 b851 b865
+S	s865	t643\\ h\\ t865
+B	b866	s865
+T	t866	o642 b866
+B	b867	t866
+T	t867	o862 b862 b733 b716
+B	b868	t867
+T	t868	o861 b868 b864
+B	b869	t868 x
+T	t869	o106 b851 b869
+S	s869	t643\\ h\\ t869
+B	b870	s869
+T	t870	o642 b870
+B	b871	t870
+T	t871	o680 b867 b871
+B	b872	t871
+T	t872	o680 b861 b872
+B	b873	t872
+T	t873	o680 b858 b873
+B	b874	t873
+T	t874	o680 b855 b874
+B	b875	t874
+T	t875	o680 b853 b875
+B	b876	t875
+T	t876	o680 b850 b876
+B	b877	t876
+P	p877	String "(assumT 2 thenT assumT 3 thenT assumT 5 thenT assumT 6 thenT rw (higherC unfold_listmem_set) 2 thenT dT 0 thenT tryT (completeT autoT) thenMT (dT 0 thenT tryT (completeT autoT) thenMT (rw reduceC 7 thenT dT 7 thenLT [assertT << 'x4 = 'h in listmem_set{'L; SEntry} >> thenLT [rw (higherC unfold_listmem_set) 6 thenT dT 6 thenT rw (higherC unfold_listmem_set) 0 thenT tryT (completeT autoT); hypSubstT (-1) 0 thenT tryT (completeT autoT)]; instHypT [<< 'x4 >>] 5 thenT tryT (completeT autoT)])))"
+O	o877	ext_rule p877
+T	t877	o b866 b7
+B	b878	t877
+T	t878	o b860 b878
+B	b879	t878
+T	t879	o b857 b879
+B	b880	t879
+T	t880	o b854 b880
+B	b881	t880
+T	t881	o b852 b881
+B	b882	t881
+T	t882	o b849 b882
+B	b883	t882
+T	t883	o652 b870 b883
+B	b884	t883
+T	t884	o232 b884 b666
+B	b885	t884
+T	t885	o650 b885 b7
+B	b886	t885
+T	t886	o877 b649 b886 b7 b7
+B	b887	t886
+T	t887	o647 b887
+B	b888	t887
+T	t888	o771 b823 b877 b888 b7
+B	b889	t888
+T	t889	o640 b889
+B	b890	t889
+P	p890	String lmset_nil
+O	o890	rule p890
+T	t890	o b777 b7
+B	b891	t890
+T	t891	o b775 b891
+B	b892	t891
+T	t892	o862 b862 b448 b716
+B	b893	t892
+T	t893	o861 b893 b864
+B	b894	t893 x
+T	t894	o106 b851 b894
+S	s894	t643\\ h\\ t894
+B	b895	s894
+T	t895	o642 b895
+B	b896	t895
+T	t896	o680 b858 b896
+B	b897	t896
+T	t897	o680 b850 b897
+B	b898	t897
+P	p898	String "(dT 0 thenT tryT (completeT autoT) thenMT (dT 0 thenT tryT (completeT autoT) thenMT (rw reduceC (-1) thenT dT (-1))))"
+O	o898	ext_rule p898
+T	t898	o b857 b7
+B	b899	t898
+T	t899	o b849 b899
+B	b900	t899
+T	t900	o652 b895 b900
+B	b901	t900
+T	t901	o232 b901 b666
+B	b902	t901
+T	t902	o650 b902 b7
+B	b903	t902
+T	t903	o898 b649 b903 b7 b7
+B	b904	t903
+T	t904	o647 b904
+B	b905	t904
+T	t905	o890 b892 b898 b905 b7
+B	b906	t905
+T	t906	o640 b906
+B	b907	t906
+P	p907	String lmset_all
+O	o907	rule p907
+T	t907	o862 b862 b776 b716
+B	b908	t907
+T	t908	o861 b908 b864
+B	b909	t908 x
+T	t909	o106 b851 b909
+S	s909	t643\\ h\\ t909
+B	b910	s909
+T	t910	o642 b910
+B	b911	t910
+B	b912	t863 x
+T	t912	o106 b851 b912
+S	s912	t643\\ h\\ t912
+B	b913	s912
+T	t913	o642 b913
+B	b914	t913
+T	t914	o680 b911 b914
+B	b915	t914
+T	t915	o680 b858 b915
+B	b916	t915
+T	t916	o680 b850 b916
+B	b917	t916
+P	p917	String "(assumT 3 thenT dT 0 thenT tryT (completeT autoT) thenMT (rw (higherC unfold_listmem_set) 3 thenT dT 3 thenT dT 4 thenT instHypT [<< 'x1 >>] 2 thenT tryT (completeT autoT)))"
+O	o917	ext_rule p917
+T	t917	o b910 b7
+B	b918	t917
+T	t918	o b857 b918
+B	b919	t918
+T	t919	o b849 b919
+B	b920	t919
+T	t920	o652 b913 b920
+B	b921	t920
+T	t921	o232 b921 b666
+B	b922	t921
+T	t922	o650 b922 b7
+B	b923	t922
+T	t923	o917 b649 b923 b7 b7
+B	b924	t923
+T	t924	o647 b924
+B	b925	t924
+T	t925	o907 b892 b917 b925 b7
+B	b926	t925
+T	t926	o640 b926
+B	b927	t926
+T	t927	o b927 b7
+B	b928	t927
+T	t928	o b907 b928
+B	b929	t928
+T	t929	o b890 b929
+B	b930	t929
+T	t930	o b771 b930
+B	b931	t930
+T	t931	o b755 b931
+B	b932	t931
+T	t932	o b715 b932
+B	b933	t932
+T	t933	o b701 b933
+B	b934	t933
+T	t934	o b296 b934
+B	b935	t934
+T	t935	o b185 b935
+B	b936	t935
+T	t936	o b70 b936
+B	b937	t936
+T	t937	o b62 b937
+B	b938	t937
+T	t938	o b41 b938
+B	b939	t938
+T	t939	o b28 b939
+B	b940	t939
+T	t940	o b9 b940
+B	b941	t940
+T	t941	o b640 b941
+B	b942	t941
+T	t942	o b634 b942
+B	b943	t942
+T	t943	o b623 b943
+B	b944	t943
+T	t944	o b437 b944
+B	b945	t944
+T	t945	o b429 b945
+B	b946	t945
+T	t946	o b421 b946
+B	b947	t946
+T	t947	o b272 b947
+B	b948	t947
+T	t948	o b2 b948

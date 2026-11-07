@@ -5003,3 +5003,35 @@ interactive pres2_letret_cc 'ty 'a 'b 's 'dl :
    sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil}}} } -->
    [wf] sequent { <H> >- mk_term{let_op; 'ty :: e_ret{'a} :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* O95 Y5 step 8 (part 145): capcan preservation for app. An application of canonical values is canonical (app_val substitutes
+   the canonical argument, and for fix the canonical closure, into a canonical body: capcan_subst once or twice). *)
+interactive app_kids_capcan :
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   sequent { <H> >- "assert"{capcan{e_app{'a1; 'a2}}} } -->
+   sequent { <H> >- "assert"{capcan{'a1}} & "assert"{capcan{'a2}} }
+
+interactive app_val_capcan 'f 'v :
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- "assert"{capcan{'f}} } -->
+   sequent { <H> >- "assert"{capcan{'v}} } -->
+   sequent { <H> >- app_val{'f; 'v} = inl{'e} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{capcan{'e}} }
+
+interactive pres2_app_cc 'a1 'a2 's 'dl :
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(e_app{'a1; 'a2}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{e_app{'a1; 'a2}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{e_app{'a1; 'a2}}} } -->
+   [wf] sequent { <H> >- e_app{'a1; 'a2} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

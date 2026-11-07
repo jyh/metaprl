@@ -4131,3 +4131,33 @@ interactive pres2_load 'ty 'al 'b 's 'dl :
    sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
    [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} }
+
+(* part 122a: an argument list's head value is its head atom's value (argl and argev read the same cons node; one level). *)
+interactive argev_hd 'al 'xs 'vs :
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   sequent { <H> >- argl{'al} = inl{cons{'x; 'xs}} in list{BTerm} + unit } -->
+   sequent { <H> >- argev{'al} = inl{cons{'v; 'vs}} in list{BTerm{0}} + unit } -->
+   sequent { <H> >- aeval2{'x} = inl{'v} in BTerm{0} + unit }
+
+(* part 122b: an effect node's argument list and body are canonical when the node is (letret_kids_capcan's unfold). *)
+interactive eff_kids_capcan 'ty 'o :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- mk_term{'o; nil} in BTerm } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{capcan{'al}} & "assert"{capcan{'b}} }
+
+(* part 122c: a canonical argument list's head atom is canonical (argev_hd's scaffold, then capcan_kids at index 0). *)
+interactive argl_hd_capcan 'al 'xs :
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   sequent { <H> >- argl{'al} = inl{cons{'x; 'xs}} in list{BTerm} + unit } -->
+   sequent { <H> >- "assert"{capcan{'al}} } -->
+   sequent { <H> >- "assert"{capcan{'x}} }

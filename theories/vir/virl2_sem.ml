@@ -4439,3 +4439,70 @@ interactive tc2r_let_inv :
           tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) or
        (ty_eq2{'t1; ty_cap} = bfalse in bool &
           tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit))) }
+
+(* O95 Y5 step 8 (part 129): THE LINEAR HALF of tc2r_names. On an expression typing every name of the live list occurs
+   in the term, or is not below the counter (the let body's placeholder n). namP's token skeleton over usC. *)
+define unfold_usC : usC{'m; 'n; 'dl; 'e} <-->
+   (all T: BTerm{0}. (tc2r{'m; 'n; 'dl; 'e} = inl{'T} in BTerm{0} + unit => "assert"{'m} =>
+      all k: int. ("assert"{lmem{'k; 'dl}} => ("assert"{occ2{'k; 'e}} or 'n <= 'k))))
+
+define unfold_usP : usP{'t} <-->
+   all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int => tokN{'tau} =>
+      all m: bool. ("assert"{wfs2{ifthenelse{'m; 2; 0}; 't}} =>
+         all n: int. all dl: list{int}. usC{'m; 'n; 'dl; substl{'t; map{y. tok2{'y}; 'tau}}}))
+
+interactive usC_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- usC{'m; 'n; 'dl; 'e} Type }
+
+interactive usC_tok :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- all y: BTerm{0} + (int + int). ("assert"{decide{'y; ty. nlt{'ty}; r. btrue}} => usC{bfalse; 'n; 'dl; tok2{'y}}) }
+
+interactive usP_var :
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- usP{var{'l; 'r}} }
+
+(* A member makes a list non-empty. *)
+interactive lmem_lenpos_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{lmem{'k; 'l}} => 1 <= length{'l}) }
+
+interactive lmem_one_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- all l: list{int}. ("assert"{band{beq_int{length{'l}; 1}; beq_int{hd{'l}; 'j}}} => "assert"{lmem{'k; 'l}} => 'k = 'j in int) }
+
+(* usC's ret case: a cap ret's one live name is the name its atom reads; a non-cap ret has no live name. *)
+interactive us_ret_case 'a 'T 'dl :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- decide{cn2{'a};
+      j. ifthenelse{band{beq_int{length{'dl}; 1}; beq_int{hd{'dl}; 'j}}; inl{ty_cap}; inr{it}};
+      x. ifthenelse{beq_int{length{'dl}; 0}; tc2r{bfalse; 'n; nil; 'a}; inr{it}}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- "assert"{occ2{'k; 'a}} or 'n <= 'k }
+
+(* usC's if case: the then branch is typed with the whole live list. *)
+interactive us_if_case 'a 'e1 'e2 'T 'dl :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- decide{tc2r{bfalse; 'n; nil; 'a}; tb. decide{tc2r{btrue; 'n; 'dl; 'e1}; t1. decide{tc2r{btrue; 'n; 'dl; 'e2}; t2.
+      ifthenelse{band{ty_eq2{'tb; ty_bool}; ty_eq2{'t1; 't2}}; inl{'t1}; inr{it}};
+      x. inr{it}}; x. inr{it}}; x. inr{it}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- usC{btrue; 'n; 'dl; 'e1} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- ("assert"{occ2{'k; 'a}} or ("assert"{occ2{'k; 'e1}} or "assert"{occ2{'k; 'e2}})) or 'n <= 'k }

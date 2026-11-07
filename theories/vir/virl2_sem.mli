@@ -21,3 +21,5 @@ declare prestN{'t}
 declare nilN{'t}
 declare effN{'t}
 declare nmok{'t}
+declare usC{'m; 'n; 'dl; 'e}
+declare usP{'t}

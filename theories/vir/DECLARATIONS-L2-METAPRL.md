@@ -212,3 +212,25 @@ ERRATA-L2 rows L2-E1 and L2-E2 (vir master 622e3d9); the HEADERS and COUNTS-ONLY
   position. wfs2's rewrites and wf and its bind and substl lemmas are re-proved over the five sorts. No other proof read
   wfs2's prim branch.
 - **Scoring:** counted on the grammar-carving line with D8 (vir's ruling on the fork is owed; I proceeded on (A'')).
+
+## D10. The index fault has the let congruence (declared 2026-11-07, vir's ruling (a) @98,653,117; file hash before 46ecd53af3eb5556 at 517d086da)
+- **The gap (mojave against its own arm, @98,646,216).** D6's bounds-tolerant triple permits a reachable configuration
+  "stuck at an INDEX FAULT". The arm's `is_ifault` (virl2_triple) read only the HEAD node, so it was bfalse at every
+  `let`. `l2step`'s let arm steps a non-ret bound term and maps its `inr` to `inr`, so `let x = (load c[i]; v. ret v) in b`,
+  with c live and i out of range, is a reachable fault that `is_ifault` did not permit. The arm's `triple_i` was
+  therefore stronger than D6, and Y5 was false against it.
+- **Why D6 already covers it (vir):** OBJECT-L2 §2 defines a fault as a configuration with no step; a let whose head is
+  stuck at an out-of-bounds load/store, or at `alloc(n ≤ 0)` (L2-E2), has no step, and the fault it is stuck at is that
+  index fault. The head-only definition was narrower than the object.
+- **The change (virl2_triple, wt 517d086da; file virl2_triple.ml 3252107c67682b12 → 72d288d2b9a8bb04).** `ifault2{e; sg}`
+  is the term recursion: an eff node's index fault exactly as before, a `let` node's is its bound term's, anything else
+  bfalse. `is_ifault{c} := spread{c; e, sg. ifault2{e; sg}}`. New rules: `ifault2_wf` (bterm induction), `is_ifault0_wf`
+  (re-proved; statement unchanged), `is_ifault_let` (is_ifault of a let = is_ifault of its bound term). No rule proved
+  before this entry reads `is_ifault` except `is_ifault0_wf`'s users (virl2_rules), whose statement is unchanged.
+- **Red backwards.** At the mutant wt 6d015121d (branch mojave/vir-l2-d10-mutant, never merged: the OLD definition, the
+  same lemmas), `is_ifault_let`'s script leaves `bfalse = <e1's head-only test> in bool` open, which is false at an
+  index-faulting e1. That is "shown unprovable with what was run", not a refutation by instance (tools l2/tri/MUTANT-D10.txt).
+- **Provenance.** Source: OBJECT-L2 §2 with L2-E1/E2. Corroborated by the public Lean definition (IndexFault.letE,
+  l2/VIRL2/Runtime.lean:59), which the finding cites; vir records it in FINDINGS beside Y5.
+- **Scoring (vir's):** `is_ifault`, `ifault2`, `ifault2_wf`, `is_ifault0_wf` as re-proved and `is_ifault_let` are COUNTED
+  in Y5's C5 (part of triple_i's statement). RESULTS-7 quotes this file's hash before and after D10, as for D8 and D9.

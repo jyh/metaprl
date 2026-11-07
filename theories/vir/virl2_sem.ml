@@ -4380,3 +4380,62 @@ interactive pres2_eff 'ty 'o 'al 'b 's 'dl :
    sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}}} } -->
    [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* O95 Y5 step 8 (part 128): LET CONGRUENCE. A step of let(ty, e1, b) whose bound kid is no ret steps e1 under the same
+   store and keeps the let around the result (l2step's let case, its non-ret arm). *)
+interactive step_letc_inv 'ty 'o 'st1 :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'st1 in list{BTerm} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- mk_term{'o; 'st1} in BTerm{0} } -->
+   sequent { <H> >- is_same_op{'o; ret_op} = bfalse in bool } -->
+   sequent { <H> >- l2step{(mk_term{let_op; 'ty :: mk_term{'o; 'st1} :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst c2: BTerm{0} * Store. (l2step{(mk_term{'o; 'st1}, 's)} = inl{'c2} in (BTerm{0} * Store) + unit &
+      'c1 = (mk_term{let_op; 'ty :: fst{'c2} :: 'b :: nil}, snd{'c2}) in BTerm{0} * Store) }
+
+(* The stepped let keeps its type and body: litfix, wfs2 and capcan of let(ty, e2, b) follow from the old let's and e2's. *)
+interactive let_swap_lit 'e1 :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'e2} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; mk_term{let_op; 'ty :: 'e2 :: 'b :: nil}} = btrue in bool }
+
+interactive let_swap_wfs 'e1 :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{wfs2{2; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{wfs2{2; 'e2}} } -->
+   sequent { <H> >- "assert"{wfs2{2; mk_term{let_op; 'ty :: 'e2 :: 'b :: nil}}} }
+
+interactive let_swap_capcan 'e1 :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{capcan{'e2}} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: 'e2 :: 'b :: nil}}} }
+
+(* The let typing inverted at any bound kid (tc2r_letret_inv at e1). *)
+interactive tc2r_let_inv :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- exst t1: BTerm{0}. (tc2r{btrue; 'n +@ 1; lfilt2{'e1; 'dl}; 'e1} = inl{'t1} in BTerm{0} + unit &
+      ty_eq2{'t1; 'ty} = btrue in bool &
+      ((ty_eq2{'t1; ty_cap} = btrue in bool &
+          tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) or
+       (ty_eq2{'t1; ty_cap} = bfalse in bool &
+          tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit))) }

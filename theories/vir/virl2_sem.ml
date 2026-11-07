@@ -4072,3 +4072,20 @@ interactive liveb_rend_false :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- store_ok{'s} } -->
    sequent { <H> >- liveb{'s; rend{st_r{'s}}} = bfalse in bool }
+
+(* part 120k: THE alloc CASE of preservation. The new region is named R = rend; dl gains R at its end; the body, typed at
+   R + 1 under a_cvar R, is typed under capv R at every counter past the new store's rend (allocR). *)
+interactive pres2_alloc 'ty 'al 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} }

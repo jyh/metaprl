@@ -4767,3 +4767,25 @@ interactive tc2r_let_intro_n 't1 :
    sequent { <H> >- ty_eq2{'t1; ty_cap} = bfalse in bool } -->
    sequent { <H> >- tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} = inl{'T} in BTerm{0} + unit }
+
+(* part 136: the lfilt2-first permutations of lperm_mem_aux and lperm_dist_aux (the stepped let's live list puts the kid's
+   names first). *)
+interactive lmem_swap_aux :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'a in list{int} } -->
+   [wf] sequent { <H> >- 'b in list{int} } -->
+   sequent { <H> >- lmem{'x; append{'a; 'b}} = lmem{'x; append{'b; 'a}} in bool }
+
+interactive ldist_swap_aux :
+   [wf] sequent { <H> >- 'b in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- all a: list{int}. ldist{append{append{'a; 'b}; 'fr}} = ldist{append{append{'b; 'a}; 'fr}} in bool }
+
+interactive lperm_mem2_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- all l: list{int}. lmem{'x; append{lfilt2{'e; 'l}; lfiltn2{'e; 'l}}} = lmem{'x; 'l} in bool }
+
+interactive lperm_dist2_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- all l: list{int}. all fr: list{int}. ldist{append{append{lfilt2{'e; 'l}; lfiltn2{'e; 'l}}; 'fr}} = ldist{append{'l; 'fr}} in bool }

@@ -4694,3 +4694,18 @@ interactive usP_mk :
    sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
    sequent { <H> >- all_list{'st; c. usP{'c}} } -->
    sequent { <H> >- usP{mk_bterm{'d; 'op; 'st}} }
+
+(* O95 Y5 step 8 (part 134): the linear half, closed. usP holds of every bterm (bterm induction: usP_var, usP_mk), so on a
+   grammatical closed term with literal names fixed, every live name of an expression typing occurs in it or is not below the counter. *)
+interactive usP_tait :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- usP{'t} }
+
+interactive tc2r_uses :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'e}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 'e}} } -->
+   sequent { <H> >- usC{'m; 'n; 'dl; 'e} }

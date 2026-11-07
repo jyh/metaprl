@@ -4811,3 +4811,64 @@ interactive let_kids_capcan 'ty :
    [wf] sequent { <H> >- 'b in BTerm{1} } -->
    sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}}} } -->
    sequent { <H> >- "assert"{capcan{'e1}} & "assert"{capcan{'b}} }
+
+(* O95 Y5 step 8 (part 138): under the invariant every name of the term is in its live list (tc2r_names at a counter above the
+   name, which inv2f types at), and every name of the live list or the frame is below the store's end (live_rend). These are
+   shift0's premises at N = rend. *)
+interactive inv2f_names 'T :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- inv2f{'e; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- (all k: int. ("assert"{occ2{'k; 'e}} => "assert"{lmem{'k; 'dl}})) &
+      (all k: int. ("assert"{lmem{'k; append{'dl; 'fr}}} => 'k < rend{st_r{'s}})) }
+
+(* part 138: shift0 as an equation: a closed literal-fixed term typed at one counter n0 >= N, whose names and live list are below
+   N, has the same typing at every counter >= N. And a name of a let's bound kid is a name of the let. *)
+interactive tc2r_shiftup 'N 'n0 :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'n0 in int } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- bdepth{'e} = 0 in int } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'e} = btrue in bool } -->
+   sequent { <H> >- all k: int. ("assert"{occ2{'k; 'e}} => 'k < 'N) } -->
+   sequent { <H> >- all k: int. ("assert"{lmem{'k; 'dl}} => 'k < 'N) } -->
+   sequent { <H> >- 'N <= 'n0 } -->
+   sequent { <H> >- tc2r{'m; 'n0; 'dl; 'e} = inl{'t} in BTerm{0} + unit } -->
+   sequent { <H> >- all n: int. ('N <= 'n => tc2r{'m; 'n; 'dl; 'e} = inl{'t} in BTerm{0} + unit) }
+
+interactive occ2_lete1 'ty 'b :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'e1}} } -->
+   sequent { <H> >- "assert"{occ2{'x; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}}} }
+
+(* O95 Y5 step 8 (part 139): the let congruence's KID INVARIANT. Under the let's invariant the bound kid e1 holds the invariant at
+   its own list lfilt2{e1; dl} with the frame lfiltn2{e1; dl} @ fr, at ONE type t1 for every counter (tc2r_let_inv per counter,
+   moved down to rend by shift0 at N = rend), and the body is typed at every counter above rend in t1's arm. *)
+interactive letc_kid 'ty 'e1 'b 'T :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- mk_term{let_op; 'ty :: 'e1 :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- inv2f{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- exst t1: BTerm{0}. (inv2f{'e1; 's; 't1; lfilt2{'e1; 'dl}; append{lfiltn2{'e1; 'dl}; 'fr}} &
+      ty_eq2{'t1; 'ty} = btrue in bool &
+      all n: int. (rend{st_r{'s}} <= 'n =>
+         ((ty_eq2{'t1; ty_cap} = btrue in bool &
+             tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) or
+          (ty_eq2{'t1; ty_cap} = bfalse in bool &
+             tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit)))) }

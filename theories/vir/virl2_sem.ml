@@ -4737,3 +4737,33 @@ interactive lfilt2_none_aux :
 interactive lfiltn2_none_aux :
    [wf] sequent { <H> >- 'e in BTerm } -->
    sequent { <H> >- all l: list{int}. ((all k: int. ("assert"{lmem{'k; 'l}} => "assert"{bnot{occ2{'k; 'e}}})) => lfiltn2{'e; 'l} = 'l in list{int}) }
+
+(* part 136: tc2r_let_inv's converse, one lemma per arm: a let is typed at dl when its bound kid is typed at lfilt2{e1; dl} and
+   its body at the arm's list (the let congruence rebuilds the stepped let's typing by these). *)
+interactive tc2r_let_intro_c 't1 :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; lfilt2{'e1; 'dl}; 'e1} = inl{'t1} in BTerm{0} + unit } -->
+   sequent { <H> >- ty_eq2{'t1; 'ty} = btrue in bool } -->
+   sequent { <H> >- ty_eq2{'t1; ty_cap} = btrue in bool } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} = inl{'T} in BTerm{0} + unit }
+
+interactive tc2r_let_intro_n 't1 :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 't1 in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; lfilt2{'e1; 'dl}; 'e1} = inl{'t1} in BTerm{0} + unit } -->
+   sequent { <H> >- ty_eq2{'t1; 'ty} = btrue in bool } -->
+   sequent { <H> >- ty_eq2{'t1; ty_cap} = bfalse in bool } -->
+   sequent { <H> >- tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} = inl{'T} in BTerm{0} + unit }

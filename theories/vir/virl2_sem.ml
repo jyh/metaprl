@@ -4709,3 +4709,31 @@ interactive tc2r_uses :
    sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'e}} } -->
    sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 'e}} } -->
    sequent { <H> >- usC{'m; 'n; 'dl; 'e} }
+
+(* O95 Y5 step 8 (part 135): the let congruence's list facts. Filtering distributes over append; a list whose every name occurs
+   in e is kept whole by lfilt2 and dropped by lfiltn2, and one with no name occurring the other way round. *)
+interactive lfilt2_app_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'b in list{int} } -->
+   sequent { <H> >- all a: list{int}. lfilt2{'e; append{'a; 'b}} = append{lfilt2{'e; 'a}; lfilt2{'e; 'b}} in list{int} }
+
+interactive lfiltn2_app_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'b in list{int} } -->
+   sequent { <H> >- all a: list{int}. lfiltn2{'e; append{'a; 'b}} = append{lfiltn2{'e; 'a}; lfiltn2{'e; 'b}} in list{int} }
+
+interactive lfilt2_all_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- all l: list{int}. ((all k: int. ("assert"{lmem{'k; 'l}} => "assert"{occ2{'k; 'e}})) => lfilt2{'e; 'l} = 'l in list{int}) }
+
+interactive lfiltn2_all_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- all l: list{int}. ((all k: int. ("assert"{lmem{'k; 'l}} => "assert"{occ2{'k; 'e}})) => lfiltn2{'e; 'l} = nil in list{int}) }
+
+interactive lfilt2_none_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- all l: list{int}. ((all k: int. ("assert"{lmem{'k; 'l}} => "assert"{bnot{occ2{'k; 'e}}})) => lfilt2{'e; 'l} = nil in list{int}) }
+
+interactive lfiltn2_none_aux :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- all l: list{int}. ((all k: int. ("assert"{lmem{'k; 'l}} => "assert"{bnot{occ2{'k; 'e}}})) => lfiltn2{'e; 'l} = 'l in list{int}) }

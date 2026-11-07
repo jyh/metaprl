@@ -4089,3 +4089,45 @@ interactive pres2_alloc 'ty 'al 'b 's 'dl :
    sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
    [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} }
+
+(* part 121a: what a successful load did to the store: nothing (st_load returns the store it was given). *)
+interactive st_load_facts 'p 'i :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'r in int * Store } -->
+   sequent { <H> >- st_load{'p; 'i; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- snd{'r} = 's in Store }
+
+(* part 121b: load's stepped body: valR at the next counter (the placeholder a_tvar ty_int becomes the loaded numeral venc x),
+   at every counter from there up (letret_nc_body's recipe). *)
+interactive load_body 'R 'x :
+   [wf] sequent { <H> >- 'R in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- nlt{ty_int} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- all j: int. ("assert"{occ2{'j; 'b}} => 'j < 'R +@ 1) } -->
+   sequent { <H> >- all j: int. ("assert"{lmem{'j; 'dl}} => 'j < 'R +@ 1) } -->
+   sequent { <H> >- tc2r{btrue; 'R +@ 1; 'dl; subst{'b; a_tvar{ty_int}}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all n2: int. ('R +@ 1 <= 'n2 => tc2r{btrue; 'n2; 'dl; subst{'b; venc{'x}}} = inl{'T} in BTerm{0} + unit) }
+
+(* part 121c: THE load CASE of preservation. The store, the live list and the frame are unchanged; the body, typed at R + 1
+   under a_tvar ty_int, is typed under the loaded numeral at every counter past R + 1 (load_body), and shift0 brings it down
+   to the store's end R. *)
+interactive pres2_load 'ty 'al 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} }

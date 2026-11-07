@@ -3976,3 +3976,18 @@ interactive len3_b0 'l :
    sequent { <H> >- length{'l} = 3 in int } -->
    [main] sequent { <H>; x: BTerm{0}; y: BTerm{0}; z: BTerm{0}; 'l = cons{'x; cons{'y; cons{'z; nil}}} in list{BTerm{0}} >- 'C } -->
    sequent { <H> >- 'C }
+
+(* part 120f: alloc's typing inverted: one int-typed atom, the declared type cap, the body typed at n + 1 with the fresh name n
+   live at the end of dl. *)
+interactive tc2r_alloc_inv :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- exst xa: BTerm{0}. exst tv: BTerm{0}. (argl{'al} = inl{cons{'xa; nil}} in list{BTerm} + unit &
+      "assert"{ty_eq2{'ty; ty_cap}} & tc2r{bfalse; 'n; nil; 'xa} = inl{'tv} in BTerm{0} + unit & "assert"{ty_eq2{'tv; ty_int}} &
+      tc2r{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) }
+

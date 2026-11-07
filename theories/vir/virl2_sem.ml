@@ -3821,3 +3821,29 @@ interactive pres2_app 'a1 'a2 's 'dl :
    sequent { <H> >- inv2f{e_app{'a1; 'a2}; 's; 'T; 'dl; 'fr} } -->
    [wf] sequent { <H> >- e_app{'a1; 'a2} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} }
+
+(* part 120a: L1's union_split / union_cases at any left type A (argev's list, effop's pair). *)
+interactive union_split_t 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   sequent { <H> >- (exst t: 'A. 'x = inl{'t} in 'A + unit) or (exst u: unit. 'x = inr{'u} in 'A + unit) }
+
+interactive union_cases_t 'x 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   [main] sequent { <H>; du: 'A; 'x = inl{'du} in 'A + unit >- 'C } -->
+   [main] sequent { <H>; dv: unit; 'x = inr{'dv} in 'A + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* O95 Y5 step 8 (part 120): THE EFFECT CASES. A step of eff(o, al, b) evaluates the argument list and runs the operation,
+   instantiating the body at its result value under the new store. *)
+interactive step_eff_inv 'ty :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst vs: list{BTerm{0}}. exst rs: BTerm{0} * Store. (argev{'al} = inl{'vs} in list{BTerm{0}} + unit &
+      effop{'o; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit & 'c1 = (subst{'b; fst{'rs}}, snd{'rs}) in BTerm{0} * Store) }

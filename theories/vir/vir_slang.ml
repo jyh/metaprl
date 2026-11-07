@@ -63,6 +63,10 @@ define unfold_SBT : SBT{'ssig; 'vs; 'n; 's} <-->
 
 define unfold_SLang : SLang{'ssig; 'vs; 's} <--> Union n: nat. SBT{'ssig; 'vs; 'n; 's}
 
+(* Every child satisfies P at its own sort (the induction hypothesis of the generic rule). *)
+define unfold_SAll : SAll{'kids; 'sh; a, k. 'P['a; 'k]} <-->
+   (list_ind{'sh; lambda{kids. "true"}; h, t, r. lambda{kids. ('P[snd{'h}; fst{'kids}] & ('r snd{'kids}))}}) 'kids
+
 doc rules
 
 interactive sentry_wf {| intro [] |} :
@@ -243,3 +247,97 @@ interactive sbt_intro_node {| intro [] |} :
    [wf] sequent { <H> >- 'e in listmem_set{'ssig; SEntry} } -->
    sequent { <H> >- 'kids in SKids{s. SBT{'ssig; 'vs; 'n; 's}; sshape{'e}; 'd} } -->
    sequent { <H> >- mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}} in SBT{'ssig; 'vs; 'n +@ 1; ssort{'e}} }
+
+(* The intro rules at a sort merely EQUAL to the variable sort / the entry's sort (the induction substitutes through them). *)
+interactive sbt_intro_var_at {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 's in nat } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- 's = 'vs in int } -->
+   sequent { <H> >- var{'l; 'r} in SBT{'ssig; 'vs; 'n +@ 1; 's} }
+
+interactive sbt_intro_node_at {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 's in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'e in listmem_set{'ssig; SEntry} } -->
+   sequent { <H> >- 'kids in SKids{s. SBT{'ssig; 'vs; 'n; 's}; sshape{'e}; 'd} } -->
+   sequent { <H> >- ssort{'e} = 's in int } -->
+   sequent { <H> >- mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}} in SBT{'ssig; 'vs; 'n +@ 1; 's} }
+
+(* Act 3: the generic induction rule (amend-20: one motive, a variable premise at vs, a node premise per entry). *)
+
+interactive_rw sall_nil {| reduce |} : SAll{'kids; nil; a, k. 'P['a; 'k]} <--> "true"
+
+interactive_rw sall_cons {| reduce |} :
+   SAll{'kids; 'h :: 't; a, k. 'P['a; 'k]} <--> ('P[snd{'h}; fst{'kids}] & SAll{snd{'kids}; 't; a, k. 'P['a; 'k]})
+
+interactive sall_wf 'd bind{s. 'X['s]} :
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
+   [wf] sequent { <H> >- 'kids in SKids{s. 'X['s]; 'sh; 'd} } -->
+   [wf] sequent { <H> >- all a: nat. all k: 'X['a]. ('Q['a; 'k] Type) } -->
+   sequent { <H> >- SAll{'kids; 'sh; a, k. 'Q['a; 'k]} Type }
+
+interactive sall_intro 'd bind{s. 'X['s]} :
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
+   [wf] sequent { <H> >- 'kids in SKids{s. 'X['s]; 'sh; 'd} } -->
+   sequent { <H> >- all a: nat. all k: 'X['a]. squash{'P['a; 'k]} } -->
+   sequent { <H> >- SAll{'kids; 'sh; a, k. squash{'P['a; 'k]}} }
+
+interactive slang_wf_all {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   sequent { <H> >- all a: nat. (SLang{'ssig; 'vs; 'a} Type & all k: SLang{'ssig; 'vs; 'a}. bdepth{'k} in nat) }
+
+interactive skids_sbt_slang :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   sequent { <H> >- SKids{s. SBT{'ssig; 'vs; 'n; 's}; 'sh; 'd} subtype SKids{s. SLang{'ssig; 'vs; 's}; 'sh; 'd} }
+
+(* Transport of the motive along a sort equality, at a variable and at a node (the membership at the equal sort comes
+   from the intro-at rules, so no substitution into a membership is needed). *)
+interactive sl_var_transport bind{x, y. 'P['x; 'y]} 'ssig 'vs 'a 'l 'r :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- 'a = 'vs in int } -->
+   [wf] sequent { <H> >- all z: nat. all t: SLang{'ssig; 'vs; 'z}. ('P['z; 't] Type) } -->
+   sequent { <H> >- squash{'P['vs; var{'l; 'r}]} } -->
+   sequent { <H> >- squash{'P['a; var{'l; 'r}]} }
+
+interactive sl_node_transport bind{x, y. 'P['x; 'y]} 'ssig 'vs 'm 'a 'd 'e 'kids :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'e in listmem_set{'ssig; SEntry} } -->
+   [wf] sequent { <H> >- 'kids in SKids{s. SBT{'ssig; 'vs; 'm; 's}; sshape{'e}; 'd} } -->
+   sequent { <H> >- ssort{'e} = 'a in int } -->
+   [wf] sequent { <H> >- all z: nat. all t: SLang{'ssig; 'vs; 'z}. ('P['z; 't] Type) } -->
+   sequent { <H> >- squash{'P[ssort{'e}; mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}}]} } -->
+   sequent { <H> >- squash{'P['a; mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}}]} }
+
+interactive slang_induction 'ssig 'vs :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H>; a: nat; t: SLang{'ssig; 'vs; 'a} >- 'P['a; 't] Type } -->
+   [var] sequent { <H>; l: nat; r: nat >- squash{'P['vs; var{'l; 'r}]} } -->
+   [node] sequent { <H>; d: nat; e: listmem_set{'ssig; SEntry}; kids: SKids{s. SLang{'ssig; 'vs; 's}; sshape{'e}; 'd};
+                    SAll{'kids; sshape{'e}; a, k. squash{'P['a; 'k]}}
+                    >- squash{'P[ssort{'e}; mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}}]} } -->
+   sequent { <H> >- all a: nat. all t: SLang{'ssig; 'vs; 'a}. squash{'P['a; 't]} }

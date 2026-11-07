@@ -19,3 +19,4 @@ declare SDom{'ssig; 'vs; s. 'X['s]; 's}
 declare smk{'x}
 declare SBT{'ssig; 'vs; 'n; 's}
 declare SLang{'ssig; 'vs; 's}
+declare SAll{'kids; 'sh; a, k. 'P['a; 'k]}

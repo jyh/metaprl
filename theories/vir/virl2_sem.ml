@@ -4361,3 +4361,22 @@ interactive pres2_load_c 'ty 'al 'b 's 'dl :
    sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}}} } -->
    [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* part 127: THE effect CASE of preservation, by the operator: effop is inr off the four effect operators, so a step names one of
+   alloc / load / store / free, and that case's lemma applies (same_op_sq rewrites the operator). *)
+interactive pres2_eff 'ty 'o 'al 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}}} } -->
+   [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

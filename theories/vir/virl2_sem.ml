@@ -3835,6 +3835,30 @@ interactive union_cases_t 'x 'A :
    [main] sequent { <H>; dv: unit; 'x = inr{'dv} in 'A + unit >- 'C } -->
    sequent { <H> >- 'C }
 
+(* part 120a1: L1's res_sq / dec_cases at argev's list and effop's pair, result (BTerm{0} * Store) + unit (the step's type):
+   cases a decide WITHOUT rewriting the step, so no wf goal over the decide's family arises. *)
+interactive res_sq_l0 :
+   sequent { <H> >- 'x = 'y in list{BTerm{0}} + unit } -->
+   sequent { <H> >- 'x ~ 'y }
+
+interactive res_sq_rs :
+   sequent { <H> >- 'x = 'y in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- 'x ~ 'y }
+
+interactive decl0_cases 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in list{BTerm{0}} + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; dvs: list{BTerm{0}}; 'x = inl{'dvs} in list{BTerm{0}} + unit;
+      'F['dvs] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive decrs_cases 'x 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'x in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; drs: BTerm{0} * Store; 'x = inl{'drs} in (BTerm{0} * Store) + unit;
+      'F['drs] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
 (* O95 Y5 step 8 (part 120): THE EFFECT CASES. A step of eff(o, al, b) evaluates the argument list and runs the operation,
    instantiating the body at its result value under the new store. *)
 interactive step_eff_inv 'ty :

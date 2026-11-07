@@ -3871,3 +3871,36 @@ interactive step_eff_inv 'ty :
    sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- exst vs: list{BTerm{0}}. exst rs: BTerm{0} * Store. (argev{'al} = inl{'vs} in list{BTerm{0}} + unit &
       effop{'o; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit & 'c1 = (subst{'b; fst{'rs}}, snd{'rs}) in BTerm{0} * Store) }
+
+(* part 120b: the arity matches inverted (effop's l1of / l2of / l3of), as elimination rules with a bind: a list case at BTerm{0}
+   and a squiggle rewrite, so no wf goal over the family arises. *)
+interactive list_cases_b0 'l :
+   [wf] sequent { <H> >- 'l in list{BTerm{0}} } -->
+   [main] sequent { <H>; 'l = nil in list{BTerm{0}} >- 'C } -->
+   [main] sequent { <H>; hx: BTerm{0}; tx: list{BTerm{0}}; 'l = cons{'hx; 'tx} in list{BTerm{0}} >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive res_sq_lb0 :
+   sequent { <H> >- 'x = 'y in list{BTerm{0}} } -->
+   sequent { <H> >- 'x ~ 'y }
+
+interactive l1of_inv 'vs 'R bind{a. 'F['a]} :
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   sequent { <H> >- l1of{'vs; a. 'F['a]} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; ha: BTerm{0}; 'vs = cons{'ha; nil} in list{BTerm{0}};
+      'F['ha] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive l2of_inv 'vs 'R bind{a, b. 'F['a; 'b]} :
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   sequent { <H> >- l2of{'vs; a, b. 'F['a; 'b]} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; ha: BTerm{0}; hb: BTerm{0}; 'vs = cons{'ha; cons{'hb; nil}} in list{BTerm{0}};
+      'F['ha; 'hb] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive l3of_inv 'vs 'R bind{a, b, c. 'F['a; 'b; 'c]} :
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   sequent { <H> >- l3of{'vs; a, b, c. 'F['a; 'b; 'c]} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; ha: BTerm{0}; hb: BTerm{0}; hc: BTerm{0}; 'vs = cons{'ha; cons{'hb; cons{'hc; nil}}} in list{BTerm{0}};
+      'F['ha; 'hb; 'hc] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }

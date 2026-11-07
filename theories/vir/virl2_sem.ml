@@ -4180,3 +4180,20 @@ interactive ldist_fr_aux :
 interactive lrem_dist_aux :
    [wf] sequent { <H> >- 'k in int } -->
    sequent { <H> >- all l: list{int}. all fr: list{int}. ("assert"{ldist{append{'l; 'fr}}} => "assert"{ldist{append{lrem{'k; 'l}; 'fr}}}) }
+
+(* part 124a: the store case's live list lrem{k; dl} @ [k] is dl permuted, when k is in dl: same members, still distinct. *)
+interactive lrem_snoc_mem :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- lmem{'j; append{append{lrem{'k; 'dl}; 'k :: nil}; 'fr}} = lmem{'j; append{'dl; 'fr}} in bool }
+
+interactive lrem_snoc_dist :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
+   sequent { <H> >- "assert"{ldist{append{'dl; 'fr}}} } -->
+   sequent { <H> >- "assert"{ldist{append{append{lrem{'k; 'dl}; 'k :: nil}; 'fr}}} }

@@ -62,3 +62,4 @@ MPFILES[] =
     vir_walk
     vir_walk_test
     vir_slang
+    vir_l1slang

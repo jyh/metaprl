@@ -4943,3 +4943,23 @@ interactive capcan_node :
 
 interactive l1lang_capcan :
    sequent { <H> >- all t: L1Lang{sig1}. "assert"{capcan{'t}} }
+
+(* part 142: a primitive's value is an L1 term (interp_lang under prim_valok's aeval chain), hence canonical; and an atom's
+   value is canonical when the atom is (the atom itself, or a primitive's L1 result). *)
+interactive prim_lang 'x 'y :
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- dest_bterm{'x; l1, r1. inr{it}; d1, p, st1. dest_bterm{'y; l2, r2. inr{it}; d2, c1, as1.
+      ifthenelse{is_same_op{'c1; cons_op}; decide{aeval{hd{'as1}}; v1. dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+         ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1}; ifthenelse{is_same_op{'c2; cons_op};
+            decide{aeval{hd{'as2}}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}}; x. inr{it}}; inr{it}}}} =
+      inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- 'v in L1Lang{sig1} }
+
+interactive aeval2_capcan 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- "assert"{capcan{'a}} } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{capcan{'v}} }

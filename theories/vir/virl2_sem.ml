@@ -4789,3 +4789,25 @@ interactive lperm_mem2_aux :
 interactive lperm_dist2_aux :
    [wf] sequent { <H> >- 'e in BTerm } -->
    sequent { <H> >- all l: list{int}. all fr: list{int}. ldist{append{append{lfilt2{'e; 'l}; lfiltn2{'e; 'l}}; 'fr}} = ldist{append{'l; 'fr}} in bool }
+
+(* O95 Y5 step 8 (part 137): a let's facts at its kids, for a general bound kid e1 (letret_kids' forms without e_ret). *)
+interactive let_kids_lit 'ty :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'e1} = btrue in bool & litfix{lambda{z. 'z}; 'b} = btrue in bool }
+
+interactive let_kids_wfs :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{wfs2{2; mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{is_tyterm2{'ty}} & "assert"{wfs2{2; 'e1}} & "assert"{wfs2{2; 'b}} }
+
+interactive let_kids_capcan 'ty :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: 'e1 :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{capcan{'e1}} & "assert"{capcan{'b}} }

@@ -4922,3 +4922,24 @@ interactive pres2_letc 'ty 'o 'st1 'b 's 'dl :
        exst dl2: list{int}. (inv2f{fst{'c2}; snd{'c2}; 'T1; 'dl2; 'fr1} & "assert"{capcan{fst{'c2}}})) } -->
    [wf] sequent { <H> >- mk_term{let_op; 'ty :: mk_term{'o; 'st1} :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* O95 Y5 step 8 (part 141): capcan of the L1 language. No L1 operator is a name former, so every L1 term (in particular every
+   primitive's result, interp_lang) is canonical: the value half of capcan preservation for let-ret and app. *)
+interactive sig1_ne_cvar : sequent { <H> >- all_list{sig_ops{sig1}; y. is_same_op{'y; cvar_op} = bfalse in bool} }
+
+interactive capcan_kids_rev :
+   sequent { <H> >- all st: list{BTerm}. (all_list{'st; c. "assert"{capcan{'c}}} =>
+      "assert"{list_ind{map{x. capcan{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}}}) }
+
+interactive capcan_node :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- is_same_op{'op; cvar_op} = bfalse in bool } -->
+   sequent { <H> >- is_same_op{'op; capv_op} = bfalse in bool } -->
+   sequent { <H> >- all_list{'st; c. "assert"{capcan{'c}}} } -->
+   sequent { <H> >- "assert"{capcan{mk_bterm{'d; 'op; 'st}}} }
+
+interactive l1lang_capcan :
+   sequent { <H> >- all t: L1Lang{sig1}. "assert"{capcan{'t}} }

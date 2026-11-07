@@ -4571,7 +4571,7 @@ interactive us_alloc_case 'ty 'xs 'b 'T 'dl :
       inr{it}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- usC{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} } -->
    sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
-   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_cvar{'n}}}}) or 'n <= 'k }
+   sequent { <H> >- "assert"{occ2{'k; subst{'b; a_cvar{'n}}}} or 'n <= 'k }
 
 interactive us_load_case 'ty 'xs 'b 'T 'dl :
    [wf] sequent { <H> >- 'n in int } -->
@@ -4590,7 +4590,7 @@ interactive us_load_case 'ty 'xs 'b 'T 'dl :
       inr{it}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- usC{btrue; 'n +@ 1; 'dl; subst{'b; a_tvar{ty_int}}} } -->
    sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
-   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or ("assert"{occ2{'k; hd{tl{'xs}}}} or "assert"{occ2{'k; subst{'b; a_tvar{ty_int}}}})) or 'n <= 'k }
+   sequent { <H> >- "assert"{occ2{'k; subst{'b; a_tvar{ty_int}}}} or 'n <= 'k }
 
 interactive us_store_case 'ty 'xs 'b 'T 'dl :
    [wf] sequent { <H> >- 'n in int } -->
@@ -4611,7 +4611,7 @@ interactive us_store_case 'ty 'xs 'b 'T 'dl :
       inr{it}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- all j: int. usC{btrue; 'n +@ 1; append{lrem{'j; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} } -->
    sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
-   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or ("assert"{occ2{'k; hd{tl{'xs}}}} or ("assert"{occ2{'k; hd{tl{tl{'xs}}}}} or "assert"{occ2{'k; subst{'b; a_cvar{'n}}}}))) or 'n <= 'k }
+   sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_cvar{'n}}}}) or 'n <= 'k }
 
 interactive us_free_case 'ty 'xs 'b 'T 'dl :
    [wf] sequent { <H> >- 'n in int } -->
@@ -4676,6 +4676,16 @@ interactive occ2_inst_rev 'y :
    sequent { <H> >- occ2{'k; tok2{'y}} = bfalse in bool } -->
    sequent { <H> >- "assert"{occ2{'k; subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y}}}} } -->
    sequent { <H> >- "assert"{occ2{'k; substl{'c; map{y. tok2{'y}; 'tau}}}} }
+
+(* An occurrence in the head argument is an occurrence in the argument list node (one unfolding of argl). *)
+interactive occ2_argl_hd 'xs :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- 1 <= length{'xs} } -->
+   sequent { <H> >- "assert"{occ2{'k; hd{'xs}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; 'A}} }
 
 interactive usP_mk :
    [wf] sequent { <H> >- 'd in nat } -->

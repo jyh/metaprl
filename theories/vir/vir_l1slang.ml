@@ -77,3 +77,38 @@ interactive ssig_wf_cons {| intro [] |} :
 
 interactive ssig1_ok {| intro [] |} :
    sequent { <H> >- ssig_wf{ssig1} }
+
+(* Act 4b: L1SLang{s} is a subtype of L1Lang{sig1} (SL6's first half; names no recogniser), by induction on the
+   APPROXIMATION. Generic helpers first: a node's children list into Lang at the shape's depths. *)
+interactive skids_kidl_all 'sop :
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
+   [wf] sequent { <H> >- 'sop subtype Operator } -->
+   sequent { <H> >- all a: nat. ('X['a] subtype Lang{'sop}) } -->
+   sequent { <H> >- all kids: SKids{s. 'X['s]; 'sh; 'd}.
+      (kidl{'kids; 'sh} in list{Lang{'sop}} & compatible_shapes{'d; sdepths{'sh}; kidl{'kids; 'sh}}) }
+
+interactive ssig_ops_nil :
+   [wf] sequent { <H> >- 'ops in list{Operator} } -->
+   sequent { <H> >- all e: listmem_set{nil; SEntry}. sop{'e} in SubOp{'ops} }
+
+interactive ssig_ops_cons :
+   [wf] sequent { <H> >- 'h in SEntry } -->
+   [wf] sequent { <H> >- 't in SSig } -->
+   [wf] sequent { <H> >- 'ops in list{Operator} } -->
+   sequent { <H> >- sop{'h} in SubOp{'ops} } -->
+   sequent { <H> >- all e: listmem_set{'t; SEntry}. sop{'e} in SubOp{'ops} } -->
+   sequent { <H> >- all e: listmem_set{'h :: 't; SEntry}. sop{'e} in SubOp{'ops} }
+
+(* Every entry's operator is one of L1's operators. *)
+interactive ssig1_ops :
+   sequent { <H> >- all e: listmem_set{ssig1; SEntry}. sop{'e} in SubOp{sig_ops{sig1}} }
+
+interactive sbt1_lang_all :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- all s: nat. (SBT{ssig1; 2; 'n; 's} subtype L1Lang{sig1}) }
+
+interactive l1slang_lang {| intro [] |} :
+   [wf] sequent { <H> >- 's in nat } -->
+   sequent { <H> >- L1SLang{'s} subtype L1Lang{sig1} }

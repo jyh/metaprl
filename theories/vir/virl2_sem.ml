@@ -3803,3 +3803,21 @@ interactive fix_kids_wfs 'ty1 'ty2 :
    [wf] sequent { <H> >- 'b in BTerm{2} } -->
    sequent { <H> >- "assert"{wfs2{0; mk_term{fix_op; 'ty1 :: 'ty2 :: 'b :: nil}}} } -->
    sequent { <H> >- "assert"{wfs2{2; 'b}} }
+
+(* O95 Y5 step 8 (part 119i): THE app CASE of preservation. The atoms name nothing (the app is typed with an empty live
+   list), so both values are valok at their atom types (shift0, aeval2_valok); the closure is a lam or a fix
+   (app_val_cases) and its instantiated body is typed at T at every counter (app_lam_typed / app_fix_typed). The store,
+   the live list and the frame are unchanged. *)
+interactive pres2_app 'a1 'a2 's 'dl :
+   [wf] sequent { <H> >- 'a1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(e_app{'a1; 'a2}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{e_app{'a1; 'a2}; 's; 'T; 'dl; 'fr} } -->
+   [wf] sequent { <H> >- e_app{'a1; 'a2} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} }

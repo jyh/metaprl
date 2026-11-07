@@ -4872,3 +4872,53 @@ interactive letc_kid 'ty 'e1 'b 'T :
              tc2r{btrue; 'n +@ 1; append{lfiltn2{'e1; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) or
           (ty_eq2{'t1; ty_cap} = bfalse in bool &
              tc2r{btrue; 'n +@ 1; lfiltn2{'e1; 'dl}; subst{'b; a_tvar{'ty}}} = inl{'T} in BTerm{0} + unit)))) }
+
+(* O95 Y5 step 8 (part 140): the stepped kid's lists. If e holds the invariant at a with frame l @ fr, then every name of a occurs in e
+   (tc2r_uses at rend, every name of a being below rend) and no name of l does (inv2f_names: a name of e is in a, and a @ l is
+   distinct), so filtering a @ l by e splits it back into a and l. *)
+interactive letc_lists 't 's 'fr :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in list{int} } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- inv2f{'e; 's; 't; 'a; append{'l; 'fr}} } -->
+   sequent { <H> >- lfilt2{'e; append{'a; 'l}} = 'a in list{int} & lfiltn2{'e; append{'a; 'l}} = 'l in list{int} }
+
+(* part 140: a term typed at every counter from N names only its live list (inv2f_names' first half: tc2r_names at counter k+1 or N). *)
+interactive tc2r_names_all 'T 'N :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'N in int } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- "assert"{wfs2{2; 'e}} } -->
+   sequent { <H> >- all n: int. ('N <= 'n => tc2r{btrue; 'n; 'dl; 'e} = inl{'T} in BTerm{0} + unit) } -->
+   sequent { <H> >- all k: int. ("assert"{occ2{'k; 'e}} => "assert"{lmem{'k; 'dl}}) }
+
+(* O95 Y5 step 8 (part 137): THE LET CONGRUENCE, with the step of the bound kid's invariant as a premise (pres2_aux's IH). The kid
+   e1 = mk_term{o; st1} (no ret) steps to e1' under the same store; its live list is dl1 = lfilt2{e1; dl} with frame
+   lfiltn2{e1; dl} @ fr, and the new let's list is dl1' @ lfiltn2{e1; dl}. *)
+interactive pres2_letc 'ty 'o 'st1 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'st1 in list{BTerm} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- mk_term{'o; 'st1} in BTerm{0} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- is_same_op{'o; ret_op} = bfalse in bool } -->
+   sequent { <H> >- l2step{(mk_term{let_op; 'ty :: mk_term{'o; 'st1} :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{let_op; 'ty :: mk_term{'o; 'st1} :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{let_op; 'ty :: mk_term{'o; 'st1} :: 'b :: nil}}} } -->
+   sequent { <H> >- all T1: BTerm{0}. all dl1: list{int}. all fr1: list{int}. all c2: BTerm{0} * Store.
+      (l2step{(mk_term{'o; 'st1}, 's)} = inl{'c2} in (BTerm{0} * Store) + unit =>
+       inv2f{mk_term{'o; 'st1}; 's; 'T1; 'dl1; 'fr1} => "assert"{capcan{mk_term{'o; 'st1}}} =>
+       exst dl2: list{int}. (inv2f{fst{'c2}; snd{'c2}; 'T1; 'dl2; 'fr1} & "assert"{capcan{fst{'c2}}})) } -->
+   [wf] sequent { <H> >- mk_term{let_op; 'ty :: mk_term{'o; 'st1} :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

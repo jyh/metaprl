@@ -4034,3 +4034,41 @@ interactive tc2r_free_inv :
    sequent { <H> >- exst xc: BTerm{0}. exst kc: int. (argl{'al} = inl{cons{'xc; nil}} in list{BTerm} + unit &
       "assert"{ty_eq2{'ty; ty_unit}} & cn2{'xc} = inl{'kc} in int + unit & "assert"{lmem{'kc; 'dl}} &
       tc2r{btrue; 'n +@ 1; lrem{'kc; 'dl}; subst{'b; a_tvar{ty_unit}}} = inl{'T} in BTerm{0} + unit) }
+
+(* part 120h: an effect node's kids (wfs2 and occ2), at any operator o. *)
+interactive eff_kids_wfs 'o :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{wfs2{2; mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}}} } -->
+   sequent { <H> >- "assert"{is_tyterm2{'ty}} & "assert"{wfs2{1; 'al}} & "assert"{wfs2{2; 'b}} }
+
+interactive occ2_effb 'ty 'o 'al :
+   [wf] sequent { <H> >- 'x in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- mk_term{'o; nil} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   sequent { <H> >- "assert"{occ2{'x; 'b}} } -->
+   sequent { <H> >- "assert"{occ2{'x; mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'al :: 'b :: nil}}} }
+
+(* part 120i: what a successful alloc did to the store: the size was positive, the new region is named rend, the live set gained
+   exactly that name, and rend grew past it. *)
+interactive st_alloc_facts :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'r in int * Store } -->
+   sequent { <H> >- st_alloc{'n; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- 0 < 'n & fst{'r} = rend{st_r{'s}} in int &
+      (all k: int. liveb{snd{'r}; 'k} = bor{beq_int{rend{st_r{'s}}; 'k}; liveb{'s; 'k}} in bool) & rend{st_r{'s}} < rend{st_r{snd{'r}}} }
+
+(* part 120j: the live-set algebra of a fresh name appended to dl, and the fresh name rend is not live. *)
+interactive bor_snoc_perm :
+   sequent { <H> >- all x: bool. all y: bool. all z: bool. bor{bor{'x; bor{'y; bfalse}}; 'z} = bor{'y; bor{'x; 'z}} in bool }
+
+interactive liveb_rend_false :
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- liveb{'s; rend{st_r{'s}}} = bfalse in bool }

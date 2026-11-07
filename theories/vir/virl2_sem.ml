@@ -5035,3 +5035,56 @@ interactive pres2_app_cc 'a1 'a2 's 'dl :
    sequent { <H> >- "assert"{capcan{e_app{'a1; 'a2}}} } -->
    [wf] sequent { <H> >- e_app{'a1; 'a2} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* O95 Y5 step 8 (part 146): THE BRIDGES pres2_aux needs. sound2_aux's induction meets a node mk_bterm{0; op; st}; the
+   preservation cases are stated over the named forms. A list of known length is its own expansion, so a closed node whose
+   operator's shape is known IS the named form (adeq's len3_eta / let_eta, ported). *)
+interactive p2len0_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 0 in int } -->
+   sequent { <H> >- 'l ~ nil }
+
+interactive p2len2_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 2 in int } -->
+   sequent { <H> >- 'l ~ cons{hd{'l}; cons{hd{tl{'l}}; nil}} }
+
+interactive p2len3_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 3 in int } -->
+   sequent { <H> >- 'l ~ cons{hd{'l}; cons{hd{tl{'l}}; cons{hd{tl{tl{'l}}}; nil}}} }
+
+interactive p2len4_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 4 in int } -->
+   sequent { <H> >- 'l ~ cons{hd{'l}; cons{hd{tl{'l}}; cons{hd{tl{tl{'l}}}; cons{hd{tl{tl{tl{'l}}}}; nil}}}} }
+
+interactive p2len1_eta :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- length{'l} = 1 in int } -->
+   sequent { <H> >- 'l ~ cons{hd{'l}; nil} }
+
+interactive p2ret_eta :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{ret_op}; 'st} } -->
+   sequent { <H> >- mk_bterm{0; ret_op; 'st} ~ e_ret{hd{'st}} }
+
+interactive p2app_eta :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{app_op}; 'st} } -->
+   sequent { <H> >- mk_bterm{0; app_op; 'st} ~ e_app{hd{'st}; hd{tl{'st}}} }
+
+interactive p2if_eta :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{if_op}; 'st} } -->
+   sequent { <H> >- mk_bterm{0; if_op; 'st} ~ e_if{hd{'st}; hd{tl{'st}}; hd{tl{tl{'st}}}} }
+
+interactive p2let_eta :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{let_op}; 'st} } -->
+   sequent { <H> >- mk_bterm{0; let_op; 'st} ~ mk_term{let_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: nil} }
+
+interactive p2eff_eta :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{eff_op}; 'st} } -->
+   sequent { <H> >- mk_bterm{0; eff_op; 'st} ~ mk_term{eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: hd{tl{tl{tl{'st}}}} :: nil} }

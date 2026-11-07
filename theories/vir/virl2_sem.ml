@@ -4161,3 +4161,22 @@ interactive argl_hd_capcan 'al 'xs :
    sequent { <H> >- argl{'al} = inl{cons{'x; 'xs}} in list{BTerm} + unit } -->
    sequent { <H> >- "assert"{capcan{'al}} } -->
    sequent { <H> >- "assert"{capcan{'x}} }
+
+(* part 123a: lrem's list facts, for the store case's permuted live list lrem{kc; dl} @ [kc] (gen_lp.py's induction recipe). *)
+interactive lrem_self_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all l: list{int}. lmem{'k; lrem{'k; 'l}} = bfalse in bool }
+
+interactive lrem_other_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- beq_int{'k; 'x} = bfalse in bool } -->
+   sequent { <H> >- all l: list{int}. lmem{'x; lrem{'k; 'l}} = lmem{'x; 'l} in bool }
+
+interactive ldist_fr_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all l: list{int}. all fr: list{int}. ("assert"{ldist{append{'l; 'fr}}} => ("assert"{lmem{'k; 'l}} => lmem{'k; 'fr} = bfalse in bool)) }
+
+interactive lrem_dist_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all l: list{int}. all fr: list{int}. ("assert"{ldist{append{'l; 'fr}}} => "assert"{ldist{append{lrem{'k; 'l}; 'fr}}}) }

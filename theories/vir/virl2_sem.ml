@@ -4319,3 +4319,45 @@ interactive pres2_free 'ty 'al 'b 's 'dl :
    sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{free_op; nil} :: 'al :: 'b :: nil}}} } -->
    [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{free_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* part 126a: a numeral names nothing, so it is canonical (isCanN_vencn_c's induction at capcan); then venc's sign split. *)
+interactive capcan_vencn :
+   sequent { <H> >- all n: nat. "assert"{capcan{vencn{'n}}} }
+
+interactive capcan_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- "assert"{capcan{venc{'i}}} }
+
+(* part 126b: the alloc and load cases with the capcan conjunct (pres2_alloc / pres2_load's witness; the stepped term is subst{b; capv R} or subst{b; venc x}, canonical by capcan_subst) *)
+interactive pres2_alloc_c 'ty 'al 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}}} } -->
+   [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* the load case with the capcan conjunct *)
+interactive pres2_load_c 'ty 'al 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}}} } -->
+   [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

@@ -3904,3 +3904,21 @@ interactive l3of_inv 'vs 'R bind{a, b, c. 'F['a; 'b; 'c]} :
    [main] sequent { <H>; ha: BTerm{0}; hb: BTerm{0}; hc: BTerm{0}; 'vs = cons{'ha; cons{'hb; cons{'hc; nil}}} in list{BTerm{0}};
       'F['ha; 'hb; 'hc] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
    sequent { <H> >- 'C }
+
+(* part 120c: a decide cased at any sqsimple left type (st_alloc's int * Store, capbase's int), result the step's type;
+   then alloc's effop inverted: one numeral argument, st_alloc succeeded, the result value is the new region's capv. *)
+interactive dec_cases_sq 'x 'A 'R bind{t. 'F['t]} :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- sqsimple{'A + unit} } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   sequent { <H> >- decide{'x; t. 'F['t]; z. inr{it}} = inl{'R} in (BTerm{0} * Store) + unit } -->
+   [main] sequent { <H>; dd: 'A; 'x = inl{'dd} in 'A + unit; 'F['dd] = inl{'R} in (BTerm{0} * Store) + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive effop_alloc_inv :
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'rs in BTerm{0} * Store } -->
+   sequent { <H> >- effop{alloc_op; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- exst n: BTerm{0}. exst r: int * Store. ('vs = cons{'n; nil} in list{BTerm{0}} & "assert"{is_num{'n}} &
+      st_alloc{vdec{'n}; 's} = inl{'r} in (int * Store) + unit & 'rs = (capv{fst{'r}}, snd{'r}) in BTerm{0} * Store) }

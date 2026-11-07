@@ -4244,3 +4244,78 @@ interactive pres2_store 'ty 'al 'b 's 'dl :
    sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{store_op; nil} :: 'al :: 'b :: nil}}} } -->
    [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{store_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
    sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }
+
+(* part 125a: the unit value's facts (tc2r_vbool's recipe), and valok at ty_unit (valok_vbool's). *)
+interactive tc2r_aunit :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- tc2r{bfalse; 'n; 'dl; a_unit} = inl{ty_unit} in BTerm{0} + unit }
+
+interactive wfs2_aunit :
+   sequent { <H> >- "assert"{wfs2{0; a_unit}} }
+
+interactive litfix_aunit :
+   sequent { <H> >- litfix{lambda{z. 'z}; a_unit} = btrue in bool }
+
+interactive occ2_aunit :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- occ2{'k; a_unit} = bfalse in bool }
+
+interactive valok_aunit :
+   sequent { <H> >- valok{a_unit; ty_unit} }
+
+interactive capcan_aunit :
+   sequent { <H> >- "assert"{capcan{a_unit}} }
+
+(* part 125b: free's facts: rend does not grow when a region is deleted; a successful free deletes exactly the region p from
+   the live set; the live list after a free is lrem{k; dl} (k not in the frame). *)
+interactive rend_ldel_le :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- all l: list{int * int}. rend{'l} >= rend{ldel{'l; 'p}} }
+
+interactive st_free_facts 'p :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'r in int * Store } -->
+   sequent { <H> >- st_free{'p; 's} = inl{'r} in (int * Store) + unit } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- (all k: int. liveb{snd{'r}; 'k} = band{bnot{beq_int{'p; 'k}}; liveb{'s; 'k}} in bool) & rend{st_r{'s}} >= rend{st_r{snd{'r}}} }
+
+interactive lrem_app_mem :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   sequent { <H> >- lmem{'k; 'fr} = bfalse in bool } -->
+   sequent { <H> >- lmem{'j; append{lrem{'k; 'dl}; 'fr}} = band{bnot{beq_int{'k; 'j}}; lmem{'j; append{'dl; 'fr}}} in bool }
+
+(* free's stepped body: valR at the next counter (a_tvar ty_unit becomes the unit value), at every counter from there up. *)
+interactive free_body 'R :
+   [wf] sequent { <H> >- 'R in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   sequent { <H> >- nlt{ty_unit} = btrue in bool } -->
+   sequent { <H> >- litfix{lambda{z. 'z}; 'b} = btrue in bool } -->
+   sequent { <H> >- all j: int. ("assert"{occ2{'j; 'b}} => 'j < 'R +@ 1) } -->
+   sequent { <H> >- all j: int. ("assert"{lmem{'j; 'dl}} => 'j < 'R +@ 1) } -->
+   sequent { <H> >- tc2r{btrue; 'R +@ 1; 'dl; subst{'b; a_tvar{ty_unit}}} = inl{'T} in BTerm{0} + unit } -->
+   sequent { <H> >- all n2: int. ('R +@ 1 <= 'n2 => tc2r{btrue; 'n2; 'dl; subst{'b; a_unit}} = inl{'T} in BTerm{0} + unit) }
+
+(* part 125c: THE free CASE of preservation. kc leaves the live list (dl2 = lrem{kc; dl}) and the region table; rend may
+   shrink, so shift0 brings the body down to the new store's end. *)
+interactive pres2_free 'ty 'al 'b 's 'dl :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'fr in list{int} } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l2step{(mk_term{eff_op; 'ty :: mk_term{free_op; nil} :: 'al :: 'b :: nil}, 's)} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- inv2f{mk_term{eff_op; 'ty :: mk_term{free_op; nil} :: 'al :: 'b :: nil}; 's; 'T; 'dl; 'fr} } -->
+   sequent { <H> >- "assert"{capcan{mk_term{eff_op; 'ty :: mk_term{free_op; nil} :: 'al :: 'b :: nil}}} } -->
+   [wf] sequent { <H> >- mk_term{eff_op; 'ty :: mk_term{free_op; nil} :: 'al :: 'b :: nil} in BTerm{0} } -->
+   sequent { <H> >- exst dl2: list{int}. (inv2f{fst{'c1}; snd{'c1}; 'T; 'dl2; 'fr} & "assert"{capcan{fst{'c1}}}) }

@@ -4629,3 +4629,58 @@ interactive us_free_case 'ty 'xs 'b 'T 'dl :
    sequent { <H> >- all j: int. usC{btrue; 'n +@ 1; lrem{'j; 'dl}; subst{'b; a_tvar{ty_unit}}} } -->
    sequent { <H> >- "assert"{lmem{'k; 'dl}} } -->
    sequent { <H> >- ("assert"{occ2{'k; hd{'xs}}} or "assert"{occ2{'k; subst{'b; a_tvar{ty_unit}}}}) or 'n <= 'k }
+
+(* O95 Y5 step 8 (part 132): the dispatcher's tools. An occurrence in any kid is an occurrence in the node's kid
+   disjunction (occ2_l1..l4 the other way, at any length); the IH at a kid instance (namP_inst0/1 with litfix). *)
+interactive occ2_nth_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. all j: nat. ('j < length{'st} => "assert"{occ2{'k; nth{'st; 'j}}} =>
+      "assert"{list_ind{map{x. occ2{'k; 'x}; 'st}; bfalse; h, tl, r. bor{'h; 'r}}}) }
+
+interactive usP_inst0 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- usP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} in int } -->
+   sequent { <H> >- tokN{'tau} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 'c}} } -->
+   sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'c}} } -->
+   sequent { <H> >- usC{'m; 'n; 'dl; substl{'c; map{y. tok2{'y}; 'tau}}} }
+
+interactive usP_inst1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   sequent { <H> >- usP{'c} } -->
+   sequent { <H> >- bdepth{'c} = length{'tau} +@ 1 in int } -->
+   sequent { <H> >- tokN{'tau} } -->
+   sequent { <H> >- "assert"{decide{'y; ty. nlt{'ty}; r. btrue}} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 'c}} } -->
+   sequent { <H> >- "assert"{wfs2{ifthenelse{'m; 2; 0}; 'c}} } -->
+   sequent { <H> >- usC{'m; 'n; 'dl; subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y}}} }
+
+(* A name the token does not hold occurs in a binder instance only if it occurs in the open kid (occ2_snoc_lf_aux at id). *)
+interactive occ2_inst_rev 'y :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'tau in list{BTerm{0} + (int + int)} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- (length{'tau} +@ 1) <= bdepth{'c} } -->
+   sequent { <H> >- "assert"{litfix{lambda{z. 'z}; 'c}} } -->
+   sequent { <H> >- occ2{'k; tok2{'y}} = bfalse in bool } -->
+   sequent { <H> >- "assert"{occ2{'k; subst{substl{'c; map{y. tok2{'y}; 'tau}}; tok2{'y}}}} } -->
+   sequent { <H> >- "assert"{occ2{'k; substl{'c; map{y. tok2{'y}; 'tau}}}} }
+
+interactive usP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. usP{'c}} } -->
+   sequent { <H> >- usP{mk_bterm{'d; 'op; 'st}} }

@@ -48,9 +48,12 @@ define unfold_SKids : SKids{s. 'X['s]; 'sh; 'd} <-->
 define unfold_kidl : kidl{'kids; 'sh} <-->
    (list_ind{'sh; lambda{k. nil}; h, t, r. lambda{k. fst{'k} :: ('r snd{'k})}}) 'kids
 
-define unfold_SDom : SDom{'ssig; 'vs; s. 'X['s]; 's} <-->
-   {v: nat * nat | 's = 'vs in int}
-   + (d: nat * e: listmem_set{'ssig; SEntry} * {kids: SKids{s1. 'X['s1]; sshape{'e}; 'd} | ssort{'e} = 's in int})
+define unfold_SDomV : SDomV{'vs; 's} <--> {v: nat * nat | 's = 'vs in int}
+
+define unfold_SDomN : SDomN{'ssig; s. 'X['s]; 's} <-->
+   (d: nat * e: listmem_set{'ssig; SEntry} * {kids: SKids{s1. 'X['s1]; sshape{'e}; 'd} | ssort{'e} = 's in int})
+
+define unfold_SDom : SDom{'ssig; 'vs; s. 'X['s]; 's} <--> SDomV{'vs; 's} + SDomN{'ssig; s. 'X['s]; 's}
 
 define unfold_smk : smk{'x} <-->
    decide{'x; v. spread{'v; l, r. var{'l; 'r}}; t. spread{'t; d, rest. spread{'rest; e, kids. mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}}}}}
@@ -111,6 +114,17 @@ interactive skids_wf {| intro [] |} :
    [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
    sequent { <H> >- SKids{s. 'X['s]; 'sh; 'd} Type }
 
+interactive sdomv_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 's in nat } -->
+   sequent { <H> >- SDomV{'vs; 's} Type }
+
+interactive sdomn_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 's in nat } -->
+   [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
+   sequent { <H> >- SDomN{'ssig; s. 'X['s]; 's} Type }
+
 interactive sdom_wf {| intro [] |} :
    [wf] sequent { <H> >- 'ssig in SSig } -->
    [wf] sequent { <H> >- 'vs in nat } -->
@@ -162,3 +176,70 @@ interactive slang_bdepth_wf {| intro [intro_typeinf <<'t>>] |} SLang{'ssig; 'vs;
    [wf] sequent { <H> >- 's in nat } -->
    [wf] sequent { <H> >- 't in SLang{'ssig; 'vs; 's} } -->
    sequent { <H> >- bdepth{'t} in nat }
+
+(* Act 2: monotonicity of the approximations, and the intro rules. *)
+
+interactive skids_monotone {| intro [] |} :
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
+   [wf] sequent { <H> >- all a: nat. ('Y['a] Type & all k: 'Y['a]. bdepth{'k} in nat) } -->
+   sequent { <H> >- all a: nat. ('X['a] subtype 'Y['a]) } -->
+   sequent { <H> >- SKids{s. 'X['s]; 'sh; 'd} subtype SKids{s. 'Y['s]; 'sh; 'd} }
+
+interactive sdom_monotone {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 's in nat } -->
+   [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
+   [wf] sequent { <H> >- all a: nat. ('Y['a] Type & all k: 'Y['a]. bdepth{'k} in nat) } -->
+   sequent { <H> >- all a: nat. ('X['a] subtype 'Y['a]) } -->
+   sequent { <H> >- SDom{'ssig; 'vs; s. 'X['s]; 's} subtype SDom{'ssig; 'vs; s. 'Y['s]; 's} }
+
+interactive sbt_monotone_all :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- all a: nat. (SBT{'ssig; 'vs; 'n; 'a} subtype SBT{'ssig; 'vs; 'n +@ 1; 'a}) }
+
+interactive sbt_monotone {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 's in nat } -->
+   sequent { <H> >- SBT{'ssig; 'vs; 'n; 's} subtype SBT{'ssig; 'vs; 'n +@ 1; 's} }
+
+interactive sbt_subtype_slang {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 's in nat } -->
+   sequent { <H> >- SBT{'ssig; 'vs; 'n; 's} subtype SLang{'ssig; 'vs; 's} }
+
+interactive_rw smk_var_fold : var{'l; 'r} <--> smk{inl{('l, 'r)}}
+
+interactive_rw smk_node_fold : mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}} <--> smk{inr{('d, ('e, 'kids))}}
+
+interactive sbt_intro_var {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- var{'l; 'r} in SBT{'ssig; 'vs; 'n +@ 1; 'vs} }
+
+interactive slang_intro_var {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- var{'l; 'r} in SLang{'ssig; 'vs; 'vs} }
+
+interactive sbt_intro_node {| intro [] |} :
+   [wf] sequent { <H> >- 'ssig in SSig } -->
+   [wf] sequent { <H> >- 'vs in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'e in listmem_set{'ssig; SEntry} } -->
+   sequent { <H> >- 'kids in SKids{s. SBT{'ssig; 'vs; 'n; 's}; sshape{'e}; 'd} } -->
+   sequent { <H> >- mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}} in SBT{'ssig; 'vs; 'n +@ 1; ssort{'e}} }

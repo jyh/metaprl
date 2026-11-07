@@ -13,6 +13,8 @@ declare sdepths{'sh}
 declare ssig_wf{'ssig}
 declare SKids{s. 'X['s]; 'sh; 'd}
 declare kidl{'kids; 'sh}
+declare SDomV{'vs; 's}
+declare SDomN{'ssig; s. 'X['s]; 's}
 declare SDom{'ssig; 'vs; s. 'X['s]; 's}
 declare smk{'x}
 declare SBT{'ssig; 'vs; 'n; 's}

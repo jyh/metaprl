@@ -3951,3 +3951,28 @@ interactive effop_free_inv :
    sequent { <H> >- exst c: BTerm{0}. exst p: int. exst r: int * Store. ('vs = cons{'c; nil} in list{BTerm{0}} &
       capbase{'c} = inl{'p} in int + unit & st_free{'p; 's} = inl{'r} in (int * Store) + unit &
       'rs = (a_unit, snd{'r}) in BTerm{0} * Store) }
+
+(* part 120e: an argument list of a known length has that shape (the typing's length tests, named; elimination rules so the
+   names come from the rule). *)
+interactive len0_b0 :
+   [wf] sequent { <H> >- 'l in list{BTerm{0}} } -->
+   sequent { <H> >- length{'l} = 0 in int } -->
+   sequent { <H> >- 'l = nil in list{BTerm{0}} }
+
+interactive len1_b0 'l :
+   [wf] sequent { <H> >- 'l in list{BTerm{0}} } -->
+   sequent { <H> >- length{'l} = 1 in int } -->
+   [main] sequent { <H>; x: BTerm{0}; 'l = cons{'x; nil} in list{BTerm{0}} >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive len2_b0 'l :
+   [wf] sequent { <H> >- 'l in list{BTerm{0}} } -->
+   sequent { <H> >- length{'l} = 2 in int } -->
+   [main] sequent { <H>; x: BTerm{0}; y: BTerm{0}; 'l = cons{'x; cons{'y; nil}} in list{BTerm{0}} >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive len3_b0 'l :
+   [wf] sequent { <H> >- 'l in list{BTerm{0}} } -->
+   sequent { <H> >- length{'l} = 3 in int } -->
+   [main] sequent { <H>; x: BTerm{0}; y: BTerm{0}; z: BTerm{0}; 'l = cons{'x; cons{'y; cons{'z; nil}}} in list{BTerm{0}} >- 'C } -->
+   sequent { <H> >- 'C }

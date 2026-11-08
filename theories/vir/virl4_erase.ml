@@ -154,6 +154,17 @@ interactive l4succ_erase :
    [wf] sequent { <H> >- 'i in Heap } -->
    sequent { <H> >- lmap{l4succ{('e, 'sk)}; c. cfgE{'c}} = lmap{l4succ{('e, setinv{'sk; 'i})}; c. cfgE{'c}} in list{CfgE} }
 
+
+(* The index ARGUMENT: two newlocks that differ only in it have the same result, the index column dropped. *)
+interactive lockop_index_erase :
+   [wf] sequent { <H> >- 'c in BTerm{0} } -->
+   [wf] sequent { <H> >- 'j1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'j2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- decide{lockop{newlock_op; 'c :: 'j1 :: nil; 's; 'k}; r. inl{cfgE{'r}}; x. inr{it}} =
+                    decide{lockop{newlock_op; 'c :: 'j2 :: nil; 's; 'k}; r. inl{cfgE{'r}}; x. inr{it}} in CfgE + unit }
+
 (* The lock-step case split: the first decide / ifthenelse / list_ind in the conclusion whose scrutinee is free of
    bound variables is generalized (genT: no well-formedness of the goal is asked) and split; every occurrence is
    split at once, so a goal whose two sides share their scrutinees is split on both sides together.  The scrutinee's

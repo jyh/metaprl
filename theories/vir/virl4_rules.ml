@@ -282,6 +282,33 @@ interactive par_succ_e :
       'c = (e_par{'t1; 't2; 'e1; fst{'c2}; x1, x2. 'e['x1; 'x2]}, snd{'c2}) in Cfg4 >- 'C } -->
    sequent { <H>; p: mem{'c; l4succ{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)}; Cfg4} >- 'C }
 
+(* L2's star_intro, restated for this module's ML (starIntroT below supplies its two stores by hypothesis). *)
+interactive star4_intro 's1 's2 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'Q in Assn } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's2 in Store } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} } -->
+   sequent { <H> >- holds{'P; 's1} } -->
+   sequent { <H> >- holds{'Q; 's2} } -->
+   sequent { <H> >- holds{star{'P; 'Q}; 's} }
+
+(* Booleans read off propositions (for the fault4 case analysis). *)
+interactive tr_true :
+   sequent { <H> >- "assert"{'b} } -->
+   sequent { <H> >- 'b = btrue in bool }
+
+interactive ntr_false :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "not"{"assert"{'b}} } -->
+   sequent { <H> >- 'b = bfalse in bool }
+
+interactive nottrue_false :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "not"{'b = btrue in bool} } -->
+   sequent { <H> >- 'b = bfalse in bool }
+
 (* A par does not fault when neither side does and each terminal side is at a value. *)
 interactive par_nofault :
    [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
@@ -405,3 +432,7 @@ let instSoT = funT (fun p ->
    let rec find i = if i > Sequent.hyp_count p then raise (RefineError ("instSoT", StringError "no body hypothesis"))
       else if ok i then i else find (i + 1) in
    Itt_logic.instHypT args (find 1) thenMT nthHypT (-1))
+
+(* star4_intro at the stores bound at hypotheses i and j. *)
+let starIntroT i j = funT (fun p ->
+   star4_intro (mk_var_term (Sequent.nth_binding p i)) (mk_var_term (Sequent.nth_binding p j)))

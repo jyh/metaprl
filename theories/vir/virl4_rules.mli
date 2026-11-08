@@ -12,3 +12,4 @@ topval retCasesT : int -> tactic
 topval nofaultTT : int -> tactic
 topval instParT : tactic
 topval instSoT : tactic
+topval starIntroT : int -> int -> tactic

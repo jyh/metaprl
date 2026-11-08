@@ -195,3 +195,17 @@ interactive reach40_wf {| intro [] |} :
    [wf] sequent { <H> >- 'c in Cfg4 } -->
    [wf] sequent { <H> >- 'c1 in Cfg4 } -->
    sequent { <H> >- reach4{'c; 'c1} in univ[1:l] }
+
+(* fault4 is a boolean on closed configurations: the same one-level induction (let's bound term; par's sides). *)
+interactive fault40_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. fault4{('t, 'sk)} in bool }
+
+interactive fault40_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- fault4{('e, 'sk)} in bool }
+
+interactive fault40_wfc {| intro [] |} :
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- fault4{'c} in bool }

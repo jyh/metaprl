@@ -342,6 +342,38 @@ interactive same_op_e 'H :
    [main] sequent { <H>; q: "assert"{is_same_op{'o; 'X}}; <J['q]>; 'o = 'X in Operator >- 'C['q] } -->
    sequent { <H>; q: "assert"{is_same_op{'o; 'X}}; <J['q]> >- 'C['q] }
 
+(* The clauses whose successor keeps the pair sk (app, if), at the shapes l4succ_app0 / l4succ_if0 type. *)
+interactive app_store_e 'H :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'x in Cfg4 } -->
+   sequent { <H> >- store_ok{fst{'sk}} } -->
+   sequent { <H>; m: mem{'x; opt2l{decide{aeval4{'a}; g. decide{aeval4{'b}; v.
+      decide{app_val{'g; 'v}; e1. inl{('e1, 'sk)}; y. inr{it}}; y. inr{it}}; y. inr{it}}}; Cfg4}; <J['m]> >-
+      store_ok{fst{snd{'x}}} }
+
+interactive if_store_e 'H :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'x in Cfg4 } -->
+   sequent { <H> >- store_ok{fst{'sk}} } -->
+   sequent { <H>; m: mem{'x; opt2l{decide{aeval4{'a}; v.
+      ifthenelse{is_true{'v}; inl{('e1, 'sk)}; ifthenelse{is_false{'v}; inl{('e2, 'sk)}; inr{it}}}; y. inr{it}}}; Cfg4};
+      <J['m]> >- store_ok{fst{snd{'x}}} }
+
+interactive join_store_e 'H :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- bdepth{'b} = 2 in nat } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'x in Cfg4 } -->
+   sequent { <H> >- store_ok{fst{'sk}} } -->
+   sequent { <H>; m: mem{'x; join4{'e1; 'e2; 'b; 'sk}; Cfg4}; <J['m]> >- store_ok{fst{snd{'x}}} }
+
 interactive l4succ_store_aux :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. all c1: Cfg4.

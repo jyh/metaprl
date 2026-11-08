@@ -9,6 +9,7 @@
  *)
 extends Virl4_typing
 extends Virl3_typ
+extends Virl2_sem
 
 open Basic_tactics
 
@@ -58,6 +59,52 @@ interactive_rw l4_occ_and {| reduce |} : occ{'k; mk_term{and_op; nil}} <--> bfal
 interactive_rw l4_occ_acquire {| reduce |} : occ{'k; mk_term{acquire_op; nil}} <--> bfalse
 interactive_rw l4_occ_release {| reduce |} : occ{'k; mk_term{release_op; nil}} <--> bfalse
 interactive_rw l4_occ_cvar {| reduce |} : ('j in int) --> occ{'k; a_cvar{'j}} <--> beq_int{'j; 'k}
+
+(* occ through a binder (n4_ty needs a name ABSENT from a side, so occ must read past every binder).  Substituting the
+   closed, name-free a_unit for the outermost bound variable changes no occurrence: a variable is never a name, and a_unit
+   under any number of binders is no name either.  Stated on substl (the L1 node and variable lemmas are on substl). *)
+interactive occ_ubind :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- occ{'k; bind{'m; a_unit}} ~ bfalse }
+
+interactive vdec_uaux :
+   sequent { <H> >- all h: BTerm. (1 <= bdepth{'h} => vdec{substl{'h; a_unit :: nil}} = vdec{'h} in int) }
+
+interactive vdec_u :
+   [wf] sequent { <H> >- 'h in BTerm } -->
+   sequent { <H> >- 1 <= bdepth{'h} } -->
+   sequent { <H> >- vdec{substl{'h; a_unit :: nil}} ~ vdec{'h} }
+
+interactive occ_uname_aux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all h: BTerm. (1 <= bdepth{'h} =>
+      ifthenelse{is_num{substl{'h; a_unit :: nil}}; beq_int{vdec{substl{'h; a_unit :: nil}}; 'k}; bfalse} =
+      ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'k}; bfalse} in bool) }
+
+interactive occ_uname :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'h in BTerm } -->
+   sequent { <H> >- 1 <= bdepth{'h} } -->
+   sequent { <H> >- ifthenelse{is_num{substl{'h; a_unit :: nil}}; beq_int{vdec{substl{'h; a_unit :: nil}}; 'k}; bfalse} ~
+      ifthenelse{is_num{'h}; beq_int{vdec{'h}; 'k}; bfalse} }
+
+interactive occ_ukids :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all st: list{BTerm}. all sh: list{nat}. all d: nat. (1 <= 'd =>
+      (all2{'sh; 'st; x, y. ('d +@ 'x) = bdepth{'y} in int} =>
+      (all_list{'st; c. (1 <= bdepth{'c} => occ{'k; substl{'c; a_unit :: nil}} = occ{'k; 'c} in bool)} =>
+      map{x. occ{'k; 'x}; map{y. substl{'y; a_unit :: nil}; 'st}} = map{x. occ{'k; 'x}; 'st} in list{bool}))) }
+
+interactive occ_uaux :
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- all t: BTerm. (1 <= bdepth{'t} => occ{'k; substl{'t; a_unit :: nil}} = occ{'k; 't} in bool) }
+
+interactive occ_bind_eq :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- bind{x. 'e['x]} in BTerm } -->
+   sequent { <H> >- 1 <= bdepth{bind{x. 'e['x]}} } -->
+   sequent { <H> >- occ{'k; bind{x. 'e['x]}} ~ occ{'k; 'e[a_unit]} }
 
 interactive_rw n2_ty : tc4{0; nil; l4_N2} <--> inr{it}
 interactive_rw n4_ty : tc4{2; 0 :: 1 :: nil; subst{subst{subst{l4_N4; a_tvar{ty_lock}}; a_cvar{0}}; a_cvar{1}}} <--> inl{ty_unit}

@@ -131,3 +131,67 @@ interactive join4_0_wf :
    sequent { <H> >- bdepth{'b} = 2 in nat } -->
    [wf] sequent { <H> >- 'sk in Store * Locks } -->
    sequent { <H> >- join4{'e1; 'e2; 'b; 'sk} in list{Cfg4} }
+
+(* The successor function's clauses on closed parts (the shape of virl2_tot's l2step_app0 ... l2step_eff0). *)
+interactive l4succ_app0 :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- decide{aeval4{'a}; g. decide{aeval4{'b}; v.
+      decide{app_val{'g; 'v}; e1. inl{('e1, 'sk)}; x. inr{it}}; x. inr{it}}; x. inr{it}} in (BTerm{0} * (Store * Locks)) + unit }
+
+interactive l4succ_if0 :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- decide{aeval4{'a}; v.
+      ifthenelse{is_true{'v}; inl{('e1, 'sk)}; ifthenelse{is_false{'v}; inl{('e2, 'sk)}; inr{it}}}; x. inr{it}}
+      in (BTerm{0} * (Store * Locks)) + unit }
+
+interactive l4succ_ret0 'k :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- bdepth{'e} = 'k +@ 1 in nat } -->
+   sequent { <H> >- 'k = 0 in nat } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- decide{aeval4{'a}; v. inl{(subst{'e; 'v}, 'sk)}; x. inr{it}} in (BTerm{0} * (Store * Locks)) + unit }
+
+interactive l4succ_eff0 'k :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- bdepth{'e} = 'k +@ 1 in nat } -->
+   sequent { <H> >- 'k = 0 in nat } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- decide{argev4{'al}; vs. decide{effstep4{'o; 'vs; 'sk}; rs. inl{(subst{'e; fst{'rs}}, snd{'rs})}; x. inr{it}};
+      x. inr{it}} in (BTerm{0} * (Store * Locks)) + unit }
+
+(* l4succ recurses on direct children (let's bound term; par's two sides), with the same (s, k): one-level
+   induction, the pair quantified inside the motive. *)
+interactive l4succ0_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. l4succ{('t, 'sk)} in list{Cfg4} }
+
+interactive l4succ0_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- l4succ{('e, 'sk)} in list{Cfg4} }
+
+interactive cfg4_univ {| intro [] |} : sequent { <H> >- Cfg4 in univ[1:l] }
+
+interactive l4succ0_wfc :
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- l4succ{'c} in list{Cfg4} }
+
+interactive l4reach0_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- l4reach{'n; 'c} in list{Cfg4} }
+
+interactive reach40_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   sequent { <H> >- reach4{'c; 'c1} in univ[1:l] }

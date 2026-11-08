@@ -214,3 +214,28 @@ that the binding form fires G2(b)'s trigger in its NARROWEST form (two single-ca
   unchanged; ~15 min. The erasure rules: ~35 min, no proof past ~100 tactic applications in one refine except the par
   case of l4succ0_erase_aux (six refines); the new tactic kit (splitAllT, prodHypsT, sqHypSubstT, ~60 lines of ML in
   virl4_erase) is tactic-building and its own line.
+
+## F14. Amendment: the triple as built, its readings of F6 (2026-11-08 14:1x PST; file hash before 9989461e732fee2a at ffd82b08f)
+Module `virl4_tri` (branch mojave/vir-l4, local). Every reading below is a choice the text of F6 leaves open; each is said
+here before any rule is proved from the definition.
+- **J is ONE table, fixed for the triple** (`InvT = int → list{int} → U`), and `triple4{J; P; e; Q}` is parametric in it.
+  F6's "for every J extending the ones P names" and "a `newlock` extends J" collapse to this under F13: newlock records an
+  INDEX, the index names J's entry, so a new lock never needs a new table.
+- **The invariant pool** `invs{J; k; si}`: si is EXACTLY the regions of k's FREE locks (every free lock's base is a region
+  of si, with length a nat; every region and every cell of si belongs to one), each region's contents (cells p … p+n−1, in
+  order) accepted by J at that lock's index. **Added, not in F6's words:** two free locks never share a base (one region is
+  one resource; without it an acquire of each would own the same region twice).
+- **safe4{n+1; e; s; J; Q}** = (e terminal ⇒ Q at its value holds of s) ∧ for EVERY frame sf, lock table k and pool si with
+  `invs{J; k; si}`, s0 = s ⊎ si ⊎ sf and `store_ok{s0}`: (e, (s0, k)) is not `fault4`, and every successor splits as
+  s1 ⊎ si1 ⊎ sf (the SAME frame) with `invs` of the successor's table and safe4{n} at s1. The environment (other threads,
+  other locks) is the re-quantification over sf and k at every step. `store_ok` of the whole store is a premise at every
+  step, as in L2's triple (D6). A configuration with no successor that is not a fault (a blocked acquire) is safe:
+  deadlock is F8's question, not the triple's. The terminal clause quantifies over the terminal fact (retv4 is defined
+  only on a terminal); Q reads the returned value, a lock value included.
+- **Adequacy** `adeq4` is F6's "every interleaving" form with the pool and frame explicit: from (e, (s0, k)) with
+  s0 = s ⊎ si ⊎ sf, P s, invs, store_ok, every reach4 configuration is not fault4 and every reachable terminal splits as
+  s1 ⊎ si1 ⊎ sf with invs and Q at s1 (Q ∗ the free locks' invariants, with the frame untouched). Proved (`adeq4`, by the
+  induction `adeq4_aux` on the step count, carrying "for every index m, some split with safe4{m}") FROM one lemma not yet
+  proved: **`l4succ_store_ok`** (a step keeps store_ok; L2's `step_store_ok` carried up: lockops leave the store as it is,
+  L2's operations keep it by `effop_store_ok`). Until it is proved, adequacy is GROUNDED on it as an OWED premise, and the
+  census says so.

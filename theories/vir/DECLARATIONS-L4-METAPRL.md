@@ -259,4 +259,21 @@ section written at 14:5x): the reading below is the statement as proved, not cho
   never in the free locks' pool si. The proof is `safe4_frame_aux`, induction on the step index.
 - The store algebra it consumes is new here and stated pointwise from L2's `st_union`: `st_union_comm` (with
   `ljoin_comm`, `union_eta`), and L2's `st_union_la` / `st_union_ra` used in elimination form.
-- par, newlock, acquire, release, let: not yet stated; each will be declared here before its proof.
+- par, newlock, acquire, release: not yet stated; each will be declared here before its proof.
+
+## F15 let (2026-11-08 15:09 PST, by `date`; file hash before ac6b11e94ff09458). DECLARED BEFORE ITS PROOF: nothing of it is stated in a module yet.
+- **let** `triple4_let 'R`: {P} e1 {v. R v}₄ and, for EVERY closed v ∈ BTerm{0}, {R v} e2[v] {Q}₄ give
+  {P} let x <- e1 in e2 {Q}₄, all with the SAME table J. The premises' shape is L2's `triple_let` (virl2_rules), carried up
+  unchanged so vir's Q5 count compares like with like: wf of J, P, e1, Q, R (R ∈ BTerm{0} → Assn), of the let at every
+  closed bound term, and of e2[v] at every closed v; the body premise is the open sequent `v: BTerm{0} >- triple4{…}`.
+- **Readings this fixes, said now:** (i) the body premise ranges over every closed term, not only the values e1 can
+  return (as L2; strictly stronger than needed, never weaker); (ii) the let's step at `ret a` changes neither the store
+  nor the lock table, so it costs ONE step index and nothing else: safe4{n+1} of the let at a terminal e1 is read from
+  safe4{n} of e2[v], v = aeval4 a, at the same s, pool and frame; (iii) a let is never terminal, so its terminal clause is
+  vacuous; (iv) a let whose bound term is `ret a` with a not a value faults, and is excluded by e1's own terminal clause
+  (retv4 must be inl for R to hold), never by a side condition.
+- **Plan, said before the proof so the proof can be read against it:** `safe4_let_aux`, induction on n, motive
+  ∀e1 s. safe4{n; e1; s; J; R} ⇒ (∀v m s'. holds{R v; s'} ⇒ safe4{m; e2[v]; s'; J; Q}) ⇒ safe4{n; let; s; J; Q}. Two
+  congruence facts for a GENERAL e1 (the step4_let_* / fault4_let_* equations are per head form): (K1) e1 not terminal ⇒
+  fault4 of the let = fault4 of e1; (K2) a member of the let's l4succ is, for e1 not terminal, (let c'.1 in e2, c'.2) for a
+  member c' of e1's l4succ, and for e1 = ret a, (e2[v], sk) with aeval4 a = inl v. Each is proved, none assumed.

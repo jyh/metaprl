@@ -78,3 +78,62 @@ interactive st3_frame_out 't :
    sequent { <H> >- st_union3{'s0; 's1; 'si1; 't} } -->
    sequent { <H> >- st_union{'t; 'sR; 'sf} } -->
    sequent { <H> >- exst v: Store. (st_union{'v; 's1; 'sR} & st_union3{'s0; 'v; 'si1; 'sf}) }
+
+interactive frame_in_e :
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 'sp in Store } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 'sR in Store } -->
+   [main] sequent { <H>; p: st_union3{'s0; 'sp; 'si; 'sf}; q: st_union{'sp; 's; 'sR}; t: Store; st_union{'t; 'sR; 'sf};
+      st_union3{'s0; 's; 'si; 't} >- 'C } -->
+   sequent { <H>; p: st_union3{'s0; 'sp; 'si; 'sf}; q: st_union{'sp; 's; 'sR} >- 'C }
+
+interactive frame_out_e :
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 'si1 in Store } -->
+   [wf] sequent { <H> >- 't in Store } -->
+   [wf] sequent { <H> >- 'sR in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [main] sequent { <H>; p: st_union3{'s0; 's1; 'si1; 't}; q: st_union{'t; 'sR; 'sf}; v: Store; st_union{'v; 's1; 'sR};
+      st_union3{'s0; 'v; 'si1; 'sf} >- 'C } -->
+   sequent { <H>; p: st_union3{'s0; 's1; 'si1; 't}; q: st_union{'t; 'sR; 'sf} >- 'C }
+
+(* The terminal clause under a frame: Q at s gives Q * R at s (+) sR. *)
+interactive term_frame_e :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'sR in Store } -->
+   [wf] sequent { <H> >- 'sp in Store } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   sequent { <H> >- "assert"{is_terminal{'e}} } -->
+   sequent { <H>; a: st_union{'sp; 's; 'sR}; b: holds{'R; 'sR}; d: decide{retv4{'e}; w. holds{'Q 'w; 's}; x. void} >-
+      decide{retv4{'e}; w. holds{lambda{v. star{'Q 'v; 'R}} 'w; 'sp}; x. void} }
+
+(* THE FRAME RULE (F6), by induction on the step index: a framed store's safety is the unframed one's with the frame
+   moved into the environment's frame at every step and back out at every successor. *)
+interactive safe4_frame_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   sequent { <H> >- all n: nat. all e: BTerm{0}. all s: Store. all sR: Store. all sp: Store.
+      (st_union{'sp; 's; 'sR} => holds{'R; 'sR} => safe4{'n; 'e; 's; 'J; 'Q} =>
+         safe4{'n; 'e; 'sp; 'J; lambda{v. star{'Q 'v; 'R}}}) }
+
+interactive triple4_frame :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   sequent { <H> >- triple4{'J; 'P; 'e; 'Q} } -->
+   sequent { <H> >- triple4{'J; star{'P; 'R}; 'e; lambda{v. star{'Q 'v; 'R}}} }
+
+(* Instantiate the forall at hypothesis j with fst of the variable bound at hypothesis k. *)
+let fst_op = (dest_term << fst{'z} >>).term_op
+let instFstT j k = funT (fun p ->
+   Itt_logic.instHypT [mk_term fst_op [Refiner.Refiner.Term.mk_bterm [] (mk_var_term (Sequent.nth_binding p k))]] j)
+let instVarT j k = funT (fun p -> Itt_logic.instHypT [mk_var_term (Sequent.nth_binding p k)] j)

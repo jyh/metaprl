@@ -8,6 +8,8 @@ open Basic_tactics
 declare l4_F4
 declare l4_N4
 declare l4_N2
+declare l4_N1
+declare l4_N3
 
 topval occAbsT : tactic
 topval absBindT : tactic -> tactic -> tactic

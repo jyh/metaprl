@@ -40,12 +40,22 @@ interactive lk_fst_wf {| intro [] |} :
 
 interactive lk_snd_wf {| intro [] |} :
    [wf] sequent { <H> >- 'k in Locks } -->
-   sequent { <H> >- snd{'k} in Heap }
+   sequent { <H> >- snd{'k} in Heap * Heap }
+
+(* The held column and the invariant-index column (F13). *)
+interactive lk_held_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- fst{snd{'k}} in Heap }
+
+interactive lk_inv_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- snd{snd{'k}} in Heap }
 
 interactive lk_pair_wf {| intro [] |} :
    [wf] sequent { <H> >- 'a in Heap } -->
    [wf] sequent { <H> >- 'b in Heap } -->
-   sequent { <H> >- ('a, 'b) in Locks }
+   [wf] sequent { <H> >- 'c in Heap } -->
+   sequent { <H> >- ('a, ('b, 'c)) in Locks }
 
 interactive heap_cons_wf {| intro [] |} :
    [wf] sequent { <H> >- 'a in int } -->

@@ -1,7 +1,7 @@
 (*
  * O95 VIR L4, the MetaPRL arm: the static semantics |-4 (DECLARATIONS-L4 F3).  A NEW total checker
  * tc4m{m; n; dl; t}: every L2 clause of virl2_typing's tc2m re-stated (no virl2_* file is edited), plus four:
- *    let l:lock <- newlock(c) in e   k = c's name in Delta; k removed; l is an ordinary variable of type lock
+ *    let l:lock <- newlock(c, i) in e   i : int (the invariant index, F13); k = c's name in Delta; k removed; l an ordinary lock variable
  *    let d:cap <- acquire(l) in e    l : lock; d gets a fresh name added to Delta
  *    let u:unit <- release(l, c) in e  l : lock; c's name in Delta, removed
  *    par{t1; t2; e1; e2; x1, x2. e}  Delta1 = the names occurring in e1, Delta2 = those in e2; inr if a name occurs
@@ -9,7 +9,7 @@
  *                                    body at the rest, plus a fresh name per cap-typed binder (n, n+1); counter n+2.
  * Types: L2's plus ty_lock.  ty_eq4 is ty_eq2 with lock, recursive through arrows; no_cap4 keeps cap (and only cap) out of
  * lam / fix types: F12 LIFTED on vir's ruling 2026-11-08 07:25 (OBJECT-L2 s4 excludes cap by name; lock is non-linear).
- * |-4 reads no invariant.
+ * |-4 checks that newlock's index is an int and reads no invariant.
  *)
 extends Virl4_tot
 extends Virl2_typing
@@ -84,9 +84,11 @@ define unfold_tc4m : tc4m{'m; 'n; 'dl; 't} <-->
          dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, o, st2.
          decide{argl{hd{tl{tl{'st}}}}; xs.
          ifthenelse{is_same_op{'o; newlock_op};
-            ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq4{hd{'st}; ty_lock}};
+            ifthenelse{band{beq_int{length{'xs}; 2}; ty_eq4{hd{'st}; ty_lock}};
+               decide{'c bfalse 'n nil hd{tl{'xs}}; ti. ifthenelse{ty_eq4{'ti; ty_int};
                decide{cvar_name{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
                   'c btrue ('n +@ 1) lrem{'k; 'dl} subst{hd{tl{tl{tl{'st}}}}; a_tvar{ty_lock}}; inr{it}}; x. inr{it}};
+               inr{it}}; x. inr{it}};
                inr{it}};
          ifthenelse{is_same_op{'o; acquire_op};
             ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq4{hd{'st}; ty_cap}};
@@ -300,9 +302,11 @@ interactive_rw tc4_prim1 {| reduce |} :
 interactive_rw tc4_newlock {| reduce |} :
    tc4m{btrue; 'n; 'dl; e_eff{'ty; newlock_op; 'al; x. 'e['x]}} <-->
    decide{argl{'al}; xs.
-      ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq4{'ty; ty_lock}};
+      ifthenelse{band{beq_int{length{'xs}; 2}; ty_eq4{'ty; ty_lock}};
+         decide{tc4m{bfalse; 'n; nil; hd{tl{'xs}}}; ti. ifthenelse{ty_eq4{'ti; ty_int};
          decide{cvar_name{hd{'xs}}; k. ifthenelse{lmem{'k; 'dl};
             tc4m{btrue; 'n +@ 1; lrem{'k; 'dl}; subst{bind{x. 'e['x]}; a_tvar{ty_lock}}}; inr{it}}; x. inr{it}};
+         inr{it}}; x. inr{it}};
          inr{it}}; x. inr{it}}
 
 interactive_rw tc4_acquire {| reduce |} :
@@ -338,13 +342,13 @@ interactive_rw tc4_par {| reduce |} :
    inr{it}}
 
 (* Typing tests (none is an N-program; N1-N4 are virl4_prog's rows).
- *    l4p1  c <- alloc(1); l <- newlock(c); d <- acquire(l); u <- release(l, d); ret 0          typed int
+ *    l4p1  c <- alloc(1); l <- newlock(c, 0); d <- acquire(l); u <- release(l, d); ret 0          typed int
  *    l4p2  c <- alloc(1); d <- alloc(1); x1, x2 <= par (ret c) (ret d); free x1; free x2; ret 0  typed int
- *    l4n1  c <- alloc(1); l <- newlock(c); d <- acquire(l); ret 0       REJECTED (d leaks: Delta non-empty)
- *    l4n2  c <- alloc(1); l <- newlock(c); v <- load(c, 0); ret v       REJECTED (newlock consumed c) *)
+ *    l4n1  c <- alloc(1); l <- newlock(c, 0); d <- acquire(l); ret 0       REJECTED (d leaks: Delta non-empty)
+ *    l4n2  c <- alloc(1); l <- newlock(c, 0); v <- load(c, 0); ret v       REJECTED (newlock consumed c) *)
 define unfold_l4p1 : l4p1 <-->
    e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
-   e_eff{ty_lock; newlock_op; args_cons{'c; args_nil}; l.
+   e_eff{ty_lock; newlock_op; args_cons{'c; args_cons{lit0; args_nil}}; l.
    e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d.
    e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d; args_nil}}; u. e_ret{lit0}}}}}
 define unfold_l4p2 : l4p2 <-->
@@ -355,11 +359,11 @@ define unfold_l4p2 : l4p2 <-->
    e_eff{ty_unit; free_op; args_cons{'x2; args_nil}; u2. e_ret{lit0}}}}}}
 define unfold_l4n1 : l4n1 <-->
    e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
-   e_eff{ty_lock; newlock_op; args_cons{'c; args_nil}; l.
+   e_eff{ty_lock; newlock_op; args_cons{'c; args_cons{lit0; args_nil}}; l.
    e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_ret{lit0}}}}
 define unfold_l4n2 : l4n2 <-->
    e_eff{ty_cap; alloc_op; args_cons{lit1; args_nil}; c.
-   e_eff{ty_lock; newlock_op; args_cons{'c; args_nil}; l.
+   e_eff{ty_lock; newlock_op; args_cons{'c; args_cons{lit0; args_nil}}; l.
    e_eff{ty_int; load_op; args_cons{'c; args_cons{lit0; args_nil}}; v. e_ret{'v}}}}
 
 interactive_rw l4p1_ty : tc4{0; nil; l4p1} <--> inl{ty_int}

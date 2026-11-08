@@ -7,8 +7,9 @@
  *    par{t1; t2; e1; e2; x1, x2. e}  Delta1 = the names occurring in e1, Delta2 = those in e2; inr if a name occurs
  *                                    in both (L4-E3's N2); each side at its own Delta, its type the annotation; the
  *                                    body at the rest, plus a fresh name per cap-typed binder (n, n+1); counter n+2.
- * Types: L2's plus ty_lock.  ty_eq4 is ty_eq2 with lock at the top of a type; no_cap4 keeps cap AND lock out of
- * lam / fix types (declared, F11's amendment F12: no N-program has a function over locks).  |-4 reads no invariant.
+ * Types: L2's plus ty_lock.  ty_eq4 is ty_eq2 with lock, recursive through arrows; no_cap4 keeps cap (and only cap) out of
+ * lam / fix types: F12 LIFTED on vir's ruling 2026-11-08 07:25 (OBJECT-L2 s4 excludes cap by name; lock is non-linear).
+ * |-4 reads no invariant.
  *)
 extends Virl4_tot
 extends Virl2_typing
@@ -18,12 +19,22 @@ open Basic_tactics
 define unfold_ty_lock : ty_lock <--> mk_term{lock_op; nil}
 
 define unfold_ty_eq4 : ty_eq4{'t1; 't2} <-->
-   dest_bterm{'t1; l1, r1. bfalse; d1, o1, s1. dest_bterm{'t2; l2, r2. bfalse; d2, o2, s2.
-      ifthenelse{is_same_op{'o1; lock_op}; is_same_op{'o2; lock_op};
-      ifthenelse{is_same_op{'o2; lock_op}; bfalse; ty_eq2{'t1; 't2}}}}}
+   fix{q. lambda{t1. lambda{t2. dest_bterm{'t1; l1, r1. bfalse; d1, o1, s1.
+      dest_bterm{'t2; l2, r2. bfalse; d2, o2, s2.
+         ifthenelse{is_same_op{'o1; int_op}; is_same_op{'o2; int_op};
+         ifthenelse{is_same_op{'o1; bool_op}; is_same_op{'o2; bool_op};
+         ifthenelse{is_same_op{'o1; unit_op}; is_same_op{'o2; unit_op};
+         ifthenelse{is_same_op{'o1; cap_op}; is_same_op{'o2; cap_op};
+         ifthenelse{is_same_op{'o1; lock_op}; is_same_op{'o2; lock_op};
+         ifthenelse{is_same_op{'o1; arrow_op};
+            band{is_same_op{'o2; arrow_op}; band{'q hd{'s1} hd{'s2}; 'q hd{tl{'s1}} hd{tl{'s2}}}};
+         bfalse}}}}}}}}}}} 't1 't2
 
+(* cap occurs nowhere in a type; lock may (vir's ruling 2026-11-08 07:25 on F12: OBJECT-L2 s4 excludes cap by name). *)
 define unfold_no_cap4 : no_cap4{'t} <-->
-   dest_bterm{'t; l, r. bfalse; d, o, s. ifthenelse{is_same_op{'o; lock_op}; bfalse; no_cap{'t}}}
+   fix{q. lambda{t. dest_bterm{'t; l, r. bfalse; d, o, s.
+      ifthenelse{bor{is_same_op{'o; int_op}; bor{is_same_op{'o; bool_op}; bor{is_same_op{'o; unit_op}; is_same_op{'o; lock_op}}}}; btrue;
+      ifthenelse{is_same_op{'o; arrow_op}; band{'q hd{'s}; 'q hd{tl{'s}}}; bfalse}}}}} 't
 
 define unfold_tc_arrow4 : tc_arrow4{'tfun; 'targ} <-->
    dest_bterm{'tfun; l2, r2. inr{it}; d2, o2, s2.
@@ -145,49 +156,49 @@ define unfold_tc4m : tc4m{'m; 'n; 'dl; 't} <-->
 define unfold_tc4 : tc4{'n; 'dl; 'e} <--> tc4m{btrue; 'n; 'dl; 'e}
 
 
-(* ty_eq4 and no_cap4: lock at the top of a type, ty_eq2 / no_cap otherwise. *)
-interactive_rw ty_eq4_lock_lock {| reduce |} : ty_eq4{ty_lock; ty_lock} <--> btrue
-interactive_rw ty_eq4_lock_int {| reduce |} : ty_eq4{ty_lock; ty_int} <--> bfalse
+(* ty_eq4 and no_cap4, one equation per pair of type forms. *)
+interactive_rw ty_eq4_int_int {| reduce |} : ty_eq4{ty_int; ty_int} <--> btrue
+interactive_rw ty_eq4_int_bool {| reduce |} : ty_eq4{ty_int; ty_bool} <--> bfalse
+interactive_rw ty_eq4_int_unit {| reduce |} : ty_eq4{ty_int; ty_unit} <--> bfalse
+interactive_rw ty_eq4_int_cap {| reduce |} : ty_eq4{ty_int; ty_cap} <--> bfalse
 interactive_rw ty_eq4_int_lock {| reduce |} : ty_eq4{ty_int; ty_lock} <--> bfalse
-interactive_rw ty_eq4_lock_bool {| reduce |} : ty_eq4{ty_lock; ty_bool} <--> bfalse
+interactive_rw ty_eq4_int_arrow {| reduce |} : ty_eq4{ty_int; ty_arrow{'c; 'd}} <--> bfalse
+interactive_rw ty_eq4_bool_int {| reduce |} : ty_eq4{ty_bool; ty_int} <--> bfalse
+interactive_rw ty_eq4_bool_bool {| reduce |} : ty_eq4{ty_bool; ty_bool} <--> btrue
+interactive_rw ty_eq4_bool_unit {| reduce |} : ty_eq4{ty_bool; ty_unit} <--> bfalse
+interactive_rw ty_eq4_bool_cap {| reduce |} : ty_eq4{ty_bool; ty_cap} <--> bfalse
 interactive_rw ty_eq4_bool_lock {| reduce |} : ty_eq4{ty_bool; ty_lock} <--> bfalse
-interactive_rw ty_eq4_lock_unit {| reduce |} : ty_eq4{ty_lock; ty_unit} <--> bfalse
+interactive_rw ty_eq4_bool_arrow {| reduce |} : ty_eq4{ty_bool; ty_arrow{'c; 'd}} <--> bfalse
+interactive_rw ty_eq4_unit_int {| reduce |} : ty_eq4{ty_unit; ty_int} <--> bfalse
+interactive_rw ty_eq4_unit_bool {| reduce |} : ty_eq4{ty_unit; ty_bool} <--> bfalse
+interactive_rw ty_eq4_unit_unit {| reduce |} : ty_eq4{ty_unit; ty_unit} <--> btrue
+interactive_rw ty_eq4_unit_cap {| reduce |} : ty_eq4{ty_unit; ty_cap} <--> bfalse
 interactive_rw ty_eq4_unit_lock {| reduce |} : ty_eq4{ty_unit; ty_lock} <--> bfalse
-interactive_rw ty_eq4_lock_cap {| reduce |} : ty_eq4{ty_lock; ty_cap} <--> bfalse
+interactive_rw ty_eq4_unit_arrow {| reduce |} : ty_eq4{ty_unit; ty_arrow{'c; 'd}} <--> bfalse
+interactive_rw ty_eq4_cap_int {| reduce |} : ty_eq4{ty_cap; ty_int} <--> bfalse
+interactive_rw ty_eq4_cap_bool {| reduce |} : ty_eq4{ty_cap; ty_bool} <--> bfalse
+interactive_rw ty_eq4_cap_unit {| reduce |} : ty_eq4{ty_cap; ty_unit} <--> bfalse
+interactive_rw ty_eq4_cap_cap {| reduce |} : ty_eq4{ty_cap; ty_cap} <--> btrue
 interactive_rw ty_eq4_cap_lock {| reduce |} : ty_eq4{ty_cap; ty_lock} <--> bfalse
-interactive_rw ty_eq4_lock_arrow {| reduce |} : ty_eq4{ty_lock; ty_arrow{'a; 'b}} <--> bfalse
+interactive_rw ty_eq4_cap_arrow {| reduce |} : ty_eq4{ty_cap; ty_arrow{'c; 'd}} <--> bfalse
+interactive_rw ty_eq4_lock_int {| reduce |} : ty_eq4{ty_lock; ty_int} <--> bfalse
+interactive_rw ty_eq4_lock_bool {| reduce |} : ty_eq4{ty_lock; ty_bool} <--> bfalse
+interactive_rw ty_eq4_lock_unit {| reduce |} : ty_eq4{ty_lock; ty_unit} <--> bfalse
+interactive_rw ty_eq4_lock_cap {| reduce |} : ty_eq4{ty_lock; ty_cap} <--> bfalse
+interactive_rw ty_eq4_lock_lock {| reduce |} : ty_eq4{ty_lock; ty_lock} <--> btrue
+interactive_rw ty_eq4_lock_arrow {| reduce |} : ty_eq4{ty_lock; ty_arrow{'c; 'd}} <--> bfalse
+interactive_rw ty_eq4_arrow_int {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_int} <--> bfalse
+interactive_rw ty_eq4_arrow_bool {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_bool} <--> bfalse
+interactive_rw ty_eq4_arrow_unit {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_unit} <--> bfalse
+interactive_rw ty_eq4_arrow_cap {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_cap} <--> bfalse
 interactive_rw ty_eq4_arrow_lock {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_lock} <--> bfalse
-interactive_rw ty_eq4_int_int {| reduce |} : ty_eq4{ty_int; ty_int} <--> ty_eq2{ty_int; ty_int}
-interactive_rw ty_eq4_int_bool {| reduce |} : ty_eq4{ty_int; ty_bool} <--> ty_eq2{ty_int; ty_bool}
-interactive_rw ty_eq4_int_unit {| reduce |} : ty_eq4{ty_int; ty_unit} <--> ty_eq2{ty_int; ty_unit}
-interactive_rw ty_eq4_int_cap {| reduce |} : ty_eq4{ty_int; ty_cap} <--> ty_eq2{ty_int; ty_cap}
-interactive_rw ty_eq4_int_arrow {| reduce |} : ty_eq4{ty_int; ty_arrow{'c; 'd}} <--> ty_eq2{ty_int; ty_arrow{'c; 'd}}
-interactive_rw ty_eq4_bool_int {| reduce |} : ty_eq4{ty_bool; ty_int} <--> ty_eq2{ty_bool; ty_int}
-interactive_rw ty_eq4_bool_bool {| reduce |} : ty_eq4{ty_bool; ty_bool} <--> ty_eq2{ty_bool; ty_bool}
-interactive_rw ty_eq4_bool_unit {| reduce |} : ty_eq4{ty_bool; ty_unit} <--> ty_eq2{ty_bool; ty_unit}
-interactive_rw ty_eq4_bool_cap {| reduce |} : ty_eq4{ty_bool; ty_cap} <--> ty_eq2{ty_bool; ty_cap}
-interactive_rw ty_eq4_bool_arrow {| reduce |} : ty_eq4{ty_bool; ty_arrow{'c; 'd}} <--> ty_eq2{ty_bool; ty_arrow{'c; 'd}}
-interactive_rw ty_eq4_unit_int {| reduce |} : ty_eq4{ty_unit; ty_int} <--> ty_eq2{ty_unit; ty_int}
-interactive_rw ty_eq4_unit_bool {| reduce |} : ty_eq4{ty_unit; ty_bool} <--> ty_eq2{ty_unit; ty_bool}
-interactive_rw ty_eq4_unit_unit {| reduce |} : ty_eq4{ty_unit; ty_unit} <--> ty_eq2{ty_unit; ty_unit}
-interactive_rw ty_eq4_unit_cap {| reduce |} : ty_eq4{ty_unit; ty_cap} <--> ty_eq2{ty_unit; ty_cap}
-interactive_rw ty_eq4_unit_arrow {| reduce |} : ty_eq4{ty_unit; ty_arrow{'c; 'd}} <--> ty_eq2{ty_unit; ty_arrow{'c; 'd}}
-interactive_rw ty_eq4_cap_int {| reduce |} : ty_eq4{ty_cap; ty_int} <--> ty_eq2{ty_cap; ty_int}
-interactive_rw ty_eq4_cap_bool {| reduce |} : ty_eq4{ty_cap; ty_bool} <--> ty_eq2{ty_cap; ty_bool}
-interactive_rw ty_eq4_cap_unit {| reduce |} : ty_eq4{ty_cap; ty_unit} <--> ty_eq2{ty_cap; ty_unit}
-interactive_rw ty_eq4_cap_cap {| reduce |} : ty_eq4{ty_cap; ty_cap} <--> ty_eq2{ty_cap; ty_cap}
-interactive_rw ty_eq4_cap_arrow {| reduce |} : ty_eq4{ty_cap; ty_arrow{'c; 'd}} <--> ty_eq2{ty_cap; ty_arrow{'c; 'd}}
-interactive_rw ty_eq4_arrow_int {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_int} <--> ty_eq2{ty_arrow{'a; 'b}; ty_int}
-interactive_rw ty_eq4_arrow_bool {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_bool} <--> ty_eq2{ty_arrow{'a; 'b}; ty_bool}
-interactive_rw ty_eq4_arrow_unit {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_unit} <--> ty_eq2{ty_arrow{'a; 'b}; ty_unit}
-interactive_rw ty_eq4_arrow_cap {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_cap} <--> ty_eq2{ty_arrow{'a; 'b}; ty_cap}
-interactive_rw ty_eq4_arrow_arrow {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_arrow{'c; 'd}} <--> ty_eq2{ty_arrow{'a; 'b}; ty_arrow{'c; 'd}}
-interactive_rw no_cap4_lock {| reduce |} : no_cap4{ty_lock} <--> bfalse
-interactive_rw no_cap4_int {| reduce |} : no_cap4{ty_int} <--> no_cap{ty_int}
-interactive_rw no_cap4_bool {| reduce |} : no_cap4{ty_bool} <--> no_cap{ty_bool}
-interactive_rw no_cap4_unit {| reduce |} : no_cap4{ty_unit} <--> no_cap{ty_unit}
-interactive_rw no_cap4_cap {| reduce |} : no_cap4{ty_cap} <--> no_cap{ty_cap}
-interactive_rw no_cap4_arrow {| reduce |} : no_cap4{ty_arrow{'a; 'b}} <--> no_cap{ty_arrow{'a; 'b}}
+interactive_rw ty_eq4_arrow_arrow {| reduce |} : ty_eq4{ty_arrow{'a; 'b}; ty_arrow{'c; 'd}} <--> band{ty_eq4{'a; 'c}; ty_eq4{'b; 'd}}
+interactive_rw no_cap4_int {| reduce |} : no_cap4{ty_int} <--> btrue
+interactive_rw no_cap4_bool {| reduce |} : no_cap4{ty_bool} <--> btrue
+interactive_rw no_cap4_unit {| reduce |} : no_cap4{ty_unit} <--> btrue
+interactive_rw no_cap4_cap {| reduce |} : no_cap4{ty_cap} <--> bfalse
+interactive_rw no_cap4_lock {| reduce |} : no_cap4{ty_lock} <--> btrue
+interactive_rw no_cap4_arrow {| reduce |} : no_cap4{ty_arrow{'a; 'b}} <--> band{no_cap4{'a}; no_cap4{'b}}
 interactive_rw tc_arrow4_arrow {| reduce |} : tc_arrow4{ty_arrow{'a; 'b}; 't} <--> ifthenelse{ty_eq4{'a; 't}; inl{'b}; inr{it}}
 
 (* tc4, one equation per form: L2's re-stated, then the four new ones. *)
@@ -355,3 +366,5 @@ interactive_rw l4p1_ty : tc4{0; nil; l4p1} <--> inl{ty_int}
 interactive_rw l4p2_ty : tc4{0; nil; l4p2} <--> inl{ty_int}
 interactive_rw l4n1_ty : tc4{0; nil; l4n1} <--> inr{it}
 interactive_rw l4n2_ty : tc4{0; nil; l4n2} <--> inr{it}
+(* F12 lifted: a function over a lock is typed (it was rejected before vir's 07:25 ruling). *)
+interactive_rw l4f1_ty : tc4m{bfalse; 0; nil; a_lam{ty_lock; l. e_ret{lit0}}} <--> inl{ty_arrow{ty_lock; ty_int}}

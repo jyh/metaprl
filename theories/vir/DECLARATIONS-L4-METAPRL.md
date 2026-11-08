@@ -248,3 +248,15 @@ a child's successor, whose store is the child's (the induction hypothesis at tha
 effstep4's, which for a lock operation is the input store exactly (`lockop_store_e`: every inl branch of lockop returns
 (v, (s, k'))) and for an O2 operation keeps store_ok by L2's `effop_store_ok`. No reading of F6 changes; the census at
 this sha is the verdict.
+
+## F15. Amendment: the rules module and the frame rule's reading (2026-11-08 14:5x PST, by `date`; file hash before a38d5556f5b3bfd2)
+Module `virl4_rules` (after virl4_tri in MetaprlInfo): the six rules of F6 (Q5's population), each a theorem about
+`triple4` as virl4_tri defines it. **Declared AFTER the frame rule was proved** (stated and proved 14:4x–14:5x, this
+section written at 14:5x): the reading below is the statement as proved, not chosen ahead of it.
+- **frame** `triple4_frame`: {P} e {Q}₄ ⇒ {P ∗ R} e {v. Q v ∗ R}₄ for ANY R ∈ Assn, with the SAME table J; no side
+  condition on R. Why none is needed here: safe4 re-quantifies the environment frame sf at every step, so R's cells ride
+  in that frame (moved in at each step, `st3_frame_in`, and back out at each successor, `st3_frame_out`), and they are
+  never in the free locks' pool si. The proof is `safe4_frame_aux`, induction on the step index.
+- The store algebra it consumes is new here and stated pointwise from L2's `st_union`: `st_union_comm` (with
+  `ljoin_comm`, `union_eta`), and L2's `st_union_la` / `st_union_ra` used in elimination form.
+- par, newlock, acquire, release, let: not yet stated; each will be declared here before its proof.

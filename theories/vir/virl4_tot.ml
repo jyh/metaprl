@@ -108,3 +108,26 @@ interactive cmap_wf 'A :
    [wf] sequent { <H> >- 'l in list{'A} } -->
    [wf] sequent { <H>; c: 'A >- 'F['c] in list{'B} } -->
    sequent { <H> >- cmap{'l; c. 'F['c]} in list{'B} }
+
+(* The value a closed ret returns, and the join of two closed rets. *)
+interactive cfg4_type {| intro [] |} : sequent { <H> >- Cfg4 Type }
+
+interactive retv4_0_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- "assert"{is_terminal{'e}} } -->
+   sequent { <H> >- retv4{'e} in BTerm{0} + unit }
+
+interactive subst2_wf :
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- bdepth{'b} = 2 in nat } -->
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v2 in BTerm{0} } -->
+   sequent { <H> >- subst{subst{'b; 'v1}; 'v2} in BTerm{0} }
+
+interactive join4_0_wf :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- bdepth{'b} = 2 in nat } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- join4{'e1; 'e2; 'b; 'sk} in list{Cfg4} }

@@ -165,3 +165,16 @@ that the binding form fires G2(b)'s trigger in its NARROWEST form (two single-ca
   virl2_rules whole, every rule of each layer. `[wf]` labels in the statement, comments stripped, rewrites never counted.
 - **Blindness, from vir's word:** no `git log` in any vir checkout or the public repo without a thought-out path limit; nothing
   under `l4/`; no RESULTS-10, until L4 is scored. Errata and object files by exact path.
+
+## F12. Amendment: two readings in ⊢₄ and one in ⟶₄, met while building (2026-11-08 07:2x PST; file hash before 7dea85c6afd27021 at d2fc1bb1b)
+- **lock is kept out of λ / fix types** (`no_cap4`, virl4_typing 91269ef60), as cap is at L2, and **type equality knows lock at a
+  type's top only** (`ty_eq4` = ty_eq2 plus lock; an arrow type is compared by ty_eq2). OBJECT-L4 makes lock non-linear and
+  duplicable; nothing in the object puts a lock in a function type, and no N-program has a function. So a program with a
+  function over locks is REJECTED by this arm's ⊢₄ where the object is silent. Stated so no reader counts it as a gap in N1-N4,
+  and so the Lean arm's reading can be compared. **Open, not owed:** lift it (ty_eq4 recursive through arrows) if vir rules the
+  object means it.
+- **par's binder names** are n and n+1 and the body and both sides are checked at counter n+2 (one fresh name per cap-typed
+  binder, F1/F3); the binders join Δ through `dl_add` (never an append of nil).
+- **⟶₄'s lock table** (virl4_step): lock ids are `lfresh` (one past the largest), never removed; `newlock` requires the
+  capability's region to be live and does not check that no other lock guards it (⊢₄ consumes the capability, so a typed
+  program cannot lock one region twice). `release` faults unless the lock is held AND the capability names its region.

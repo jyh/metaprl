@@ -179,7 +179,7 @@ that the binding form fires G2(b)'s trigger in its NARROWEST form (two single-ca
   capability's region to be live and does not check that no other lock guards it (⊢₄ consumes the capability, so a typed
   program cannot lock one region twice). `release` faults unless the lock is held AND the capability names its region.
 
-## F13. Amendment: vir's two rulings (11-08 07:25, @99,104,196) taken in one re-proof pass (2026-11-08 07:4x PST; file hash before d26b29b255f82882 at ed7f131fd)
+## F13. Amendment: vir's two rulings (11-08 07:25, @99,104,196) taken in one re-proof pass (2026-11-08 07:4x PST; file hash before d26b29b255f82882 at ed7f131fd; erasure bullets filled 08:2x, hash before 03a3e425da9881a6 at 8d298a808)
 - **F12's first bullet is LIFTED** (virl4_typing 7cf69c63b): `ty_eq4` is recursive through arrows with lock; `no_cap4` keeps cap,
   and only cap, out of λ / fix types (OBJECT-L2 §4 excludes cap by name; lock is non-linear). A function over a lock types
   (test `l4f1_ty`; red: lock excluded again leaves it unprovable, tools `l4/MUTANT-f12.txt`). The rest of F12 stands.
@@ -193,10 +193,21 @@ that the binding form fires G2(b)'s trigger in its NARROWEST form (two single-ca
   - ⊢₄ (virl4_typing 705c6f766): `newlock` takes two arguments, the second of type int; the checker reads no invariant.
   - The programs: N1 and N3 write `newlock(c, 0)` with J(0) the row's predicate; N4's ℓb starts in the table with index 0.
     The traces l4t1/l4t2 and the tests l4p1/l4n1/l4n2 carry index 0.
-  - **The object's own test, proved as stored rules** (virl4_erase): erasing the index column changes no step and no fault —
-    the indexed successor list, its configurations' index column dropped, EQUALS the successor list of the step that drops
-    newlock's second argument and runs on the two-column table; the same for fault4. A red control: a step that READS the
-    column (acquire blocks unless the lock's index is 0) breaks it. Names and shas posted when proved.
+  - **The object's own test, proved as stored rules** (virl4_erase, 25/25 FRESH and GROUNDED at 12b54061d, 0 prims).
+    Stated as: two lock tables that differ ONLY in the index column (`setinv{sk; i}` replaces it by any i) give
+    - `l4succ_erase`: the same successor list once each configuration's index column is dropped (`cfgE`), and
+    - `fault4_erase`: the same fault verdict;
+    - `effstep4_erase`: the same for one effect (the only place ⟶₄ meets the table), and
+    - `lockop_index_erase`: two newlocks that differ only in the index ARGUMENT give the same result, column dropped.
+    The first two are one-level BTerm inductions (l4succ0_erase_aux, fault40_erase_aux) whose effect case cites
+    effstep4_erase. **This form, not a comparison with a separately defined index-free step:** it needs no second step
+    definition, and with lockop_index_erase it says the index, argument and column, is read by no step.
+  - **Red control** (tools `l4/MUTANT-erase.txt`): acquire made to READ the column (it blocks unless the column is empty)
+    leaves effstep4_erase FALSE (its remaining goal compares two different conditions) and exactly its four dependents
+    (both inductions, both top rules) ungrounded; virl4_tot re-proved 41/41 under the mutant so nothing else moved. The
+    unmutated control census: sig 13, step 52, totality 41, typing 74, erase 25, all GROUNDED.
 - **Cost the model choice bought** (vir's condition 3; ledger line): the re-proof of ⟶₄ / its totality / ⊢₄ was mechanical:
   four table lemmas re-stated or added (lk_snd_wf, lk_pair_wf; lk_held_wf, lk_inv_wf new), every other stored proof replayed
-  unchanged; ~15 min. The erasure rules are the larger part and are costed when they land.
+  unchanged; ~15 min. The erasure rules: ~35 min, no proof past ~100 tactic applications in one refine except the par
+  case of l4succ0_erase_aux (six refines); the new tactic kit (splitAllT, prodHypsT, sqHypSubstT, ~60 lines of ML in
+  virl4_erase) is tactic-building and its own line.

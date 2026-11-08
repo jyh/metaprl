@@ -277,3 +277,18 @@ section written at 14:5x): the reading below is the statement as proved, not cho
   congruence facts for a GENERAL e1 (the step4_let_* / fault4_let_* equations are per head form): (K1) e1 not terminal ⇒
   fault4 of the let = fault4 of e1; (K2) a member of the let's l4succ is, for e1 not terminal, (let c'.1 in e2, c'.2) for a
   member c' of e1's l4succ, and for e1 = ret a, (e2[v], sk) with aeval4 a = inl v. Each is proved, none assumed.
+
+## F15 let status (2026-11-08 15:34 PST, by `date`; file hash before a0f0717983cb801b)
+**`triple4_let` is PROVED** (virl4_rules 24/24 FRESH at 1032d5dab), against the declaration above (3fdea281e), unchanged: the
+statement, its four readings and its plan are the ones proved. What the plan named and the proof needed besides:
+- K1 as `let_nofault_t` / `let_nofault_nt`, from `fault4_let_gen` (fault4 one level at a GENERAL bound term: no condition);
+  K2 as `let_succ_cases` (conclusion form) and `let_succ_e` (its elimination on the last hypothesis), from `l4succ_let_gen`
+  (l4succ one level at a general bound term; the body appears as e2[v] by reduce_subst). Both K-lemmas carry the let's wf
+  at every closed bound term (`z: BTerm{0} >- e_let{…} in BTerm{0}`), which the declaration lists among triple4_let's
+  premises; they needed it too, so it is a premise of each.
+- `safe4_let_aux` by induction on n exactly as planned; at n+1 the case split is `term_cases` (is e1 terminal); the
+  terminal case reads e1's terminal clause by `sumc4` on retv4 e1 (inr gives void; inl gives R at the value), and the
+  successor is e2[v] at the SAME s, pool and frame (reading (ii)); the non-terminal case takes e1's successor's split and
+  the induction hypothesis at its term.
+- Kit restated in this module for its ML: `sumc4` (virl2_rules' sum_cases), `lmap_cfg_e` (mem_lmap_elim at Cfg4 on the
+  last hypothesis). No reading of F6 changes; the census at this sha is the verdict.

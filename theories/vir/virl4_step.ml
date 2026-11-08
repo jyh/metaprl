@@ -142,9 +142,12 @@ define unfold_fault4 : fault4{'c} <-->
             decide{argev4{hd{tl{tl{'st}}}}; vs.
                decide{effstep4{'o; 'vs; 'sk}; rs. bfalse; x. bnot{blocks4{'o; 'vs; snd{'sk}}}};
                x. btrue}};
-      ifthenelse{bor{is_same_op{'op; app_op}; is_same_op{'op; if_op}};
-         is_nil{l4succ{('e, 'sk)}};
-      btrue}}}}}}}}} 'c
+      ifthenelse{is_same_op{'op; app_op};
+         decide{aeval4{hd{'st}}; f. decide{aeval4{hd{tl{'st}}}; v.
+            decide{app_val{'f; 'v}; e1. bfalse; x. btrue}; x. btrue}; x. btrue};
+      ifthenelse{is_same_op{'op; if_op};
+         decide{aeval4{hd{'st}}; v. ifthenelse{is_true{'v}; bfalse; ifthenelse{is_false{'v}; bfalse; btrue}}; x. btrue};
+      btrue}}}}}}}}}} 'c
 
 (* The configurations n steps away, and reachability. *)
 define unfold_Cfg4 : Cfg4 <--> BTerm{0} * (Store * Locks)
@@ -204,8 +207,120 @@ interactive_rw step4_eff {| reduce |} :
 interactive_rw aeval4_lockv {| reduce |} : aeval4{lockv{'l}} <--> inl{lockv{'l}}
 interactive_rw aeval4_capv {| reduce |} : aeval4{capv{'p}} <--> inl{capv{'p}}
 interactive_rw aeval4_unit {| reduce |} : aeval4{a_unit} <--> inl{a_unit}
+interactive_rw retv4_ret {| reduce |} : retv4{e_ret{'a}} <--> aeval4{'a}
+interactive_rw aeval4_true {| reduce |} : aeval4{a_true} <--> aeval2{a_true}
+interactive_rw aeval4_false {| reduce |} : aeval4{a_false} <--> aeval2{a_false}
+interactive_rw aeval4_num_z {| reduce |} : aeval4{num_z} <--> aeval2{num_z}
+interactive_rw aeval4_num_b0 {| reduce |} : aeval4{num_b0{'n}} <--> aeval2{num_b0{'n}}
+interactive_rw aeval4_num_b1 {| reduce |} : aeval4{num_b1{'n}} <--> aeval2{num_b1{'n}}
+interactive_rw aeval4_num_neg {| reduce |} : aeval4{num_neg{'n}} <--> aeval2{num_neg{'n}}
+interactive_rw aeval4_lam {| reduce |} : aeval4{a_lam{'ty; x. 'e['x]}} <--> aeval2{a_lam{'ty; x. 'e['x]}}
+interactive_rw aeval4_fix {| reduce |} : aeval4{a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}} <--> aeval2{a_fix{'ty1; 'ty2; f, x. 'e['f; 'x]}}
+interactive_rw aeval4_prim {| reduce |} : aeval4{a_prim{'p; 'al}} <--> aeval2{a_prim{'p; 'al}}
 interactive_rw lockid_lockv {| reduce |} : ('l in int) --> lockid{lockv{'l}} <--> inl{'l}
 
 interactive_rw argev4_nil {| reduce |} : argev4{args_nil} <--> inl{nil}
 interactive_rw argev4_cons {| reduce |} :
    argev4{args_cons{'a; 'r}} <--> decide{aeval4{'a}; v. decide{argev4{'r}; vs. inl{'v :: 'vs}; x. inr{it}}; x. inr{it}}
+
+(* The three lock operations, one equation each (inputs section 2). *)
+interactive_rw lockop_newlock {| reduce |} :
+   ('p in int) -->
+   lockop{newlock_op; capv{'p} :: nil; 's; 'k} <-->
+   decide{lget{st_r{'s}; 'p}; n.
+      inl{(lockv{lfresh{fst{'k}}}, ('s, ((lfresh{fst{'k}}, 'p) :: fst{'k}, (lfresh{fst{'k}}, 0) :: snd{'k})))}; x. inr{it}}
+
+interactive_rw lockop_acquire {| reduce |} :
+   ('i in int) -->
+   lockop{acquire_op; lockv{'i} :: nil; 's; 'k} <-->
+   decide{lget{fst{'k}; 'i}; p. decide{lget{snd{'k}; 'i}; h.
+      ifthenelse{beq_int{'h; 0}; inl{(capv{'p}, ('s, (fst{'k}, lset{snd{'k}; 'i; 1})))}; inr{it}}; x. inr{it}}; x. inr{it}}
+
+interactive_rw lockop_release {| reduce |} :
+   ('i in int) --> ('q in int) -->
+   lockop{release_op; lockv{'i} :: capv{'q} :: nil; 's; 'k} <-->
+   decide{lget{fst{'k}; 'i}; p. decide{lget{snd{'k}; 'i}; h.
+      ifthenelse{band{beq_int{'h; 1}; beq_int{'p; 'q}}; inl{(a_unit, ('s, (fst{'k}, lset{snd{'k}; 'i; 0})))}; inr{it}};
+      x. inr{it}}; x. inr{it}}
+
+(* effstep4: a lock operation goes to lockop; an L2 operation is L2's effop on the store, the lock table kept. *)
+interactive_rw effstep4_newlock {| reduce |} : effstep4{newlock_op; 'vs; 'sk} <--> lockop{newlock_op; 'vs; fst{'sk}; snd{'sk}}
+interactive_rw effstep4_acquire {| reduce |} : effstep4{acquire_op; 'vs; 'sk} <--> lockop{acquire_op; 'vs; fst{'sk}; snd{'sk}}
+interactive_rw effstep4_release {| reduce |} : effstep4{release_op; 'vs; 'sk} <--> lockop{release_op; 'vs; fst{'sk}; snd{'sk}}
+interactive_rw effstep4_alloc {| reduce |} :
+   effstep4{alloc_op; 'vs; 'sk} <--> decide{effop{alloc_op; 'vs; fst{'sk}}; rs. inl{(fst{'rs}, (snd{'rs}, snd{'sk}))}; x. inr{it}}
+interactive_rw effstep4_load {| reduce |} :
+   effstep4{load_op; 'vs; 'sk} <--> decide{effop{load_op; 'vs; fst{'sk}}; rs. inl{(fst{'rs}, (snd{'rs}, snd{'sk}))}; x. inr{it}}
+interactive_rw effstep4_store {| reduce |} :
+   effstep4{store_op; 'vs; 'sk} <--> decide{effop{store_op; 'vs; fst{'sk}}; rs. inl{(fst{'rs}, (snd{'rs}, snd{'sk}))}; x. inr{it}}
+interactive_rw effstep4_free {| reduce |} :
+   effstep4{free_op; 'vs; 'sk} <--> decide{effop{free_op; 'vs; fst{'sk}}; rs. inl{(fst{'rs}, (snd{'rs}, snd{'sk}))}; x. inr{it}}
+
+(* fault4, one equation per form. *)
+interactive_rw fault4_ret {| reduce |} : fault4{(e_ret{'a}, 'sk)} <--> bfalse
+
+interactive_rw fault4_let_ret {| reduce |} :
+   fault4{(e_let{'ty; e_ret{'a}; x. 'e2['x]}, 'sk)} <--> decide{aeval4{'a}; v. bfalse; x. btrue}
+
+interactive_rw fault4_let_let {| reduce |} :
+   fault4{(e_let{'ty; e_let{'ty1; 'e1; y. 'e3['y]}; x. 'e2['x]}, 'sk)} <--> fault4{(e_let{'ty1; 'e1; y. 'e3['y]}, 'sk)}
+
+interactive_rw fault4_let_app {| reduce |} :
+   fault4{(e_let{'ty; e_app{'a1; 'a2}; x. 'e2['x]}, 'sk)} <--> fault4{(e_app{'a1; 'a2}, 'sk)}
+
+interactive_rw fault4_let_if {| reduce |} :
+   fault4{(e_let{'ty; e_if{'a; 'e1; 'e3}; x. 'e2['x]}, 'sk)} <--> fault4{(e_if{'a; 'e1; 'e3}, 'sk)}
+
+interactive_rw fault4_let_eff {| reduce |} :
+   ('o in Operator) -->
+   fault4{(e_let{'ty; e_eff{'ty1; 'o; 'al; y. 'e3['y]}; x. 'e2['x]}, 'sk)} <--> fault4{(e_eff{'ty1; 'o; 'al; y. 'e3['y]}, 'sk)}
+
+interactive_rw fault4_let_par {| reduce |} :
+   fault4{(e_let{'ty; e_par{'t1; 't2; 'e1; 'e3; y1, y2. 'e4['y1; 'y2]}; x. 'e2['x]}, 'sk)} <-->
+   fault4{(e_par{'t1; 't2; 'e1; 'e3; y1, y2. 'e4['y1; 'y2]}, 'sk)}
+
+interactive_rw fault4_par {| reduce |} :
+   fault4{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)} <-->
+   ifthenelse{band{is_terminal{'e1}; is_terminal{'e2}};
+      ifthenelse{is_nil{join4{'e1; 'e2; bind{x1. bind{x2. 'e['x1; 'x2]}}; 'sk}}; btrue; bfalse};
+      bor{band{bnot{is_terminal{'e1}}; fault4{('e1, 'sk)}}; band{bnot{is_terminal{'e2}}; fault4{('e2, 'sk)}}}}
+
+interactive_rw fault4_eff {| reduce |} :
+   ('o in Operator) -->
+   fault4{(e_eff{'ty; 'o; 'al; x. 'e['x]}, 'sk)} <-->
+   decide{argev4{'al}; vs. decide{effstep4{'o; 'vs; 'sk}; rs. bfalse; x. bnot{blocks4{'o; 'vs; snd{'sk}}}}; x. btrue}
+
+interactive_rw fault4_app {| reduce |} :
+   fault4{(e_app{'a1; 'a2}, 'sk)} <-->
+   decide{aeval4{'a1}; f. decide{aeval4{'a2}; v. decide{app_val{'f; 'v}; e1. bfalse; x. btrue}; x. btrue}; x. btrue}
+interactive_rw fault4_if {| reduce |} :
+   fault4{(e_if{'a; 'e1; 'e2}, 'sk)} <-->
+   decide{aeval4{'a}; v. ifthenelse{is_true{'v}; bfalse; ifthenelse{is_false{'v}; bfalse; btrue}}; x. btrue}
+
+(* Trace tests (types are carried, not read, by the step), as virl2_step's l2t1..l2t3:
+ *    l4t1  c <- alloc(1); l <- newlock(c); d <- acquire(l); d2 <- acquire(l); ret 0
+ *          after 3 steps it BLOCKS: not terminal, no successor, not a fault
+ *    l4t2  the same with release(l, d) before the second acquire: after 5 steps it is terminal (l4t1's red control)
+ *    l4t3  par{ret 1; ret 2; x1, x2. ret x2}: one step, the join, to a single terminal
+ *    l4t4  par{(let x <- ret 1 in ret x); (let y <- ret 2 in ret y); x1, x2. ret x2}: two interleavings, so
+ *          three steps reach exactly two configurations *)
+define unfold_l4blk : l4blk{'c} <--> band{bnot{is_terminal{fst{'c}}}; band{is_nil{l4succ{'c}}; bnot{fault4{'c}}}}
+define unfold_l4t1 : l4t1 <-->
+   e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_int; newlock_op; args_cons{'c; args_nil}; l.
+   e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d.
+   e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d2. e_ret{lit0}}}}}
+define unfold_l4t2 : l4t2 <-->
+   e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_int; newlock_op; args_cons{'c; args_nil}; l.
+   e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d.
+   e_eff{ty_int; release_op; args_cons{'l; args_cons{'d; args_nil}}; u.
+   e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d2. e_ret{lit0}}}}}}
+define unfold_l4t3 : l4t3 <--> e_par{ty_int; ty_int; e_ret{lit1}; e_ret{lit2}; x1, x2. e_ret{'x2}}
+define unfold_l4t4 : l4t4 <-->
+   e_par{ty_int; ty_int; e_let{ty_int; e_ret{lit1}; x. e_ret{'x}}; e_let{ty_int; e_ret{lit2}; y. e_ret{'y}}; x1, x2. e_ret{'x2}}
+
+interactive_rw l4t1_blocks : list_ind{l4reach{3; (l4t1, (st0, lk0))}; bfalse; h, t, r. l4blk{'h}} <--> btrue
+interactive_rw l4t2_ends : list_ind{l4reach{5; (l4t2, (st0, lk0))}; bfalse; h, t, r. is_terminal{fst{'h}}} <--> btrue
+interactive_rw l4t3_join : list_ind{l4reach{1; (l4t3, (st0, lk0))}; bfalse; h, t, r. band{is_terminal{fst{'h}}; is_nil{'t}}} <--> btrue
+interactive_rw l4t4_two : length{l4reach{3; (l4t4, (st0, lk0))}} <--> 2

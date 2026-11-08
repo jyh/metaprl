@@ -24,3 +24,8 @@ declare Cfg4
 declare l4reach{'n; 'c}
 declare reach4{'c; 'c1}
 declare lk0
+declare l4blk{'c}
+declare l4t1
+declare l4t2
+declare l4t3
+declare l4t4

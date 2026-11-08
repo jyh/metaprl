@@ -240,6 +240,12 @@ interactive triple4_let 'R :
    sequent { <H>; v: BTerm{0} >- triple4{'J; 'R 'v; 'e2['v]; 'Q} } -->
    sequent { <H> >- triple4{'J; 'P; e_let{'ty; 'e1; x. 'e2['x]}; 'Q} }
 
+(* THE par RULE (F15 par, declared before this proof at 9ddae8cd6).  First safe4's downward closure. *)
+interactive safe4_mono_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   sequent { <H> >- all n: nat. all e: BTerm{0}. all s: Store. (safe4{'n +@ 1; 'e; 's; 'J; 'Q} => safe4{'n; 'e; 's; 'J; 'Q}) }
+
 (* Case-split the scrutinee of the decide in a membership goal (read off the goal, never retyped), at BTerm{0} + unit,
    by sumc4 (virl2_rules' sum_cases restated here, since that rule is not in this module's ML scope). *)
 let decSumT = funT (fun p ->
@@ -267,7 +273,9 @@ let instLetT = funT (fun p ->
 (* Rewrite by c in every hypothesis it applies to (rwHypsT (sweepDnC unfold_Cfg4): a component's membership reads off a
    pair type; the definition's rewrite is not in this module's ML scope, so it is passed in). *)
 let rwHypsT c = funT (fun p ->
-   let rec go i = if i > Sequent.hyp_count p then idT else tryT (rw c i) thenT go (i + 1) in go 1)
+   let n = Sequent.hyp_count p in
+   let is_hyp i = try ignore (Sequent.nth_hyp p i); true with _ -> false in
+   let rec go i = if i > n then idT else if is_hyp i then tryT (rw c i) thenT go (i + 1) else go (i + 1) in go 1)
 
 (* term_cases at the variable bound at hypothesis k. *)
 let termCasesT k = funT (fun p -> term_cases (mk_var_term (Sequent.nth_binding p k)))

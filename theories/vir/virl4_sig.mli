@@ -6,7 +6,7 @@ declare l4_newlock
 declare l4_acquire
 declare l4_release
 declare l4_lockv{'l}
-declare l4_par{'e1; 'e2; x1, x2. 'e}
+declare l4_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e}
 
 declare lock_op
 declare newlock_op

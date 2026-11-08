@@ -10,7 +10,8 @@
  *    O4 = O2 @ [newlock; acquire; release]
  * newlock, acquire and release are L1's effect binder e_eff{ty; o; args; x. e}
  * with o in O4 (no new expression former for them).  par is a new expression
- * former, and it BINDS (F1): par{e1; e2; x1, x2. e}.  It and the runtime lock
+ * former, and it BINDS (F1, L4-E1): par{t1; t2; e1; e2; x1, x2. e}, the two
+ * binder types carried as let carries one.  It and the runtime lock
  * <l> (one child, an L1 numeral) are operators OUTSIDE sig_ops{sig4}.  The
  * languages are written as APPENDS on L2's lists, so each inclusion is one
  * append; as SETS of operators they are F1's:
@@ -34,14 +35,14 @@ declare l4_release
 
 (* The runtime lock <l>, and par. *)
 declare l4_lockv{'l}
-declare l4_par{'e1; 'e2; x1, x2. 'e}
+declare l4_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e}
 
 define unfold_lock_op : lock_op <--> operator[(l4_lock):op]
 define unfold_newlock_op : newlock_op <--> operator[(l4_newlock):op]
 define unfold_acquire_op : acquire_op <--> operator[(l4_acquire):op]
 define unfold_release_op : release_op <--> operator[(l4_release):op]
 define unfold_lockv_op : lockv_op <--> operator[(l4_lockv{it}):op]
-define unfold_par_op : par_op <--> operator[(l4_par{it; it; x1, x2. it}):op]
+define unfold_par_op : par_op <--> operator[(l4_par{it; it; it; it; x1, x2. it}):op]
 
 (* Sigma4.  P is written out as sig1's (P4 = P1). *)
 define unfold_sig4 : sig4 <-->

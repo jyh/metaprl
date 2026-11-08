@@ -5,7 +5,8 @@
  * association lists (Heap * (Heap * Heap)): fst k maps a lock id to the base of the region it guards,
  * fst (snd k) maps it to 0 (free) or 1 (held), and snd (snd k) maps it to the INVARIANT INDEX newlock was given
  * (F13, vir's (A) ruling 11-08 07:25: newlock(c, i), i a numeral naming an invariant in a table the triple is
- * parametric in; RECORDED here and READ by no step: the erasure lemmas l4succ_erase / fault4_erase say so).
+ * parametric in; RECORDED here (vdec, total on BTerm, so not even its numeral-ness is tested) and READ by no step:
+ * the erasure lemmas of virl4_erase say so).
  * Lock ids are never removed; a new one is lfresh (one past the largest).
  *
  * The step is a SUCCESSOR FUNCTION l4succ{c} : list{config}, one fix, one clause per form: every
@@ -54,10 +55,10 @@ define unfold_lfresh : lfresh{'b} <--> list_ind{'b; 0; h, t, m. max{fst{'h} +@ 1
 (* One lock operation on its argument values and (s, k): inl (the result value, (s, k')), or inr (no step). *)
 define unfold_lockop : lockop{'o; 'vs; 's; 'k} <-->
    ifthenelse{is_same_op{'o; newlock_op};
-      l2of{'vs; c, j. ifthenelse{is_num{'j}; decide{capbase{'c}; p. decide{lget{st_r{'s}; 'p}; n.
+      l2of{'vs; c, j. decide{capbase{'c}; p. decide{lget{st_r{'s}; 'p}; n.
          inl{(lockv{lfresh{fst{'k}}}, ('s, ((lfresh{fst{'k}}, 'p) :: fst{'k},
             ((lfresh{fst{'k}}, 0) :: fst{snd{'k}}, (lfresh{fst{'k}}, vdec{'j}) :: snd{snd{'k}}))))};
-         x. inr{it}}; x. inr{it}}; inr{it}}};
+         x. inr{it}}; x. inr{it}}};
    ifthenelse{is_same_op{'o; acquire_op};
       l1of{'vs; l. decide{lockid{'l}; i. decide{lget{fst{'k}; 'i}; p. decide{lget{fst{snd{'k}}; 'i}; h.
          ifthenelse{beq_int{'h; 0}; inl{(capv{'p}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'i; 1}, snd{snd{'k}}))))}; inr{it}};
@@ -231,9 +232,9 @@ interactive_rw argev4_cons {| reduce |} :
 interactive_rw lockop_newlock {| reduce |} :
    ('p in int) -->
    lockop{newlock_op; capv{'p} :: 'j :: nil; 's; 'k} <-->
-   ifthenelse{is_num{'j}; decide{lget{st_r{'s}; 'p}; n.
+   decide{lget{st_r{'s}; 'p}; n.
       inl{(lockv{lfresh{fst{'k}}}, ('s, ((lfresh{fst{'k}}, 'p) :: fst{'k},
-         ((lfresh{fst{'k}}, 0) :: fst{snd{'k}}, (lfresh{fst{'k}}, vdec{'j}) :: snd{snd{'k}}))))}; x. inr{it}}; inr{it}}
+         ((lfresh{fst{'k}}, 0) :: fst{snd{'k}}, (lfresh{fst{'k}}, vdec{'j}) :: snd{snd{'k}}))))}; x. inr{it}}
 
 interactive_rw lockop_acquire {| reduce |} :
    ('i in int) -->

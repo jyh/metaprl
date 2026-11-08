@@ -292,3 +292,22 @@ statement, its four readings and its plan are the ones proved. What the plan nam
   the induction hypothesis at its term.
 - Kit restated in this module for its ML: `sumc4` (virl2_rules' sum_cases), `lmap_cfg_e` (mem_lmap_elim at Cfg4 on the
   last hypothesis). No reading of F6 changes; the census at this sha is the verdict.
+
+## F15 par (2026-11-08 15:36 PST, by `date`; file hash before 0c9ac1dc8ab7fd06). DECLARED BEFORE ITS PROOF: nothing of it is stated in a module yet.
+- **par** `triple4_par 'Q1 'Q2`: {P1} e1 {Q1}₄, {P2} e2 {Q2}₄ and, for EVERY closed v1, v2, {Q1 v1 ∗ Q2 v2} e[v1; v2] {Q}₄
+  give {P1 ∗ P2} par{t1; t2; e1; e2; x1, x2. e} {Q}₄, all with the SAME table J. Q3: NO side condition naming a region;
+  disjointness is the ∗ in the pre-condition and nothing else. Premises: wf of J, P1, P2, e1, e2, Q, Q1, Q2 (each Qi ∈
+  BTerm{0} → Assn), of the par at every closed pair of sides, and of e[v1; v2] at every closed pair; the body premise is the
+  open sequent `v1: BTerm{0}; v2: BTerm{0} >- triple4{…}`.
+- **Readings this fixes, said now:** (i) par BINDS (F1, L4-E1), so its post-condition is the body's: the join consumes
+  Q1 v1 ∗ Q2 v2 at the same s, pool and frame, and costs one step index (as let's step at ret, F15 let (ii)); (ii) a side's
+  step is a step of the par: the stepping side's successor is read at the index the par's successor is read at, and the
+  IDLE side at one index lower, which needs safe4's downward closure `safe4_mono` (safe4{n+1} ⇒ safe4{n}); it is proved,
+  never assumed; (iii) while one side steps, the other side's cells ride in the environment frame, exactly as R's cells
+  do in the frame rule (st3_frame_in / st3_frame_out with sR the idle side's store), and the two sides share the one pool
+  si of free locks' regions; (iv) a par of two terminals is not terminal: it joins, and if its join is stuck it faults,
+  which the two terminal clauses exclude (retv4 must be inl at each side for Qi to hold).
+- **Plan:** `safe4_mono` by induction on n; `safe4_par_aux`, induction on n, motive ∀e1 e2 s1 s2 s.
+  st_union{s; s1; s2} ⇒ safe4{n; e1; s1; J; Q1} ⇒ safe4{n; e2; s2; J; Q2} ⇒ safe4{n; par; s; J; Q}, the body premise
+  quantified over every v1 v2 m s'; step4_par and fault4_par (virl4_step) are already one-level equations at GENERAL
+  sides, so the case split is the append of three lists (join · left · right) and fault4's band/bor.

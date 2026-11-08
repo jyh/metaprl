@@ -277,6 +277,71 @@ interactive_rw l4succ_mkb :
                x. inr{it}}}};
       nil}}}}}
 
+(* A membership in a dest_bterm whose variable branch is nil: the term is a node, named, and the member is in the node
+ * branch (F a meta-variable here, so nothing in it reduces; memDestMkT below reads t and F off the hypothesis). *)
+interactive mem_dest_mk 't 'x 'T bind{d, o, s. 'F['d; 'o; 's]} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- mem{'x; dest_bterm{'t; l, r. nil; d, o, s. 'F['d; 'o; 's]}; 'T} } -->
+   [main] sequent { <H>; md: nat; mo: Operator; ms: list{BTerm}; compatible_shapes{'md; shape{'mo}; 'ms};
+      't ~ mk_bterm{'md; 'mo; 'ms}; mem{'x; 'F['md; 'mo; 'ms]; 'T} >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* Elimination forms on the hypothesis l4succ's clauses leave (each at hypothesis m, the clause's terms read from it). *)
+interactive inl_cfg_e 'H :
+   sequent { <H> >- store_ok{fst{'s}} } -->
+   sequent { <H>; m: inl{('e, 's)} = inl{'x} in Cfg4 + unit; <J['m]> >- store_ok{fst{snd{'x}}} }
+
+interactive dec_e 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'y in 'A + unit } -->
+   [wf] sequent { <H>; a: 'A >- 'F['a] in Cfg4 + unit } -->
+   [main] sequent { <H>; m: decide{'y; a. 'F['a]; b. inr{it}} = inl{'R} in Cfg4 + unit; a: 'A;
+      'y = inl{'a} in 'A + unit; 'F['a] = inl{'R} in Cfg4 + unit >- 'C } -->
+   sequent { <H>; m: decide{'y; a. 'F['a]; b. inr{it}} = inl{'R} in Cfg4 + unit >- 'C }
+
+interactive opt_e :
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H> >- 'y in 'T + unit } -->
+   [main] sequent { <H>; m: mem{'x; opt2l{'y}; 'T}; 'y = inl{'x} in 'T + unit >- 'C } -->
+   sequent { <H>; m: mem{'x; opt2l{'y}; 'T} >- 'C }
+
+interactive app_e :
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H> >- 'l1 in list{'T} } -->
+   [wf] sequent { <H> >- 'l2 in list{'T} } -->
+   [main] sequent { <H>; m: mem{'x; append{'l1; 'l2}; 'T}; mem{'x; 'l1; 'T} >- 'C } -->
+   [main] sequent { <H>; m: mem{'x; append{'l1; 'l2}; 'T}; mem{'x; 'l2; 'T} >- 'C } -->
+   sequent { <H>; m: mem{'x; append{'l1; 'l2}; 'T} >- 'C }
+
+(* A member of a child's successors mapped by F keeps store_ok when F keeps it (the child's induction hypothesis). *)
+interactive lmap_ih_e 'H :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'x in Cfg4 } -->
+   [wf] sequent { <H>; c: Cfg4 >- 'F['c] in Cfg4 } -->
+   sequent { <H> >- all c: Cfg4. (store_ok{fst{snd{'c}}} => store_ok{fst{snd{'F['c]}}}) } -->
+   sequent { <H> >- all sk1: Store * Locks. all c1: Cfg4.
+      (mem{'c1; l4succ{('t, 'sk1)}; Cfg4} => store_ok{fst{'sk1}} => store_ok{fst{snd{'c1}}}) } -->
+   sequent { <H> >- store_ok{fst{'sk}} } -->
+   sequent { <H>; m: mem{'x; lmap{l4succ{('t, 'sk)}; c. 'F['c]}; Cfg4}; <J['m]> >- store_ok{fst{snd{'x}}} }
+
+interactive sq_d0_e 'H :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 's in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'o}; 's} } -->
+   [main] sequent { <H>; q: 't ~ mk_bterm{'d; 'o; 's}; <J['q]>; 'd = 0 in nat >- 'C['q] } -->
+   sequent { <H>; q: 't ~ mk_bterm{'d; 'o; 's}; <J['q]> >- 'C['q] }
+
+interactive same_op_e 'H :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [main] sequent { <H>; q: "assert"{is_same_op{'o; 'X}}; <J['q]>; 'o = 'X in Operator >- 'C['q] } -->
+   sequent { <H>; q: "assert"{is_same_op{'o; 'X}}; <J['q]> >- 'C['q] }
+
 interactive l4succ_store_aux :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. all c1: Cfg4.
@@ -334,3 +399,19 @@ interactive adeq4 'P 's 'si :
 (* Substitute by the squiggle in hypothesis i (left side replaced by right) in clause j; the squiggle goal it raises is
    closed by hypothesis i. *)
 let sqHypT i j = funT (fun p -> sqSubstT (Sequent.nth_hyp p i) j thenT tryT (nthHypT i))
+
+(* mem_dest_mk at hypothesis i = mem{x; dest_bterm{t; l, r. nil; d, o, s. F}; T}: t and bind{d, o, s. F} read off the
+   hypothesis (no term retyped). Leaves the wf goal (t in BTerm) and the main goal; the membership goal closes by i. *)
+let bind3_op = (dest_term << Perv!bind{x, y, z. 'z} >>).term_op
+let memDestMkT i = funT (fun p ->
+   match (dest_term (Sequent.nth_hyp p i)).term_terms with
+      [x; l; ty] ->
+         (match (dest_term (dest_bterm l).bterm).term_terms with
+             [t; _; f] -> mem_dest_mk (dest_bterm t).bterm (dest_bterm x).bterm (dest_bterm ty).bterm (mk_term bind3_op [f])
+                             thenLT [idT; nthHypT i; idT]
+           | _ -> raise (RefineError ("memDestMkT", StringError "not a dest_bterm")))
+    | _ -> raise (RefineError ("memDestMkT", StringError "not a mem")))
+
+(* Instantiate the forall at hypothesis j with the variable bound at hypothesis k (no name retyped: a quoted name is
+   renamed away by the rule that binds it, trap 351). *)
+let instVarT j k = funT (fun p -> Itt_logic.instHypT [mk_var_term (Sequent.nth_binding p k)] j)

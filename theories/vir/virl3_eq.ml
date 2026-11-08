@@ -131,3 +131,136 @@ interactive l3_F_p2 'f :
    sequent { <H> >- 24 <= 'f 0 } -->
    sequent { <H> >- "not"{l3_rd32{'f; 0} = 1297303345 in int} } -->
    sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }
+
+(* The remaining paths take their branch conditions as the booleans the program computes (r3 splits on them).
+   A = the ACL cell 67 + 4 sender + topic, K = the bucket cell 83 + sender. *)
+interactive l3_F_p3a 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ btrue } -->
+   sequent { <H> >- beq_int{'f (67 +@ ((l3_rd32{'f; 4} *@ 4) +@ l3_rd32{'f; 8})); 1} ~ bfalse } -->
+   sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_F_p3b 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ btrue } -->
+   sequent { <H> >- beq_int{'f (67 +@ ((l3_rd32{'f; 4} *@ 4) +@ l3_rd32{'f; 8})); 1} ~ btrue } -->
+   sequent { <H> >- lt_bool{0; 'f (83 +@ l3_rd32{'f; 4})} ~ bfalse } -->
+   sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_F_p5 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ btrue } -->
+   sequent { <H> >- beq_int{'f (67 +@ ((l3_rd32{'f; 4} *@ 4) +@ l3_rd32{'f; 8})); 1} ~ btrue } -->
+   sequent { <H> >- lt_bool{0; 'f (83 +@ l3_rd32{'f; 4})} ~ btrue } -->
+   sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{lset{lset{st_h{'s}; 'p +@ (83 +@ l3_rd32{'f; 4}); ('f (83 +@ l3_rd32{'f; 4})) -@ 1}; 'p +@ 1; 0}; 'p +@ 2; 24}, st_r{'s}))} in bar{BTerm{0} * Store} }
+
+(* The five paths of U_tx, premises as the booleans it computes (ACL before K, as in F). *)
+interactive l3_U_tx_p1 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ bfalse } -->
+   sequent { <H> >- den2c{(subst{l3_U_tx; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 1}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_U_tx_p2 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ bfalse } -->
+   sequent { <H> >- den2c{(subst{l3_U_tx; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_U_tx_p3 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ btrue } -->
+   sequent { <H> >- lt_bool{0; 'f (83 +@ l3_rd32{'f; 4})} ~ bfalse } -->
+   sequent { <H> >- den2c{(subst{l3_U_tx; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_U_tx_p4 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ btrue } -->
+   sequent { <H> >- beq_int{'f (67 +@ ((l3_rd32{'f; 4} *@ 4) +@ l3_rd32{'f; 8})); 1} ~ bfalse } -->
+   sequent { <H> >- lt_bool{0; 'f (83 +@ l3_rd32{'f; 4})} ~ btrue } -->
+   sequent { <H> >- den2c{(subst{l3_U_tx; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{lset{lset{st_h{'s}; 'p +@ (83 +@ l3_rd32{'f; 4}); ('f (83 +@ l3_rd32{'f; 4})) -@ 1}; 'p +@ (83 +@ l3_rd32{'f; 4}); 'f (83 +@ l3_rd32{'f; 4})}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_U_tx_p5 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ btrue } -->
+   sequent { <H> >- beq_int{'f (67 +@ ((l3_rd32{'f; 4} *@ 4) +@ l3_rd32{'f; 8})); 1} ~ btrue } -->
+   sequent { <H> >- lt_bool{0; 'f (83 +@ l3_rd32{'f; 4})} ~ btrue } -->
+   sequent { <H> >- den2c{(subst{l3_U_tx; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{lset{lset{st_h{'s}; 'p +@ (83 +@ l3_rd32{'f; 4}); ('f (83 +@ l3_rd32{'f; 4})) -@ 1}; 'p +@ 1; 0}; 'p +@ 2; 24}, st_r{'s}))} in bar{BTerm{0} * Store} }
+
+(* r3's glue: the branch booleans as squiggles, F's first two paths with boolean premises, U_tx path 4's undone store. *)
+interactive l3_rd32_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'o in int } -->
+   sequent { <H> >- l3_rd32{'f; 'o} in int }
+interactive l3_sq_t :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{'b} } -->
+   sequent { <H> >- 'b ~ btrue }
+interactive l3_sq_f :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{bnot{'b}} } -->
+   sequent { <H> >- 'b ~ bfalse }
+interactive l3_F_p1b 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ bfalse } -->
+   sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 1}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_F_p2b 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} ~ btrue } -->
+   sequent { <H> >- beq_int{l3_rd32{'f; 0}; 1297303345} ~ bfalse } -->
+   sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }
+interactive l3_Kcell :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lget{st_h{'s}; 'p +@ (83 +@ l3_rd32{'f; 4})} = inl{'f (83 +@ l3_rd32{'f; 4})} in int + unit }
+interactive l3_U4_heap :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- lset{lset{lset{st_h{'s}; 'p +@ (83 +@ l3_rd32{'f; 4}); ('f (83 +@ l3_rd32{'f; 4})) -@ 1}; 'p +@ (83 +@ l3_rd32{'f; 4}); 'f (83 +@ l3_rd32{'f; 4})}; 'p +@ 1; 2} = lset{st_h{'s}; 'p +@ 1; 2} in Heap }
+interactive l3_cfg_heq :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'r in Heap } -->
+   sequent { <H> >- 'x = 'y in Heap } -->
+   sequent { <H> >- den2c{('e, ('x, 'r))} = den2c{('e, ('y, 'r))} in bar{BTerm{0} * Store} }
+
+(* R3: on every store whose region p holds a well-formed message f, U_tx means what F means. *)
+interactive r3 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- den2{subst{l3_U_tx; capv{'p}}; 's} = den2{subst{l3_F; capv{'p}}; 's} in bar{BTerm{0} * Store} }

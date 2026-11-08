@@ -11,6 +11,10 @@ describes the two frames that falsify R3 as written and names the Lean arm's fil
 and COUNTS-ONLY bodies of vir's L3 posts. It has NOT read any file under vir's `l3/`, any Lean L3 file, any L3 branch,
 or the Lean arm's L3 declarations.
 
+**AMENDED 2026-11-08 (bus offset 98,970,484, the arm's own declared read):** the "has NOT read" sentence above stopped
+being true at ~01:09-01:10 PST 11-08, when the arm opened vir's `l3/VIRL3/R3False.lean` and `l3/VIRL3/Refusals.lean`.
+R8 and any MetaPRL L3-E1 witness are INFORMED (vir @98,973,184); R3 (proved before the read) and R7 are unaffected on vir's checks; R4-R6 blind.
+
 ## E1. Where the L3 terms and proofs live
 - Files: `theories/vir/virl3_*.ml` (+ `.prla`) on `mojave/vir-l2`. Planned: `virl3_prog` (the numerals, the layout,
   the terms F, U, U_tx, F7 and the store σ8 of R8) · `virl3_typ` (R1, R7) · `virl3_eq` (R2, R3) · `virl3_tri` (R4, R5,

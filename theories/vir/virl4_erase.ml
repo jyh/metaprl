@@ -19,6 +19,7 @@ open Itt_union
 open Itt_list
 open Itt_equal
 open Itt_struct2
+open Itt_squiggle
 
 define unfold_setinv : setinv{'sk; 'i} <--> (fst{'sk}, (fst{snd{'sk}}, (fst{snd{snd{'sk}}}, 'i)))
 define unfold_lkE : lkE{'k} <--> (fst{'k}, fst{snd{'k}})
@@ -128,6 +129,31 @@ interactive fault4_erase :
    [wf] sequent { <H> >- 'i in Heap } -->
    sequent { <H> >- fault4{('e, 'sk)} = fault4{('e, setinv{'sk; 'i})} in bool }
 
+
+
+(* For the congruence cases: an erased successor list is a list of CfgE, and list{CfgE} is sqsimple (an equation of
+   erased lists is a squiggle, which substitutes with no well-formedness obligation). *)
+interactive lmapE_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in list{Cfg4} } -->
+   sequent { <H> >- lmap{'l; c. cfgE{'c}} in list{CfgE} }
+
+interactive cfgE_list_sq :
+   [wf] sequent { <H> >- 'x in list{CfgE} } -->
+   sequent { <H> >- 'x = 'y in list{CfgE} } -->
+   sequent { <H> >- 'x ~ 'y }
+
+(* E2 for steps: two tables that differ only in the index column give the same successor list, the column dropped. *)
+interactive l4succ0_erase_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. all i: Heap.
+      lmap{l4succ{('t, 'sk)}; c. cfgE{'c}} = lmap{l4succ{('t, setinv{'sk; 'i})}; c. cfgE{'c}} in list{CfgE} }
+
+interactive l4succ_erase :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'i in Heap } -->
+   sequent { <H> >- lmap{l4succ{('e, 'sk)}; c. cfgE{'c}} = lmap{l4succ{('e, setinv{'sk; 'i})}; c. cfgE{'c}} in list{CfgE} }
+
 (* The lock-step case split: the first decide / ifthenelse / list_ind in the conclusion whose scrutinee is free of
    bound variables is generalized (genT: no well-formedness of the goal is asked) and split; every occurrence is
    split at once, so a goal whose two sides share their scrutinees is split on both sides together.  The scrutinee's
@@ -174,6 +200,9 @@ let splitOneT closer = funT (fun p ->
                else genT (mk_equal_term list_type l l) thenLT [completeT closer; dT (-1) thenT rw reduceC 0])
 
 let splitAllT closer = repeatT (splitOneT closer)
+
+(* Substitute by the squiggle in hypothesis i (left side replaced by right) in the conclusion; no wf is asked. *)
+let sqHypSubstT i = funT (fun p -> sqSubstT (Sequent.nth_hyp p i) 0 thenT tryT (nthHypT i))
 
 (* Split every hypothesis that is a variable of a product type (a leaf's projections then reduce). *)
 let rec prodHypsF () = funT (fun p ->

@@ -12,3 +12,4 @@ declare CfgE
 topval splitOneT : tactic -> tactic
 topval splitAllT : tactic -> tactic
 topval prodHypsT : tactic
+topval sqHypSubstT : int -> tactic

@@ -170,6 +170,13 @@ interactive mem_append_elim 'l1 'l2 :
    sequent { <H> >- mem{'x; append{'l1; 'l2}; 'T} } -->
    sequent { <H> >- mem{'x; 'l1; 'T} or mem{'x; 'l2; 'T} }
 
+interactive mem_cmap_aux 'A bind{c. 'F['c]} :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H>; c: 'A >- 'F['c] in list{'T} } -->
+   sequent { <H> >- all l: list{'A}. (mem{'x; cmap{'l; c. 'F['c]}; 'T} => exst c: 'A. (mem{'c; 'l; 'A} & mem{'x; 'F['c]; 'T})) }
+
 interactive mem_cmap_elim 'A 'l bind{c. 'F['c]} :
    [wf] sequent { <H> >- 'A Type } -->
    [wf] sequent { <H> >- 'T Type } -->
@@ -179,10 +186,39 @@ interactive mem_cmap_elim 'A 'l bind{c. 'F['c]} :
    sequent { <H> >- mem{'x; cmap{'l; c. 'F['c]}; 'T} } -->
    sequent { <H> >- exst c: 'A. (mem{'c; 'l; 'A} & mem{'x; 'F['c]; 'T}) }
 
+interactive mem_lmap_aux 'A bind{c. 'F['c]} :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H>; c: 'A >- 'F['c] in 'T } -->
+   sequent { <H> >- all l: list{'A}. (mem{'x; lmap{'l; c. 'F['c]}; 'T} => exst c: 'A. (mem{'c; 'l; 'A} & 'x = 'F['c] in 'T)) }
+
+interactive mem_lmap_elim 'A 'l bind{c. 'F['c]} :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H> >- 'l in list{'A} } -->
+   [wf] sequent { <H>; c: 'A >- 'F['c] in 'T } -->
+   sequent { <H> >- mem{'x; lmap{'l; c. 'F['c]}; 'T} } -->
+   sequent { <H> >- exst c: 'A. (mem{'c; 'l; 'A} & 'x = 'F['c] in 'T) }
+
+interactive mem_opt2l_elim 'y :
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H> >- 'y in 'T + unit } -->
+   sequent { <H> >- mem{'x; opt2l{'y}; 'T} } -->
+   sequent { <H> >- 'y = inl{'x} in 'T + unit }
+
 (* l4reach one level (the induction in adeq4_aux reads it). *)
 interactive_rw l4reach_succ : ('m in nat) --> l4reach{'m +@ 1; 'c} <--> cmap{l4reach{'m; 'c}; c1. l4succ{'c1}}
 
-(* One step keeps store_ok (owed: the L4 form of L2's step_store_ok; lockops leave the store as it is). *)
+(* One step keeps store_ok, by induction on the term (the pair quantified inside the motive), as l4succ0_aux. *)
+interactive l4succ_store_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. all c1: Cfg4.
+      (mem{'c1; l4succ{('t, 'sk)}; Cfg4} => store_ok{fst{'sk}} => store_ok{fst{snd{'c1}}}) }
+
+(* One step keeps store_ok (the L4 form of L2's step_store_ok; lockops leave the store as it is). *)
 interactive l4succ_store_ok 'c :
    [wf] sequent { <H> >- 'c in Cfg4 } -->
    [wf] sequent { <H> >- 'c1 in Cfg4 } -->

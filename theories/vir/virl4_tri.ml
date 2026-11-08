@@ -21,8 +21,10 @@
  *)
 extends Virl4_tot
 extends Virl2_triple
+extends Virl2_rules
 
 open Basic_tactics
+open Itt_squiggle
 
 (* The invariant table's type: an index to a predicate on a region's contents (F5, F13). *)
 define unfold_InvT : InvT <--> (int -> list{int} -> univ[1:l])
@@ -213,6 +215,68 @@ interactive mem_opt2l_elim 'y :
 interactive_rw l4reach_succ : ('m in nat) --> l4reach{'m +@ 1; 'c} <--> cmap{l4reach{'m; 'c}; c1. l4succ{'c1}}
 
 (* One step keeps store_ok, by induction on the term (the pair quantified inside the motive), as l4succ0_aux. *)
+(* The kit for the induction below: hd/tl as nth, a decide inverted, and the induction hypothesis at a child of
+ * known shape (its operator decided, its shape entry 0). *)
+interactive_rw t_hd_nth : hd{'l} <--> nth{'l; 0}
+interactive_rw t_nth_tl : ('i in nat) --> nth{tl{'l}; 'i} <--> nth{'l; 'i +@ 1}
+
+interactive dec4_inl 'x 'A bind{a. 'F['a]} 'R :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   [wf] sequent { <H>; a: 'A >- 'F['a] in Cfg4 + unit } -->
+   sequent { <H> >- decide{'x; a. 'F['a]; b. inr{it}} = inl{'R} in Cfg4 + unit } -->
+   [main] sequent { <H>; a: 'A; 'x = inl{'a} in 'A + unit; 'F['a] = inl{'R} in Cfg4 + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+interactive kid_store_ih 'd 'op 'X 'i 't 'st :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'X in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; 'X}} } -->
+   sequent { <H> >- 'd = 0 in nat } -->
+   sequent { <H> >- 'i < length{shape{'X}} } -->
+   sequent { <H> >- nth{shape{'X}; 'i} = 0 in int } -->
+   sequent { <H> >- all_list{'st; v1. (bdepth{'v1} = 0 in nat => all sk: Store * Locks. all c1: Cfg4.
+      (mem{'c1; l4succ{('v1, 'sk)}; Cfg4} => store_ok{fst{'sk}} => store_ok{fst{snd{'c1}}}))} } -->
+   sequent { <H> >- 't ~ nth{'st; 'i} } -->
+   sequent { <H> >- 't in BTerm{0} & (all sk: Store * Locks. all c1: Cfg4.
+      (mem{'c1; l4succ{('t, 'sk)}; Cfg4} => store_ok{fst{'sk}} => store_ok{fst{snd{'c1}}})) }
+
+(* l4succ one level at a constructor (its recursive calls left as l4succ). *)
+interactive_rw l4succ_mkb :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   l4succ{(mk_bterm{'d; 'op; 'st}, 'sk)} <-->
+      ifthenelse{is_same_op{'op; let_op};
+         dest_bterm{hd{tl{'st}}; l1, r1. nil; d1, op1, st1.
+            ifthenelse{is_same_op{'op1; ret_op};
+               opt2l{decide{aeval4{hd{'st1}}; v. inl{(subst{hd{tl{tl{'st}}}; 'v}, 'sk)}; x. inr{it}}};
+               lmap{l4succ{(hd{tl{'st}}, 'sk)}; c1.
+                  (mk_term{let_op; hd{'st} :: fst{'c1} :: hd{tl{tl{'st}}} :: nil}, snd{'c1})}}};
+      ifthenelse{is_same_op{'op; par_op};
+         append{join4{hd{tl{tl{'st}}}; hd{tl{tl{tl{'st}}}}; hd{tl{tl{tl{tl{'st}}}}}; 'sk};
+         append{lmap{l4succ{(hd{tl{tl{'st}}}, 'sk)}; c1.
+                   (mk_term{par_op; hd{'st} :: hd{tl{'st}} :: fst{'c1} :: hd{tl{tl{tl{'st}}}} :: hd{tl{tl{tl{tl{'st}}}}} :: nil},
+                    snd{'c1})};
+                lmap{l4succ{(hd{tl{tl{tl{'st}}}}, 'sk)}; c2.
+                   (mk_term{par_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: fst{'c2} :: hd{tl{tl{tl{tl{'st}}}}} :: nil},
+                    snd{'c2})}}};
+      ifthenelse{is_same_op{'op; app_op};
+         opt2l{decide{aeval4{hd{'st}}; g. decide{aeval4{hd{tl{'st}}}; v.
+            decide{app_val{'g; 'v}; e1. inl{('e1, 'sk)}; x. inr{it}}; x. inr{it}}; x. inr{it}}};
+      ifthenelse{is_same_op{'op; if_op};
+         opt2l{decide{aeval4{hd{'st}}; v.
+            ifthenelse{is_true{'v}; inl{(hd{tl{'st}}, 'sk)};
+            ifthenelse{is_false{'v}; inl{(hd{tl{tl{'st}}}, 'sk)}; inr{it}}}; x. inr{it}}};
+      ifthenelse{is_same_op{'op; eff_op};
+         dest_bterm{hd{tl{'st}}; l2, r2. nil; d2, o, st2.
+            opt2l{decide{argev4{hd{tl{tl{'st}}}}; vs.
+               decide{effstep4{'o; 'vs; 'sk}; rs. inl{(subst{hd{tl{tl{tl{'st}}}}; fst{'rs}}, snd{'rs})}; x. inr{it}};
+               x. inr{it}}}};
+      nil}}}}}
+
 interactive l4succ_store_aux :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. all c1: Cfg4.
@@ -266,3 +330,7 @@ interactive adeq4 'P 's 'si :
        (all u: "assert"{is_terminal{fst{'c}}}. exst s1: Store. exst si1: Store.
           (invs{'J; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} &
            decide{retv4{fst{'c}}; w. holds{'Q 'w; 's1}; x. void})))) }
+
+(* Substitute by the squiggle in hypothesis i (left side replaced by right) in clause j; the squiggle goal it raises is
+   closed by hypothesis i. *)
+let sqHypT i j = funT (fun p -> sqSubstT (Sequent.nth_hyp p i) j thenT tryT (nthHypT i))

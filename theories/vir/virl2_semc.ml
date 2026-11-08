@@ -48,7 +48,7 @@ define unfold_tc2r : tc2r{'m; 'n; 'dl; 't} <-->
             x. inr{it}}; x. inr{it}}; x. inr{it}};
       ifthenelse{is_same_op{'op; eff_op};
          dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, o, st2.
-         decide{argl{hd{tl{tl{'st}}}}; xs.
+         decide{Virl2_typing!argl{hd{tl{tl{'st}}}}; xs.
          ifthenelse{is_same_op{'o; alloc_op};
             ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{hd{'st}; ty_cap}};
                decide{'c bfalse 'n nil hd{'xs}; targ0. ifthenelse{ty_eq2{'targ0; ty_int};

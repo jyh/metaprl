@@ -318,15 +318,15 @@ define unfold_srcEffa : srcEffa{'t} <-->
    all tau: list{BTerm{0} + int}. (length{'tau} = bdepth{'t} in int =>
       (cvf{substl{'t; map{y. tokS{'y}; 'tau}}} = btrue in bool =>
       all n: int. all k: nat.
-         decide{argl{substl{'t; map{y. tokS{'y}; 'tau}}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2m{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} ~
-         decide{argl{substl{'t; map{y. tokS{'y}; 'tau}}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}}))
+         decide{Virl2_typing!argl{substl{'t; map{y. tokS{'y}; 'tau}}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2m{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} ~
+         decide{Virl2_typing!argl{substl{'t; map{y. tokS{'y}; 'tau}}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}}))
 
 interactive srcEffa_tok :
    [wf] sequent { <H> >- 'y in BTerm{0} + int } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'k in nat } -->
-   sequent { <H> >- decide{argl{tokS{'y}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2m{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} ~
-         decide{argl{tokS{'y}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} }
+   sequent { <H> >- decide{Virl2_typing!argl{tokS{'y}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2m{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} ~
+         decide{Virl2_typing!argl{tokS{'y}}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} }
 
 interactive srcEffa_var :
    [wf] sequent { <H> >- 'l in nat } -->
@@ -340,7 +340,7 @@ interactive_rw decide_decide_c :
 (* The argument list of a capv-free term is capv-free (eff's name reader reads its head). *)
 interactive cvf_argl_aux :
    sequent { <H> >- all t: BTerm. ("assert"{cvf{'t}} =>
-      decide{argl{'t}; xs. list_ind{map{x. cvf{'x}; 'xs}; btrue; h, tl, r. band{'h; 'r}}; x. btrue} = btrue in bool) }
+      decide{Virl2_typing!argl{'t}; xs. list_ind{map{x. cvf{'x}; 'xs}; btrue; h, tl, r. band{'h; 'r}}; x. btrue} = btrue in bool) }
 
 (* The head of a mapped list. *)
 interactive hd_map_sq :
@@ -586,9 +586,9 @@ interactive effsq_at 'A :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'k in nat } -->
-   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
    sequent { <H> >- 'k < length{'xs} } -->
-   sequent { <H> >- decide{argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2m{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2r{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2m{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} ~ decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2r{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} } -->
    sequent { <H> >- tc2m{bfalse; 'n; nil; nth{'xs; 'k}} ~ tc2r{bfalse; 'n; nil; nth{'xs; 'k}} }
 
 interactive effsq_b1 'A 'b :
@@ -596,9 +596,9 @@ interactive effsq_b1 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 1}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
    sequent { <H> >- tc2m{bfalse; 'n; nil; hd{'xs}} ~ tc2r{bfalse; 'n; nil; hd{'xs}} }
 
 interactive effsq_b2 'A 'b :
@@ -606,9 +606,9 @@ interactive effsq_b2 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 2}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
    sequent { <H> >- tc2m{bfalse; 'n; nil; hd{tl{'xs}}} ~ tc2r{bfalse; 'n; nil; hd{tl{'xs}}} }
 
 interactive effsq_b3a 'A 'b :
@@ -616,9 +616,9 @@ interactive effsq_b3a 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
    sequent { <H> >- tc2m{bfalse; 'n; nil; hd{tl{'xs}}} ~ tc2r{bfalse; 'n; nil; hd{tl{'xs}}} }
 
 interactive effsq_b3b 'A 'b :
@@ -626,9 +626,9 @@ interactive effsq_b3b 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2m{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} ~ decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} } -->
    sequent { <H> >- tc2m{bfalse; 'n; nil; hd{tl{tl{'xs}}}} ~ tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}} }
 
 (* The eff branch's name read: on a capv-free argl argument the two name readers agree. *)
@@ -636,7 +636,7 @@ interactive effsq_name 'A :
    [wf] sequent { <H> >- 'A in BTerm } -->
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    sequent { <H> >- "assert"{cvf{'A}} } -->
-   sequent { <H> >- argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
    sequent { <H> >- 1 <= length{'xs} } -->
    sequent { <H> >- cn2{hd{'xs}} ~ cvar_name{hd{'xs}} }
 

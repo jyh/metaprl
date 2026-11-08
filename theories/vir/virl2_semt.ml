@@ -182,11 +182,11 @@ interactive tc2r_fix_case :
 (* The argument list reader is total on terms. *)
 interactive argl_aux :
    [wf] sequent { <H> >- 't in BTerm } -->
-   sequent { <H> >- argl{'t} in list{BTerm} + unit }
+   sequent { <H> >- Virl2_typing!argl{'t} in list{BTerm} + unit }
 
 interactive argl_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm } -->
-   sequent { <H> >- argl{'t} in list{BTerm} + unit }
+   sequent { <H> >- Virl2_typing!argl{'t} in list{BTerm} + unit }
 
 (* The eff branch's two structural steps: the effect child's operator, and the argument list. *)
 interactive tc2r_dest_case :
@@ -196,8 +196,8 @@ interactive tc2r_dest_case :
 
 interactive tc2r_argl_case :
    [wf] sequent { <H> >- 'A in BTerm } -->
-   sequent { <H>; xs: list{BTerm}; w: argl{'A} = inl{'xs} in list{BTerm} + unit >- 'G['xs] in BTerm{0} + unit } -->
-   sequent { <H> >- decide{argl{'A}; xs. 'G['xs]; x. inr{it}} in BTerm{0} + unit }
+   sequent { <H>; xs: list{BTerm}; w: Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit >- 'G['xs] in BTerm{0} + unit } -->
+   sequent { <H> >- decide{Virl2_typing!argl{'A}; xs. 'G['xs]; x. inr{it}} in BTerm{0} + unit }
 
 (* The eff branch's body, over an abstract operator and argument list.  Each argument call is a premise
    guarded EXACTLY by the code's own arity-and-type test; each continuation by the motive. *)
@@ -324,7 +324,7 @@ interactive pargP_mk :
 define unfold_effaP : effaP{'t} <-->
    all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int =>
       all n: int. all k: nat.
-         decide{argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
+         decide{Virl2_typing!argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
             ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} in BTerm{0} + unit)
 
 (* No token is an argument list. *)
@@ -332,7 +332,7 @@ interactive effa_tok {| intro [] |} :
    [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'k in nat } -->
-   sequent { <H> >- decide{argl{tok2{'y}}; xs.
+   sequent { <H> >- decide{Virl2_typing!argl{tok2{'y}}; xs.
             ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}} in BTerm{0} + unit }
 
 interactive effaP_var :
@@ -374,9 +374,9 @@ interactive effa_at 'A :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'k in nat } -->
-   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit } -->
    sequent { <H> >- 'k < length{'xs} } -->
-   sequent { <H> >- decide{argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2r{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'k; length{'ys}}; tc2r{bfalse; 'n; nil; nth{'ys; 'k}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
    sequent { <H> >- tc2r{bfalse; 'n; nil; nth{'xs; 'k}} in BTerm{0} + unit }
 
 (* The eff code's band-guarded argument reads, from the eff motive. *)
@@ -385,9 +385,9 @@ interactive effa_b1 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 1}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
    sequent { <H> >- tc2r{bfalse; 'n; nil; hd{'xs}} in BTerm{0} + unit }
 
 interactive effa_b2 'A 'b :
@@ -395,9 +395,9 @@ interactive effa_b2 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 2}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
    sequent { <H> >- tc2r{bfalse; 'n; nil; hd{tl{'xs}}} in BTerm{0} + unit }
 
 interactive effa_b3a 'A 'b :
@@ -405,9 +405,9 @@ interactive effa_b3a 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
    sequent { <H> >- tc2r{bfalse; 'n; nil; hd{tl{'xs}}} in BTerm{0} + unit }
 
 interactive effa_b3b 'A 'b :
@@ -415,9 +415,9 @@ interactive effa_b3b 'A 'b :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'n in int } -->
    [wf] sequent { <H> >- 'b in bool } -->
-   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit } -->
    sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
-   sequent { <H> >- all nn: int. all kk: nat. decide{argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
+   sequent { <H> >- all nn: int. all kk: nat. decide{Virl2_typing!argl{'A}; ys. ifthenelse{lt_bool{'kk; length{'ys}}; tc2r{bfalse; 'nn; nil; nth{'ys; 'kk}}; inr{it}}; x. inr{it}} in BTerm{0} + unit } -->
    sequent { <H> >- tc2r{bfalse; 'n; nil; hd{tl{tl{'xs}}}} in BTerm{0} + unit }
 
 (* The node case of the Tait induction. *)

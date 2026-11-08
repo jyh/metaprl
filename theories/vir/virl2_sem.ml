@@ -736,8 +736,8 @@ interactive cnhd_rsub 'd 'op 'st 'tau 's :
    sequent { <H> >- length{'tau} = 'd in int } -->
    sequent { <H> >- agree2{'rho; 's; 'tau} } -->
    sequent { <H> >- litfix{'rho; nth{'st; 2}} = btrue in bool } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; 's}} ~ inl{'xs2} } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; 's}} ~ inl{'xs2} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
    sequent { <H> >- 1 <= length{'xs} } -->
    sequent { <H> >- cn2{hd{'xs2}} ~ omap{'rho; cn2{hd{'xs}}} }
 
@@ -757,8 +757,8 @@ interactive cnhd_occ2s 'd 'op 'st 'rho 's 'xs2 :
    sequent { <H> >- length{'tau} = 'd in int } -->
    sequent { <H> >- agree2{'rho; 's; 'tau} } -->
    sequent { <H> >- litfix{'rho; nth{'st; 2}} = btrue in bool } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; 's}} ~ inl{'xs2} } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; 's}} ~ inl{'xs2} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
    sequent { <H> >- 1 <= length{'xs} } -->
    sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
       "assert"{occ2{'k; substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}}}) }
@@ -1761,9 +1761,9 @@ define unfold_nilN : nilN{'t} <-->
 define unfold_effN : effN{'t} <-->
    all tau: list{BTerm{0} + (int + int)}. (length{'tau} = bdepth{'t} in int => tokN{'tau} => "assert"{wfs2{1; 't}} =>
       all n: int. all i: nat. all T: BTerm{0}.
-         (decide{argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
+         (decide{Virl2_typing!argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
             ifthenelse{lt_bool{'i; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'i}}; inr{it}}; x. inr{it}} = inl{'T} in BTerm{0} + unit =>
-         all k: int. ("assert"{decide{argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
+         all k: int. ("assert"{decide{Virl2_typing!argl{substl{'t; map{y. tok2{'y}; 'tau}}}; xs.
             ifthenelse{lt_bool{'i; length{'xs}}; occ2{'k; nth{'xs; 'i}}; bfalse}; x. bfalse}} => 'n <= 'k)))
 
 interactive nmC_wf {| intro [] |} :
@@ -2475,11 +2475,11 @@ interactive decl_cases 'x 'R bind{t. 'F['t]} :
 
 interactive occ2_argl :
    [wf] sequent { <H> >- 'k in int } -->
-   sequent { <H> >- all A: BTerm. all xs: list{BTerm}. (argl{'A} = inl{'xs} in list{BTerm} + unit =>
+   sequent { <H> >- all A: BTerm. all xs: list{BTerm}. (Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit =>
       ("assert"{occ2{'k; 'A}} => "assert"{list_ind{map{x. occ2{'k; 'x}; 'xs}; bfalse; h, tl, r. bor{'h; 'r}}})) }
 
 interactive argl_cl :
-   sequent { <H> >- all A: BTerm. all xs: list{BTerm}. (bdepth{'A} = 0 in int => (argl{'A} = inl{'xs} in list{BTerm} + unit => 'xs in list{BTerm{0}})) }
+   sequent { <H> >- all A: BTerm. all xs: list{BTerm}. (bdepth{'A} = 0 in int => (Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit => 'xs in list{BTerm{0}})) }
 
 (* Part 98 (LEFT 3 of step 7): the node step of the five-motive Tait for tc2r_names (tc2rP_mk's shape). *)
 interactive namP_mk :
@@ -2499,7 +2499,7 @@ interactive occat_wf {| intro [] |} :
    [wf] sequent { <H> >- 'A in BTerm } -->
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'i in nat } -->
-   sequent { <H> >- decide{argl{'A}; xs. ifthenelse{lt_bool{'i; length{'xs}}; occ2{'k; nth{'xs; 'i}}; bfalse}; x. bfalse} in bool }
+   sequent { <H> >- decide{Virl2_typing!argl{'A}; xs. ifthenelse{lt_bool{'i; length{'xs}}; occ2{'k; nth{'xs; 'i}}; bfalse}; x. bfalse} in bool }
 
 (* lt_bool_pred as a conditional rewrite: usable under a binder without naming its variable. *)
 interactive_rw lt_bool_pred_rw :
@@ -3987,7 +3987,7 @@ interactive tc2r_alloc_inv :
    [wf] sequent { <H> >- 'b in BTerm{1} } -->
    [wf] sequent { <H> >- 'T in BTerm{0} } -->
    sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{eff_op; 'ty :: mk_term{alloc_op; nil} :: 'al :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
-   sequent { <H> >- exst xa: BTerm{0}. exst tv: BTerm{0}. (argl{'al} = inl{cons{'xa; nil}} in list{BTerm} + unit &
+   sequent { <H> >- exst xa: BTerm{0}. exst tv: BTerm{0}. (Virl2_typing!argl{'al} = inl{cons{'xa; nil}} in list{BTerm} + unit &
       "assert"{ty_eq2{'ty; ty_cap}} & tc2r{bfalse; 'n; nil; 'xa} = inl{'tv} in BTerm{0} + unit & "assert"{ty_eq2{'tv; ty_int}} &
       tc2r{btrue; 'n +@ 1; append{'dl; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) }
 
@@ -4005,7 +4005,7 @@ interactive tc2r_load_inv :
    [wf] sequent { <H> >- 'T in BTerm{0} } -->
    sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{eff_op; 'ty :: mk_term{load_op; nil} :: 'al :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- exst xc: BTerm{0}. exst xi: BTerm{0}. exst kc: int. exst tvi: BTerm{0}.
-      (argl{'al} = inl{cons{'xc; cons{'xi; nil}}} in list{BTerm} + unit & "assert"{ty_eq2{'ty; ty_int}} &
+      (Virl2_typing!argl{'al} = inl{cons{'xc; cons{'xi; nil}}} in list{BTerm} + unit & "assert"{ty_eq2{'ty; ty_int}} &
       cn2{'xc} = inl{'kc} in int + unit & "assert"{lmem{'kc; 'dl}} & tc2r{bfalse; 'n; nil; 'xi} = inl{'tvi} in BTerm{0} + unit &
       "assert"{ty_eq2{'tvi; ty_int}} & tc2r{btrue; 'n +@ 1; 'dl; subst{'b; a_tvar{ty_int}}} = inl{'T} in BTerm{0} + unit) }
 
@@ -4018,7 +4018,7 @@ interactive tc2r_store_inv :
    [wf] sequent { <H> >- 'T in BTerm{0} } -->
    sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{eff_op; 'ty :: mk_term{store_op; nil} :: 'al :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
    sequent { <H> >- exst xc: BTerm{0}. exst xi: BTerm{0}. exst xv: BTerm{0}. exst kc: int. exst tvi: BTerm{0}. exst tvv: BTerm{0}.
-      (argl{'al} = inl{cons{'xc; cons{'xi; cons{'xv; nil}}}} in list{BTerm} + unit & "assert"{ty_eq2{'ty; ty_cap}} &
+      (Virl2_typing!argl{'al} = inl{cons{'xc; cons{'xi; cons{'xv; nil}}}} in list{BTerm} + unit & "assert"{ty_eq2{'ty; ty_cap}} &
       cn2{'xc} = inl{'kc} in int + unit & "assert"{lmem{'kc; 'dl}} & tc2r{bfalse; 'n; nil; 'xi} = inl{'tvi} in BTerm{0} + unit &
       tc2r{bfalse; 'n; nil; 'xv} = inl{'tvv} in BTerm{0} + unit & "assert"{band{ty_eq2{'tvi; ty_int}; ty_eq2{'tvv; ty_int}}} &
       tc2r{btrue; 'n +@ 1; append{lrem{'kc; 'dl}; 'n :: nil}; subst{'b; a_cvar{'n}}} = inl{'T} in BTerm{0} + unit) }
@@ -4031,7 +4031,7 @@ interactive tc2r_free_inv :
    [wf] sequent { <H> >- 'b in BTerm{1} } -->
    [wf] sequent { <H> >- 'T in BTerm{0} } -->
    sequent { <H> >- tc2r{btrue; 'n; 'dl; mk_term{eff_op; 'ty :: mk_term{free_op; nil} :: 'al :: 'b :: nil}} = inl{'T} in BTerm{0} + unit } -->
-   sequent { <H> >- exst xc: BTerm{0}. exst kc: int. (argl{'al} = inl{cons{'xc; nil}} in list{BTerm} + unit &
+   sequent { <H> >- exst xc: BTerm{0}. exst kc: int. (Virl2_typing!argl{'al} = inl{cons{'xc; nil}} in list{BTerm} + unit &
       "assert"{ty_eq2{'ty; ty_unit}} & cn2{'xc} = inl{'kc} in int + unit & "assert"{lmem{'kc; 'dl}} &
       tc2r{btrue; 'n +@ 1; lrem{'kc; 'dl}; subst{'b; a_tvar{ty_unit}}} = inl{'T} in BTerm{0} + unit) }
 
@@ -4139,7 +4139,7 @@ interactive argev_hd 'al 'xs 'vs :
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
    [wf] sequent { <H> >- 'v in BTerm{0} } -->
    [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
-   sequent { <H> >- argl{'al} = inl{cons{'x; 'xs}} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'al} = inl{cons{'x; 'xs}} in list{BTerm} + unit } -->
    sequent { <H> >- argev{'al} = inl{cons{'v; 'vs}} in list{BTerm{0}} + unit } -->
    sequent { <H> >- aeval2{'x} = inl{'v} in BTerm{0} + unit }
 
@@ -4158,7 +4158,7 @@ interactive argl_hd_capcan 'al 'xs :
    [wf] sequent { <H> >- 'al in BTerm{0} } -->
    [wf] sequent { <H> >- 'x in BTerm } -->
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
-   sequent { <H> >- argl{'al} = inl{cons{'x; 'xs}} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'al} = inl{cons{'x; 'xs}} in list{BTerm} + unit } -->
    sequent { <H> >- "assert"{capcan{'al}} } -->
    sequent { <H> >- "assert"{capcan{'x}} }
 
@@ -4682,7 +4682,7 @@ interactive occ2_argl_hd 'xs :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'A in BTerm } -->
    [wf] sequent { <H> >- 'xs in list{BTerm} } -->
-   sequent { <H> >- argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit } -->
    sequent { <H> >- 1 <= length{'xs} } -->
    sequent { <H> >- "assert"{occ2{'k; hd{'xs}}} } -->
    sequent { <H> >- "assert"{occ2{'k; 'A}} }

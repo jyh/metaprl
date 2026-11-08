@@ -523,7 +523,7 @@ define unfold_rArg : rArg{'e; 'p; 'n} <-->
       inr{it}}}
 
 define unfold_rEffa : rEffa{'e; 'n; 'k} <-->
-   decide{argl{'e}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}}
+   decide{Virl2_typing!argl{'e}; xs. ifthenelse{lt_bool{'k; length{'xs}}; tc2r{bfalse; 'n; nil; nth{'xs; 'k}}; inr{it}}; x. inr{it}}
 
 define unfold_renRest : renRest{'rho; 't} <-->
    all tau: list{BTerm{0} + (int + int)}. all tau2: list{BTerm{0} + (int + int)}. all n: int. all n2: int.
@@ -707,7 +707,7 @@ interactive renArg_mk :
 
 (* The argument list's length plus one, 0 when the term is not an argument list. argl reads only nil and cons nodes and a token is
    neither, so two token instances of one term agree on it. *)
-define unfold_alen : alen{'e} <--> decide{argl{'e}; xs. length{'xs} +@ 1; x. 0}
+define unfold_alen : alen{'e} <--> decide{Virl2_typing!argl{'e}; xs. length{'xs} +@ 1; x. 0}
 
 interactive alen_wf {| intro [] |} :
    [wf] sequent { <H> >- 'e in BTerm } -->
@@ -1431,7 +1431,7 @@ interactive renEff1 'd 'op 'st 'rho :
 (* A token's argument list reads inr (its operator is tvar, cvar or capv, never nil or cons). *)
 interactive argl_tok :
    [wf] sequent { <H> >- 'y in BTerm{0} + (int + int) } -->
-   sequent { <H> >- argl{tok2{'y}} ~ inr{it} }
+   sequent { <H> >- Virl2_typing!argl{tok2{'y}} ~ inr{it} }
 
 
 (* eff's name read: the head argument of kid 2's list moves by rho across the renaming (cn2_ren at the list's cons node). *)
@@ -1450,8 +1450,8 @@ interactive cnhd_ren 'd 'op 'st 'tau 'tau2 :
    sequent { <H> >- length{'tau} = 'd in int } -->
    sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
    sequent { <H> >- nlt{nth{'st; 2}} = btrue in bool } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}} ~ inl{'xs2} } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}} ~ inl{'xs2} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
    sequent { <H> >- 1 <= length{'xs} } -->
    sequent { <H> >- cn2{hd{'xs2}} ~ omap{'rho; cn2{hd{'xs}}} }
 
@@ -1472,8 +1472,8 @@ interactive cnhd_occ2 'd 'op 'st 'rho 'tau2 'xs2 :
    sequent { <H> >- length{'tau} = 'd in int } -->
    sequent { <H> >- rtokR{'rho; 'tau; 'tau2} } -->
    sequent { <H> >- nlt{nth{'st; 2}} = btrue in bool } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}} ~ inl{'xs2} } -->
-   sequent { <H> >- argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau2}}} ~ inl{'xs2} } -->
+   sequent { <H> >- Virl2_typing!argl{substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}} ~ inl{'xs} } -->
    sequent { <H> >- 1 <= length{'xs} } -->
    sequent { <H> >- all k: int. (cn2{hd{'xs}} = inl{'k} in int + unit =>
       "assert"{occ2{'k; substl{nth{'st; 2}; map{y. tok2{'y}; 'tau}}}}) }

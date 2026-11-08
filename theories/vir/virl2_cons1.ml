@@ -59,7 +59,7 @@ interactive_rw tc2_expr_mk :
       inr{it}}; ifthenelse{is_same_op{'op; if_op}; decide{tc2m{bfalse; 'n; nil; hd{'st}}; tb. decide{tc2m{btrue; 'n;
       'dl; hd{tl{'st}}}; t1. decide{tc2m{btrue; 'n; 'dl; hd{tl{tl{'st}}}}; t2. ifthenelse{band{ty_eq2{'tb; ty_bool};
       ty_eq2{'t1; 't2}}; inl{'t1}; inr{it}}; x. inr{it}}; x. inr{it}}; x. inr{it}}; ifthenelse{is_same_op{'op;
-      eff_op}; dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, o, st2. decide{argl{hd{tl{tl{'st}}}}; xs.
+      eff_op}; dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, o, st2. decide{Virl2_typing!argl{hd{tl{tl{'st}}}}; xs.
       ifthenelse{is_same_op{'o; alloc_op}; ifthenelse{band{beq_int{length{'xs}; 1}; ty_eq2{hd{'st}; ty_cap}};
       decide{tc2m{bfalse; 'n; nil; hd{'xs}}; targ0. ifthenelse{ty_eq2{'targ0; ty_int}; tc2m{btrue; 'n +@ 1;
       append{'dl; 'n :: nil}; subst{hd{tl{tl{tl{'st}}}}; a_cvar{'n}}}; inr{it}}; x. inr{it}}; inr{it}};

@@ -311,3 +311,8 @@ statement, its four readings and its plan are the ones proved. What the plan nam
   st_union{s; s1; s2} ⇒ safe4{n; e1; s1; J; Q1} ⇒ safe4{n; e2; s2; J; Q2} ⇒ safe4{n; par; s; J; Q}, the body premise
   quantified over every v1 v2 m s'; step4_par and fault4_par (virl4_step) are already one-level equations at GENERAL
   sides, so the case split is the append of three lists (join · left · right) and fault4's band/bor.
+- **Amendment to the premises above, still BEFORE any proof (2026-11-08 15:40 PST; file hash before d0f9da2e6c9e543e):** the body's wf is
+  ALSO carried as `bind{x1. bind{x2. e[x1; x2]}} ∈ BTerm` with `bdepth{…} = 2 ∈ nat`, the form virl1_ktyok's par rule
+  already uses, because the join (`join4`, `join4_0_wf`) reads the body as that bind; deriving it from the par's own wf
+  would cost a shape inversion of the par node that adds nothing to the rule. Two wf premises more than F15 par listed,
+  said here so vir's count reads them.

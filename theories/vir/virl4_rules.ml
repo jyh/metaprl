@@ -246,6 +246,74 @@ interactive safe4_mono_aux :
    [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
    sequent { <H> >- all n: nat. all e: BTerm{0}. all s: Store. (safe4{'n +@ 1; 'e; 's; 'J; 'Q} => safe4{'n; 'e; 's; 'J; 'Q}) }
 
+(* A successor of a par: its join (both sides terminal at values), a step of its left side, or of its right side. *)
+interactive par_succ_cases :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   [wf] sequent { <H>; z1: BTerm{0}; z2: BTerm{0} >- e_par{'t1; 't2; 'z1; 'z2; x1, x2. 'e['x1; 'x2]} in BTerm{0} } -->
+   [wf] sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- 'e['v1; 'v2] in BTerm{0} } -->
+   [wf] sequent { <H> >- bind{x1. bind{x2. 'e['x1; 'x2]}} in BTerm } -->
+   sequent { <H> >- bdepth{bind{x1. bind{x2. 'e['x1; 'x2]}}} = 2 in nat } -->
+   sequent { <H> >- mem{'c; l4succ{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)}; Cfg4} } -->
+   sequent { <H> >- ("assert"{is_terminal{'e1}} & "assert"{is_terminal{'e2}} & exst v1: BTerm{0}. exst v2: BTerm{0}.
+         (retv4{'e1} = inl{'v1} in BTerm{0} + unit & retv4{'e2} = inl{'v2} in BTerm{0} + unit & 'c = ('e['v1; 'v2], 'sk) in Cfg4)) or
+      (exst c1: Cfg4. (mem{'c1; l4succ{('e1, 'sk)}; Cfg4} &
+         'c = (e_par{'t1; 't2; fst{'c1}; 'e2; x1, x2. 'e['x1; 'x2]}, snd{'c1}) in Cfg4)) or
+      (exst c2: Cfg4. (mem{'c2; l4succ{('e2, 'sk)}; Cfg4} &
+         'c = (e_par{'t1; 't2; 'e1; fst{'c2}; x1, x2. 'e['x1; 'x2]}, snd{'c2}) in Cfg4)) }
+
+(* A par does not fault when neither side does and each terminal side is at a value. *)
+interactive par_nofault :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H>; z1: BTerm{0}; z2: BTerm{0} >- e_par{'t1; 't2; 'z1; 'z2; x1, x2. 'e['x1; 'x2]} in BTerm{0} } -->
+   [wf] sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- 'e['v1; 'v2] in BTerm{0} } -->
+   [wf] sequent { <H> >- bind{x1. bind{x2. 'e['x1; 'x2]}} in BTerm } -->
+   sequent { <H> >- bdepth{bind{x1. bind{x2. 'e['x1; 'x2]}}} = 2 in nat } -->
+   sequent { <H> >- "not"{fault4{('e1, 'sk)} = btrue in bool} } -->
+   sequent { <H> >- "not"{fault4{('e2, 'sk)} = btrue in bool} } -->
+   sequent { <H> >- all u: "assert"{is_terminal{'e1}}. exst v: BTerm{0}. retv4{'e1} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- all u: "assert"{is_terminal{'e2}}. exst v: BTerm{0}. retv4{'e2} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- "not"{fault4{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)} = btrue in bool} }
+
+(* The par's safety from its sides' and its body's, by induction on the step index (F15 par plan). *)
+interactive safe4_par_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'Q1 in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'Q2 in BTerm{0} -> Assn } -->
+   [wf] sequent { <H>; z1: BTerm{0}; z2: BTerm{0} >- e_par{'t1; 't2; 'z1; 'z2; x1, x2. 'e['x1; 'x2]} in BTerm{0} } -->
+   [wf] sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- 'e['v1; 'v2] in BTerm{0} } -->
+   [wf] sequent { <H> >- bind{x1. bind{x2. 'e['x1; 'x2]}} in BTerm } -->
+   sequent { <H> >- bdepth{bind{x1. bind{x2. 'e['x1; 'x2]}}} = 2 in nat } -->
+   sequent { <H> >- all v1: BTerm{0}. all v2: BTerm{0}. all m: nat. all s: Store.
+      (holds{star{'Q1 'v1; 'Q2 'v2}; 's} => safe4{'m; 'e['v1; 'v2]; 's; 'J; 'Q}) } -->
+   sequent { <H> >- all n: nat. all e1: BTerm{0}. all e2: BTerm{0}. all s1: Store. all s2: Store. all s: Store.
+      (st_union{'s; 's1; 's2} => safe4{'n; 'e1; 's1; 'J; 'Q1} => safe4{'n; 'e2; 's2; 'J; 'Q2} => safe4{'n; e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}; 's; 'J; 'Q}) }
+
+(* THE par RULE (F6, Q3): {P1} e1 {Q1}, {P2} e2 {Q2} and, for every closed v1 v2, {Q1 v1 * Q2 v2} e[v1; v2] {Q} give
+   {P1 * P2} par {Q}; no side condition naming a region. *)
+interactive triple4_par 'Q1 'Q2 :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P1 in Assn } -->
+   [wf] sequent { <H> >- 'P2 in Assn } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H>; z1: BTerm{0}; z2: BTerm{0} >- e_par{'t1; 't2; 'z1; 'z2; x1, x2. 'e['x1; 'x2]} in BTerm{0} } -->
+   [wf] sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- 'e['v1; 'v2] in BTerm{0} } -->
+   [wf] sequent { <H> >- bind{x1. bind{x2. 'e['x1; 'x2]}} in BTerm } -->
+   sequent { <H> >- bdepth{bind{x1. bind{x2. 'e['x1; 'x2]}}} = 2 in nat } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'Q1 in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'Q2 in BTerm{0} -> Assn } -->
+   sequent { <H> >- triple4{'J; 'P1; 'e1; 'Q1} } -->
+   sequent { <H> >- triple4{'J; 'P2; 'e2; 'Q2} } -->
+   sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- triple4{'J; star{'Q1 'v1; 'Q2 'v2}; 'e['v1; 'v2]; 'Q} } -->
+   sequent { <H> >- triple4{'J; star{'P1; 'P2}; e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}; 'Q} }
+
 (* Case-split the scrutinee of the decide in a membership goal (read off the goal, never retyped), at BTerm{0} + unit,
    by sumc4 (virl2_rules' sum_cases restated here, since that rule is not in this module's ML scope). *)
 let decSumT = funT (fun p ->

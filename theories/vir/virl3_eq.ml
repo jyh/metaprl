@@ -94,3 +94,40 @@ interactive l3_F_p1 'f :
    sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
    sequent { <H> >- 'f 0 < 24 } -->
    sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 1}, st_r{'s}))} in bar{BTerm{0} * Store} }
+
+(* The layout's facts as rewrites (their conditions become side goals), and the heap lemmas R3's refusal path needs. *)
+interactive_rw l3_reg 'f : ('p in int) --> ('s in Store) --> ('f in int -> int) --> l3_lay{'s; 'p; 'f} -->
+   lget{st_r{'s}; 'p} <--> inl{87}
+interactive_rw l3_cell 'f : ('p in int) --> ('i in int) --> ('s in Store) --> ('f in int -> int) --> l3_lay{'s; 'p; 'f} -->
+   (0 <= 'i) --> ('i < 87) --> lget{st_h{'s}; 'p +@ 'i} <--> inl{'f 'i}
+interactive_rw l3_cell0 'f : ('p in int) --> ('s in Store) --> ('f in int -> int) --> l3_lay{'s; 'p; 'f} -->
+   lget{st_h{'s}; 'p} <--> inl{'f 0}
+interactive_rw l3_inb_t : ('i in int) --> ('n in int) --> (0 <= 'i) --> ('i < 'n) -->
+   band{le_bool{0; 'i}; lt_bool{'i; 'n}} <--> btrue
+interactive_rw l3_isbool_vb : ('b in bool) --> is_bool{vbool{'b}} <--> btrue
+interactive_rw l3_istrue_vb : ('b in bool) --> is_true{vbool{'b}} <--> 'b
+interactive_rw l3_isfalse_vb : ('b in bool) --> is_false{vbool{'b}} <--> bnot{'b}
+interactive_rw l3_lget_lset_ne : ('l in Heap) --> ('a in int) --> ('b in int) --> ('v in int) --> ('a <> 'b) -->
+   lget{lset{'l; 'a; 'v}; 'b} <--> lget{'l; 'b}
+interactive l3_lset_lset :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v1 in int } -->
+   [wf] sequent { <H> >- 'v2 in int } -->
+   sequent { <H> >- lset{lset{'l; 'a; 'v1}; 'a; 'v2} = lset{'l; 'a; 'v2} in Heap }
+interactive l3_lset_lget :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- lget{'l; 'a} = inl{'w} in int + unit } -->
+   sequent { <H> >- lset{'l; 'a; 'w} = 'l in Heap }
+
+(* PROBE (path 2 of F, LEN >= 24 and a wrong magic): F exits with code 2. *)
+interactive l3_F_p2 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- 24 <= 'f 0 } -->
+   sequent { <H> >- "not"{l3_rd32{'f; 0} = 1297303345 in int} } -->
+   sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}))} in bar{BTerm{0} * Store} }

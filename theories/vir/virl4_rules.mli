@@ -7,3 +7,6 @@ topval instFstT : int -> int -> tactic
 topval decSumT : tactic
 topval instLetT : tactic
 topval rwHypsT : conv -> tactic
+topval termCasesT : int -> tactic
+topval retCasesT : int -> tactic
+topval nofaultTT : int -> tactic

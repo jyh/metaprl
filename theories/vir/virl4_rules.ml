@@ -209,6 +209,13 @@ interactive let_succ_e :
       c1: Cfg4; mem{'c1; l4succ{('e1, 'sk)}; Cfg4}; 'c = (e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1}) in Cfg4 >- 'C } -->
    sequent { <H>; p: mem{'c; l4succ{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)}; Cfg4} >- 'C }
 
+(* Case analysis on whether a closed term is terminal. *)
+interactive term_cases 'e :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [main] sequent { <H>; "assert"{is_terminal{'e}} >- 'C } -->
+   [main] sequent { <H>; "not"{"assert"{is_terminal{'e}}} >- 'C } -->
+   sequent { <H> >- 'C }
+
 (* The let's safety from its bound term's and its body's, by induction on the step index. *)
 interactive safe4_let_aux :
    [wf] sequent { <H> >- 'J in InvT } -->
@@ -261,3 +268,12 @@ let instLetT = funT (fun p ->
    pair type; the definition's rewrite is not in this module's ML scope, so it is passed in). *)
 let rwHypsT c = funT (fun p ->
    let rec go i = if i > Sequent.hyp_count p then idT else tryT (rw c i) thenT go (i + 1) in go 1)
+
+(* term_cases at the variable bound at hypothesis k. *)
+let termCasesT k = funT (fun p -> term_cases (mk_var_term (Sequent.nth_binding p k)))
+
+(* sumc4 on retv4 of the variable bound at hypothesis k; let_nofault_t at the value bound at hypothesis k. *)
+let retv4_op = (dest_term << retv4{'e} >>).term_op
+let retCasesT k = funT (fun p ->
+   sumc4 (mk_term retv4_op [mk_bterm [] (mk_var_term (Sequent.nth_binding p k))]) << BTerm{0} >>)
+let nofaultTT k = funT (fun p -> let_nofault_t (mk_var_term (Sequent.nth_binding p k)))

@@ -4,3 +4,6 @@ extends Virl4_tri
 open Basic_tactics
 
 topval instFstT : int -> int -> tactic
+topval decSumT : tactic
+topval instLetT : tactic
+topval rwHypsT : conv -> tactic

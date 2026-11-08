@@ -137,3 +137,127 @@ let fst_op = (dest_term << fst{'z} >>).term_op
 let instFstT j k = funT (fun p ->
    Itt_logic.instHypT [mk_term fst_op [Refiner.Refiner.Term.mk_bterm [] (mk_var_term (Sequent.nth_binding p k))]] j)
 let instVarT j k = funT (fun p -> Itt_logic.instHypT [mk_var_term (Sequent.nth_binding p k)] j)
+
+(* THE let RULE (F15 let, declared before this proof at 3fdea281e).  First the let's step and fault at a GENERAL bound
+   term, one level (the step4_let_* / fault4_let_* equations are per head form). *)
+interactive_rw fault4_let_gen :
+   fault4{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)} <-->
+   ifthenelse{is_terminal{'e1}; decide{retv4{'e1}; v. bfalse; x. btrue}; fault4{('e1, 'sk)}}
+
+interactive_rw l4succ_let_gen :
+   l4succ{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)} <-->
+   dest_bterm{'e1; l1, r1. nil; d1, op1, st1.
+      ifthenelse{is_same_op{'op1; ret_op};
+         opt2l{decide{aeval4{hd{'st1}}; v. inl{('e2['v], 'sk)}; x. inr{it}}};
+         lmap{l4succ{('e1, 'sk)}; c1. (e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1})}}}
+
+(* K1, both cases: a let does not fault when its bound term is terminal at a value, or is not terminal and does not. *)
+interactive let_nofault_t 'v :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- "assert"{is_terminal{'e1}} } -->
+   sequent { <H> >- retv4{'e1} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- "not"{fault4{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)} = btrue in bool} }
+
+interactive let_nofault_nt :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- "not"{"assert"{is_terminal{'e1}}} } -->
+   sequent { <H> >- "not"{fault4{('e1, 'sk)} = btrue in bool} } -->
+   sequent { <H> >- "not"{fault4{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)} = btrue in bool} }
+
+(* Case analysis on a member of A + unit (virl2_rules' sum_cases, restated for this module's ML). *)
+interactive sumc4 'x 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   [main] sequent { <H>; a: 'A; 'x = inl{'a} in 'A + unit >- 'C } -->
+   [main] sequent { <H>; 'x = inr{it} in 'A + unit >- 'C } -->
+   sequent { <H> >- 'C }
+
+(* A member of lmap over Cfg4, eliminated on the LAST hypothesis: some member c of the list with x = F c. *)
+interactive lmap_cfg_e :
+   [wf] sequent { <H> >- 'l in list{Cfg4} } -->
+   [wf] sequent { <H> >- 'x in Cfg4 } -->
+   [wf] sequent { <H>; c: Cfg4 >- 'F['c] in Cfg4 } -->
+   [main] sequent { <H>; m: mem{'x; lmap{'l; c. 'F['c]}; Cfg4}; c: Cfg4; mem{'c; 'l; Cfg4}; 'x = 'F['c] in Cfg4 >- 'C } -->
+   sequent { <H>; m: mem{'x; lmap{'l; c. 'F['c]}; Cfg4} >- 'C }
+
+(* K2 in conclusion form (the case split let_succ_e below eliminates). *)
+interactive let_succ_cases :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   sequent { <H> >- mem{'c; l4succ{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)}; Cfg4} } -->
+   sequent { <H> >- ("assert"{is_terminal{'e1}} & exst v: BTerm{0}. (retv4{'e1} = inl{'v} in BTerm{0} + unit &
+         'c = ('e2['v], 'sk) in Cfg4)) or
+      ("not"{"assert"{is_terminal{'e1}}} & exst c1: Cfg4. (mem{'c1; l4succ{('e1, 'sk)}; Cfg4} &
+         'c = (e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1}) in Cfg4)) }
+
+(* K2, as an elimination on the LAST hypothesis: a successor of a let is the body at the bound term's value (bound term
+   terminal) or the let over a successor of the bound term (not terminal). *)
+interactive let_succ_e :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [main] sequent { <H>; p: mem{'c; l4succ{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)}; Cfg4}; "assert"{is_terminal{'e1}};
+      v: BTerm{0}; retv4{'e1} = inl{'v} in BTerm{0} + unit; 'c = ('e2['v], 'sk) in Cfg4 >- 'C } -->
+   [main] sequent { <H>; p: mem{'c; l4succ{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)}; Cfg4}; "not"{"assert"{is_terminal{'e1}}};
+      c1: Cfg4; mem{'c1; l4succ{('e1, 'sk)}; Cfg4}; 'c = (e_let{'ty; fst{'c1}; x. 'e2['x]}, snd{'c1}) in Cfg4 >- 'C } -->
+   sequent { <H>; p: mem{'c; l4succ{(e_let{'ty; 'e1; x. 'e2['x]}, 'sk)}; Cfg4} >- 'C }
+
+(* The let's safety from its bound term's and its body's, by induction on the step index. *)
+interactive safe4_let_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> Assn } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
+   sequent { <H> >- all v: BTerm{0}. all m: nat. all s1: Store. (holds{'R 'v; 's1} => safe4{'m; 'e2['v]; 's1; 'J; 'Q}) } -->
+   sequent { <H> >- all n: nat. all e1: BTerm{0}. all s: Store.
+      (safe4{'n; 'e1; 's; 'J; 'R} => safe4{'n; e_let{'ty; 'e1; x. 'e2['x]}; 's; 'J; 'Q}) }
+
+(* THE let RULE: {P} e1 {v. R v} and, for every closed v, {R v} e2[v] {Q} give {P} let x <- e1 in e2 {Q} (one J). *)
+interactive triple4_let 'R :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> Assn } -->
+   sequent { <H> >- triple4{'J; 'P; 'e1; 'R} } -->
+   sequent { <H>; v: BTerm{0} >- triple4{'J; 'R 'v; 'e2['v]; 'Q} } -->
+   sequent { <H> >- triple4{'J; 'P; e_let{'ty; 'e1; x. 'e2['x]}; 'Q} }
+
+(* Case-split the scrutinee of the decide in a membership goal (read off the goal, never retyped), at BTerm{0} + unit,
+   by sumc4 (virl2_rules' sum_cases restated here, since that rule is not in this module's ML scope). *)
+let decSumT = funT (fun p ->
+   let _, d, _ = Itt_equal.dest_equal (Sequent.concl p) in
+   let x = (dest_bterm (List.hd (dest_term d).term_terms)).bterm in
+   sumc4 x << BTerm{0} >>)
+
+(* A let's membership in BTerm{0} at the bound term read off the goal, from the hypothesis all z: BTerm{0}. let ... in
+   BTerm{0} (found by its shape). Leaves the bound term's own membership. *)
+let instLetT = funT (fun p ->
+   let _, t, _ = Itt_equal.dest_equal (Sequent.concl p) in
+   let e1 = match (dest_term t).term_terms with
+         [_; b; _] -> (dest_bterm b).bterm
+       | _ -> raise (RefineError ("instLetT", StringError "not a let membership")) in
+   let op = opname_of_term t in
+   let ok i = try
+         let h = Sequent.nth_hyp p i in
+         Itt_logic.is_all_term h &&
+            (let _, _, b = Itt_logic.dest_all h in let _, m, _ = Itt_equal.dest_equal b in Opname.eq (opname_of_term m) op)
+      with _ -> false in
+   let rec find i = if i > Sequent.hyp_count p then raise (RefineError ("instLetT", StringError "no let hypothesis"))
+      else if ok i then i else find (i + 1) in
+   Itt_logic.instHypT [e1] (find 1) thenMT nthHypT (-1))
+
+(* Rewrite by c in every hypothesis it applies to (rwHypsT (sweepDnC unfold_Cfg4): a component's membership reads off a
+   pair type; the definition's rewrite is not in this module's ML scope, so it is passed in). *)
+let rwHypsT c = funT (fun p ->
+   let rec go i = if i > Sequent.hyp_count p then idT else tryT (rw c i) thenT go (i + 1) in go 1)

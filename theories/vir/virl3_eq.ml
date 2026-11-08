@@ -48,3 +48,49 @@ interactive r2_F_den : sequent { <H> >- den2{subst{l3_F; capv{0}}; l3_s2} = (cap
 interactive r2_U_den : sequent { <H> >- den2{subst{l3_U; capv{0}}; l3_s2} = (capv{0}, l3_s2U) in bar{BTerm{0} * Store} }
 interactive r2 :
    sequent { <H> >- "not"{den2{subst{l3_U; capv{0}}; l3_s2} = den2{subst{l3_F; capv{0}}; l3_s2} in bar{BTerm{0} * Store}} }
+
+(* R3 (DECLARATIONS-L3 E4, L3-E1's reading).  The layout of the 87-cell world at p, with contents f (OBJECT-L3 §3.3):
+ * the region is live at 87 cells holding f, the wire bytes (cells 3..66) are in [0, 256), and sender = read_u32(4) < NS,
+ * topic = read_u32(8) < NT (G1(a)'s little-endian sum, in the order RD32 adds). *)
+define unfold_l3_rd32 : l3_rd32{'f; 'o} <-->
+   ('f (3 +@ 'o)) +@ ((256 *@ ('f (4 +@ 'o))) +@ ((65536 *@ ('f (5 +@ 'o))) +@ (16777216 *@ ('f (6 +@ 'o)))))
+define unfold_l3_lay : l3_lay{'s; 'p; 'f} <-->
+   ((lget{st_r{'s}; 'p} = inl{87} in int + unit) &
+    (all i: int. ((0 <= 'i) => ('i < 87) => (lget{st_h{'s}; 'p +@ 'i} = inl{'f 'i} in int + unit))) &
+    (all i: int. ((3 <= 'i) => ('i < 67) => ((0 <= 'f 'i) & ('f 'i < 256)))) &
+    (l3_rd32{'f; 4} < 4) & (l3_rd32{'f; 8} < 4))
+
+(* One symbolic step of the meaning: the next configuration is named by a term that reduce can compute. *)
+define unfold_l3_nxt : l3_nxt{'c} <--> decide{l2step{'c}; x. 'x; y. 'c}
+interactive l3_dstep :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{('e, 's)} = inl{l3_nxt{('e, 's)}} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- den2c{('e, 's)} = den2c{l3_nxt{('e, 's)}} in bar{BTerm{0} * Store} }
+interactive l3_dstep3 :
+   [wf] sequent { <H> >- ('e, 's) in BTerm{0} * Store } -->
+   sequent { <H> >- l2step{('e, 's)} ~ inl{l3_nxt{('e, 's)}} } -->
+   sequent { <H>; u: l3_nxt{('e, 's)} in BTerm{0} * Store >- den2c{l3_nxt{('e, 's)}} = 'R in bar{BTerm{0} * Store} } -->
+   sequent { <H> >- den2c{('e, 's)} = 'R in bar{BTerm{0} * Store} }
+interactive l3_iu_sq :
+   [wf] sequent { <H> >- 'x in int + unit } -->
+   sequent { <H> >- 'x = 'y in int + unit } -->
+   sequent { <H> >- 'x ~ 'y }
+
+(* Closedness at a symbolic base p: the normalizer leaves bind{n; x. capv{p}} (venc{p} does not reduce). *)
+interactive l3_capv_bt {| intro [] |} : [wf] sequent { <H> >- 'p in int } --> sequent { <H> >- capv{'p} in BTerm }
+interactive l3_bdepth_capv : [wf] sequent { <H> >- 'p in int } --> sequent { <H> >- bdepth{capv{'p}} = 0 in int }
+interactive_rw l3_bdepth_capv_rw : ('p in int) --> bdepth{capv{'p}} <--> 0
+interactive_rw l3_bindc_fold : bind{'n; x. 'e} <--> bind{'n; x. substl{'e; nth_prefix{'x; 0}}}
+
+interactive l3_Fp_wf {| intro [] |} : [wf] sequent { <H> >- 'p in int } --> sequent { <H> >- subst{l3_F; capv{'p}} in BTerm{0} }
+interactive l3_Utxp_wf {| intro [] |} : [wf] sequent { <H> >- 'p in int } --> sequent { <H> >- subst{l3_U_tx; capv{'p}} in BTerm{0} }
+
+(* PROBE (path 1, LEN < 24): F exits with code 1. *)
+interactive l3_F_p1 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- l3_lay{'s; 'p; 'f} } -->
+   sequent { <H> >- 'f 0 < 24 } -->
+   sequent { <H> >- den2c{(subst{l3_F; capv{'p}}, 's)} = den2c{(e_ret{capv{'p}}, (lset{st_h{'s}; 'p +@ 1; 1}, st_r{'s}))} in bar{BTerm{0} * Store} }

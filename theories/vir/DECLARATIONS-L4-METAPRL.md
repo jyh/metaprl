@@ -239,3 +239,12 @@ here before any rule is proved from the definition.
   proved: **`l4succ_store_ok`** (a step keeps store_ok; L2's `step_store_ok` carried up: lockops leave the store as it is,
   L2's operations keep it by `effop_store_ok`). Until it is proved, adequacy is GROUNDED on it as an OWED premise, and the
   census says so.
+
+## F14 status (2026-11-08 14:3x PST, by `date`; file hash before 2f9c751c0a2f8d33)
+**`l4succ_store_ok` is PROVED** (virl4_tri 48/48 FRESH at 2094a6936), so adequacy no longer rests on an owed premise. Its
+proof is `l4succ_store_aux`, the induction on the term with the pair quantified inside the motive (as `l4succ0_aux`): the
+variable case has no successor; let-at-ret and app/if/join successors carry the pair sk unchanged; a let or par step maps
+a child's successor, whose store is the child's (the induction hypothesis at that child); an eff step's store is
+effstep4's, which for a lock operation is the input store exactly (`lockop_store_e`: every inl branch of lockop returns
+(v, (s, k'))) and for an O2 operation keeps store_ok by L2's `effop_store_ok`. No reading of F6 changes; the census at
+this sha is the verdict.

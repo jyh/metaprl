@@ -32,5 +32,32 @@ interactive_rw l4_occ_store {| reduce |} : occ{'k; mk_term{store_op; nil}} <--> 
 interactive_rw l4_occ_free {| reduce |} : occ{'k; mk_term{free_op; nil}} <--> bfalse
 interactive_rw l4_occ_lock {| reduce |} : occ{'k; ty_lock} <--> bfalse
 
+(* occ one level on the binder-free L2 forms and the leaves (each decides from its children, left to right). *)
+interactive_rw l4_occ_ret {| reduce |} : occ{'k; e_ret{'a}} <--> bor{occ{'k; 'a}; bfalse}
+interactive_rw l4_occ_if {| reduce |} : occ{'k; e_if{'a; 'e1; 'e2}} <--> bor{occ{'k; 'a}; bor{occ{'k; 'e1}; bor{occ{'k; 'e2}; bfalse}}}
+interactive_rw l4_occ_let {| reduce |} :
+   occ{'k; e_let{'ty; 'e1; x. 'e2['x]}} <--> bor{occ{'k; 'ty}; bor{occ{'k; 'e1}; bor{occ{'k; bind{x. 'e2['x]}}; bfalse}}}
+interactive_rw l4_occ_prim {| reduce |} : occ{'k; a_prim{'p; 'al}} <--> bor{occ{'k; mk_term{'p; nil}}; bor{occ{'k; 'al}; bfalse}}
+interactive_rw l4_occ_acons {| reduce |} : occ{'k; args_cons{'a; 'r}} <--> bor{occ{'k; 'a}; bor{occ{'k; 'r}; bfalse}}
+interactive_rw l4_occ_anil {| reduce |} : occ{'k; args_nil} <--> bfalse
+interactive_rw l4_occ_numz {| reduce |} : occ{'k; num_z} <--> bfalse
+interactive_rw l4_occ_num0 {| reduce |} : occ{'k; num_b0{'n}} <--> bor{occ{'k; 'n}; bfalse}
+interactive_rw l4_occ_num1 {| reduce |} : occ{'k; num_b1{'n}} <--> bor{occ{'k; 'n}; bfalse}
+interactive_rw l4_occ_tint {| reduce |} : occ{'k; ty_int} <--> bfalse
+interactive_rw l4_occ_tcap {| reduce |} : occ{'k; ty_cap} <--> bfalse
+interactive_rw l4_occ_tunit {| reduce |} : occ{'k; ty_unit} <--> bfalse
+interactive_rw l4_occ_tvar {| reduce |} : occ{'k; a_tvar{'t}} <--> bor{occ{'k; 't}; bfalse}
+interactive_rw l4_occ_unit {| reduce |} : occ{'k; a_unit} <--> bfalse
+interactive_rw l4_occ_add {| reduce |} : occ{'k; mk_term{add_op; nil}} <--> bfalse
+interactive_rw l4_occ_sub {| reduce |} : occ{'k; mk_term{sub_op; nil}} <--> bfalse
+interactive_rw l4_occ_mul {| reduce |} : occ{'k; mk_term{mul_op; nil}} <--> bfalse
+interactive_rw l4_occ_lt {| reduce |} : occ{'k; mk_term{lt_op; nil}} <--> bfalse
+interactive_rw l4_occ_le {| reduce |} : occ{'k; mk_term{le_op; nil}} <--> bfalse
+interactive_rw l4_occ_eq {| reduce |} : occ{'k; mk_term{eq_op; nil}} <--> bfalse
+interactive_rw l4_occ_and {| reduce |} : occ{'k; mk_term{and_op; nil}} <--> bfalse
+interactive_rw l4_occ_acquire {| reduce |} : occ{'k; mk_term{acquire_op; nil}} <--> bfalse
+interactive_rw l4_occ_release {| reduce |} : occ{'k; mk_term{release_op; nil}} <--> bfalse
+interactive_rw l4_occ_cvar {| reduce |} : ('j in int) --> occ{'k; a_cvar{'j}} <--> beq_int{'j; 'k}
+
 interactive_rw n2_ty : tc4{0; nil; l4_N2} <--> inr{it}
 interactive_rw n4_ty : tc4{2; 0 :: 1 :: nil; subst{subst{subst{l4_N4; a_tvar{ty_lock}}; a_cvar{0}}; a_cvar{1}}} <--> inl{ty_unit}

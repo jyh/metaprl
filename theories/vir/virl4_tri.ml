@@ -374,6 +374,49 @@ interactive join_store_e 'H :
    sequent { <H> >- store_ok{fst{'sk}} } -->
    sequent { <H>; m: mem{'x; join4{'e1; 'e2; 'b; 'sk}; Cfg4}; <J['m]> >- store_ok{fst{snd{'x}}} }
 
+(* Inverting a list_ind whose nil case is inr (l1of, l2of): the list is a cons, and the cons case is inl. *)
+interactive listind_e 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'l in list{'A} } -->
+   [wf] sequent { <H>; h: 'A; t: list{'A} >- 'G['h; 't] in Cfg4 + unit } -->
+   [main] sequent { <H>; q: list_ind{'l; inr{it}; h, t, r. 'G['h; 't]} = inl{'R} in Cfg4 + unit; h: 'A; t: list{'A};
+      'G['h; 't] = inl{'R} in Cfg4 + unit >- 'C } -->
+   sequent { <H>; q: list_ind{'l; inr{it}; h, t, r. 'G['h; 't]} = inl{'R} in Cfg4 + unit >- 'C }
+
+interactive listnil_e 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'l in list{'A} } -->
+   [wf] sequent { <H> >- 'X in Cfg4 + unit } -->
+   [main] sequent { <H>; q: list_ind{'l; 'X; h, t, r. inr{it}} = inl{'R} in Cfg4 + unit; 'X = inl{'R} in Cfg4 + unit >- 'C } -->
+   sequent { <H>; q: list_ind{'l; 'X; h, t, r. inr{it}} = inl{'R} in Cfg4 + unit >- 'C }
+
+(* A lock operation leaves the store as it is; so does effstep4 at a lockop, and an O2 operation keeps store_ok. *)
+interactive lockop_store_e 'H :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H>; q: lockop{'o; 'vs; 's; 'k} = inl{'rs} in Cfg4 + unit; <J['q]> >- store_ok{fst{snd{'rs}}} }
+
+interactive effstep4_store_e 'H :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- store_ok{fst{'sk}} } -->
+   sequent { <H>; q: effstep4{'o; 'vs; 'sk} = inl{'rs} in Cfg4 + unit; <J['q]> >- store_ok{fst{snd{'rs}}} }
+
+interactive eff_store_e 'H :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- bdepth{'e} = 1 in nat } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'x in Cfg4 } -->
+   sequent { <H> >- store_ok{fst{'sk}} } -->
+   sequent { <H>; m: mem{'x; opt2l{decide{argev4{'al}; vs. decide{effstep4{'o; 'vs; 'sk}; rs.
+      inl{(subst{'e; fst{'rs}}, snd{'rs})}; y. inr{it}}; y. inr{it}}}; Cfg4}; <J['m]> >- store_ok{fst{snd{'x}}} }
+
 interactive l4succ_store_aux :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. all c1: Cfg4.
@@ -447,3 +490,6 @@ let memDestMkT i = funT (fun p ->
 (* Instantiate the forall at hypothesis j with the variable bound at hypothesis k (no name retyped: a quoted name is
    renamed away by the rule that binds it, trap 351). *)
 let instVarT j k = funT (fun p -> Itt_logic.instHypT [mk_var_term (Sequent.nth_binding p k)] j)
+
+(* Introduce an exists (dT 0) with the variable bound at hypothesis k as its witness. *)
+let introVarT k = funT (fun p -> withT (mk_var_term (Sequent.nth_binding p k)) (dT 0))

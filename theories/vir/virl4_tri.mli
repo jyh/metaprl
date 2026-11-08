@@ -16,3 +16,4 @@ declare triple4{'J; 'P; 'e; 'Q}
 topval sqHypT : int -> int -> tactic
 topval memDestMkT : int -> tactic
 topval instVarT : int -> int -> tactic
+topval introVarT : int -> tactic

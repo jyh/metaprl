@@ -64,3 +64,5 @@ MPFILES[] =
     vir_slang
     vir_l1slang
     vir_l1sl6
+    virl3_prog
+    virl3_typ

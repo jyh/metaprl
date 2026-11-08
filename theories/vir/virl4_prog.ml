@@ -106,5 +106,32 @@ interactive occ_bind_eq :
    sequent { <H> >- 1 <= bdepth{bind{x. 'e['x]}} } -->
    sequent { <H> >- occ{'k; bind{x. 'e['x]}} ~ occ{'k; 'e[a_unit]} }
 
+(* Absence through the binder spine, with the node's membership carried down as a hypothesis (so each binder's
+   side condition is a lemma application, never a re-normalization of the body). *)
+interactive occ_abs_eff :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm } -->
+   sequent { <H> >- occ{'k; 'ty} = bfalse in bool } -->
+   sequent { <H> >- occ{'k; mk_term{'o; nil}} = bfalse in bool } -->
+   sequent { <H> >- occ{'k; 'al} = bfalse in bool } -->
+   sequent { <H>; u: 'e[a_unit] in BTerm >- occ{'k; 'e[a_unit]} = bfalse in bool } -->
+   sequent { <H> >- occ{'k; e_eff{'ty; 'o; 'al; x. 'e['x]}} = bfalse in bool }
+
+interactive occ_abs_let :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- e_let{'ty; 'e1; x. 'e2['x]} in BTerm } -->
+   sequent { <H> >- occ{'k; 'ty} = bfalse in bool } -->
+   sequent { <H> >- occ{'k; 'e1} = bfalse in bool } -->
+   sequent { <H>; u: 'e2[a_unit] in BTerm >- occ{'k; 'e2[a_unit]} = bfalse in bool } -->
+   sequent { <H> >- occ{'k; e_let{'ty; 'e1; x. 'e2['x]}} = bfalse in bool }
+
+interactive occ_abs_if :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- e_if{'a; 'e1; 'e2} in BTerm } -->
+   sequent { <H> >- occ{'k; 'a} = bfalse in bool } -->
+   sequent { <H>; u: 'e1 in BTerm >- occ{'k; 'e1} = bfalse in bool } -->
+   sequent { <H>; u: 'e2 in BTerm >- occ{'k; 'e2} = bfalse in bool } -->
+   sequent { <H> >- occ{'k; e_if{'a; 'e1; 'e2}} = bfalse in bool }
+
 interactive_rw n2_ty : tc4{0; nil; l4_N2} <--> inr{it}
 interactive_rw n4_ty : tc4{2; 0 :: 1 :: nil; subst{subst{subst{l4_N4; a_tvar{ty_lock}}; a_cvar{0}}; a_cvar{1}}} <--> inl{ty_unit}

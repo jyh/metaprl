@@ -201,7 +201,10 @@ that the binding form fires G2(b)'s trigger in its NARROWEST form (two single-ca
     - `lockop_index_erase`: two newlocks that differ only in the index ARGUMENT give the same result, column dropped.
     The first two are one-level BTerm inductions (l4succ0_erase_aux, fault40_erase_aux) whose effect case cites
     effstep4_erase. **This form, not a comparison with a separately defined index-free step:** it needs no second step
-    definition, and with lockop_index_erase it says the index, argument and column, is read by no step.
+    definition. With lockop_index_erase it says: no step reads the index COLUMN, and lockop reads nothing of the index
+    VALUE. **NARROWED 08:2x on vir's reading (@99,123,902): it is not a statement about the index ATOM** — argev4 evaluates
+    it like every argument, so a newlock whose index atom is not a value does not step where the erased term would.
+    The N programs write the literal 0. (My 08:19 post's "as argument or as column" carries the same overstatement.)
   - **Red control** (tools `l4/MUTANT-erase.txt`): acquire made to READ the column (it blocks unless the column is empty)
     leaves effstep4_erase FALSE (its remaining goal compares two different conditions) and exactly its four dependents
     (both inductions, both top rules) ungrounded; virl4_tot re-proved 41/41 under the mutant so nothing else moved. The

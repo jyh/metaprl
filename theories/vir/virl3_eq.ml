@@ -13,7 +13,38 @@ define unfold_l3_s2F : l3_s2F <--> (((0, 24) :: (1, 2) :: (2, 0) :: (3, 49) :: (
 
 define unfold_l3_s2U : l3_s2U <--> (((0, 24) :: (1, 2) :: (2, 0) :: (3, 49) :: (4, 71) :: (5, 83) :: (6, 77) :: (7, 0) :: (8, 0) :: (9, 0) :: (10, 0) :: (11, 0) :: (12, 0) :: (13, 0) :: (14, 0) :: (15, 0) :: (16, 0) :: (17, 0) :: (18, 0) :: (19, 0) :: (20, 0) :: (21, 0) :: (22, 0) :: (23, 0) :: (24, 0) :: (25, 0) :: (26, 0) :: (27, 0) :: (28, 0) :: (29, 0) :: (30, 0) :: (31, 0) :: (32, 0) :: (33, 0) :: (34, 0) :: (35, 0) :: (36, 0) :: (37, 0) :: (38, 0) :: (39, 0) :: (40, 0) :: (41, 0) :: (42, 0) :: (43, 0) :: (44, 0) :: (45, 0) :: (46, 0) :: (47, 0) :: (48, 0) :: (49, 0) :: (50, 0) :: (51, 0) :: (52, 0) :: (53, 0) :: (54, 0) :: (55, 0) :: (56, 0) :: (57, 0) :: (58, 0) :: (59, 0) :: (60, 0) :: (61, 0) :: (62, 0) :: (63, 0) :: (64, 0) :: (65, 0) :: (66, 0) :: (67, 0) :: (68, 0) :: (69, 0) :: (70, 0) :: (71, 0) :: (72, 0) :: (73, 0) :: (74, 0) :: (75, 0) :: (76, 0) :: (77, 0) :: (78, 0) :: (79, 0) :: (80, 0) :: (81, 0) :: (82, 0) :: (83, 0) :: (84, 0) :: (85, 0) :: (86, 0) :: nil), ((0, 87) :: nil))
 
-interactive_rw r2_F_den : den2{subst{l3_F; capv{0}}; l3_s2} <--> (capv{0}, l3_s2F)
-interactive_rw r2_U_den : den2{subst{l3_U; capv{0}}; l3_s2} <--> (capv{0}, l3_s2U)
 interactive_rw r2_F_run : l2iter{60; (subst{l3_F; capv{0}}, l3_s2)} <--> inl{(e_ret{capv{0}}, l3_s2F)}
 interactive_rw r2_U_run : l2iter{60; (subst{l3_U; capv{0}}, l3_s2)} <--> inl{(e_ret{capv{0}}, l3_s2U)}
+
+(* Two HOAS helpers for the closedness proofs: a vector bind over a variable read at depth k is a de Bruijn var
+ * (the normalizer leaves bind{n; l. hd{tl^k{l}}} unreduced at k >= 8). *)
+interactive_rw l3_hd_nth : hd{'l} <--> nth{'l; 0}
+interactive_rw l3_nth_tl : ('i in nat) --> nth{tl{'l}; 'i} <--> nth{'l; 'i +@ 1}
+interactive_rw l3_bind_nth : ('n in nat) --> ('k in nat) --> ('k < 'n) -->
+   bind{'n; l. nth{'l; 'k}} <--> var{'k; ('n -@ 'k) -@ 1}
+
+(* Well-formedness of R2's closed programs and stores. *)
+interactive l3_s2_wf {| intro [] |} : sequent { <H> >- l3_s2 in Store }
+interactive l3_s2F_wf {| intro [] |} : sequent { <H> >- l3_s2F in Store }
+interactive l3_s2U_wf {| intro [] |} : sequent { <H> >- l3_s2U in Store }
+interactive l3_F0_wf {| intro [] |} : sequent { <H> >- subst{l3_F; capv{0}} in BTerm{0} }
+interactive l3_U0_wf {| intro [] |} : sequent { <H> >- subst{l3_U; capv{0}} in BTerm{0} }
+
+(* den2 at a pair, folded (so den2_sound applies to a configuration variable). *)
+interactive_rw l3_den2_fold : den2c{('e, 's)} <--> den2{'e; 's}
+
+(* A run preserves the meaning: from den2_sound (virl2_den) by induction on the number of steps. *)
+interactive l3_den2_iter :
+   sequent { <H> >- all n: nat. all c: BTerm{0} * Store. all c1: BTerm{0} * Store.
+      (l2iter{'n; 'c} = inl{'c1} in (BTerm{0} * Store) + unit => den2c{'c} = den2c{'c1} in bar{BTerm{0} * Store}) }
+
+(* The meaning of the terminal both runs reach. *)
+interactive l3_den2_ret :
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- den2c{(e_ret{capv{0}}, 's)} = (capv{0}, 's) in bar{BTerm{0} * Store} }
+
+(* R2's two meanings, and R2 itself: they differ (the stores differ at cell 83). *)
+interactive r2_F_den : sequent { <H> >- den2{subst{l3_F; capv{0}}; l3_s2} = (capv{0}, l3_s2F) in bar{BTerm{0} * Store} }
+interactive r2_U_den : sequent { <H> >- den2{subst{l3_U; capv{0}}; l3_s2} = (capv{0}, l3_s2U) in bar{BTerm{0} * Store} }
+interactive r2 :
+   sequent { <H> >- "not"{den2{subst{l3_U; capv{0}}; l3_s2} = den2{subst{l3_F; capv{0}}; l3_s2} in bar{BTerm{0} * Store}} }

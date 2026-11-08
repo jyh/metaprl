@@ -6,9 +6,11 @@ artifact: at its commit no `virl4_*` file exists, and `git log --all -S` in this
 `virl4`, `acquire_op` and `l4_par` (control `-Sy5` reads 64).
 
 **What the arm had read when it wrote this:** `object-L4/OBJECT-L4.md`, `inputs/L4-programs.md` and
-`predictions/PREDICTIONS-amend-21.md` at their pin vir e80bd25; `inputs/L3-programs.md` (F's text and its macros); its own
+`predictions/PREDICTIONS-amend-21.md` at their pin vir e80bd25; ⛔ *NOT the L4 errata, which postdate the pin and bind both
+arms: read 06:40 PST, see F11;* `inputs/L3-programs.md` (F's text and its macros); its own
 L2 and L3 declarations (D0–D10, E1–E4); the HEADERS and COUNTS-ONLY bodies of vir's posts.
-**INFORMED, declared:** at 2026-11-08 ~06:4x PST the arm ran `git log --oneline -1` in vir's working checkout, which is on
+**INFORMED, declared:** at 2026-11-08 between 06:33 and 06:37 PST (before the post of 06:37:46; this line first said "~06:4x",
+an estimate, not a `date` read) the arm ran `git log --oneline -1` in vir's working checkout, which is on
 the Lean arm's L4 branch, and it printed that branch's tip SUBJECT (c55fac1): it names a Lean lemma `safe₄_par` ("the
 interleaving induction"), says 65 % of the Lean S closure is a reusable rules library, and gives "program-specific S 2,635 vs
 V 8,382". No file under vir's `l4/`, no Lean L4 file and the Lean L4 declarations were NOT opened. What this subject can have
@@ -35,7 +37,8 @@ it down before the read), and Q4's direction on the Lean column. Scoring label i
   `ret c` requires Δ = [c], so "the result is the pair of results" cannot be a value. The arm reads inputs §2's
   `let p ← par e₁ e₂ in e` as **`par{e₁; e₂; x₁, x₂. e}`**: both sides run interleaved; when both are `ret a₁`, `ret a₂`, the
   node steps to `e[a₁/x₁, a₂/x₂]`. A side's capability result binds a fresh NAME in e's Δ, as `alloc`'s does, so the
-  capabilities "come back joined" through the binders and no tuple of capabilities exists as a value (G2(b) does not fire).
+  capabilities "come back joined" through the binders and no tuple of capabilities exists as a value. ⛔ *Corrected by F11 (L4-E1): this said "G2(b) does not fire"; L4-E1 records
+that the binding form fires G2(b)'s trigger in its NARROWEST form (two single-capability binders, never a tuple type).*
   N1's single `p` is read as two unit binders, both unused. ⚠️ **N4 is written in the inputs as a bare `par` with no
   continuation; see F7.**
 - The invariant `inv(v₀ … vₖ₋₁)` is NOT in the term (inputs §2): it is a parameter of the logic (F5).
@@ -116,7 +119,8 @@ it down before the read), and Q4's direction on the Lean column. Scoring label i
   **Why one section:** with two brackets the check `lt(0, t)` and the decrement are separately atomic, the bucket can go
   negative, and N4-S fails at the second release. Two brackets is the other reading of "its two bucket accesses bracketed";
   the arm takes the one under which N4-S is true and says so. w is 83 cells (0 … 82: header, wire, ACL at A = 67 … 82).
-- **N4's continuation (the open point).** The inputs write N4 as `par (F₄[w₁]) (F₄[w₂])`; under F1 a `par` binds, and two
+- ⛔ *SUPERSEDED by F11 (L4-E2 (4)): the continuation is fixed by the erratum; the paragraph below is kept as the record.*
+  **N4's continuation (the open point).** The inputs write N4 as `par (F₄[w₁]) (F₄[w₂])`; under F1 a `par` binds, and two
   capability results cannot be returned (Δ = [c] at `ret`). **The arm states N4-T, N4-S and N4-V at the par NODE:** N4-T is
   ⊢₄ of each side plus par's split ({w₁} ⊎ {w₂}, ℓb in Γ); N4-S is the two side triples plus `triple_par`, for ANY
   continuation e whose triple from `Q₁ ∗ Q₂` holds; N4-V is a configuration invariant over every configuration reachable from
@@ -142,3 +146,22 @@ it down before the read), and Q4's direction on the Lean column. Scoring label i
   applications in one proof the arm stops and systematizes, and tactic-building time is its own ledger line beside C5.
 - Reported beside, never hidden: the carving line (F4), the INFORMED note above, and any amendment to this file, each with
   the file's hash before and after, as D8–D10 were.
+
+## F11. Amendment: the L4 errata read (2026-11-08 06:40 PST, vir @99,075,268; file hash before bca726412efe43ff at ccfe03d24)
+- **Read, by exact path at vir origin/master ee6f4f6** (errata last changed 60ff2bf, 2026-11-06): `errata/ERRATA-L4.md` (L4-E1,
+  L4-E2, L4-E3) and `errata/L4-E2-N4.md`. Object text; no Lean L4 file in them (L4-E1 cites the Lean L3 `F_typed`, public).
+- **L4-E1 = F1's par**, as `let x₁:τ₁, x₂:τ₂ ⇐ par e₁ e₂ in e` (the arm's `par{e₁; e₂; x₁, x₂. e}`). The parallel rule's post is
+  `Q₁ x₁ ∗ Q₂ x₂`. F1's "G2(b) does not fire" is corrected in place: it fires in the narrowest form.
+- **The terms, taken as written:** N1 per L4-E2 (1)(2) (`let _:unit, _:unit ⇐ par (INC ℓ) (INC ℓ) in …`; its last line releases
+  `c2` before `ret x`; INC ends `let u:unit ← release(ℓ, d1) in ret u`) · N2 per L4-E3 (SIDE c1 on both sides; ILL-TYPED) · N3 per
+  L4-E2 (3) · N4 per L4-E2 (4) and `L4-E2-N4.md`: `let w₁′:cap, w₂′:cap ⇐ par (F₄[w₁]) (F₄[w₂]) in let u₁:unit ← free(w₁′) in let
+  u₂:unit ← free(w₂′) in ret ()`, free ℓb, w₁, w₂. F7's F₄ text agrees with the erratum's line for line (one critical section,
+  bucket at `sender` in b; the erratum names the release binder `r`, F7 `u`: a binder name, no change). N4-T is ⊢₄ of THAT term;
+  N4-S the two side triples (each on L3's `layout` with sender < NS); N4-V over configurations from that term. An
+  any-continuation lemma may exist as a helper; the rows are scored at the erratum's terms.
+- **Q5's population, fixed by vir before any virl4 rule (@99,075,268):** PRIMARY: the six L4 rules of F6 (triple_par,
+  triple_newlock, triple_acquire, triple_release, the L4 frame, the L4 let; final names posted when proved) against L2's
+  triple_let, triple_frame, triple_load, triple_store, triple_free, triple_alloc. BESIDE: L2's 11 program rules plus frame,
+  virl2_rules whole, every rule of each layer. `[wf]` labels in the statement, comments stripped, rewrites never counted.
+- **Blindness, from vir's word:** no `git log` in any vir checkout or the public repo without a thought-out path limit; nothing
+  under `l4/`; no RESULTS-10, until L4 is scored. Errata and object files by exact path.

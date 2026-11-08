@@ -270,3 +270,18 @@ interactive r4 :
    [wf] sequent { <H> >- 'f in int -> int } -->
    sequent { <H> >- triple{star{l3_rat{'p; 'f}; pure{l3_layf{'f}}}; subst{l3_F; capv{'p}};
       lambda{v. star{pure{'v = capv{'p} in BTerm}; l3_rat{'p; l3_fpost{'f}}}}} }
+
+(* R5 (DECLARATIONS-L3 E4): (a) f' agrees with f off {K + sender, 1, 2}; (b) the triple beside any frame R. *)
+interactive r5_agree :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- "not"{'i = 1 in int} } -->
+   sequent { <H> >- "not"{'i = 2 in int} } -->
+   sequent { <H> >- "not"{'i = 83 +@ l3_rd32{'f; 4} in int} } -->
+   sequent { <H> >- l3_fpost{'f} 'i = 'f 'i in int }
+interactive r5_frame :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   sequent { <H> >- triple{star{star{l3_rat{'p; 'f}; pure{l3_layf{'f}}}; 'R}; subst{l3_F; capv{'p}};
+      lambda{v. star{(lambda{w. star{pure{'w = capv{'p} in BTerm}; l3_rat{'p; l3_fpost{'f}}}}) 'v; 'R}}} }

@@ -178,3 +178,25 @@ that the binding form fires G2(b)'s trigger in its NARROWEST form (two single-ca
 - **⟶₄'s lock table** (virl4_step): lock ids are `lfresh` (one past the largest), never removed; `newlock` requires the
   capability's region to be live and does not check that no other lock guards it (⊢₄ consumes the capability, so a typed
   program cannot lock one region twice). `release` faults unless the lock is held AND the capability names its region.
+
+## F13. Amendment: vir's two rulings (11-08 07:25, @99,104,196) taken in one re-proof pass (2026-11-08 07:4x PST; file hash before d26b29b255f82882 at ed7f131fd)
+- **F12's first bullet is LIFTED** (virl4_typing 7cf69c63b): `ty_eq4` is recursive through arrows with lock; `no_cap4` keeps cap,
+  and only cap, out of λ / fix types (OBJECT-L2 §4 excludes cap by name; lock is non-linear). A function over a lock types
+  (test `l4f1_ty`; red: lock excluded again leaves it unprovable, tools `l4/MUTANT-f12.txt`). The rest of F12 stands.
+- **A DECLARED DEPARTURE FROM inputs §2's words**, arm (A): inputs §2 write each invariant "beside its newlock … DATA for the
+  logic, never part of the term: erasing it changes no step." **This arm puts an INDEX in the term.** `newlock` takes two
+  arguments, `newlock(c, i)`: `i` an integer naming an invariant in a table J : int → (list{int} → U) that the triple (F6) is
+  parametric in. The invariant itself stays outside the term (it is J's, the logic's); the index is the term's.
+  - ⟶₄ (virl4_step 705c6f766, beb365b8c): the lock table is three columns, `Locks = Heap * (Heap * Heap)`: `fst k` the base,
+    `fst (snd k)` free/held, `snd (snd k)` the index. `newlock` RECORDS `vdec i` (vdec is total on BTerm, so not even the
+    index's numeral-ness is tested) and no step reads the column.
+  - ⊢₄ (virl4_typing 705c6f766): `newlock` takes two arguments, the second of type int; the checker reads no invariant.
+  - The programs: N1 and N3 write `newlock(c, 0)` with J(0) the row's predicate; N4's ℓb starts in the table with index 0.
+    The traces l4t1/l4t2 and the tests l4p1/l4n1/l4n2 carry index 0.
+  - **The object's own test, proved as stored rules** (virl4_erase): erasing the index column changes no step and no fault —
+    the indexed successor list, its configurations' index column dropped, EQUALS the successor list of the step that drops
+    newlock's second argument and runs on the two-column table; the same for fault4. A red control: a step that READS the
+    column (acquire blocks unless the lock's index is 0) breaks it. Names and shas posted when proved.
+- **Cost the model choice bought** (vir's condition 3; ledger line): the re-proof of ⟶₄ / its totality / ⊢₄ was mechanical:
+  four table lemmas re-stated or added (lk_snd_wf, lk_pair_wf; lk_held_wf, lk_inv_wf new), every other stored proof replayed
+  unchanged; ~15 min. The erasure rules are the larger part and are costed when they land.

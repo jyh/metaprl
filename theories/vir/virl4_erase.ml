@@ -90,6 +90,44 @@ interactive effstep4_erase :
    sequent { <H> >- decide{effstep4{'o; 'vs; 'sk}; r. inl{cfgE{'r}}; x. inr{it}} =
                     decide{effstep4{'o; 'vs; setinv{'sk; 'i}}; r. inl{cfgE{'r}}; x. inr{it}} in CfgE + unit }
 
+
+(* The pieces of fault4 and l4succ that see the table: blocks4 reads only the held column; join4 carries the table. *)
+interactive blocks4_erase :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'i in Heap } -->
+   sequent { <H> >- blocks4{'o; 'vs; snd{'sk}} = blocks4{'o; 'vs; snd{setinv{'sk; 'i}}} in bool }
+
+interactive join4_erase :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- bdepth{'b} = 2 in nat } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'i in Heap } -->
+   sequent { <H> >- lmap{join4{'e1; 'e2; 'b; 'sk}; c. cfgE{'c}} = lmap{join4{'e1; 'e2; 'b; setinv{'sk; 'i}}; c. cfgE{'c}} in list{CfgE} }
+
+interactive join4_nil_erase :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- bdepth{'b} = 2 in nat } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'i in Heap } -->
+   sequent { <H> >- is_nil{join4{'e1; 'e2; 'b; 'sk}} = is_nil{join4{'e1; 'e2; 'b; setinv{'sk; 'i}}} in bool }
+
+(* E2 for faults: two tables that differ only in the index column give the same fault verdict. *)
+interactive fault40_erase_aux :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all sk: Store * Locks. all i: Heap. fault4{('t, 'sk)} = fault4{('t, setinv{'sk; 'i})} in bool }
+
+interactive fault4_erase :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'i in Heap } -->
+   sequent { <H> >- fault4{('e, 'sk)} = fault4{('e, setinv{'sk; 'i})} in bool }
+
 (* The lock-step case split: the first decide / ifthenelse / list_ind in the conclusion whose scrutinee is free of
    bound variables is generalized (genT: no well-formedness of the goal is asked) and split; every occurrence is
    split at once, so a goal whose two sides share their scrutinees is split on both sides together.  The scrutinee's

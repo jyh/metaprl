@@ -10,3 +10,5 @@ topval rwHypsT : conv -> tactic
 topval termCasesT : int -> tactic
 topval retCasesT : int -> tactic
 topval nofaultTT : int -> tactic
+topval instParT : tactic
+topval instSoT : tactic

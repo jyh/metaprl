@@ -264,6 +264,24 @@ interactive par_succ_cases :
       (exst c2: Cfg4. (mem{'c2; l4succ{('e2, 'sk)}; Cfg4} &
          'c = (e_par{'t1; 't2; 'e1; fst{'c2}; x1, x2. 'e['x1; 'x2]}, snd{'c2}) in Cfg4)) }
 
+(* The same, as an elimination on the LAST hypothesis (three cases: join, left step, right step). *)
+interactive par_succ_e :
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   [wf] sequent { <H>; z1: BTerm{0}; z2: BTerm{0} >- e_par{'t1; 't2; 'z1; 'z2; x1, x2. 'e['x1; 'x2]} in BTerm{0} } -->
+   [wf] sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- 'e['v1; 'v2] in BTerm{0} } -->
+   [wf] sequent { <H> >- bind{x1. bind{x2. 'e['x1; 'x2]}} in BTerm } -->
+   sequent { <H> >- bdepth{bind{x1. bind{x2. 'e['x1; 'x2]}}} = 2 in nat } -->
+   [main] sequent { <H>; p: mem{'c; l4succ{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)}; Cfg4}; "assert"{is_terminal{'e1}}; "assert"{is_terminal{'e2}}; v1: BTerm{0}; v2: BTerm{0};
+      retv4{'e1} = inl{'v1} in BTerm{0} + unit; retv4{'e2} = inl{'v2} in BTerm{0} + unit; 'c = ('e['v1; 'v2], 'sk) in Cfg4 >- 'C } -->
+   [main] sequent { <H>; p: mem{'c; l4succ{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)}; Cfg4}; c1: Cfg4; mem{'c1; l4succ{('e1, 'sk)}; Cfg4};
+      'c = (e_par{'t1; 't2; fst{'c1}; 'e2; x1, x2. 'e['x1; 'x2]}, snd{'c1}) in Cfg4 >- 'C } -->
+   [main] sequent { <H>; p: mem{'c; l4succ{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)}; Cfg4}; c2: Cfg4; mem{'c2; l4succ{('e2, 'sk)}; Cfg4};
+      'c = (e_par{'t1; 't2; 'e1; fst{'c2}; x1, x2. 'e['x1; 'x2]}, snd{'c2}) in Cfg4 >- 'C } -->
+   sequent { <H>; p: mem{'c; l4succ{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)}; Cfg4} >- 'C }
+
 (* A par does not fault when neither side does and each terminal side is at a value. *)
 interactive par_nofault :
    [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
@@ -353,3 +371,37 @@ let retv4_op = (dest_term << retv4{'e} >>).term_op
 let retCasesT k = funT (fun p ->
    sumc4 (mk_term retv4_op [mk_bterm [] (mk_var_term (Sequent.nth_binding p k))]) << BTerm{0} >>)
 let nofaultTT k = funT (fun p -> let_nofault_t (mk_var_term (Sequent.nth_binding p k)))
+
+(* A par's membership in BTerm{0} at the two sides read off the goal, from the hypothesis
+   all z1, z2: BTerm{0}. par ... in BTerm{0} (found by its shape). Leaves the sides' memberships. *)
+let instParT = funT (fun p ->
+   let _, t, _ = Itt_equal.dest_equal (Sequent.concl p) in
+   let a, b = match (dest_term t).term_terms with
+         [_; _; a; b; _] -> (dest_bterm a).bterm, (dest_bterm b).bterm
+       | _ -> raise (RefineError ("instParT", StringError "not a par membership")) in
+   let op = opname_of_term t in
+   let ok i = try
+         let h = Sequent.nth_hyp p i in
+         Itt_logic.is_all_term h &&
+            (let _, _, b1 = Itt_logic.dest_all h in let _, _, b2 = Itt_logic.dest_all b1 in
+             let _, m, _ = Itt_equal.dest_equal b2 in Opname.eq (opname_of_term m) op)
+      with _ -> false in
+   let rec find i = if i > Sequent.hyp_count p then raise (RefineError ("instParT", StringError "no par hypothesis"))
+      else if ok i then i else find (i + 1) in
+   Itt_logic.instHypT [a; b] (find 1) thenMT nthHypT (-1))
+
+(* A second-order body's membership e[a1; ...] in BTerm{0}, from the hypothesis all v1 ... : BTerm{0}. e[v1; ...] in
+   BTerm{0}: the arguments read off the goal, the hypothesis found by its arity. *)
+let instSoT = funT (fun p ->
+   let _, t, _ = Itt_equal.dest_equal (Sequent.concl p) in
+   if not (is_so_var_term t) then raise (RefineError ("instSoT", StringError "not a second-order body"));
+   let v, _, args = dest_so_var t in
+   let rec strip n h = if n = 0 then h else let _, _, b = Itt_logic.dest_all h in strip (n - 1) b in
+   let ok i = try
+         let h = Sequent.nth_hyp p i in
+         let _, m, _ = Itt_equal.dest_equal (strip (List.length args) h) in
+         is_so_var_term m && (let w, _, _ = dest_so_var m in Lm_symbol.eq w v)
+      with _ -> false in
+   let rec find i = if i > Sequent.hyp_count p then raise (RefineError ("instSoT", StringError "no body hypothesis"))
+      else if ok i then i else find (i + 1) in
+   Itt_logic.instHypT args (find 1) thenMT nthHypT (-1))

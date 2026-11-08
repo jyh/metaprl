@@ -131,3 +131,102 @@ interactive_rw safe4_succ : ('n in nat) --> safe4{'n +@ 1; 'e; 's; 'J; 'Q} <-->
            (all c: Cfg4. (mem{'c; l4succ{('e, ('s0, 'k))}; Cfg4} =>
               exst s1: Store. exst si1: Store.
                  (invs{'J; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4{'n; fst{'c}; 's1; 'J; 'Q})))))))
+
+(* The same as types (autoT reads Type goals through these). *)
+interactive invs_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'si in Store } -->
+   sequent { <H> >- invs{'J; 'k; 'si} Type }
+
+interactive st_union3_wf {| intro [] |} :
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} Type }
+
+interactive safe4_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   sequent { <H> >- safe4{'n; 'e; 's; 'J; 'Q} Type }
+
+interactive retq_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{is_terminal{'e}} } -->
+   sequent { <H> >- decide{retv4{'e}; w. holds{'Q 'w; 's}; x. void} Type }
+
+(* List membership through append and cmap (the shapes l4succ and l4reach build). *)
+interactive mem_append_elim 'l1 'l2 :
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H> >- 'l1 in list{'T} } -->
+   [wf] sequent { <H> >- 'l2 in list{'T} } -->
+   sequent { <H> >- mem{'x; append{'l1; 'l2}; 'T} } -->
+   sequent { <H> >- mem{'x; 'l1; 'T} or mem{'x; 'l2; 'T} }
+
+interactive mem_cmap_elim 'A 'l bind{c. 'F['c]} :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H> >- 'x in 'T } -->
+   [wf] sequent { <H> >- 'l in list{'A} } -->
+   [wf] sequent { <H>; c: 'A >- 'F['c] in list{'T} } -->
+   sequent { <H> >- mem{'x; cmap{'l; c. 'F['c]}; 'T} } -->
+   sequent { <H> >- exst c: 'A. (mem{'c; 'l; 'A} & mem{'x; 'F['c]; 'T}) }
+
+(* l4reach one level (the induction in adeq4_aux reads it). *)
+interactive_rw l4reach_succ : ('m in nat) --> l4reach{'m +@ 1; 'c} <--> cmap{l4reach{'m; 'c}; c1. l4succ{'c1}}
+
+(* One step keeps store_ok (owed: the L4 form of L2's step_store_ok; lockops leave the store as it is). *)
+interactive l4succ_store_ok 'c :
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   sequent { <H> >- mem{'c1; l4succ{'c}; Cfg4} } -->
+   sequent { <H> >- store_ok{fst{snd{'c}}} } -->
+   sequent { <H> >- store_ok{fst{snd{'c1}}} }
+
+(* Adequacy (F6, "every interleaving"): from a configuration whose store is s (+) si (+) sf, si exactly the free
+ * locks' regions under J and e safe at s for every index, every configuration n steps away is store_ok and, for every
+ * index m, splits the same way with its term safe at m; hence none is a fault and every terminal meets Q. *)
+interactive adeq4_aux 's 'si :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all m: nat. safe4{'m; 'e; 's; 'J; 'Q} } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } -->
+   sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- all n: nat. all c: Cfg4. (mem{'c; l4reach{'n; ('e, ('s0, 'k))}; Cfg4} =>
+      (store_ok{fst{snd{'c}}} & (all m: nat. exst s1: Store. exst si1: Store.
+         (invs{'J; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4{'m; fst{'c}; 's1; 'J; 'Q})))) }
+
+interactive adeq4 'P 's 'si :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- triple4{'J; 'P; 'e; 'Q} } -->
+   sequent { <H> >- holds{'P; 's} } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } -->
+   sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- all c: Cfg4. (reach4{('e, ('s0, 'k)); 'c} =>
+      ("not"{fault4{'c} = btrue in bool} &
+       (all u: "assert"{is_terminal{fst{'c}}}. exst s1: Store. exst si1: Store.
+          (invs{'J; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} &
+           decide{retv4{fst{'c}}; w. holds{'Q 'w; 's1}; x. void})))) }

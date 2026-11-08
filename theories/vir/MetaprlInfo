@@ -73,4 +73,5 @@ MPFILES[] =
     virl4_step
     virl4_tot
     virl4_typing
+    virl4_erase
     virl4_prog

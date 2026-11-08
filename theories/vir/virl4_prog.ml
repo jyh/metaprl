@@ -162,6 +162,39 @@ interactive_rw l4_bind_nth : ('n in nat) --> ('k in nat) --> ('k < 'n) -->
    bind{'n; l. nth{'l; 'k}} <--> var{'k; ('n -@ 'k) -@ 1}
 
 
+interactive l4_tylock0_wf {| intro [] |} : sequent { <H> >- ty_lock in BTerm{0} }
+
+interactive l4_lfilt_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- lfilt{'e; 'l} in list{int} }
+
+interactive l4_lfiltn_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'l in list{int} } -->
+   sequent { <H> >- lfiltn{'e; 'l} in list{int} }
+
+(* Closedness of the binder-free let heads (the lfilt side conditions read them). *)
+interactive l4_addop0_wf {| intro [] |} : sequent { <H> >- mk_term{add_op; nil} in BTerm{0} }
+interactive l4_subop0_wf {| intro [] |} : sequent { <H> >- mk_term{sub_op; nil} in BTerm{0} }
+interactive l4_mulop0_wf {| intro [] |} : sequent { <H> >- mk_term{mul_op; nil} in BTerm{0} }
+interactive l4_ltop0_wf {| intro [] |} : sequent { <H> >- mk_term{lt_op; nil} in BTerm{0} }
+interactive l4_leop0_wf {| intro [] |} : sequent { <H> >- mk_term{le_op; nil} in BTerm{0} }
+interactive l4_eqop0_wf {| intro [] |} : sequent { <H> >- mk_term{eq_op; nil} in BTerm{0} }
+interactive l4_andop0_wf {| intro [] |} : sequent { <H> >- mk_term{and_op; nil} in BTerm{0} }
+interactive l4_prim0_wf {| intro [] |} :
+   [wf] sequent { <H> >- mk_term{'p; nil} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   sequent { <H> >- a_prim{'p; 'al} in BTerm{0} }
+interactive l4_acons0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'r in BTerm{0} } -->
+   sequent { <H> >- args_cons{'a; 'r} in BTerm{0} }
+interactive l4_anil0_wf {| intro [] |} : sequent { <H> >- args_nil in BTerm{0} }
+interactive l4_numz0_wf {| intro [] |} : sequent { <H> >- num_z in BTerm{0} }
+interactive l4_num00_wf {| intro [] |} : [wf] sequent { <H> >- 'n in BTerm{0} } --> sequent { <H> >- num_b0{'n} in BTerm{0} }
+interactive l4_num10_wf {| intro [] |} : [wf] sequent { <H> >- 'n in BTerm{0} } --> sequent { <H> >- num_b1{'n} in BTerm{0} }
+
 (* N4's membership: the template (variables only, which the normalizer reads), then the three closed arguments by
    substl_p_wf; and the par node's two sides from a membership hypothesis. *)
 interactive f4_tmpl_wf : sequent { <H> >- l4_F4 in BTerm }

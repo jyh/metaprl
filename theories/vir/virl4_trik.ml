@@ -173,6 +173,45 @@ interactive holdsK_mono 'g :
    sequent { <H> >- holdsK{'P; 'g; 's} } -->
    sequent { <H> >- holdsK{'P; 'g1; 's} }
 
+(* safe4K is monotone in the knowledge (no induction: one level read; a larger g quantifies over fewer worlds). *)
+interactive safe4K_kmono_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- all n: nat. all e: BTerm{0}. all s: Store. all g: Know. all g1: Know.
+      (ksub{'g; 'g1} => safe4K{'n; 'e; 's; 'g; 'J; 'Q} => safe4K{'n; 'e; 's; 'g1; 'J; 'Q}) }
+
+interactive safe4K_kmono 'g :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'g1 in Know } -->
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- ksub{'g; 'g1} } -->
+   sequent { <H> >- safe4K{'n; 'e; 's; 'g; 'J; 'Q} } -->
+   sequent { <H> >- safe4K{'n; 'e; 's; 'g1; 'J; 'Q} }
+
+(* safe4K is down-closed in the step index. *)
+interactive safe4K_mono_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- all n: nat. all m: nat. all e: BTerm{0}. all s: Store. all g: Know.
+      ('m <= 'n => safe4K{'n; 'e; 's; 'g; 'J; 'Q} => safe4K{'m; 'e; 's; 'g; 'J; 'Q}) }
+
+(* starK's introduction at one knowledge, from the two sides' stores. *)
+interactive starK_intro 's1 's2 :
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'R in AssnK } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's2 in Store } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} } -->
+   sequent { <H> >- holdsK{'P; 'g; 's1} } -->
+   sequent { <H> >- holdsK{'R; 'g; 's2} } -->
+   sequent { <H> >- holdsK{starK{'P; 'R}; 'g; 's} }
+
 (* The embedding reads L2's statement. *)
 interactive holdsK_lift_intro :
    [wf] sequent { <H> >- 'P in Assn } -->
@@ -243,3 +282,80 @@ interactive triple4K_let 'R :
    sequent { <H> >- triple4K{'J; 'P; 'e1; 'R} } -->
    sequent { <H>; v: BTerm{0} >- triple4K{'J; 'R 'v; 'e2['v]; 'Q} } -->
    sequent { <H> >- triple4K{'J; 'P; e_let{'ty; 'e1; x. 'e2['x]}; 'Q} }
+
+(* The successor post of safe4K_succ, at each of its three binders, as a type (a witness's wf goal, closed by one lemma). *)
+interactive postK3_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- fst{'c} in BTerm{0} } -->
+   [wf] sequent { <H> >- snd{'c} in Store * Locks } -->
+   [wf] sequent { <H> >- 'gw in Know } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 'si1 in Store } -->
+   [wf] sequent { <H> >- 'g1 in Know } -->
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- (ksub{'gw; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
+                     st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q}) Type }
+
+interactive postK2_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- fst{'c} in BTerm{0} } -->
+   [wf] sequent { <H> >- snd{'c} in Store * Locks } -->
+   [wf] sequent { <H> >- 'gw in Know } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 'si1 in Store } -->
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- (exst g1: Know. (ksub{'gw; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
+                     st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q})) Type }
+
+interactive postK1_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- fst{'c} in BTerm{0} } -->
+   [wf] sequent { <H> >- snd{'c} in Store * Locks } -->
+   [wf] sequent { <H> >- 'gw in Know } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- (exst si1: Store. exst g1: Know. (ksub{'gw; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
+                     st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q})) Type }
+
+(* The par's safety from its sides' and its body's, by induction on the step index; both sides at the SAME knowledge
+   (F17), a side's step extending it and the other side carried along by safe4K_kmono. *)
+interactive safe4K_par_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'Q1 in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'Q2 in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H>; z1: BTerm{0}; z2: BTerm{0} >- e_par{'t1; 't2; 'z1; 'z2; x1, x2. 'e['x1; 'x2]} in BTerm{0} } -->
+   [wf] sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- 'e['v1; 'v2] in BTerm{0} } -->
+   [wf] sequent { <H> >- bind{x1. bind{x2. 'e['x1; 'x2]}} in BTerm } -->
+   sequent { <H> >- bdepth{bind{x1. bind{x2. 'e['x1; 'x2]}}} = 2 in nat } -->
+   sequent { <H> >- all v1: BTerm{0}. all v2: BTerm{0}. all m: nat. all s: Store. all g: Know.
+      (holdsK{starK{'Q1 'v1; 'Q2 'v2}; 'g; 's} => safe4K{'m; 'e['v1; 'v2]; 's; 'g; 'J; 'Q}) } -->
+   sequent { <H> >- all n: nat. all e1: BTerm{0}. all e2: BTerm{0}. all s1: Store. all s2: Store. all s: Store. all g: Know.
+      (st_union{'s; 's1; 's2} => safe4K{'n; 'e1; 's1; 'g; 'J; 'Q1} => safe4K{'n; 'e2; 's2; 'g; 'J; 'Q2} =>
+         safe4K{'n; e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}; 's; 'g; 'J; 'Q}) }
+
+(* THE par RULE with knowledge: {P1} e1 {Q1}K, {P2} e2 {Q2}K and, for every closed v1 v2, {Q1 v1 * Q2 v2} e[v1; v2] {Q}K
+   give {P1 * P2} par {Q}K; the two sides share one knowledge, and no side condition names a region. *)
+interactive triple4K_par 'Q1 'Q2 :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P1 in AssnK } -->
+   [wf] sequent { <H> >- 'P2 in AssnK } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H>; z1: BTerm{0}; z2: BTerm{0} >- e_par{'t1; 't2; 'z1; 'z2; x1, x2. 'e['x1; 'x2]} in BTerm{0} } -->
+   [wf] sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- 'e['v1; 'v2] in BTerm{0} } -->
+   [wf] sequent { <H> >- bind{x1. bind{x2. 'e['x1; 'x2]}} in BTerm } -->
+   sequent { <H> >- bdepth{bind{x1. bind{x2. 'e['x1; 'x2]}}} = 2 in nat } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'Q1 in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'Q2 in BTerm{0} -> AssnK } -->
+   sequent { <H> >- triple4K{'J; 'P1; 'e1; 'Q1} } -->
+   sequent { <H> >- triple4K{'J; 'P2; 'e2; 'Q2} } -->
+   sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- triple4K{'J; starK{'Q1 'v1; 'Q2 'v2}; 'e['v1; 'v2]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; starK{'P1; 'P2}; e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}; 'Q} }

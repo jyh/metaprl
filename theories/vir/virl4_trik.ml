@@ -1234,3 +1234,99 @@ interactive triple4K_alloc 'n 'c :
 interactive q8_false :
    [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'e in BTerm{0} } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
    sequent { <H> >- triple4K{'J; liftK{lambda{s. "false"}}; 'e; 'Q} }
+
+(* A binder over a closed term, which the normalizer leaves under the binders of a closed program. *)
+interactive q8w_bt1 :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- bind{1; l. 't} in BTerm{1} }
+interactive q8w_bt1b :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- bind{1; l. 't} in BTerm }
+interactive q8w_d1 :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- 1 = bdepth{bind{1; l. 't}} in int }
+
+(* Closed-term membership of Q8's concrete programs (the wf premises of effbind / acquire_own / vsub / alloc). *)
+interactive q8w_lit0 :
+   sequent { <H> >- lit0 in BTerm{0} }
+interactive q8w_lit1 :
+   sequent { <H> >- lit1 in BTerm{0} }
+interactive q8w_nlc :
+   [wf] sequent { <H> >- 'c in BTerm{0} } -->
+   sequent { <H> >- e_eff{ty_int; newlock_op; args_cons{'c; args_cons{lit0; args_nil}}; l.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d2. e_ret{lit0}}}} in BTerm{0} }
+interactive q8w_l4t1u :
+   sequent { <H> >- e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; c.
+      e_eff{ty_int; newlock_op; args_cons{'c; args_cons{lit0; args_nil}}; l.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d2. e_ret{lit0}}}}} in BTerm{0} }
+interactive q8w_al1 :
+   [wf] sequent { <H> >- 'l in int } --> sequent { <H> >- args_cons{lockv{'l}; args_nil} in BTerm{0} }
+interactive q8w_alv :
+   [wf] sequent { <H> >- 'v in BTerm{0} } --> sequent { <H> >- args_cons{'v; args_nil} in BTerm{0} }
+interactive q8w_alnl :
+   [wf] sequent { <H> >- 'p in int } --> sequent { <H> >- args_cons{capv{'p}; args_cons{lit0; args_nil}} in BTerm{0} }
+interactive q8w_alit1 :
+   sequent { <H> >- args_cons{lit1; args_nil} in BTerm{0} }
+interactive q8w_retlit0 :
+   sequent { <H> >- e_ret{lit0} in BTerm{0} }
+interactive q8w_acq_ret :
+   [wf] sequent { <H> >- 'l in int } -->
+   sequent { <H> >- e_eff{ty_int; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}} in BTerm{0} }
+interactive q8w_acq_lit :
+   [wf] sequent { <H> >- 'l in int } -->
+   sequent { <H> >- e_eff{ty_int; acquire_op; args_cons{lockv{'l}; args_nil}; d2. e_ret{lit0}} in BTerm{0} }
+interactive q8w_acq2 :
+   [wf] sequent { <H> >- 'l in int } -->
+   sequent { <H> >- e_eff{ty_int; acquire_op; args_cons{lockv{'l}; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{lockv{'l}; args_nil}; d2. e_ret{lit0}}} in BTerm{0} }
+interactive q8w_acqv_ret :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- e_eff{ty_int; acquire_op; args_cons{'v; args_nil}; x. e_ret{'x}} in BTerm{0} }
+interactive q8w_acqv2 :
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- e_eff{ty_int; acquire_op; args_cons{'v; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{'v; args_nil}; d2. e_ret{lit0}}} in BTerm{0} }
+interactive q8w_nl_ret :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_eff{ty_int; newlock_op; args_cons{capv{'p}; args_cons{lit0; args_nil}}; x. e_ret{'x}} in BTerm{0} }
+interactive q8w_s0 :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_eff{ty_int; newlock_op; args_cons{capv{'p}; args_cons{lit0; args_nil}}; l.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d2. e_ret{lit0}}}} in BTerm{0} }
+interactive q8w_al_ret :
+   sequent { <H> >- e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; x. e_ret{'x}} in BTerm{0} }
+interactive q8w_l4t1 :
+   sequent { <H> >- l4t1 in BTerm{0} }
+
+interactive q8_s3 'l 'p 'n 'i 'w :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- triple4K{'J; acqpost{'J; 'l; 'p; 'n; 'i} 'w; e_eff{ty_int; acquire_op; args_cons{lockv{'l}; args_nil}; d2. e_ret{lit0}};
+      lambda{v. liftK{lambda{s. "false"}}}} }
+interactive q8_s2 'l 'p 'n 'i :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- triple4K{'J; islock{'l; 'p; 'n; 'i}; e_eff{ty_int; acquire_op; args_cons{lockv{'l}; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{lockv{'l}; args_nil}; d2. e_ret{lit0}}}; lambda{v. liftK{lambda{s. "false"}}}} }
+interactive q8_s1 'p 'v :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- triple4K{'J; nlpost{'p; 1; 0} 'v; e_eff{ty_int; acquire_op; args_cons{'v; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{'v; args_nil}; d2. e_ret{lit0}}}; lambda{v. liftK{lambda{s. "false"}}}} }
+interactive q8w_rc1 :
+   [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- rcont{zeros{'q; 1}; 'q; 1} = inl{0 :: nil} in list{int} + unit }
+(* Q8's first precondition step: the allocated region, its contents [0] and J 0 [0] give newlock's pre (the pure part on st0). *)
+interactive q8_pre0 :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- 'J 0 (0 :: nil) } -->
+   sequent { <H>; g: Know; s: Store; holdsK{liftK{lrat{'p; 1; 0 :: nil}}; 'g; 's} >- holdsK{nlpre{'J; 'p; 1; 0}; 'g; 's} }
+interactive q8_s0 'p :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- 'J 0 (0 :: nil) } -->
+   sequent { <H> >- triple4K{'J; liftK{lrat{'p; 1; 0 :: nil}}; e_eff{ty_int; newlock_op; args_cons{capv{'p}; args_cons{lit0; args_nil}}; l.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d.
+      e_eff{ty_int; acquire_op; args_cons{'l; args_nil}; d2. e_ret{lit0}}}}; lambda{v. liftK{lambda{s. "false"}}}} }
+interactive q8_deadlock :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   sequent { <H> >- 'J 0 (0 :: nil) } -->
+   sequent { <H> >- triple4K{'J; liftK{emp}; l4t1; lambda{v. liftK{lambda{s. "false"}}}} }

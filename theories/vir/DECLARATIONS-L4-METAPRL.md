@@ -613,3 +613,10 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     table's disjointness, p in s and in si); the step to e_ret{a_unit}; successor thread st0, pool s1 = the st_union3 witness s ⊕ si,
     knowledge gw; invs_rel (I2), ktie_rel, st_union3_rel, and the post islock_st0 at st0.
   - **LIMIT:** no red control run yet on release (the held-clause and no-lrat mutants come next).
+- **F17 red controls for release (2026-11-09 07:59 PST, by `date`; file hash before 02a9283cb69750ff; tools ced9c36):** two mutants, each applied to the theory at
+  790851a5a, rebuilt, and driven. **MUTANT-rel-held** (ktie's held clause dropped, and ktie_e's conclusion with it): `held_one` —
+  release's only source of held = 1 — opens exactly one goal, `lget{fst{snd{k}}; l} = inl{1}`, with no hypothesis on the held column
+  (a held cell of 2 is then consistent, and lockop faults). **MUTANT-rel-nolrat** (relpre with `star{lrat; pure{J i c}}` replaced by
+  `pure{J i c}`): `relpre_e` opens exactly one goal, `holds{lrat{p; n; c}; s}`, with s the union of two empty stores. Both restored
+  byte-equal (cmp) and green (held_one, relpre_e, triple4K_release close). LIMIT: driven at the two lemmas, not by a full replay of
+  triple4K_release under each.

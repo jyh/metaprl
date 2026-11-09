@@ -330,3 +330,20 @@ are the ones proved.
 - Kit: `par_succ_cases` / `par_succ_e` (join · left · right, from step4_par, already general), `par_nofault` (from
   fault4_par), `tr_true` / `ntr_false` / `nottrue_false` (booleans read off propositions), `star4_intro` (L2's
   star_intro restated for this module's ML). No reading of F6 changes; the census at this sha is the verdict.
+
+## F16. CE (F9), the module and its reading (2026-11-08 16:20 PST, by `date`; file hash before 495f39a76650d517). DECLARED BEFORE ANY OF IT IS BUILT.
+Module `virl4_cons` (after virl4_rules in MetaprlInfo).
+- **"No par, newlock, acquire, release or lockv" is a DEEP predicate** `l4free{e}`: a term recursion, true at a variable,
+  false at a node whose operator is par_op, lockv_op, newlock_op, acquire_op or release_op, else the conjunction over every
+  subterm (binders included). Deep, not head-only, because a lockv inside a λ-body or a let body becomes a redex after one
+  step; F9's own statement is one step, so the shallow form would also serve it, and the deep one is chosen to be the form
+  a multi-step corollary can reuse.
+- **The step half, as one equation:** for e ∈ BTerm{0} with l4free{e}, for every s and k,
+  `l4succ{(e, (s, k))} = opt2l{decide{l2step{(e, s)}; c. inl{(fst c, (snd c, k))}; x. inr it}} ∈ list{Cfg4}`.
+  This is F9's "[(e′, σ′, L)] iff inl{(e′, σ′)}, and nil iff inr" in one statement, with L carried unchanged.
+- **The fault half:** for the same e, `fault4{(e, (s, k))} = is_fault{(e, s)} ∈ bool`.
+- **The typing half** (tc4 = tc2 on such e) is the third statement, taken after the other two.
+- **Plan:** `aeval4` agrees with `aeval2` on any term whose HEAD is not lockv (aeval4 differs from aeval2 at the head
+  only), so `argev4 = argev` on an argument list none of whose heads is lockv. `effstep4` at a non-lock operation is
+  `effop` with k carried (its own definition). Then one bterm induction per half, with a case per head form, as
+  l4succ_store_aux is built.

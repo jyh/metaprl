@@ -424,3 +424,7 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   reading. With the step and fault halves (17:19), all three CE statements of F16 are proved.
   **LIMITS:** no red control (a mutant of the statement) was run on this module; the census says every rule is grounded in
   the kernel, not that the statement is the one a reader wants — that is the reading above, unchanged since 16:20.
+- **F16 typing-half note, the red control (2026-11-08 22:11 PST, by `date`; file hash before 036992167cf972c0):** the LIMITS line of the entry directly
+  above ("no red control was run on this module") is now SUPERSEDED: a premise mutant was run — ce_typing with `'e in L2Run`
+  deleted reads 24/25, ce_typing incomplete (its open goal is l2ok{e} = btrue); restored, 25/25 again (tools l4/MUTANT-ce.txt).
+  It remains a premise mutant, not a semantic one (no mutant of tc4m's or l2ok's clauses was run).

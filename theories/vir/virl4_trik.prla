@@ -8,12 +8,12 @@ P	p	Number 0
 P	p1	Number 21
 O	o1	location p p1
 NSummary!id	id	id Summary
-P	p2	Number 1427286695
-O	o2	id p2
-T	t	o2
-B	b	t
-T	t2	o1 b
-B	b2	t2
+P	p4	Number 1427286695
+O	o9	id p4
+T	t9	o9
+B	b9	t9
+T	t10	o1 b9
+B	b10	t10
 P	p18	Number 604
 P	p19	Number 623
 O	o19	location p18 p19
@@ -15744,6 +15744,9 @@ T	t5677	o6634 b7 b5677 b6648 b7
 B	b5678	t5677
 T	t5678	o5588 b5678
 B	b5679	t5678
+P	p68	Number 86730
+P	p72	Number 86843
+O	o72	location p68 p72
 P	p5679	String q8w_bt1
 O	o5679	rule p5679
 T	t5679	o485 b958 b1795 b1795
@@ -15751,6 +15754,8 @@ S	s5679	t768\\ h\\ t5679
 B	b5680	s5679
 T	t5680	o767 b5680
 B	b5690	t5680
+T	t532	o93 b5690
+B	b4666	t532
 T	t5690	o956 b1033
 B	b5695	t5690
 NItt_hoas_vector!bind	bind5695	bind Itt_hoas_vector
@@ -15763,8 +15768,8 @@ S	s5746	t768\\ h\\ t5746
 B	b5807	s5746
 T	t5807	o767 b5807
 B	b5808	t5807
-T	t5808	o875 b5690 b5808
-B	b5809	t5808
+T	t4666	o875 b4666 b5808
+B	b4667	t4666
 P	p5809	String "(assumT 1 thenT (sqSubstT << bind{1; l. 't} ~ bind{0 +@ 1; l. 't} >> 0 thenLT [tryT (rw reduceC 0 thenT tryT autoT); tryT (rw (higherC reduce_bindn_up) 0 thenT rw reduceC 0 thenT tryT autoT)]))"
 O	o5809	ext_rule p5809
 T	t5809	o b5680 b7
@@ -15779,10 +15784,13 @@ T	t5813	o5809 b773 b5813 b7 b7
 B	b5834	t5813
 T	t5834	o771 b5834
 B	b5881	t5834
-T	t5881	o5679 b7 b5809 b5881 b7
-B	b5882	t5881
-T	t5882	o2705 b5882
-B	b5913	t5882
+T	t4667	o5679 b7 b4667 b5881 b7
+B	b4668	t4667
+T	t4668	o72 b4668
+B	b4669	t4668
+P	p4671	Number 86844
+P	p4672	Number 86955
+O	o4672	location p4671 p4672
 P	p5914	String q8w_bt1b
 O	o5914	rule p5914
 T	t5927	o485 b1340 b5746 b5746
@@ -15790,8 +15798,8 @@ S	s5927	t768\\ h\\ t5927
 B	b5927	s5927
 T	t5928	o767 b5927
 B	b5928	t5928
-T	t5929	o875 b5690 b5928
-B	b5929	t5929
+T	t4735	o875 b4666 b5928
+B	b4736	t4735
 P	p5929	String "(assumT 1 thenT (assertT << bind{1; l. 't} in BTerm{1} >> thenAT (q8w_bt1 thenT autoT)) thenMT firstT [completeT autoT; completeT (rw (higherC unfold_BTerm2) (-1) thenT dT (-1) thenT autoT); completeT (rw (higherC unfold_BTerm2) (-1) thenT autoT); idT])"
 O	o5929	ext_rule p5929
 T	t5930	o776 b5927 b5810
@@ -15804,10 +15812,13 @@ T	t5933	o5929 b773 b5932 b7 b7
 B	b5933	t5933
 T	t5934	o771 b5933
 B	b5934	t5934
-T	t5952	o5914 b7 b5929 b5934 b7
-B	b5952	t5952
-T	t5953	o2705 b5952
-B	b5953	t5953
+T	t4736	o5914 b7 b4736 b5934 b7
+B	b4737	t4736
+T	t4737	o4672 b4737
+B	b4781	t4737
+P	p4781	Number 86956
+P	p4782	Number 87075
+O	o4782	location p4781 p4782
 P	p5954	String q8w_d1
 O	o5954	rule p5954
 T	t5956	o1345 b5746
@@ -15817,8 +15828,8 @@ S	s5957	t768\\ h\\ t5957
 B	b5957	s5957
 T	t5958	o767 b5957
 B	b5958	t5958
-T	t5959	o875 b5690 b5958
-B	b5959	t5959
+T	t4782	o875 b4666 b5958
+B	b4782	t4782
 P	p5959	String "(assumT 1 thenT firstT [completeT (bterm_depth_eq thenT q8w_bt1 thenT autoT); completeT autoT; idT])"
 O	o5959	ext_rule p5959
 T	t5960	o776 b5957 b5810
@@ -15831,10 +15842,13 @@ T	t5974	o5959 b773 b5962 b7 b7
 B	b5974	t5974
 T	t5975	o771 b5974
 B	b5975	t5975
-T	t5980	o5954 b7 b5959 b5975 b7
-B	b5980	t5980
-T	t5981	o2705 b5980
-B	b5981	t5981
+T	t4813	o5954 b7 b4782 b5975 b7
+B	b4814	t4813
+T	t4814	o4782 b4814
+B	b4815	t4814
+P	p4816	Number 87191
+P	p4818	Number 87252
+O	o4818	location p4816 p4818
 P	p5981	String q8w_lit0
 O	o5981	rule p5981
 NVirl1_syntax!lit0	lit0	lit0 Virl1_syntax
@@ -15860,8 +15874,11 @@ T	t6003	o771 b6002
 B	b6003	t6003
 T	t6006	o5981 b7 b5984 b6003 b7
 B	b6006	t6006
-T	t6007	o2705 b6006
-B	b6007	t6007
+T	t4832	o4818 b6006
+B	b4867	t4832
+P	p4867	Number 87253
+P	p4869	Number 87314
+O	o4869	location p4867 p4869
 P	p6007	String q8w_lit1
 O	o6007	rule p6007
 NVirl1_syntax!lit1	lit1	lit1 Virl1_syntax
@@ -15885,8 +15902,11 @@ T	t6028	o771 b6027
 B	b6028	t6028
 T	t6037	o6007 b7 b6010 b6028 b7
 B	b6037	t6037
-T	t6038	o2705 b6037
-B	b6038	t6038
+T	t4873	o4869 b6037
+B	b4875	t4873
+P	p4876	Number 87315
+P	p4877	Number 87623
+O	o4877	location p4876 p4877
 P	p6038	String q8w_nlc
 O	o6038	rule p6038
 T	t6039	o485 b958 b841 b841
@@ -15894,6 +15914,8 @@ S	s6039	t768\\ h\\ t6039
 B	b6039	s6039
 T	t6040	o767 b6039
 B	b6040	t6040
+T	t4904	o93 b6040
+B	b4905	t4904
 NVirl1_syntax!ty_int	ty_int	ty_int Virl1_syntax
 O	o6040	ty_int
 T	t6041	o6040
@@ -15917,8 +15939,8 @@ S	s6097	t768\\ h\\ t6097
 B	b6098	s6097
 T	t6098	o767 b6098
 B	b6099	t6098
-T	t6099	o875 b6040 b6099
-B	b6100	t6099
+T	t4905	o875 b4905 b6099
+B	b4906	t4905
 P	p6101	String "(assumT 1 thenT rw (repeatC (sweepDnC (unfold_l4t1 orelseC unfold_e_eff orelseC unfold_e_ret orelseC unfold_args_cons orelseC unfold_args_nil orelseC unfold_lockv orelseC unfold_capv orelseC unfold_num_z orelseC unfold_num_b1 orelseC unfold_ty_int orelseC unfold_lit0 orelseC unfold_lit1))) 0 thenT rw normalizeBTermC 0 thenT tryT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lockv_op orelseC unfold_acquire_op orelseC unfold_newlock_op orelseC unfold_release_op) thenC reduceC) 0) thenT tryT autoT thenT tryT (firstT [completeT autoT; completeT (bterm_depth_eq thenT autoT); completeT (q8w_d1 thenT autoT); completeT (q8w_bt1b thenT autoT)]))"
 O	o6101	ext_rule p6101
 T	t6115	o b6039 b7
@@ -15933,10 +15955,13 @@ T	t6148	o6101 b773 b6140 b7 b7
 B	b6149	t6148
 T	t6149	o771 b6149
 B	b6150	t6149
-T	t6157	o6038 b7 b6100 b6150 b7
-B	b6158	t6157
-T	t6158	o2705 b6158
-B	b6159	t6158
+T	t4942	o6038 b7 b4906 b6150 b7
+B	b5252	t4942
+T	t5309	o4877 b5252
+B	b5586	t5309
+P	p5589	Number 87624
+P	p5590	Number 87949
+O	o5590	location p5589 p5590
 P	p6159	String q8w_l4t1u
 O	o6159	rule p6159
 T	t6159	o3933 b6008 b3935
@@ -15964,8 +15989,11 @@ T	t6225	o771 b6216
 B	b6226	t6225
 T	t6226	o6159 b7 b6199 b6226 b7
 B	b6227	t6226
-T	t6227	o2705 b6227
-B	b6228	t6227
+T	t5606	o5590 b6227
+B	b6488	t5606
+P	p6488	Number 87950
+P	p6489	Number 88074
+O	o6489	location p6488 p6489
 P	p6228	String q8w_al1
 O	o6228	rule p6228
 T	t6228	o485 b958 b3936 b3936
@@ -15973,8 +16001,8 @@ S	s6228	t768\\ h\\ t6228
 B	b6229	s6228
 T	t6240	o767 b6229
 B	b6241	t6240
-T	t6241	o875 b3005 b6241
-B	b6242	t6241
+T	t6489	o875 b2863 b6241
+B	b6489	t6489
 T	t6242	o776 b6229 b3272
 B	b6243	t6242
 T	t6243	o775 b6243 b790
@@ -15985,10 +16013,13 @@ T	t6245	o6101 b773 b6245 b7 b7
 B	b6246	t6245
 T	t6246	o771 b6246
 B	b6247	t6246
-T	t6247	o6228 b7 b6242 b6247 b7
-B	b6248	t6247
-T	t6248	o2705 b6248
-B	b6249	t6248
+T	t6490	o6228 b7 b6489 b6247 b7
+B	b6490	t6490
+T	t6491	o6489 b6490
+B	b6491	t6491
+P	p6491	Number 88075
+P	p6492	Number 88197
+O	o6492	location p6491 p6492
 P	p6249	String q8w_alv
 O	o6249	rule p6249
 T	t6249	o3933 b4298 b3935
@@ -15998,8 +16029,8 @@ S	s6250	t768\\ h\\ t6250
 B	b6251	s6250
 T	t6251	o767 b6251
 B	b6252	t6251
-T	t6252	o875 b6079 b6252
-B	b6253	t6252
+T	t6492	o875 b4464 b6252
+B	b6492	t6492
 T	t6253	o b6078 b7
 B	b6254	t6253
 T	t6254	o776 b6251 b6254
@@ -16012,10 +16043,13 @@ T	t6257	o6101 b773 b6257 b7 b7
 B	b6258	t6257
 T	t6258	o771 b6258
 B	b6259	t6258
-T	t6259	o6249 b7 b6253 b6259 b7
-B	b6260	t6259
-T	t6260	o2705 b6260
-B	b6261	t6260
+T	t6507	o6249 b7 b6492 b6259 b7
+B	b6508	t6507
+T	t6508	o6492 b6508
+B	b6509	t6508
+P	p6510	Number 88198
+P	p6511	Number 88339
+O	o6511	location p6510 p6511
 P	p6261	String q8w_alnl
 O	o6261	rule p6261
 T	t6261	o3933 b3681 b6053
@@ -16025,8 +16059,8 @@ S	s6262	t768\\ h\\ t6262
 B	b6263	s6262
 T	t6263	o767 b6263
 B	b6264	t6263
-T	t6264	o875 b2190 b6264
-B	b6265	t6264
+T	t6524	o875 b1828 b6264
+B	b6524	t6524
 T	t6265	o776 b6263 b2222
 B	b6266	t6265
 T	t6266	o775 b6266 b790
@@ -16037,10 +16071,13 @@ T	t6268	o6101 b773 b6268 b7 b7
 B	b6269	t6268
 T	t6269	o771 b6269
 B	b6270	t6269
-T	t6270	o6261 b7 b6265 b6270 b7
-B	b6271	t6270
-T	t6271	o2705 b6271
-B	b6272	t6271
+T	t6525	o6261 b7 b6524 b6270 b7
+B	b6525	t6525
+T	t6526	o6511 b6525
+B	b6526	t6526
+P	p6526	Number 88340
+P	p6527	Number 88423
+O	o6527	location p6526 p6527
 P	p6272	String q8w_alit1
 O	o6272	rule p6272
 T	t6272	o485 b958 b6160 b6160
@@ -16060,8 +16097,11 @@ T	t6278	o771 b6278
 B	b6279	t6278
 T	t6279	o6272 b7 b6274 b6279 b7
 B	b6280	t6279
-T	t6280	o2705 b6280
-B	b6281	t6280
+T	t6527	o6527 b6280
+B	b6527	t6527
+P	p6529	Number 88424
+P	p6530	Number 88495
+O	o6530	location p6529 p6530
 P	p6281	String q8w_retlit0
 O	o6281	rule p6281
 B	b6282	t6093
@@ -16082,8 +16122,11 @@ T	t6288	o771 b6288
 B	b6289	t6288
 T	t6289	o6281 b7 b6284 b6289 b7
 B	b6290	t6289
-T	t6290	o2705 b6290
-B	b6291	t6290
+T	t6540	o6530 b6290
+B	b6540	t6540
+P	p6540	Number 88496
+P	p6542	Number 88668
+O	o6542	location p6540 p6542
 P	p6291	String q8w_acq_ret
 O	o6291	rule p6291
 T	t6291	o3931 b6041 b3932 b3936 b3937
@@ -16093,8 +16136,8 @@ S	s6292	t768\\ h\\ t6292
 B	b6293	s6292
 T	t6293	o767 b6293
 B	b6294	t6293
-T	t6294	o875 b3005 b6294
-B	b6295	t6294
+T	t6551	o875 b2863 b6294
+B	b6551	t6551
 T	t6295	o776 b6293 b3272
 B	b6296	t6295
 T	t6296	o775 b6296 b790
@@ -16105,10 +16148,13 @@ T	t6298	o6101 b773 b6298 b7 b7
 B	b6299	t6298
 T	t6299	o771 b6299
 B	b6300	t6299
-T	t6300	o6291 b7 b6295 b6300 b7
-B	b6301	t6300
-T	t6301	o2705 b6301
-B	b6302	t6301
+T	t6552	o6291 b7 b6551 b6300 b7
+B	b6552	t6552
+T	t6553	o6542 b6552
+B	b6553	t6553
+P	p6553	Number 88669
+P	p6555	Number 88844
+O	o6555	location p6553 p6555
 P	p6302	String q8w_acq_lit
 O	o6302	rule p6302
 T	t6302	o3931 b6041 b3932 b3936 b6094
@@ -16118,8 +16164,8 @@ S	s6303	t768\\ h\\ t6303
 B	b6304	s6303
 T	t6304	o767 b6304
 B	b6305	t6304
-T	t6305	o875 b3005 b6305
-B	b6306	t6305
+T	t6566	o875 b2863 b6305
+B	b6566	t6566
 T	t6306	o776 b6304 b3272
 B	b6307	t6306
 T	t6307	o775 b6307 b790
@@ -16130,10 +16176,13 @@ T	t6309	o6101 b773 b6309 b7 b7
 B	b6310	t6309
 T	t6310	o771 b6310
 B	b6311	t6310
-T	t6311	o6302 b7 b6306 b6311 b7
-B	b6312	t6311
-T	t6312	o2705 b6312
-B	b6313	t6312
+T	t6567	o6302 b7 b6566 b6311 b7
+B	b6567	t6567
+T	t6607	o6555 b6567
+B	b6608	t6607
+P	p6608	Number 88845
+P	p6609	Number 89085
+O	o6609	location p6608 p6609
 P	p6313	String q8w_acq2
 O	o6313	rule p6313
 B	b6314	t6302 d
@@ -16144,8 +16193,8 @@ S	s6315	t768\\ h\\ t6315
 B	b6316	s6315
 T	t6316	o767 b6316
 B	b6317	t6316
-T	t6317	o875 b3005 b6317
-B	b6318	t6317
+T	t6609	o875 b2863 b6317
+B	b6609	t6609
 T	t6318	o776 b6316 b3272
 B	b6319	t6318
 T	t6319	o775 b6319 b790
@@ -16156,10 +16205,13 @@ T	t6321	o6101 b773 b6321 b7 b7
 B	b6322	t6321
 T	t6322	o771 b6322
 B	b6323	t6322
-T	t6323	o6313 b7 b6318 b6323 b7
-B	b6324	t6323
-T	t6324	o2705 b6324
-B	b6325	t6324
+T	t6610	o6313 b7 b6609 b6323 b7
+B	b6610	t6610
+T	t6611	o6609 b6610
+B	b6611	t6611
+P	p6611	Number 89086
+P	p6612	Number 89257
+O	o6612	location p6611 p6612
 P	p6325	String q8w_acqv_ret
 O	o6325	rule p6325
 T	t6325	o3931 b6041 b3932 b6250 b3937
@@ -16169,8 +16221,8 @@ S	s6326	t768\\ h\\ t6326
 B	b6327	s6326
 T	t6327	o767 b6327
 B	b6328	t6327
-T	t6328	o875 b6079 b6328
-B	b6329	t6328
+T	t6612	o875 b4464 b6328
+B	b6612	t6612
 T	t6329	o776 b6327 b6254
 B	b6330	t6329
 T	t6330	o775 b6330 b790
@@ -16181,10 +16233,13 @@ T	t6332	o6101 b773 b6332 b7 b7
 B	b6333	t6332
 T	t6333	o771 b6333
 B	b6334	t6333
-T	t6334	o6325 b7 b6329 b6334 b7
-B	b6335	t6334
-T	t6335	o2705 b6335
-B	b6336	t6335
+T	t6613	o6325 b7 b6612 b6334 b7
+B	b6613	t6613
+T	t6632	o6612 b6613
+B	b6633	t6632
+P	p6633	Number 89258
+P	p6635	Number 89490
+O	o6635	location p6633 p6635
 P	p6336	String q8w_acqv2
 O	o6336	rule p6336
 T	t6336	o3931 b6041 b3932 b6250 b6094
@@ -16196,8 +16251,8 @@ S	s6338	t768\\ h\\ t6338
 B	b6339	s6338
 T	t6339	o767 b6339
 B	b6340	t6339
-T	t6340	o875 b6079 b6340
-B	b6341	t6340
+T	t6639	o875 b4464 b6340
+B	b6640	t6639
 T	t6341	o776 b6339 b6254
 B	b6342	t6341
 T	t6342	o775 b6342 b790
@@ -16208,10 +16263,13 @@ T	t6344	o6101 b773 b6344 b7 b7
 B	b6345	t6344
 T	t6345	o771 b6345
 B	b6346	t6345
-T	t6346	o6336 b7 b6341 b6346 b7
-B	b6347	t6346
-T	t6347	o2705 b6347
-B	b6348	t6347
+T	t6640	o6336 b7 b6640 b6346 b7
+B	b6641	t6640
+T	t6641	o6635 b6641
+B	b6642	t6641
+P	p6643	Number 89491
+P	p6644	Number 89678
+O	o6644	location p6643 p6644
 P	p6348	String q8w_nl_ret
 O	o6348	rule p6348
 T	t6348	o3931 b6041 b5898 b6262 b3937
@@ -16221,8 +16279,8 @@ S	s6349	t768\\ h\\ t6349
 B	b6350	s6349
 T	t6350	o767 b6350
 B	b6351	t6350
-T	t6351	o875 b2190 b6351
-B	b6352	t6351
+T	t6648	o875 b1828 b6351
+B	b6649	t6648
 T	t6352	o776 b6350 b2222
 B	b6353	t6352
 T	t6353	o775 b6353 b790
@@ -16233,10 +16291,13 @@ T	t6355	o6101 b773 b6355 b7 b7
 B	b6356	t6355
 T	t6356	o771 b6356
 B	b6357	t6356
-T	t6357	o6348 b7 b6352 b6357 b7
-B	b6358	t6357
-T	t6358	o2705 b6358
-B	b6359	t6358
+T	t6649	o6348 b7 b6649 b6357 b7
+B	b6650	t6649
+T	t6650	o6644 b6650
+B	b6651	t6650
+P	p6651	Number 89679
+P	p6652	Number 89987
+O	o6652	location p6651 p6652
 P	p6359	String q8w_s0
 O	o6359	rule p6359
 T	t6359	o3931 b6041 b5898 b6262 b6096
@@ -16246,8 +16307,8 @@ S	s6360	t768\\ h\\ t6360
 B	b6361	s6360
 T	t6361	o767 b6361
 B	b6362	t6361
-T	t6362	o875 b2190 b6362
-B	b6363	t6362
+T	t6652	o875 b1828 b6362
+B	b6652	t6652
 T	t6363	o776 b6361 b2222
 B	b6364	t6363
 T	t6364	o775 b6364 b790
@@ -16258,10 +16319,13 @@ T	t6366	o6101 b773 b6366 b7 b7
 B	b6367	t6366
 T	t6367	o771 b6367
 B	b6368	t6367
-T	t6368	o6359 b7 b6363 b6368 b7
-B	b6369	t6368
-T	t6369	o2705 b6369
-B	b6370	t6369
+T	t6653	o6359 b7 b6652 b6368 b7
+B	b6653	t6653
+T	t6654	o6652 b6653
+B	b6654	t6654
+P	p6654	Number 89988
+P	p6655	Number 90111
+O	o6655	location p6654 p6655
 P	p6370	String q8w_al_ret
 O	o6370	rule p6370
 T	t6370	o3931 b6041 b6574 b6160 b3937
@@ -16283,8 +16347,11 @@ T	t6377	o771 b6377
 B	b6378	t6377
 T	t6378	o6370 b7 b6373 b6378 b7
 B	b6379	t6378
-T	t6379	o2705 b6379
-B	b6380	t6379
+T	t6655	o6655 b6379
+B	b6655	t6655
+P	p6656	Number 90112
+P	p6657	Number 90173
+O	o6657	location p6656 p6657
 P	p6380	String q8w_l4t1
 O	o6380	rule p6380
 NVirl4_step!l4t1	l4t1	l4t1 Virl4_step
@@ -16308,8 +16375,11 @@ T	t6388	o771 b6387
 B	b6388	t6388
 T	t6389	o6380 b7 b6383 b6388 b7
 B	b6389	t6389
-T	t6390	o2705 b6389
-B	b6390	t6390
+T	t6657	o6657 b6389
+B	b6657	t6657
+P	p6658	Number 90175
+P	p6659	Number 90636
+O	o6659	location p6658 p6659
 P	p6390	String q8_s3
 O	o6390	rule p6390
 T	t6391	o b4818 b2956
@@ -16328,18 +16398,18 @@ S	s6396	t768\\ h\\ t6396
 B	b6397	s6396
 T	t6397	o767 b6397
 B	b6398	t6397
-T	t6398	o875 b2961 b6398
-B	b6399	t6398
-T	t6399	o875 b3492 b6399
-B	b6400	t6399
-T	t6400	o875 b956 b6400
-B	b6401	t6400
-T	t6401	o875 b2190 b6401
-B	b6402	t6401
-T	t6402	o875 b3005 b6402
-B	b6403	t6402
-T	t6403	o875 b965 b6403
-B	b6404	t6403
+T	t6659	o875 b2853 b6398
+B	b6659	t6659
+T	t6660	o875 b4154 b6659
+B	b6660	t6660
+T	t6661	o875 b182 b6660
+B	b6661	t6661
+T	t6662	o875 b1828 b6661
+B	b6662	t6662
+T	t6663	o875 b2863 b6662
+B	b6663	t6663
+T	t6664	o875 b191 b6663
+B	b6664	t6664
 P	p6404	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT triple4K_effbind << lambda{v. liftK{lambda{s. \"false\"}}} >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); effval_acquire << 'l >> << 'vs >> << 'sk1 >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); nthHypT (-2); nthHypT (-1)]; triple4K_acquire_own_ap << 'w >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])))]; rw reduceC 0 thenT q8_false thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])))]])"
 O	o6404	ext_rule p6404
 T	t6404	o b3491 b6014
@@ -16362,10 +16432,13 @@ T	t6412	o6404 b773 b6412 b7 b7
 B	b6413	t6412
 T	t6413	o771 b6413
 B	b6414	t6413
-T	t6414	o6390 b6394 b6404 b6414 b7
-B	b6415	t6414
-T	t6415	o2705 b6415
-B	b6416	t6415
+T	t6665	o6390 b6394 b6664 b6414 b7
+B	b6665	t6665
+T	t6666	o6659 b6665
+B	b6666	t6666
+P	p6666	Number 90637
+P	p6667	Number 91106
+O	o6667	location p6666 p6667
 P	p6416	String q8_s2
 O	o6416	rule p6416
 T	t6416	o b2999 b4821
@@ -16375,16 +16448,16 @@ S	s6417	t768\\ h\\ t6417
 B	b6418	s6417
 T	t6418	o767 b6418
 B	b6419	t6418
-T	t6419	o875 b3492 b6419
-B	b6420	t6419
-T	t6420	o875 b956 b6420
-B	b6421	t6420
-T	t6421	o875 b2190 b6421
-B	b6422	t6421
-T	t6422	o875 b3005 b6422
-B	b6423	t6422
-T	t6423	o875 b965 b6423
-B	b6424	t6423
+T	t6667	o875 b4154 b6419
+B	b6667	t6667
+T	t6668	o875 b182 b6667
+B	b6668	t6668
+T	t6669	o875 b1828 b6668
+B	b6669	t6669
+T	t6670	o875 b2863 b6669
+B	b6670	t6670
+T	t6671	o875 b191 b6670
+B	b6671	t6671
 P	p6424	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT triple4K_effbind << acqpost{'J; 'l; 'p; 'n; 'i} >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); effval_acquire << 'l >> << 'vs >> << 'sk1 >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); nthHypT (-2); nthHypT (-1)]; triple4K_acquire thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])))]; q8_s3 << 'l >> << 'p >> << 'n >> << 'i >> << 'v >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])))]])"
 O	o6424	ext_rule p6424
 T	t6424	o776 b6418 b3571
@@ -16397,10 +16470,13 @@ T	t6427	o6424 b773 b6427 b7 b7
 B	b6428	t6427
 T	t6428	o771 b6428
 B	b6429	t6428
-T	t6429	o6416 b6417 b6424 b6429 b7
-B	b6430	t6429
-T	t6430	o2705 b6430
-B	b6431	t6430
+T	t6672	o6416 b6417 b6671 b6429 b7
+B	b6672	t6672
+T	t6673	o6667 b6672
+B	b6673	t6673
+P	p6673	Number 91107
+P	p6674	Number 91479
+O	o6674	location p6673 p6674
 P	p6431	String q8_s1
 O	o6431	rule p6431
 T	t6431	o b2253 b4685
@@ -16414,12 +16490,12 @@ S	s6434	t768\\ h\\ t6434
 B	b6435	s6434
 T	t6435	o767 b6435
 B	b6436	t6435
-T	t6436	o875 b6079 b6436
-B	b6437	t6436
-T	t6437	o875 b2190 b6437
-B	b6438	t6437
-T	t6438	o875 b965 b6438
-B	b6439	t6438
+T	t6674	o875 b4464 b6436
+B	b6674	t6674
+T	t6675	o875 b1828 b6674
+B	b6675	t6675
+T	t6676	o875 b191 b6675
+B	b6676	t6676
 P	p6439	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT triple4K_vsub << 'v >> << int >> << bind{l. islock{'l; 'p; 1; 0}} >> << bind{l. lockv{'l}} >> << bind{z. e_eff{ty_int; acquire_op; args_cons{'z; args_nil}; d. e_eff{ty_int; acquire_op; args_cons{'z; args_nil}; d2. e_ret{lit0}}}} >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); rw (higherC unfold_holdsK thenC sweepDnC unfold_nlpost thenC reduceC) (-1) thenT tryT (rw (higherC unfold_holdsK thenC sweepDnC unfold_islock thenC reduceC) 0) thenT dT 7 thenT dT 8 thenT rw (higherC unfold_holds thenC reduceC) 9 thenT dT 9 thenT dT 10 thenT dT 11 thenT ((withT << 'l >> (dT 0) thenAT (tryT (rw (sweepDnC unfold_holds thenC reduceC) 0) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); dT 0]))))) thenMT (dT 0 thenLT [nthHypT 10; ((withT << 'g0 >> (dT 0) thenAT (tryT (rw (sweepDnC unfold_holds thenC reduceC) 0) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); dT 0]))))) thenMT (dT 0 thenLT [nthHypT 8; rw (higherC unfold_holds thenC reduceC) 0 thenT dT 0 thenT completeT autoT]))])); rw reduceC 0 thenT q8_s2 << 'l >> << 'p >> << 1 >> << 0 >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])))]])"
 O	o6439	ext_rule p6439
 T	t6439	o b2189 b6254
@@ -16436,10 +16512,13 @@ T	t6444	o6439 b773 b6444 b7 b7
 B	b6445	t6444
 T	t6445	o771 b6445
 B	b6446	t6445
-T	t6446	o6431 b6432 b6439 b6446 b7
-B	b6447	t6446
-T	t6447	o2705 b6447
-B	b6448	t6447
+T	t6677	o6431 b6432 b6676 b6446 b7
+B	b6677	t6677
+T	t6678	o6674 b6677
+B	b6678	t6678
+P	p6678	Number 91480
+P	p6679	Number 91627
+O	o6679	location p6678 p6679
 P	p6448	String q8w_rc1
 O	o6448	rule p6448
 T	t6448	o4642 b2773 b1033
@@ -16455,8 +16534,8 @@ S	s6452	t768\\ h\\ t6452
 B	b6453	s6452
 T	t6453	o767 b6453
 B	b6454	t6453
-T	t6454	o875 b2775 b6454
-B	b6455	t6454
+T	t6679	o875 b2832 b6454
+B	b6679	t6679
 P	p6455	String "(assumT 1 thenT (assertT << beq_int{'q; 'q} = btrue in bool >> thenAT (beq_refl thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0]))))) thenMT (assertT << beq_int{'q; 'q} ~ btrue >> thenAT (boolSqequal thenT nthHypT (-1))) thenMT rw (sweepDnC (unfold_rcont orelseC unfold_zeros) thenC reduceC) 0 thenT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT))"
 O	o6455	ext_rule p6455
 T	t6455	o776 b6453 b2794
@@ -16469,10 +16548,13 @@ T	t6458	o6455 b773 b6458 b7 b7
 B	b6459	t6458
 T	t6459	o771 b6459
 B	b6460	t6459
-T	t6460	o6448 b7 b6455 b6460 b7
-B	b6461	t6460
-T	t6461	o2705 b6461
-B	b6462	t6461
+T	t6680	o6448 b7 b6679 b6460 b7
+B	b6680	t6680
+T	t6681	o6679 b6680
+B	b6681	t6681
+P	p6681	Number 91758
+P	p6682	Number 92024
+O	o6682	location p6681 p6682
 P	p6462	String q8_pre0
 O	o6462	rule p6462
 T	t6462	o523 b963 b957
@@ -16497,10 +16579,10 @@ T	t6470	o767 b6469
 B	b6470	t6470
 T	t6509	o875 b6465 b6470
 B	b6887	t6509
-T	t6887	o875 b2190 b6887
-B	b6888	t6887
-T	t6888	o875 b965 b6888
-B	b6889	t6888
+T	t6682	o875 b1828 b6887
+B	b6682	t6682
+T	t6683	o875 b191 b6682
+B	b6683	t6683
 P	p6889	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (higherC unfold_holdsK) (-4) thenT rw (higherC unfold_holdsK) 0 thenT dT 4 thenT dT 5 thenT rw (repeatC (sweepDnC (unfold_holds orelseC unfold_nlpre orelseC unfold_liftK orelseC unfold_aex orelseC unfold_star orelseC unfold_pure)) thenC reduceC) 6 thenT (withT << 'g0 >> (dT 0) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT applyEquality << list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << int -> list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << InvT >> unfold_InvT)) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT applyEquality << Know -> Assn >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); dT 0])))) thenMT (dT 0 thenLT [nthHypT 5; rw (repeatC (sweepDnC (unfold_holds orelseC unfold_nlpre orelseC unfold_liftK orelseC unfold_aex orelseC unfold_star orelseC unfold_pure)) thenC reduceC) 0 thenT (withT << 0 :: nil >> (dT 0) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT applyEquality << list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << int -> list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << InvT >> unfold_InvT)) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT applyEquality << Know -> Assn >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); dT 0])))) thenMT (withT << 's >> (dT 0) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT applyEquality << list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << int -> list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << InvT >> unfold_InvT)) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT applyEquality << Know -> Assn >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); dT 0])))) thenMT (withT << st0 >> (dT 0) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT applyEquality << list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << int -> list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << InvT >> unfold_InvT)) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT applyEquality << Know -> Assn >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); dT 0])))) thenMT (dT 0 thenLT [st_union_st0_r thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT applyEquality << list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << int -> list{int} -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << InvT >> unfold_InvT)) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT applyEquality << Know -> Assn >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); dT 0]))); dT 0 thenLT [nthHypT 6; dT 0 thenLT [nthHypT 9; ((assertT << holds{emp; st0} >> thenAT emp_st0) thenMT rw (higherC unfold_holds) (-1) thenT nthHypT (-1))]]])]))"
 O	o6889	ext_rule p6889
 T	t6889	o b6464 b7
@@ -16519,10 +16601,13 @@ T	t6895	o6889 b773 b6895 b7 b7
 B	b6896	t6895
 T	t6896	o771 b6896
 B	b6897	t6896
-T	t6897	o6462 b7 b6889 b6897 b7
-B	b6898	t6897
-T	t6898	o2705 b6898
-B	b6899	t6898
+T	t6684	o6462 b7 b6683 b6897 b7
+B	b6684	t6684
+T	t6685	o6682 b6684
+B	b6685	t6685
+P	p6685	Number 92025
+P	p6686	Number 92486
+O	o6686	location p6685 p6686
 P	p6899	String q8_s0
 O	o6899	rule p6899
 T	t6899	o626 b963 b6467 b6360 b6396
@@ -16532,10 +16617,10 @@ T	t6900	o767 b6900
 B	b6901	t6900
 T	t6901	o875 b6465 b6901
 B	b6902	t6901
-T	t6902	o875 b2190 b6902
-B	b6903	t6902
-T	t6903	o875 b965 b6903
-B	b6904	t6903
+T	t6686	o875 b1828 b6902
+B	b6686	t6686
+T	t6687	o875 b191 b6686
+B	b6687	t6687
 P	p6904	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT triple4K_effbind << nlpost{'p; 1; 0} >> thenLT [tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); effval_newlock << 'p >> << lit0 >> << 'vs >> << 'sk1 >> thenLT [tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); rw (sweepDnC unfold_lit0 thenC reduceC) 0 thenT tryT (completeT autoT); nthHypT (-2); nthHypT (-1)]; triple4K_pre << nlpre{'J; 'p; 1; 0} >> thenLT [tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); q8_pre0 thenLT [tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); nthHypT 4]; triple4K_newlock thenLT [tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); rw (sweepDnC unfold_lit0 thenC reduceC) 0 thenT tryT (completeT autoT); rw (sweepDnC unfold_lit0 thenC reduceC) 0 thenT tryT (completeT autoT); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])))]]; q8_s1 << 'p >> << 'v >> thenLT [tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])))]])"
 O	o6904	ext_rule p6904
 T	t6904	o776 b6900 b6892
@@ -16548,10 +16633,13 @@ T	t6907	o6904 b773 b6907 b7 b7
 B	b6908	t6907
 T	t6908	o771 b6908
 B	b6909	t6908
-T	t6909	o6899 b2319 b6904 b6909 b7
-B	b6910	t6909
-T	t6910	o2705 b6910
-B	b6911	t6910
+T	t6688	o6899 b2319 b6687 b6909 b7
+B	b6688	t6688
+T	t6689	o6686 b6688
+B	b6689	t6689
+P	p6689	Number 92487
+P	p6690	Number 92687
+O	o6690	location p6689 p6690
 P	p6911	String q8_deadlock
 O	o6911	rule p6911
 T	t6911	o626 b963 b6599 b6381 b6396
@@ -16561,8 +16649,8 @@ T	t6912	o767 b6912
 B	b6913	t6912
 T	t6913	o875 b6465 b6913
 B	b6914	t6913
-T	t6914	o875 b965 b6914
-B	b6915	t6914
+T	t6690	o875 b191 b6914
+B	b6690	t6690
 P	p6915	String "(assumT 1 thenT assumT 2 thenT rw (sweepDnC unfold_l4t1) 0 thenT triple4K_alloc << 1 >> << 0 :: nil >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); rw (sweepDnC unfold_lit1 thenC reduceC) 0 thenT tryT (completeT autoT); rw (sweepDnC unfold_lit1 thenC reduceC) 0 thenT tryT (completeT autoT); rw (sweepDnC unfold_lit1 thenC reduceC) 0 thenT tryT (completeT autoT); rw (sweepDnC unfold_lit1 thenC reduceC) 0 thenT tryT (completeT autoT); q8w_rc1 thenT tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); q8_s0 << 'q >> thenLT [tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT (firstT [q8w_lit1; q8w_nlc; q8w_l4t1u] thenT tryT (completeT autoT)); completeT (q8w_lit0 thenT tryT (completeT autoT)); completeT (firstT [q8w_al1; q8w_alv; q8w_alnl; q8w_alit1; q8w_retlit0; q8w_acq_ret; q8w_acq_lit; q8w_acq2; q8w_acqv_ret; q8w_acqv2; q8w_nl_ret; q8w_s0; q8w_al_ret; q8w_l4t1] thenT tryT (completeT autoT)); completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT (applyEquality << BTerm{0} -> AssnK >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Know) 0 thenT autoT); completeT (completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT autoT)); completeT (rw (sweepDnC (unfold_Assn orelseC unfold_AssnK orelseC unfold_liftK)) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)]))); nthHypT 3]])"
 O	o6915	ext_rule p6915
 T	t6915	o b964 b6890
@@ -16577,536 +16665,852 @@ T	t6919	o6915 b773 b6919 b7 b7
 B	b6920	t6919
 T	t6920	o771 b6920
 B	b6921	t6920
-T	t6921	o6911 b7 b6915 b6921 b7
-B	b6922	t6921
-T	t6922	o2705 b6922
-B	b6923	t6922
-T	t6923	o b6923 b7
-B	b6924	t6923
-T	t6924	o b6911 b6924
-B	b6925	t6924
-T	t6925	o b6899 b6925
-B	b6926	t6925
-T	t6926	o b6462 b6926
-B	b6927	t6926
-T	t6927	o b6448 b6927
-B	b6928	t6927
-T	t6928	o b6431 b6928
-B	b6929	t6928
-T	t6929	o b6416 b6929
-B	b6930	t6929
-T	t6930	o b6390 b6930
-B	b6931	t6930
-T	t6931	o b6380 b6931
-B	b6932	t6931
-T	t6932	o b6370 b6932
-B	b6933	t6932
-T	t6933	o b6359 b6933
-B	b6934	t6933
-T	t6934	o b6348 b6934
-B	b6935	t6934
-T	t6935	o b6336 b6935
-B	b6936	t6935
-T	t6936	o b6325 b6936
-B	b6937	t6936
-T	t6937	o b6313 b6937
-B	b6938	t6937
-T	t6938	o b6302 b6938
-B	b6939	t6938
-T	t6939	o b6291 b6939
-B	b6940	t6939
-T	t6940	o b6281 b6940
-B	b6941	t6940
-T	t6941	o b6272 b6941
-B	b6942	t6941
-T	t6942	o b6261 b6942
-B	b6943	t6942
-T	t6943	o b6249 b6943
-B	b6944	t6943
-T	t6944	o b6228 b6944
-B	b6945	t6944
-T	t6945	o b6159 b6945
-B	b6946	t6945
-T	t6946	o b6038 b6946
-B	b6947	t6946
-T	t6947	o b6007 b6947
-B	b6948	t6947
-T	t6948	o b5981 b6948
-B	b6949	t6948
-T	t6949	o b5953 b6949
-B	b6950	t6949
-T	t6950	o b5913 b6950
-B	b6951	t6950
-T	t6951	o b5679 b6951
-B	b6952	t6951
-T	t6952	o b5585 b6952
-B	b6953	t6952
-T	t6953	o b5353 b6953
-B	b6954	t6953
-T	t6954	o b5250 b6954
-B	b6955	t6954
-T	t6955	o b5190 b6955
-B	b6956	t6955
-T	t6956	o b5148 b6956
-B	b6957	t6956
-T	t6957	o b5114 b6957
-B	b6958	t6957
-T	t6958	o b4452 b6958
-B	b6959	t6958
-T	t6959	o b4637 b6959
-B	b6960	t6959
-T	t6960	o b4616 b6960
-B	b6961	t6960
-T	t6961	o b4571 b6961
-B	b6962	t6961
-T	t6962	o b4547 b6962
-B	b6963	t6962
-T	t6963	o b4510 b6963
-B	b6964	t6963
-T	t6964	o b4449 b6964
-B	b6965	t6964
-T	t6965	o b4414 b6965
-B	b6966	t6965
-T	t6966	o b4370 b6966
-B	b6967	t6966
-T	t6967	o b4327 b6967
-B	b6968	t6967
-T	t6968	o b4273 b6968
-B	b6969	t6968
-T	t6969	o b4207 b6969
-B	b6970	t6969
-T	t6970	o b4195 b6970
-B	b6971	t6970
-T	t6971	o b4174 b6971
-B	b6972	t6971
-T	t6972	o b4130 b6972
-B	b6973	t6972
-T	t6973	o b3367 b6973
-B	b6974	t6973
-T	t6974	o b2922 b6974
-B	b6975	t6974
-T	t6975	o b2596 b6975
-B	b6976	t6975
-T	t6976	o b2538 b6976
-B	b6977	t6976
-T	t6977	o b2518 b6977
-B	b6978	t6977
-T	t6978	o b2502 b6978
-B	b6979	t6978
-T	t6979	o b2496 b6979
-B	b6980	t6979
-T	t6980	o b4163 b6980
-B	b6981	t6980
-T	t6981	o b4161 b6981
-B	b6982	t6981
-T	t6982	o b4160 b6982
-B	b6983	t6982
-T	t6983	o b4153 b6983
-B	b6984	t6983
-T	t6984	o b4144 b6984
-B	b6985	t6984
-T	t6985	o b5035 b6985
-B	b6986	t6985
-T	t6986	o b4993 b6986
-B	b6987	t6986
-T	t6987	o b4942 b6987
-B	b6988	t6987
-T	t6988	o b4162 b6988
-B	b6989	t6988
-T	t6989	o b2092 b6989
-B	b6990	t6989
-T	t6990	o b1708 b6990
-B	b6991	t6990
-T	t6991	o b2418 b6991
-B	b6992	t6991
-T	t6992	o b2350 b6992
-B	b6993	t6992
-T	t6993	o b2302 b6993
-B	b6994	t6993
-T	t6994	o b2232 b6994
-B	b6995	t6994
-T	t6995	o b2178 b6995
-B	b6996	t6995
-T	t6996	o b2132 b6996
-B	b6997	t6996
-T	t6997	o b2118 b6997
-B	b6998	t6997
-T	t6998	o b2103 b6998
-B	b6999	t6998
-T	t6999	o b2091 b6999
-B	b7000	t6999
-T	t7000	o b2080 b7000
-B	b7001	t7000
-T	t7001	o b2070 b7001
-B	b7002	t7001
-T	t7002	o b2061 b7002
-B	b7003	t7002
-T	t7003	o b2040 b7003
-B	b7004	t7003
-T	t7004	o b2028 b7004
-B	b7005	t7004
-T	t7005	o b2018 b7005
-B	b7006	t7005
-T	t7006	o b2008 b7006
-B	b7007	t7006
-T	t7007	o b2005 b7007
-B	b7008	t7007
-T	t7008	o b2004 b7008
-B	b7009	t7008
-T	t7009	o b2000 b7009
-B	b7010	t7009
-T	t7010	o b1989 b7010
-B	b7011	t7010
-T	t7011	o b1978 b7011
-B	b7012	t7011
-T	t7012	o b1907 b7012
-B	b7013	t7012
-T	t7013	o b1853 b7013
-B	b7014	t7013
-T	t7014	o b1723 b7014
-B	b7015	t7014
-T	t7015	o b1705 b7015
-B	b7016	t7015
-T	t7016	o b1679 b7016
-B	b7017	t7016
-T	t7017	o b1671 b7017
-B	b7018	t7017
-T	t7018	o b1593 b7018
-B	b7019	t7018
-T	t7019	o b5311 b7019
-B	b7020	t7019
-T	t7020	o b4199 b7020
-B	b7021	t7020
-T	t7021	o b4119 b7021
-B	b7022	t7021
-T	t7022	o b4106 b7022
-B	b7023	t7022
-T	t7023	o b4095 b7023
-B	b7024	t7023
-T	t7024	o b4083 b7024
-B	b7025	t7024
-T	t7025	o b4078 b7025
-B	b7026	t7025
-T	t7026	o b4073 b7026
-B	b7027	t7026
-T	t7027	o b4068 b7027
-B	b7028	t7027
-T	t7028	o b4062 b7028
-B	b7029	t7028
-T	t7029	o b4056 b7029
-B	b7030	t7029
-T	t7030	o b4050 b7030
-B	b7031	t7030
-T	t7031	o b4041 b7031
-B	b7032	t7031
-T	t7032	o b4029 b7032
-B	b7033	t7032
-T	t7033	o b4017 b7033
-B	b7034	t7033
-T	t7034	o b4008 b7034
-B	b7035	t7034
-T	t7035	o b3997 b7035
-B	b7036	t7035
-T	t7036	o b3989 b7036
-B	b7037	t7036
-T	t7037	o b3981 b7037
-B	b7038	t7037
-T	t7038	o b3973 b7038
-B	b7039	t7038
-T	t7039	o b3964 b7039
-B	b7040	t7039
-T	t7040	o b3944 b7040
-B	b7041	t7040
-T	t7041	o b3913 b7041
-B	b7042	t7041
-T	t7042	o b3888 b7042
-B	b7043	t7042
-T	t7043	o b3851 b7043
-B	b7044	t7043
-T	t7044	o b3815 b7044
-B	b7045	t7044
-T	t7045	o b3791 b7045
-B	b7046	t7045
-T	t7046	o b3763 b7046
-B	b7047	t7046
-T	t7047	o b3695 b7047
-B	b7048	t7047
-T	t7048	o b3659 b7048
-B	b7049	t7048
-T	t7049	o b3637 b7049
-B	b7050	t7049
-T	t7050	o b3596 b7050
-B	b7051	t7050
-T	t7051	o b3594 b7051
-B	b7052	t7051
-T	t7052	o b3593 b7052
-B	b7053	t7052
-T	t7053	o b3581 b7053
-B	b7054	t7053
-T	t7054	o b3579 b7054
-B	b7055	t7054
-T	t7055	o b3578 b7055
-B	b7056	t7055
-T	t7056	o b3566 b7056
-B	b7057	t7056
-T	t7057	o b3564 b7057
-B	b7058	t7057
-T	t7058	o b3563 b7058
-B	b7059	t7058
-T	t7059	o b3554 b7059
-B	b7060	t7059
-T	t7060	o b3541 b7060
-B	b7061	t7060
-T	t7061	o b3540 b7061
-B	b7062	t7061
-T	t7062	o b3534 b7062
-B	b7063	t7062
-T	t7063	o b3532 b7063
-B	b7064	t7063
-T	t7064	o b3531 b7064
-B	b7065	t7064
-T	t7065	o b3511 b7065
-B	b7066	t7065
-T	t7066	o b3468 b7066
-B	b7067	t7066
-T	t7067	o b3442 b7067
-B	b7068	t7067
-T	t7068	o b3403 b7068
-B	b7069	t7068
-T	t7069	o b3365 b7069
-B	b7070	t7069
-T	t7070	o b3353 b7070
-B	b7071	t7070
-T	t7071	o b3352 b7071
-B	b7072	t7071
-T	t7072	o b3341 b7072
-B	b7073	t7072
-T	t7073	o b3327 b7073
-B	b7074	t7073
-T	t7074	o b3314 b7074
-B	b7075	t7074
-T	t7075	o b3297 b7075
-B	b7076	t7075
-T	t7076	o b3283 b7076
-B	b7077	t7076
-T	t7077	o b3271 b7077
-B	b7078	t7077
-T	t7078	o b3248 b7078
-B	b7079	t7078
-T	t7079	o b3218 b7079
-B	b7080	t7079
-T	t7080	o b3185 b7080
-B	b7081	t7080
-T	t7081	o b3173 b7081
-B	b7082	t7081
-T	t7082	o b3172 b7082
-B	b7083	t7082
-T	t7083	o b3168 b7083
-B	b7084	t7083
-T	t7084	o b3157 b7084
-B	b7085	t7084
-T	t7085	o b3156 b7085
-B	b7086	t7085
-T	t7086	o b3146 b7086
-B	b7087	t7086
-T	t7087	o b3130 b7087
-B	b7088	t7087
-T	t7088	o b3128 b7088
-B	b7089	t7088
-T	t7089	o b3127 b7089
-B	b7090	t7089
-T	t7090	o b3109 b7090
-B	b7091	t7090
-T	t7091	o b3092 b7091
-B	b7092	t7091
-T	t7092	o b3091 b7092
-B	b7093	t7092
-T	t7093	o b3041 b7093
-B	b7094	t7093
-T	t7094	o b3039 b7094
-B	b7095	t7094
-T	t7095	o b3038 b7095
-B	b7096	t7095
-T	t7096	o b2994 b7096
-B	b7097	t7096
-T	t7097	o b2977 b7097
-B	b7098	t7097
-T	t7098	o b2976 b7098
-B	b7099	t7098
-T	t7099	o b2939 b7099
-B	b7100	t7099
-T	t7100	o b2812 b7100
-B	b7101	t7100
-T	t7101	o b2811 b7101
-B	b7102	t7101
-T	t7102	o b2802 b7102
-B	b7103	t7102
-T	t7103	o b2792 b7103
-B	b7104	t7103
-T	t7104	o b2791 b7104
-B	b7105	t7104
-T	t7105	o b2769 b7105
-B	b7106	t7105
-T	t7106	o b2735 b7106
-B	b7107	t7106
-T	t7107	o b2734 b7107
-B	b7108	t7107
-T	t7108	o b2732 b7108
-B	b7109	t7108
-T	t7109	o b2705 b7109
-B	b7110	t7109
-T	t7110	o b2687 b7110
-B	b7111	t7110
-T	t7111	o b2626 b7111
-B	b7112	t7111
-T	t7112	o b2599 b7112
-B	b7113	t7112
-T	t7113	o b2579 b7113
-B	b7114	t7113
-T	t7114	o b2577 b7114
-B	b7115	t7114
-T	t7115	o b2576 b7115
-B	b7116	t7115
-T	t7116	o b2567 b7116
-B	b7117	t7116
-T	t7117	o b2524 b7117
-B	b7118	t7117
-T	t7118	o b2522 b7118
-B	b7119	t7118
-T	t7119	o b2494 b7119
-B	b7120	t7119
-T	t7120	o b2492 b7120
-B	b7121	t7120
-T	t7121	o b2490 b7121
-B	b7122	t7121
-T	t7122	o b2411 b7122
-B	b7123	t7122
-T	t7123	o b2395 b7123
-B	b7124	t7123
-T	t7124	o b2376 b7124
-B	b7125	t7124
-T	t7125	o b2363 b7125
-B	b7126	t7125
-T	t7126	o b2351 b7126
-B	b7127	t7126
-T	t7127	o b2295 b7127
-B	b7128	t7127
-T	t7128	o b2220 b7128
-B	b7129	t7128
-T	t7129	o b2175 b7129
-B	b7130	t7129
-T	t7130	o b2129 b7130
-B	b7131	t7130
-T	t7131	o b2111 b7131
-B	b7132	t7131
-T	t7132	o b2085 b7132
-B	b7133	t7132
-T	t7133	o b2055 b7133
-B	b7134	t7133
-T	t7134	o b2035 b7134
-B	b7135	t7134
-T	t7135	o b2026 b7135
-B	b7136	t7135
-T	t7136	o b2007 b7136
-B	b7137	t7136
-T	t7137	o b1971 b7137
-B	b7138	t7137
-T	t7138	o b1939 b7138
-B	b7139	t7138
-T	t7139	o b1905 b7139
-B	b7140	t7139
-T	t7140	o b1872 b7140
-B	b7141	t7140
-T	t7141	o b1849 b7141
-B	b7142	t7141
-T	t7142	o b1836 b7142
-B	b7143	t7142
-T	t7143	o b1768 b7143
-B	b7144	t7143
-T	t7144	o b1718 b7144
-B	b7145	t7144
-T	t7145	o b1704 b7145
-B	b7146	t7145
-T	t7146	o b1687 b7146
-B	b7147	t7146
-T	t7147	o b1686 b7147
-B	b7148	t7147
-T	t7148	o b1681 b7148
-B	b7149	t7148
-T	t7149	o b1680 b7149
-B	b7150	t7149
-T	t7150	o b1678 b7150
-B	b7151	t7150
-T	t7151	o b1677 b7151
-B	b7152	t7151
-T	t7152	o b1672 b7152
-B	b7153	t7152
-T	t7153	o b1670 b7153
-B	b7154	t7153
-T	t7154	o b1669 b7154
-B	b7155	t7154
-T	t7155	o b1589 b7155
-B	b7156	t7155
-T	t7156	o b1559 b7156
-B	b7157	t7156
-T	t7157	o b1697 b7157
-B	b7158	t7157
-T	t7158	o b1566 b7158
-B	b7159	t7158
-T	t7159	o b1544 b7159
-B	b7160	t7159
-T	t7160	o b1504 b7160
-B	b7161	t7160
-T	t7161	o b1455 b7161
-B	b7162	t7161
-T	t7162	o b506 b7162
-B	b7163	t7162
-T	t7163	o b1972 b7163
-B	b7164	t7163
-T	t7164	o b1970 b7164
-B	b7165	t7164
-T	t7165	o b1969 b7165
-B	b7166	t7165
-T	t7166	o b1963 b7166
-B	b7167	t7166
-T	t7167	o b1940 b7167
-B	b7168	t7167
-T	t7168	o b1852 b7168
-B	b7169	t7168
-T	t7169	o b1712 b7169
-B	b7170	t7169
-T	t7170	o b1696 b7170
-B	b7171	t7170
-T	t7171	o b1602 b7171
-B	b7172	t7171
-T	t7172	o b1586 b7172
-B	b7173	t7172
-T	t7173	o b1571 b7173
-B	b7174	t7173
-T	t7174	o b1561 b7174
-B	b7175	t7174
-T	t7175	o b1551 b7175
-B	b7176	t7175
-T	t7176	o b1541 b7176
-B	b7177	t7176
-T	t7177	o b1519 b7177
-B	b7178	t7177
-T	t7178	o b1506 b7178
-B	b7179	t7178
-T	t7179	o b1493 b7179
-B	b7180	t7179
-T	t7180	o b1379 b7180
-B	b7181	t7180
-T	t7181	o b1377 b7181
-B	b7182	t7181
-T	t7182	o b1375 b7182
-B	b7183	t7182
-T	t7183	o b1374 b7183
-B	b7184	t7183
-T	t7184	o b1240 b7184
-B	b7185	t7184
-T	t7185	o b288 b7185
-B	b7186	t7185
-T	t7186	o b74 b7186
-B	b7187	t7186
-T	t7187	o b2 b7187
+T	t6691	o6911 b7 b6690 b6921 b7
+B	b6691	t6691
+T	t6692	o6690 b6691
+B	b6692	t6692
+P	p6692	String safe4K_det
+O	o6692	rule p6692
+T	t6693	o1247 b1656
+B	b6693	t6693
+T	t6694	o b6693 b606
+B	b6694	t6694
+B	b6695	t4362
+T	t6695	o460 b1074 b6695
+S	s6695	t768\\ h\\ t6695
+B	b6696	s6695
+T	t6696	o767 b6696
+B	b6697	t6696
+H	h6697	sf t560
+H	h6698	si t560
+H	h6699	s0 t560
+H	h6700	k t561
+H	h6701	"" t1080
+H	h6702	gw t435
+H	h6703	_1 t1629
+H	h6704	_2 t1460
+H	h6705	_3 t1082
+H	h6706	_4 t569
+T	t6706	o485 b958 b592 b1656
+B	b6706	t6706
+T	t6707	o485 b561 b584 b562
+B	b6707	t6707
+T	t6708	o565 b588 b604 b563 b567
+B	b6708	t6708
+T	t6709	o484 b6707 b6708
+B	b6709	t6709
+T	t6710	o484 b6706 b6709
+B	b6710	t6710
+T	t6711	o460 b1088 b6710
+B	b6711	t6711 c
+T	t6712	o459 b577 b6711
+B	b6712	t6712
+T	t6713	o484 b1086 b6712
+S	s6713	t768\\ h h6697 h6698 h6699 h6700 h6701 h6702 h6703 h6704 h6705 h6706\\ t6713
+B	b6713	s6713
+T	t6714	o767 b6713
+B	b6714	t6714
+T	t6715	o531 b954 b1656 b604 b878 b963 b968
+S	s6715	t768\\ h\\ t6715
+B	b6715	s6715
+T	t6716	o767 b6715
+B	b6716	t6716
+S	s6716	t768\\ h\\ t1072
+B	b6717	s6716
+T	t6717	o767 b6717
+B	b6718	t6717
+T	t6718	o875 b6716 b6718
+B	b6719	t6718
+T	t6719	o875 b6714 b6719
+B	b6720	t6719
+T	t6720	o875 b6697 b6720
+B	b6721	t6720
+T	t6721	o875 b970 b6721
+B	b6722	t6721
+T	t6722	o875 b965 b6722
+B	b6723	t6722
+T	t6723	o875 b880 b6723
+B	b6724	t6723
+T	t6724	o875 b611 b6724
+B	b6725	t6724
+T	t6725	o875 b932 b6725
+B	b6726	t6725
+T	t6726	o875 b1658 b6726
+B	b6727	t6726
+T	t6727	o875 b961 b6727
+B	b6728	t6727
+T	t6728	o875 b956 b6728
+B	b6729	t6728
+P	p6729	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT assumT 9 thenT assumT 10 thenT assumT 11 thenT (rw (higherC safe4K_succ) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (dT 0 thenT firstT [completeT ( (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); completeT (dT 0 thenT (dT 10 thenLT [nthHypT 13; dT (-1)])); (dT 0 thenMT dT 0 thenMT dT 0 thenMT dT 0 thenMT dT 0 thenMT dT 0 thenMT dT 0 thenMT dT 0 thenMT dT 0 thenMT dT 0) thenMT (instHypT [<< 'sf >>; << 'si >>; << 's0 >>; << 'k >>] 11 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (dT (-1) thenLT [nthHypT 17; idT]) thenMT (instHypT [<< 'gw >>] (-1) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (dT (-1) thenLT [nthHypT 19; idT]) thenMT (dT (-1) thenLT [nthHypT 20; idT]) thenMT (dT (-1) thenLT [nthHypT 21; idT]) thenMT (dT (-1) thenLT [nthHypT 22; idT]) thenMT dT (-1) thenMT (dT 0 thenT firstT [completeT ( (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); completeT (nthHypT 24); dT 0 thenMT dT 0 thenMT (instHypT [<< 'c >>] 25 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (dT (-1) thenLT [nthHypT 27; idT]) thenMT dT 28 thenMT dT 29 thenMT (withT << 's2 >> (dT 0) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (withT << 'si >> (dT 0) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (withT << 'gw >> (dT 0) thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (dT 0 thenT firstT [completeT ( (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); completeT (ksub_refl thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))); (dT 0 thenT firstT [completeT ( (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); completeT ((hypSubstT 29 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT nthHypT 17); (dT 0 thenT firstT [completeT ( (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); completeT ((hypSubstT 29 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT nthHypT 20); (dT 0 thenT firstT [completeT ( (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); completeT (nthHypT 30); (hypSubstT 28 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (safe4K_kmono << 'g >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))); nthHypT 19; nthHypT 12])])])])])])]) thenT tryT (completeT (repeatT (firstT [completeT (l4succ0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))); completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))))"
+O	o6729	ext_rule p6729
+T	t6729	o b6715 b7
+B	b6730	t6729
+T	t6730	o b6713 b6730
+B	b6731	t6730
+T	t6731	o b6696 b6731
+B	b6732	t6731
+T	t6732	o b969 b6732
+B	b6733	t6732
+T	t6733	o b964 b6733
+B	b6734	t6733
+T	t6734	o b879 b6734
+B	b6735	t6734
+T	t6735	o b610 b6735
+B	b6736	t6735
+T	t6736	o b931 b6736
+B	b6737	t6736
+T	t6737	o b1657 b6737
+B	b6738	t6737
+T	t6738	o b960 b6738
+B	b6739	t6738
+T	t6739	o b955 b6739
+B	b6740	t6739
+T	t6740	o776 b6717 b6740
+B	b6741	t6740
+T	t6741	o1423 b6741 b790
+B	b6742	t6741
+T	t6742	o774 b6742 b7
+B	b6743	t6742
+T	t6743	o6729 b773 b6743 b7 b7
+B	b6744	t6743
+T	t6744	o771 b6744
+B	b6745	t6744
+T	t6745	o6692 b6694 b6729 b6745 b7
+B	b6746	t6745
+T	t6746	o2705 b6746
+B	b6747	t6746
+P	p6747	String step4_load
+O	o6747	rule p6747
+T	t6747	o b4353 b4819
+B	b6748	t6747
+T	t6748	o b2254 b6748
+B	b6749	t6748
+T	t6749	o485 b958 b321 b321
+S	s6749	t768\\ h\\ t6749
+B	b6750	s6749
+T	t6750	o767 b6750
+B	b6751	t6750
+T	t6751	o1022 b6584 b3490
+S	s6751	t768\\ h\\ t6751
+B	b6752	s6751
+T	t6752	o767 b6752
+B	b6753	t6752
+T	t6753	o428 b3490 b957
+S	s6753	t768\\ h\\ t6753
+B	b6754	s6753
+T	t6754	o767 b6754
+B	b6755	t6754
+T	t6755	o1175 b3490 b954
+S	s6755	t768\\ h\\ t6755
+B	b6756	s6755
+T	t6756	o767 b6756
+B	b6757	t6756
+T	t6757	o1032 b1770 b3490
+B	b6758	t6757
+T	t6758	o488 b6512 b6758
+B	b6759	t6758
+T	t6759	o485 b488 b6759 b4302
+S	s6759	t768\\ h\\ t6759
+B	b6760	s6759
+T	t6760	o767 b6760
+B	b6761	t6760
+T	t6761	o437 b577
+B	b6762	t6761
+NVirl2_sig!load_op	load_op	load_op Virl2_sig
+O	o6762	load_op
+T	t6762	o6762
+B	b6763	t6762
+T	t6763	o3933 b3681 b6575
+B	b6764	t6763
+T	t6764	o3931 b321 b6763 b6764 b5041
+B	b6765	t6764
+T	t6765	o476 b6765 b2940
+B	b6766	t6765
+T	t6766	o578 b6766
+B	b6767	t6766
+NVirl1_eval!venc	venc	venc Virl1_eval
+O	o6767	venc
+T	t6767	o6767 b4298
+Ve	e6767	e\\ H\\ t6767
+B	b6768	e6767
+T	t6768	o476 b6768 b2940
+B	b6769	t6768
+T	t6769	o1509 b6769 b1312
+B	b6770	t6769
+T	t6770	o485 b6762 b6767 b6770
+S	s6770	t768\\ h\\ t6770
+B	b6771	s6770
+T	t6771	o767 b6771
+B	b6772	t6771
+T	t6772	o875 b6761 b6772
+B	b6773	t6772
+T	t6773	o875 b6757 b6773
+B	b6774	t6773
+T	t6774	o875 b6755 b6774
+B	b6775	t6774
+T	t6775	o875 b3076 b6775
+B	b6776	t6775
+T	t6776	o875 b6753 b6776
+B	b6777	t6776
+T	t6777	o875 b6583 b6777
+B	b6778	t6777
+T	t6778	o875 b6580 b6778
+B	b6779	t6778
+T	t6779	o875 b6573 b6779
+B	b6780	t6779
+T	t6780	o875 b6570 b6780
+B	b6781	t6780
+T	t6781	o875 b6751 b6781
+B	b6782	t6781
+T	t6782	o875 b902 b6782
+B	b6783	t6782
+T	t6783	o875 b2693 b6783
+B	b6784	t6783
+T	t6784	o875 b4300 b6784
+B	b6785	t6784
+T	t6785	o875 b2192 b6785
+B	b6786	t6785
+T	t6786	o875 b3492 b6786
+B	b6787	t6786
+T	t6787	o875 b2190 b6787
+B	b6788	t6787
+P	p6788	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT assumT 9 thenT assumT 10 thenT assumT 11 thenT assumT 12 thenT assumT 13 thenT assumT 14 thenT assumT 15 thenT assumT 16 thenT firstT [completeT autoT; (rw (higherC step4_eff) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT rw (higherC (hypC 11)) 0 thenT rw reduceC 0 thenT (rw (higherC unfold_effop thenC higherC unfold_l2of thenC higherC unfold_l1of) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lockv_op orelseC unfold_acquire_op orelseC unfold_newlock_op orelseC unfold_release_op) thenC reduceC) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT rw (higherC (hypC 12)) 0 thenT rw reduceC 0 thenT rw (higherC (hypC 13)) 0 thenT rw reduceC 0 thenT (rw (higherC unfold_st_load thenC higherC unfold_inb) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (hypSubstT 14 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (assertT << band{le_bool{0; 'i}; lt_bool{'i; 'n}} = btrue in bool >> thenAT (range0_t thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))))) thenMT (hypSubstT (-1) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (hypSubstT 17 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenT (assertT << 'e[venc{'v}] in BTerm{0} >> thenAT ((instHypT [<< venc{'v} >>] 10 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT nthHypT (-1))) thenMT rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))])"
+O	o6788	ext_rule p6788
+T	t6788	o b6760 b7
+B	b6789	t6788
+T	t6789	o b6756 b6789
+B	b6790	t6789
+T	t6790	o b6754 b6790
+B	b6791	t6790
+T	t6791	o b3075 b6791
+B	b6792	t6791
+T	t6792	o b6752 b6792
+B	b6793	t6792
+T	t6793	o b6582 b6793
+B	b6794	t6793
+T	t6794	o b6579 b6794
+B	b6795	t6794
+T	t6795	o b6572 b6795
+B	b6796	t6795
+T	t6796	o b6569 b6796
+B	b6797	t6796
+T	t6797	o b6750 b6797
+B	b6798	t6797
+T	t6798	o b901 b6798
+B	b6799	t6798
+T	t6799	o b2692 b6799
+B	b6800	t6799
+T	t6800	o b4299 b6800
+B	b6801	t6800
+T	t6801	o b2191 b6801
+B	b6802	t6801
+T	t6802	o b3491 b6802
+B	b6803	t6802
+T	t6803	o b2189 b6803
+B	b6804	t6803
+T	t6804	o776 b6771 b6804
+B	b6805	t6804
+T	t6805	o775 b6805 b790
+B	b6806	t6805
+T	t6806	o774 b6806 b7
+B	b6807	t6806
+T	t6807	o6788 b773 b6807 b7 b7
+B	b6808	t6807
+T	t6808	o771 b6808
+B	b6809	t6808
+T	t6809	o6747 b6749 b6788 b6809 b7
+B	b6810	t6809
+T	t6810	o2705 b6810
+B	b6811	t6810
+P	p6811	String fault4_load
+O	o6811	rule p6811
+T	t6811	o571 b6766
+B	b6812	t6811
+T	t6812	o485 b570 b6812 b2271
+S	s6812	t768\\ h\\ t6812
+B	b6813	s6812
+T	t6813	o767 b6813
+B	b6814	t6813
+T	t6814	o875 b6761 b6814
+B	b6815	t6814
+T	t6815	o875 b6757 b6815
+B	b6816	t6815
+T	t6816	o875 b6755 b6816
+B	b6817	t6816
+T	t6817	o875 b3076 b6817
+B	b6818	t6817
+T	t6818	o875 b6753 b6818
+B	b6819	t6818
+T	t6819	o875 b6583 b6819
+B	b6820	t6819
+T	t6820	o875 b6580 b6820
+B	b6821	t6820
+T	t6821	o875 b6573 b6821
+B	b6822	t6821
+T	t6822	o875 b6570 b6822
+B	b6823	t6822
+T	t6823	o875 b6751 b6823
+B	b6824	t6823
+T	t6824	o875 b902 b6824
+B	b6825	t6824
+T	t6825	o875 b2693 b6825
+B	b6826	t6825
+T	t6826	o875 b4300 b6826
+B	b6827	t6826
+T	t6827	o875 b2192 b6827
+B	b6828	t6827
+T	t6828	o875 b3492 b6828
+B	b6829	t6828
+T	t6829	o875 b2190 b6829
+B	b6830	t6829
+P	p6830	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT assumT 9 thenT assumT 10 thenT assumT 11 thenT assumT 12 thenT assumT 13 thenT assumT 14 thenT assumT 15 thenT assumT 16 thenT firstT [completeT autoT; (rw (higherC fault4_eff) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT rw (higherC (hypC 11)) 0 thenT rw reduceC 0 thenT (rw (higherC unfold_effop thenC higherC unfold_l2of thenC higherC unfold_l1of) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lockv_op orelseC unfold_acquire_op orelseC unfold_newlock_op orelseC unfold_release_op) thenC reduceC) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT rw (higherC (hypC 12)) 0 thenT rw reduceC 0 thenT rw (higherC (hypC 13)) 0 thenT rw reduceC 0 thenT (rw (higherC unfold_st_load thenC higherC unfold_inb) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (hypSubstT 14 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (assertT << band{le_bool{0; 'i}; lt_bool{'i; 'n}} = btrue in bool >> thenAT (range0_t thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)]))))) thenMT (hypSubstT (-1) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (hypSubstT 17 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenMT (rw reduceC 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (rwHypsT (sweepDnC unfold_Know) thenT autoT); completeT (rw (sweepDnC unfold_Store) 0 thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Heap) 0 thenT autoT); dT 0 thenT tryT (completeT autoT)])); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT autoT); dT 0 thenT tryT (completeT autoT)])))])"
+O	o6830	ext_rule p6830
+T	t6830	o776 b6813 b6804
+B	b6831	t6830
+T	t6831	o775 b6831 b790
+B	b6832	t6831
+T	t6832	o774 b6832 b7
+B	b6833	t6832
+T	t6833	o6830 b773 b6833 b7 b7
+B	b6834	t6833
+T	t6834	o771 b6834
+B	b6835	t6834
+T	t6835	o6811 b6749 b6830 b6835 b7
+B	b6836	t6835
+T	t6836	o2705 b6836
+B	b6837	t6836
+T	t6837	o b6837 b7
+B	b6838	t6837
+T	t6838	o b6811 b6838
+B	b6839	t6838
+T	t6839	o b6747 b6839
+B	b6840	t6839
+T	t6840	o b6692 b6840
+B	b6841	t6840
+T	t6841	o b6689 b6841
+B	b6842	t6841
+T	t6842	o b6685 b6842
+B	b6843	t6842
+T	t6843	o b6681 b6843
+B	b6844	t6843
+T	t6844	o b6678 b6844
+B	b6845	t6844
+T	t6845	o b6673 b6845
+B	b6846	t6845
+T	t6846	o b6666 b6846
+B	b6847	t6846
+T	t6847	o b6657 b6847
+B	b6848	t6847
+T	t6848	o b6655 b6848
+B	b6849	t6848
+T	t6849	o b6654 b6849
+B	b6850	t6849
+T	t6850	o b6651 b6850
+B	b6851	t6850
+T	t6851	o b6642 b6851
+B	b6852	t6851
+T	t6852	o b6633 b6852
+B	b6853	t6852
+T	t6853	o b6611 b6853
+B	b6854	t6853
+T	t6854	o b6608 b6854
+B	b6855	t6854
+T	t6855	o b6553 b6855
+B	b6856	t6855
+T	t6856	o b6540 b6856
+B	b6857	t6856
+T	t6857	o b6527 b6857
+B	b6858	t6857
+T	t6858	o b6526 b6858
+B	b6859	t6858
+T	t6859	o b6509 b6859
+B	b6860	t6859
+T	t6860	o b6491 b6860
+B	b6861	t6860
+T	t6861	o b6488 b6861
+B	b6862	t6861
+T	t6862	o b5586 b6862
+B	b6863	t6862
+T	t6863	o b4875 b6863
+B	b6864	t6863
+T	t6864	o b4867 b6864
+B	b6865	t6864
+T	t6865	o b4815 b6865
+B	b6866	t6865
+T	t6866	o b4781 b6866
+B	b6867	t6866
+T	t6867	o b4669 b6867
+B	b6868	t6867
+T	t6868	o b5679 b6868
+B	b6869	t6868
+T	t6869	o b5585 b6869
+B	b6870	t6869
+T	t6870	o b5353 b6870
+B	b6871	t6870
+T	t6871	o b5250 b6871
+B	b6872	t6871
+T	t6872	o b5190 b6872
+B	b6873	t6872
+T	t6873	o b5148 b6873
+B	b6874	t6873
+T	t6874	o b5114 b6874
+B	b6875	t6874
+T	t6875	o b4452 b6875
+B	b6876	t6875
+T	t6876	o b4637 b6876
+B	b6877	t6876
+T	t6877	o b4616 b6877
+B	b6878	t6877
+T	t6878	o b4571 b6878
+B	b6879	t6878
+T	t6879	o b4547 b6879
+B	b6880	t6879
+T	t6880	o b4510 b6880
+B	b6881	t6880
+T	t6881	o b4449 b6881
+B	b6882	t6881
+T	t6882	o b4414 b6882
+B	b6883	t6882
+T	t6883	o b4370 b6883
+B	b6884	t6883
+T	t6884	o b4327 b6884
+B	b6885	t6884
+T	t6885	o b4273 b6885
+B	b6886	t6885
+T	t6886	o b4207 b6886
+B	b7188	t6886
+T	t7188	o b4195 b7188
+B	b7189	t7188
+T	t7189	o b4174 b7189
+B	b7190	t7189
+T	t7190	o b4130 b7190
+B	b7191	t7190
+T	t7191	o b3367 b7191
+B	b7192	t7191
+T	t7192	o b2922 b7192
+B	b7193	t7192
+T	t7193	o b2596 b7193
+B	b7194	t7193
+T	t7194	o b2538 b7194
+B	b7195	t7194
+T	t7195	o b2518 b7195
+B	b7196	t7195
+T	t7196	o b2502 b7196
+B	b7197	t7196
+T	t7197	o b2496 b7197
+B	b7198	t7197
+T	t7198	o b4163 b7198
+B	b7199	t7198
+T	t7199	o b4161 b7199
+B	b7200	t7199
+T	t7200	o b4160 b7200
+B	b7201	t7200
+T	t7201	o b4153 b7201
+B	b7202	t7201
+T	t7202	o b4144 b7202
+B	b7203	t7202
+T	t7203	o b5035 b7203
+B	b7204	t7203
+T	t7204	o b4993 b7204
+B	b7205	t7204
+T	t7205	o b4942 b7205
+B	b7206	t7205
+T	t7206	o b4162 b7206
+B	b7207	t7206
+T	t7207	o b2092 b7207
+B	b7208	t7207
+T	t7208	o b1708 b7208
+B	b7209	t7208
+T	t7209	o b2418 b7209
+B	b7210	t7209
+T	t7210	o b2350 b7210
+B	b7211	t7210
+T	t7211	o b2302 b7211
+B	b7212	t7211
+T	t7212	o b2232 b7212
+B	b7213	t7212
+T	t7213	o b2178 b7213
+B	b7214	t7213
+T	t7214	o b2132 b7214
+B	b7215	t7214
+T	t7215	o b2118 b7215
+B	b7216	t7215
+T	t7216	o b2103 b7216
+B	b7217	t7216
+T	t7217	o b2091 b7217
+B	b7218	t7217
+T	t7218	o b2080 b7218
+B	b7219	t7218
+T	t7219	o b2070 b7219
+B	b7220	t7219
+T	t7220	o b2061 b7220
+B	b7221	t7220
+T	t7221	o b2040 b7221
+B	b7222	t7221
+T	t7222	o b2028 b7222
+B	b7223	t7222
+T	t7223	o b2018 b7223
+B	b7224	t7223
+T	t7224	o b2008 b7224
+B	b7225	t7224
+T	t7225	o b2005 b7225
+B	b7226	t7225
+T	t7226	o b2004 b7226
+B	b7227	t7226
+T	t7227	o b2000 b7227
+B	b7228	t7227
+T	t7228	o b1989 b7228
+B	b7229	t7228
+T	t7229	o b1978 b7229
+B	b7230	t7229
+T	t7230	o b1907 b7230
+B	b7231	t7230
+T	t7231	o b1853 b7231
+B	b7232	t7231
+T	t7232	o b1723 b7232
+B	b7233	t7232
+T	t7233	o b1705 b7233
+B	b7234	t7233
+T	t7234	o b1679 b7234
+B	b7235	t7234
+T	t7235	o b1671 b7235
+B	b7236	t7235
+T	t7236	o b1593 b7236
+B	b7237	t7236
+T	t7237	o b5311 b7237
+B	b7238	t7237
+T	t7238	o b4199 b7238
+B	b7239	t7238
+T	t7239	o b4119 b7239
+B	b7240	t7239
+T	t7240	o b4106 b7240
+B	b7241	t7240
+T	t7241	o b4095 b7241
+B	b7242	t7241
+T	t7242	o b4083 b7242
+B	b7243	t7242
+T	t7243	o b4078 b7243
+B	b7244	t7243
+T	t7244	o b4073 b7244
+B	b7245	t7244
+T	t7245	o b4068 b7245
+B	b7246	t7245
+T	t7246	o b4062 b7246
+B	b7247	t7246
+T	t7247	o b4056 b7247
+B	b7248	t7247
+T	t7248	o b4050 b7248
+B	b7249	t7248
+T	t7249	o b4041 b7249
+B	b7250	t7249
+T	t7250	o b4029 b7250
+B	b7251	t7250
+T	t7251	o b4017 b7251
+B	b7252	t7251
+T	t7252	o b4008 b7252
+B	b7253	t7252
+T	t7253	o b3997 b7253
+B	b7254	t7253
+T	t7254	o b3989 b7254
+B	b7255	t7254
+T	t7255	o b3981 b7255
+B	b7256	t7255
+T	t7256	o b3973 b7256
+B	b7257	t7256
+T	t7257	o b3964 b7257
+B	b7258	t7257
+T	t7258	o b3944 b7258
+B	b7259	t7258
+T	t7259	o b3913 b7259
+B	b7260	t7259
+T	t7260	o b3888 b7260
+B	b7261	t7260
+T	t7261	o b3851 b7261
+B	b7262	t7261
+T	t7262	o b3815 b7262
+B	b7263	t7262
+T	t7263	o b3791 b7263
+B	b7264	t7263
+T	t7264	o b3763 b7264
+B	b7265	t7264
+T	t7265	o b3695 b7265
+B	b7266	t7265
+T	t7266	o b3659 b7266
+B	b7267	t7266
+T	t7267	o b3637 b7267
+B	b7268	t7267
+T	t7268	o b3596 b7268
+B	b7269	t7268
+T	t7269	o b3594 b7269
+B	b7270	t7269
+T	t7270	o b3593 b7270
+B	b7271	t7270
+T	t7271	o b3581 b7271
+B	b7272	t7271
+T	t7272	o b3579 b7272
+B	b7273	t7272
+T	t7273	o b3578 b7273
+B	b7274	t7273
+T	t7274	o b3566 b7274
+B	b7275	t7274
+T	t7275	o b3564 b7275
+B	b7276	t7275
+T	t7276	o b3563 b7276
+B	b7277	t7276
+T	t7277	o b3554 b7277
+B	b7278	t7277
+T	t7278	o b3541 b7278
+B	b7279	t7278
+T	t7279	o b3540 b7279
+B	b7280	t7279
+T	t7280	o b3534 b7280
+B	b7281	t7280
+T	t7281	o b3532 b7281
+B	b7282	t7281
+T	t7282	o b3531 b7282
+B	b7283	t7282
+T	t7283	o b3511 b7283
+B	b7284	t7283
+T	t7284	o b3468 b7284
+B	b7285	t7284
+T	t7285	o b3442 b7285
+B	b7286	t7285
+T	t7286	o b3403 b7286
+B	b7287	t7286
+T	t7287	o b3365 b7287
+B	b7288	t7287
+T	t7288	o b3353 b7288
+B	b7289	t7288
+T	t7289	o b3352 b7289
+B	b7290	t7289
+T	t7290	o b3341 b7290
+B	b7291	t7290
+T	t7291	o b3327 b7291
+B	b7292	t7291
+T	t7292	o b3314 b7292
+B	b7293	t7292
+T	t7293	o b3297 b7293
+B	b7294	t7293
+T	t7294	o b3283 b7294
+B	b7295	t7294
+T	t7295	o b3271 b7295
+B	b7296	t7295
+T	t7296	o b3248 b7296
+B	b7297	t7296
+T	t7297	o b3218 b7297
+B	b7298	t7297
+T	t7298	o b3185 b7298
+B	b7299	t7298
+T	t7299	o b3173 b7299
+B	b7300	t7299
+T	t7300	o b3172 b7300
+B	b7301	t7300
+T	t7301	o b3168 b7301
+B	b7302	t7301
+T	t7302	o b3157 b7302
+B	b7303	t7302
+T	t7303	o b3156 b7303
+B	b7304	t7303
+T	t7304	o b3146 b7304
+B	b7305	t7304
+T	t7305	o b3130 b7305
+B	b7306	t7305
+T	t7306	o b3128 b7306
+B	b7307	t7306
+T	t7307	o b3127 b7307
+B	b7308	t7307
+T	t7308	o b3109 b7308
+B	b7309	t7308
+T	t7309	o b3092 b7309
+B	b7310	t7309
+T	t7310	o b3091 b7310
+B	b7311	t7310
+T	t7311	o b3041 b7311
+B	b7312	t7311
+T	t7312	o b3039 b7312
+B	b7313	t7312
+T	t7313	o b3038 b7313
+B	b7314	t7313
+T	t7314	o b2994 b7314
+B	b7315	t7314
+T	t7315	o b2977 b7315
+B	b7316	t7315
+T	t7316	o b2976 b7316
+B	b7317	t7316
+T	t7317	o b2939 b7317
+B	b7318	t7317
+T	t7318	o b2812 b7318
+B	b7319	t7318
+T	t7319	o b2811 b7319
+B	b7320	t7319
+T	t7320	o b2802 b7320
+B	b7321	t7320
+T	t7321	o b2792 b7321
+B	b7322	t7321
+T	t7322	o b2791 b7322
+B	b7323	t7322
+T	t7323	o b2769 b7323
+B	b7324	t7323
+T	t7324	o b2735 b7324
+B	b7325	t7324
+T	t7325	o b2734 b7325
+B	b7326	t7325
+T	t7326	o b2732 b7326
+B	b7327	t7326
+T	t7327	o b2705 b7327
+B	b7328	t7327
+T	t7328	o b2687 b7328
+B	b7329	t7328
+T	t7329	o b2626 b7329
+B	b7330	t7329
+T	t7330	o b2599 b7330
+B	b7331	t7330
+T	t7331	o b2579 b7331
+B	b7332	t7331
+T	t7332	o b2577 b7332
+B	b7333	t7332
+T	t7333	o b2576 b7333
+B	b7334	t7333
+T	t7334	o b2567 b7334
+B	b7335	t7334
+T	t7335	o b2524 b7335
+B	b7336	t7335
+T	t7336	o b2522 b7336
+B	b7337	t7336
+T	t7337	o b2494 b7337
+B	b7338	t7337
+T	t7338	o b2492 b7338
+B	b7339	t7338
+T	t7339	o b2490 b7339
+B	b7340	t7339
+T	t7340	o b2411 b7340
+B	b7341	t7340
+T	t7341	o b2395 b7341
+B	b7342	t7341
+T	t7342	o b2376 b7342
+B	b7343	t7342
+T	t7343	o b2363 b7343
+B	b7344	t7343
+T	t7344	o b2351 b7344
+B	b7345	t7344
+T	t7345	o b2295 b7345
+B	b7346	t7345
+T	t7346	o b2220 b7346
+B	b7347	t7346
+T	t7347	o b2175 b7347
+B	b7348	t7347
+T	t7348	o b2129 b7348
+B	b7349	t7348
+T	t7349	o b2111 b7349
+B	b7350	t7349
+T	t7350	o b2085 b7350
+B	b7351	t7350
+T	t7351	o b2055 b7351
+B	b7352	t7351
+T	t7352	o b2035 b7352
+B	b7353	t7352
+T	t7353	o b2026 b7353
+B	b7354	t7353
+T	t7354	o b2007 b7354
+B	b7355	t7354
+T	t7355	o b1971 b7355
+B	b7356	t7355
+T	t7356	o b1939 b7356
+B	b7357	t7356
+T	t7357	o b1905 b7357
+B	b7358	t7357
+T	t7358	o b1872 b7358
+B	b7359	t7358
+T	t7359	o b1849 b7359
+B	b7360	t7359
+T	t7360	o b1836 b7360
+B	b7361	t7360
+T	t7361	o b1768 b7361
+B	b7362	t7361
+T	t7362	o b1718 b7362
+B	b7363	t7362
+T	t7363	o b1704 b7363
+B	b7364	t7363
+T	t7364	o b1687 b7364
+B	b7365	t7364
+T	t7365	o b1686 b7365
+B	b7366	t7365
+T	t7366	o b1681 b7366
+B	b7367	t7366
+T	t7367	o b1680 b7367
+B	b7368	t7367
+T	t7368	o b1678 b7368
+B	b7369	t7368
+T	t7369	o b1677 b7369
+B	b7370	t7369
+T	t7370	o b1672 b7370
+B	b7371	t7370
+T	t7371	o b1670 b7371
+B	b7372	t7371
+T	t7372	o b1669 b7372
+B	b7373	t7372
+T	t7373	o b1589 b7373
+B	b7374	t7373
+T	t7374	o b1559 b7374
+B	b7375	t7374
+T	t7375	o b1697 b7375
+B	b7376	t7375
+T	t7376	o b1566 b7376
+B	b7377	t7376
+T	t7377	o b1544 b7377
+B	b7378	t7377
+T	t7378	o b1504 b7378
+B	b7379	t7378
+T	t7379	o b1455 b7379
+B	b7380	t7379
+T	t7380	o b506 b7380
+B	b7381	t7380
+T	t7381	o b1972 b7381
+B	b7382	t7381
+T	t7382	o b1970 b7382
+B	b7383	t7382
+T	t7383	o b1969 b7383
+B	b7384	t7383
+T	t7384	o b1963 b7384
+B	b7385	t7384
+T	t7385	o b1940 b7385
+B	b7386	t7385
+T	t7386	o b1852 b7386
+B	b7387	t7386
+T	t7387	o b1712 b7387
+B	b7388	t7387
+T	t7388	o b1696 b7388
+B	b7389	t7388
+T	t7389	o b1602 b7389
+B	b7390	t7389
+T	t7390	o b1586 b7390
+B	b7391	t7390
+T	t7391	o b1571 b7391
+B	b7392	t7391
+T	t7392	o b1561 b7392
+B	b7393	t7392
+T	t7393	o b1551 b7393
+B	b7394	t7393
+T	t7394	o b1541 b7394
+B	b7395	t7394
+T	t7395	o b1519 b7395
+B	b7396	t7395
+T	t7396	o b1506 b7396
+B	b7397	t7396
+T	t7397	o b1493 b7397
+B	b7398	t7397
+T	t7398	o b1379 b7398
+B	b7399	t7398
+T	t7399	o b1377 b7399
+B	b7400	t7399
+T	t7400	o b1375 b7400
+B	b7401	t7400
+T	t7401	o b1374 b7401
+B	b7402	t7401
+T	t7402	o b1240 b7402
+B	b7403	t7402
+T	t7403	o b288 b7403
+B	b7404	t7403
+T	t7404	o b74 b7404
+B	b7405	t7404
+T	t7405	o b10 b7405

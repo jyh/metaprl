@@ -1330,3 +1330,39 @@ interactive q8_deadlock :
    [wf] sequent { <H> >- 'J in InvT } -->
    sequent { <H> >- 'J 0 (0 :: nil) } -->
    sequent { <H> >- triple4K{'J; liftK{emp}; l4t1; lambda{v. liftK{lambda{s. "false"}}}} }
+
+(* ---- N1-S / N4-S (route 5c8ec264c): one deterministic local step.  A non-terminal e whose every tied world gives no fault and
+   only successors (e2, s02, k) with s02 = s2 ⊎ si ⊎ sf (the table and the pool unchanged) is safe at n+1 when e2 is safe at n
+   from s2.  The op rules over lrat are instances. *)
+interactive safe4K_det 'e2 's2 :
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'e in BTerm{0} } --> [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 's2 in Store } --> [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- "assert"{is_terminal{'e}} => "false" } -->
+   sequent { <H>; sf: Store; si: Store; s0: Store; k: Locks; invs{'J; 'k; 'si}; gw: Know; ksub{'g; 'gw}; ktie{'gw; 'k; 'si};
+      st_union3{'s0; 's; 'si; 'sf}; store_ok{'s0} >-
+      ("not"{fault4{('e, ('s0, 'k))} = btrue in bool} &
+       (all c: Cfg4. (mem{'c; l4succ{('e, ('s0, 'k))}; Cfg4} =>
+          (fst{'c} = 'e2 in BTerm{0} & snd{snd{'c}} = 'k in Locks & st_union3{fst{snd{'c}}; 's2; 'si; 'sf})))) } -->
+   sequent { <H> >- safe4K{'n; 'e2; 's2; 'g; 'J; 'Q} } -->
+   sequent { <H> >- safe4K{'n +@ 1; 'e; 's; 'g; 'J; 'Q} }
+
+(* load at the whole store s0: the region p live with length n, 0 <= i < n, the cell p+i holding v; the index an atom a (a value
+   numeral with vdec a = i, as alloc's). *)
+interactive step4_load 'n 'v 'i :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } --> [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'a} } --> sequent { <H> >- is_num{'a} ~ btrue } --> sequent { <H> >- vdec{'a} ~ 'i } -->
+   sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- lget{st_h{'s0}; 'p +@ 'i} = inl{'v} in int + unit } -->
+   sequent { <H> >- l4succ{(e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]}, ('s0, 'k))} =
+      ('e[venc{'v}], ('s0, 'k)) :: nil in list{Cfg4} }
+interactive fault4_load 'n 'v 'i :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } --> [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'a} } --> sequent { <H> >- is_num{'a} ~ btrue } --> sequent { <H> >- vdec{'a} ~ 'i } -->
+   sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- lget{st_h{'s0}; 'p +@ 'i} = inl{'v} in int + unit } -->
+   sequent { <H> >- fault4{(e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]}, ('s0, 'k))} = bfalse in bool }

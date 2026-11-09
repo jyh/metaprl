@@ -1,7 +1,8 @@
 (*
  * O95 VIR L4, the MetaPRL arm: the triple WITH LOCK KNOWLEDGE (DECLARATIONS-L4 F17, declared before this module).
  * virl4_tri's safe4 with a knowledge g carried: g lists lock IDENTITIES (id, base, length, invariant index), tied at every
- * step to the real lock table (ktie), grown only by the thread's own steps.  Assertions read g; satisfaction is up-closed
+ * step to the real lock table (ktie), never shrinking along a step.  safe4K is Kripke in g: each step is checked in every
+ * tied world extending g (F17's second amendment), so safety is monotone in g.  Assertions read g; satisfaction is up-closed
  * in g by construction (holdsK).  virl4_tri and virl4_rules are not edited; this is a separate module pair.
  *)
 extends Virl4_rules
@@ -19,9 +20,11 @@ define unfold_ksub : ksub{'g0; 'g} <--> (all x: KEnt. (mem{'x; 'g0; KEnt} => mem
 
 (* The tie to the real table: each entry's base and index are the table's columns, and a free lock's length is the pool's. *)
 define unfold_ktie : ktie{'g; 'k; 'si} <-->
-   (all l: int. all p: int. all n: int. all i: int. (mem{('l, ('p, ('n, 'i))); 'g; KEnt} =>
+   ((all l: int. all p: int. all n: int. all i: int. (mem{('l, ('p, ('n, 'i))); 'g; KEnt} =>
       (lget{fst{'k}; 'l} = inl{'p} in int + unit & lget{snd{snd{'k}}; 'l} = inl{'i} in int + unit &
-       (lkfree{'k; 'l} => lget{st_r{'si}; 'p} = inl{'n} in int + unit))))
+       (lkfree{'k; 'l} => lget{st_r{'si}; 'p} = inl{'n} in int + unit)))) &
+    (all l: int. all p: int. all n: int. all i: int. all p2: int. all n2: int. all i2: int.
+       (mem{('l, ('p, ('n, 'i))); 'g; KEnt} => mem{('l, ('p2, ('n2, 'i2))); 'g; KEnt} => 'n = 'n2 in int)))
 
 (* Satisfaction, up-closed in the knowledge. *)
 define unfold_holdsK : holdsK{'P; 'g; 's} <--> (exst g0: Know. (ksub{'g0; 'g} & holds{'P 'g0; 's}))
@@ -31,12 +34,12 @@ define unfold_safe4K : safe4K{'n; 'e; 's; 'g; 'J; 'Q} <-->
    (ind{'n; lambda{e. lambda{s. lambda{g. "true"}}}; m, r. lambda{e. lambda{s. lambda{g.
       ((all u: "assert"{is_terminal{'e}}. decide{retv4{'e}; w. holdsK{'Q 'w; 'g; 's}; x. void}) &
        (all sf: Store. all si: Store. all s0: Store. all k: Locks.
-          (invs{'J; 'k; 'si} => ktie{'g; 'k; 'si} => st_union3{'s0; 's; 'si; 'sf} => store_ok{'s0} =>
+          (invs{'J; 'k; 'si} => all gw: Know. (ksub{'g; 'gw} => ktie{'gw; 'k; 'si} => st_union3{'s0; 's; 'si; 'sf} => store_ok{'s0} =>
              ("not"{fault4{('e, ('s0, 'k))} = btrue in bool} &
               (all c: Cfg4. (mem{'c; l4succ{('e, ('s0, 'k))}; Cfg4} =>
                  exst s1: Store. exst si1: Store. exst g1: Know.
-                    (ksub{'g; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
-                     st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & ('r fst{'c} 's1 'g1))))))))}}}} 'e 's 'g)
+                    (ksub{'gw; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
+                     st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & ('r fst{'c} 's1 'g1)))))))))}}}} 'e 's 'g)
 
 define unfold_triple4K : triple4K{'J; 'P; 'e; 'Q} <-->
    (all n: nat. all s: Store. all g: Know. (holdsK{'P; 'g; 's} => safe4K{'n; 'e; 's; 'g; 'J; 'Q}))
@@ -104,12 +107,12 @@ interactive_rw safe4K_zero : safe4K{0; 'e; 's; 'g; 'J; 'Q} <--> "true"
 interactive_rw safe4K_succ : ('n in nat) --> safe4K{'n +@ 1; 'e; 's; 'g; 'J; 'Q} <-->
    ((all u: "assert"{is_terminal{'e}}. decide{retv4{'e}; w. holdsK{'Q 'w; 'g; 's}; x. void}) &
     (all sf: Store. all si: Store. all s0: Store. all k: Locks.
-       (invs{'J; 'k; 'si} => ktie{'g; 'k; 'si} => st_union3{'s0; 's; 'si; 'sf} => store_ok{'s0} =>
+       (invs{'J; 'k; 'si} => all gw: Know. (ksub{'g; 'gw} => ktie{'gw; 'k; 'si} => st_union3{'s0; 's; 'si; 'sf} => store_ok{'s0} =>
           ("not"{fault4{('e, ('s0, 'k))} = btrue in bool} &
            (all c: Cfg4. (mem{'c; l4succ{('e, ('s0, 'k))}; Cfg4} =>
               exst s1: Store. exst si1: Store. exst g1: Know.
-                 (ksub{'g; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
-                  st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q})))))))
+                 (ksub{'gw; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
+                  st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q}))))))))
 
 (* The same as types. *)
 interactive ksub_wf {| intro [] |} :

@@ -1178,3 +1178,59 @@ interactive effval_acquire 'l 'vs 'sk1 :
    sequent { <H> >- argev4{args_cons{lockv{'l}; args_nil}} = inl{'vs} in list{BTerm{0}} + unit } -->
    sequent { <H> >- effstep4{acquire_op; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit } -->
    sequent { <H> >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }
+
+(* ---- ALLOC (Q8; DECLARATIONS route amended 2026-11-09 10:46): the region of n zero cells at p = rend of the WHOLE store goes to
+   the thread.  Union algebra: the fresh block is prepended on the thread's side of every union on the path s0 = (t + sf), t = (s + si). *)
+interactive zeros_lt 'n 'v :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- lget{zeros{'p; 'n}; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- 'a < 'p +@ 'n }
+interactive lget_app_emp :
+   [wf] sequent { <H> >- 'Z in Heap } --> [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all b: int. lget{'h; 'b} = inr{it} in int + unit } -->
+   sequent { <H> >- lget{append{'Z; 'h}; 'a} = lget{'Z; 'a} in int + unit }
+interactive fresh_sub 'm :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'x in Heap } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{'m; 'a} = inr{it} in int + unit } -->
+   sequent { <H> >- all v: int. (lget{'x; 'a} = inl{'v} in int + unit => lget{'m; 'a} = inl{'v} in int + unit) } -->
+   sequent { <H> >- lget{'x; 'a} = inr{it} in int + unit }
+interactive st_union_alloc :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 's2 in Store } -->
+   [wf] sequent { <H> >- 'Z in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} } -->
+   sequent { <H> >- all a: int. all v: int. (lget{'Z; 'a} = inl{'v} in int + unit => lget{st_h{'s2}; 'a} = inr{it} in int + unit) } -->
+   sequent { <H> >- lget{st_r{'s2}; 'p} = inr{it} in int + unit } -->
+   sequent { <H> >- st_union{(append{'Z; st_h{'s}}, ('p, 'n) :: st_r{'s}); (append{'Z; st_h{'s1}}, ('p, 'n) :: st_r{'s1}); 's2} }
+interactive st_union3_alloc :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- store_ok{'s0} } --> sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } -->
+   sequent { <H> >- st_union3{(append{zeros{rend{st_r{'s0}}; 'n}; st_h{'s0}}, (rend{st_r{'s0}}, 'n) :: st_r{'s0});
+      (append{zeros{rend{st_r{'s0}}; 'n}; st_h{'s}}, (rend{st_r{'s0}}, 'n) :: st_r{'s}); 'si; 'sf} }
+interactive lrat_alloc :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- holds{emp; 's} } -->
+   sequent { <H> >- rcont{zeros{'p; 'n}; 'p; 'n} = inl{'c} in list{int} + unit } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; (append{zeros{'p; 'n}; st_h{'s}}, ('p, 'n) :: st_r{'s})} }
+(* THE alloc RULE with knowledge, in bind form at an empty frame (Q8's alloc is first): the block of n zeros at p = rend of the
+   whole store is the thread's, as lrat{p; n; c} with c its contents; the lock table and the pool are untouched. *)
+interactive triple4K_alloc 'n 'c :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; alloc_op; args_cons{'a; args_nil}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'a} } -->
+   sequent { <H> >- is_num{'a} ~ btrue } -->
+   sequent { <H> >- vdec{'a} ~ 'n } -->
+   sequent { <H> >- le_bool{'n; 0} ~ bfalse } -->
+   sequent { <H>; q: int >- rcont{zeros{'q; 'n}; 'q; 'n} = inl{'c} in list{int} + unit } -->
+   sequent { <H>; q: int >- triple4K{'J; liftK{lrat{'q; 'n; 'c}}; 'e[capv{'q}]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; liftK{emp}; e_eff{'ty; alloc_op; args_cons{'a; args_nil}; x. 'e['x]}; 'Q} }
+
+(* ---- Q8 (F8): {emp} l4t1 {_. False} on triple4K, for every J with J 0 [0], by the declared route (DECLARATIONS 33b33f7e6 and
+   its 10:46 amendment): alloc ; effbind (newlock, pre) ; vsub (newlock's value) ; effbind (acquire) ; effbind (acquire_own). *)
+interactive q8_false :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'e in BTerm{0} } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- triple4K{'J; liftK{lambda{s. "false"}}; 'e; 'Q} }

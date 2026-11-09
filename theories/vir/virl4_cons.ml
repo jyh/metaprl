@@ -24,3 +24,32 @@ interactive l2run_not_l4 :
 interactive aeval4_l2 :
    [wf] sequent { <H> >- 't in L2Run } -->
    sequent { <H> >- aeval4{'t} ~ aeval2{'t} }
+
+(* L2's step one level at a constructor (its recursive call left as l2step), as l4succ_mkb. *)
+interactive_rw l2step_mkb :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   l2step{(mk_bterm{'d; 'op; 'st}, 'sg)} <-->
+      ifthenelse{is_same_op{'op; let_op};
+         dest_bterm{hd{tl{'st}}; l1, r1. inr{it}; d1, op1, st1.
+            ifthenelse{is_same_op{'op1; ret_op};
+               decide{aeval2{hd{'st1}}; v. inl{(subst{hd{tl{tl{'st}}}; 'v}, 'sg)}; x. inr{it}};
+               decide{l2step{(hd{tl{'st}}, 'sg)}; c1.
+                  inl{(mk_term{let_op; hd{'st} :: fst{'c1} :: hd{tl{tl{'st}}} :: nil}, snd{'c1})}; x. inr{it}}}};
+      ifthenelse{is_same_op{'op; app_op};
+         decide{aeval2{hd{'st}}; f. decide{aeval2{hd{tl{'st}}}; v.
+            decide{app_val{'f; 'v}; e1. inl{('e1, 'sg)}; x. inr{it}}; x. inr{it}}; x. inr{it}};
+      ifthenelse{is_same_op{'op; if_op};
+         decide{aeval2{hd{'st}}; v.
+            ifthenelse{is_true{'v}; inl{(hd{tl{'st}}, 'sg)};
+            ifthenelse{is_false{'v}; inl{(hd{tl{tl{'st}}}, 'sg)}; inr{it}}}; x. inr{it}};
+      ifthenelse{is_same_op{'op; eff_op};
+         dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, o, st2.
+            decide{argev{hd{tl{tl{'st}}}}; vs.
+               decide{effop{'o; 'vs; 'sg}; rs. inl{(subst{hd{tl{tl{tl{'st}}}}; fst{'rs}}, snd{'rs})}; x. inr{it}};
+            x. inr{it}}};
+      inr{it}}}}}
+
+(* argev4 is argev on an L2Run argument list (each value aeval4 = aeval2). *)
+interactive argev4_l2 :
+   [wf] sequent { <H> >- 'al in L2Run } -->
+   sequent { <H> >- argev4{'al} ~ argev{'al} }

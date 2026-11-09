@@ -1366,3 +1366,44 @@ interactive fault4_load 'n 'v 'i :
    sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
    sequent { <H> >- lget{st_h{'s0}; 'p +@ 'i} = inl{'v} in int + unit } -->
    sequent { <H> >- fault4{(e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]}, ('s0, 'k))} = bfalse in bool }
+
+(* A region's contents read cell by cell: rcont's list has length m and its i-th element is the cell q+i. *)
+interactive rcont_nth_aux :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- all m: nat. all c: list{int}. (rcont{'h; 'q; 'm} = inl{'c} in list{int} + unit =>
+      (length{'c} = 'm in int & all i: nat. ('i < 'm => lget{'h; 'q +@ 'i} = inl{nth{'c; 'i}} in int + unit))) }
+interactive lrat_cellv 'n 'c :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- lget{st_h{'s}; 'p +@ 'i} = inl{nth{'c; 'i}} in int + unit }
+(* The thread's side of s0 = s ⊎ si ⊎ sf: its cells and its region table are s0's. *)
+interactive thr_s0_h 's 'si 'sf :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- lget{st_h{'s}; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{st_h{'s0}; 'a} = inl{'v} in int + unit }
+interactive thr_s0_r 's 'si 'sf :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- lget{st_r{'s}; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{st_r{'s0}; 'a} = inl{'v} in int + unit }
+interactive lrat_len 'p 's :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } -->
+   sequent { <H> >- length{'c} = 'n in int }
+interactive nthc_wf 'n :
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'i in nat } --> [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- length{'c} = 'n in int } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- nth{'c; 'i} in int }
+(* LOAD over lrat (route 5c8ec264c): reading cell i of an owned region; the index an atom a (aeval4 a ~ inl a, a numeral of value i). *)
+interactive triple4K_load 'n 'c 'i :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'a} } --> sequent { <H> >- is_num{'a} ~ btrue } --> sequent { <H> >- vdec{'a} ~ 'i } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; 'c}}; 'e[venc{nth{'c; 'i}}]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; 'c}}; e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]}; 'Q} }

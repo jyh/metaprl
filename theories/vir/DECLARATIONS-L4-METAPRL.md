@@ -558,3 +558,8 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   (cmp) and green again (ktie_e and triple4K_acquire close). LIMIT: the mutants are driven at ktie_e, not by a full replay of
   triple4K_acquire under each; acquire's statement is false without either clause (a held cell outside {0, 1} faults; another base
   returns another capv), so no other proof route exists to find.
+- **F17 text note, vir's reading 06:42 (@99,411,706) (2026-11-09 06:43 PST, by `date`; file hash before 7b3991cce6a9e706):** F17's *"RegionAt is
+  L2's/L3's, lifted"* does not describe the module. **lrat{p; n; c} is a NEW L4 assertion** defined in virl4_trik (any length n ∈ nat,
+  exact footprint, contents a list), neither L2's region{p; n} (cells ∗ rpiece, contents existential) nor virl3_tri's l3_rat (length
+  87, contents by a function), and it is not lifted. liftK's embedding of L2 assertions is unchanged. **OWED before N1-V / N4-V are
+  proved:** a declaration of which way they go — a bridge from lrat to L2's region/pto, or load/store rules of their own over lrat.

@@ -6472,6 +6472,9 @@ T	t2679	o983 b7 b2360 b2678 b7
 B	b2679	t2679
 T	t2680	o2358 b2679
 B	b2680	t2680
+P	p18	Number 6588
+P	p19	Number 6720
+O	o19	location p18 p19
 P	p2680	String ce_tait
 O	o2680	rule p2680
 T	t2681	o984 b538
@@ -6491,8 +6494,8 @@ S	s2687	t414\\ h\\ t2687
 B	b2687	s2687
 T	t2688	o413 b2687
 B	b2688	t2688
-T	t2689	o412 b540 b2688
-B	b2689	t2689
+T	t172	o412 b98 b2688
+B	b256	t172
 T	t2690	o440 b2687 b548
 B	b2690	t2690
 T	t2691	o439 b2690 b454
@@ -6577,20 +6580,43 @@ T	t2726	o2702 b437 b2722 b2725 b7
 B	b2726	t2726
 T	t2727	o b2726 b7
 B	b2727	t2727
-T	t2728	o487 b437 b2702 b2727 b7
-B	b2728	t2728
-T	t2729	o435 b2728
-B	b2729	t2729
-T	t2730	o2680 b7 b2689 b2729 b7
-B	b2730	t2730
-T	t2731	o410 b2730
-B	b2731	t2731
+T	t256	o439 b2699 b49
+B	b257	t256
+T	t257	o2703 b2719 b49
+B	b260	t257
+T	t260	o b260 b7
+B	b302	t260
+T	t302	o438 b257 b302
+B	b307	t302
+T	t307	o438 b260 b7
+B	b323	t307
+T	t323	o2722 b437 b323 b7 b7
+B	b324	t323
+T	t324	o b324 b7
+B	b326	t324
+T	t326	o2702 b437 b307 b326 b7
+B	b354	t326
+T	t436	o b354 b7
+B	b469	t436
+T	t469	o487 b437 b2702 b2727 b469
+B	b470	t469
+T	t470	o435 b470
+B	b520	t470
+T	t657	o2680 b7 b256 b520 b7
+B	b658	t657
+T	t658	o19 b658
+B	b659	t658
+P	p659	Number 6831
+P	p660	Number 7150
+O	o660	location p659 p660
 P	p2731	String tc4m_tc2m
 O	o2731	rule p2731
 S	s2731	t414\\ h\\ t968
 B	b2732	s2731
 T	t2732	o413 b2732
 B	b2733	t2732
+T	t660	o17 b2733
+B	b660	t660
 T	t2733	o415 b422 b969 b428
 S	s2733	t414\\ h\\ t2733
 B	b2734	s2733
@@ -6605,14 +6631,14 @@ T	t2737	o413 b2737
 B	b2738	t2737
 T	t2738	o412 b2735 b2738
 B	b2739	t2738
-T	t2739	o412 b2733 b2739
-B	b2740	t2739
-T	t2740	o412 b949 b2740
-B	b2741	t2740
-T	t2741	o412 b945 b2741
-B	b2742	t2741
-T	t2742	o412 b941 b2742
-B	b2743	t2742
+T	t661	o412 b660 b2739
+B	b661	t661
+T	t677	o412 b2344 b661
+B	b682	t677
+T	t690	o412 b2343 b682
+B	b691	t690
+T	t691	o412 b2342 b691
+B	b692	t691
 P	p2743	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT (assertT << ceP{'e} & ceArg{'e} & ceRest{'e} & ceEffa{'e} >> thenAT (ce_tait thenT tryT (completeT autoT))) thenMT dT (-1) thenMT rw (higherC unfold_ceP) (-2) thenMT (instHypT [<< nil >>] (-2) thenT tryT (completeT autoT)) thenMT rw reduceC (-1))"
 O	o2743	ext_rule p2743
 T	t2743	o b2734 b7
@@ -6635,10 +6661,13 @@ T	t2751	o2743 b437 b2751 b7 b7
 B	b2752	t2751
 T	t2752	o435 b2752
 B	b2753	t2752
-T	t2753	o2731 b7 b2743 b2753 b7
-B	b2754	t2753
-T	t2754	o410 b2754
-B	b2755	t2754
+T	t692	o2731 b7 b692 b2753 b7
+B	b699	t692
+T	t699	o660 b699
+B	b708	t699
+P	p708	Number 7188
+P	p710	Number 7453
+O	o711	location p708 p710
 P	p2755	String tc4_tc2
 O	o2755	rule p2755
 NVirl4_typing!tc4	tc4	tc4 Virl4_typing
@@ -6656,12 +6685,12 @@ T	t2759	o413 b2758
 B	b2759	t2759
 T	t2760	o412 b2735 b2759
 B	b2760	t2760
-T	t2761	o412 b2733 b2760
-B	b2761	t2761
-T	t2762	o412 b949 b2761
-B	b2762	t2762
-T	t2763	o412 b945 b2762
-B	b2763	t2763
+T	t716	o412 b660 b2760
+B	b716	t716
+T	t725	o412 b2344 b716
+B	b725	t725
+T	t726	o412 b2343 b725
+B	b726	t726
 P	p2763	String "(rw (higherC unfold_tc4 thenC higherC Virl2_typing.unfold_tc2) 0 thenT tc4m_tc2m thenT tryT (completeT autoT))"
 O	o2763	ext_rule p2763
 T	t2764	o440 b2758 b2747
@@ -6674,50 +6703,304 @@ T	t2767	o2763 b437 b2766 b7 b7
 B	b2767	t2767
 T	t2768	o435 b2767
 B	b2768	t2768
-T	t2769	o2755 b7 b2763 b2768 b7
-B	b2769	t2769
-T	t2770	o410 b2769
-B	b2770	t2770
-T	t2771	o b2770 b7
-B	b2771	t2771
-T	t2772	o b2755 b2771
-B	b2772	t2772
-T	t2773	o b2731 b2772
-B	b2773	t2773
-T	t2774	o b2680 b2773
-B	b2774	t2774
-T	t2775	o b2357 b2774
-B	b2775	t2775
-T	t2776	o b2341 b2775
-B	b2776	t2776
-T	t2777	o b2330 b2776
-B	b2777	t2777
-T	t2778	o b2319 b2777
-B	b2778	t2778
-T	t2779	o b2308 b2778
-B	b2779	t2779
-T	t2780	o b1021 b2779
-B	b2780	t2780
-T	t2781	o b624 b2780
-B	b2781	t2781
-T	t2782	o b621 b2781
-B	b2782	t2782
-T	t2783	o b606 b2782
-B	b2783	t2783
-T	t2784	o b547 b2783
-B	b2784	t2784
-T	t2785	o b321 b2784
-B	b2785	t2785
-T	t2786	o b154 b2785
-B	b2786	t2786
-T	t2787	o b139 b2786
-B	b2787	t2787
-T	t2788	o b88 b2787
-B	b2788	t2788
-T	t2789	o b28 b2788
-B	b2789	t2789
-T	t2790	o b410 b2789
-B	b2790	t2790
-T	t2791	o b402 b2790
-B	b2791	t2791
-T	t2792	o b2 b2791
+T	t733	o2755 b7 b726 b2768 b7
+B	b762	t733
+T	t762	o711 b762
+B	b763	t762
+NSummary!cond_rewrite	cond_rewrite	cond_rewrite Summary
+P	p763	String l2ok_var
+O	o763	cond_rewrite p763
+Vl	l	l\\ \\
+B	b764	l
+T	t764	o415 b164 b764 b764
+B	b796	t764
+Vr	r	r\\ \\
+B	b797	r
+T	t797	o415 b164 b797 b797
+B	b798	t797
+T	t798	o b798 b7
+B	b799	t798
+T	t799	o b796 b799
+B	b820	t799
+NItt_hoas_debruijn!var	var820	var Itt_hoas_debruijn
+O	o820	var820
+T	t820	o820 b764 b797
+B	b821	t820
+T	t821	o424 b821
+B	b822	t821
+P	p823	String "(assumT 1 thenT assumT 2 thenT (rw (addrC [1] (unfold_l2ok thenC higherC reduce_fix thenC higherC (makeFoldC << l2ok{'t<||>} >> unfold_l2ok) thenC reduceC)) 0 thenAT tryT (completeT autoT)) thenMT tryT (completeT autoT))"
+O	o823	ext_rule p823
+Vl	l823	l\\ H\\
+B	b832	l823
+Vr	r832	r\\ H\\
+B	b842	r832
+T	t842	o820 b832 b842
+B	b843	t842
+T	t843	o424 b843
+B	b844	t843
+T	t844	o354 b844 b428
+S	s844	t414\\ h\\ t844
+B	b845	s844
+T	t858	o415 b164 b832 b832
+S	s858	t414\\ h\\ t858
+B	b858	s858
+T	t859	o415 b164 b842 b842
+S	s859	t414\\ h\\ t859
+B	b859	s859
+T	t860	o b859 b7
+B	b860	t860
+T	t878	o b858 b860
+B	b878	t878
+T	t879	o440 b845 b878
+B	b879	t879
+T	t880	o560 b879 b454
+B	b880	t880
+T	t881	o438 b880 b7
+B	b881	t881
+T	t890	o823 b437 b881 b7 b7
+B	b890	t890
+T	t891	o435 b890
+B	b891	t891
+T	t892	o763 b7 b820 b822 b428 b891 b7
+B	b892	t892
+T	t910	o410 b892
+B	b910	t910
+P	p910	String l2ok_list_all_aux
+O	o910	rule p910
+T	t911	o415 b422 b473 b428
+B	b911	t911 c
+T	t912	o470 b419 b911
+B	b912	t912
+T	t913	o415 b422 b432 b428
+B	b913	t913
+T	t921	o469 b912 b913
+S	s921	t414\\ h\\ t921
+B	b921	s921
+T	t922	o413 b921
+B	b922	t922
+T	t923	o412 b421 b922
+B	b923	t923
+T	t934	o440 b921 b440
+B	b935	t934
+T	t935	o439 b935 b454
+B	b936	t935
+T	t936	o470 b490 b911
+B	b937	t936
+T	t937	o415 b422 b493 b428
+B	b938	t937
+T	t938	o469 b937 b938
+S	s938	t414\\ h h489\\ t938
+B	b957	s938
+T	t957	o440 b957 b440
+B	b958	t957
+T	t958	o439 b958 b454
+B	b959	t958
+T	t959	o b959 b7
+B	b960	t959
+T	t966	o438 b936 b960
+B	b971	t966
+P	p971	String "(dT (-1) thenLT [rw reduceC 0 thenT tryT (completeT autoT); rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT) thenT dT 5 thenT (hypSubstT 5 0 thenAT tryT (completeT autoT)) thenT rw reduceC 0 thenT (dT 4 thenLT [tryT (completeT (nthHypT 6)); tryT (completeT (nthHypT (-1)))]) thenT tryT (completeT autoT)])"
+O	o971	ext_rule p971
+T	t979	o438 b959 b7
+B	b980	t979
+T	t980	o971 b437 b980 b7 b7
+B	b981	t980
+T	t981	o b981 b7
+B	b982	t981
+T	t982	o487 b437 b971 b982 b7
+B	b983	t982
+T	t1003	o435 b983
+B	b1003	t1003
+T	t1004	o910 b7 b923 b1003 b7
+B	b1004	t1004
+T	t1005	o410 b1004
+B	b1005	t1005
+P	p1006	String l2ok_list_all
+O	o1006	rule p1006
+S	s1006	t414\\ h\\ t912
+B	b1023	s1006
+T	t1395	o413 b1023
+B	b1472	t1395
+S	s1472	t414\\ h\\ t913
+B	b1482	s1472
+T	t2277	o413 b1482
+B	b2278	t2277
+T	t2278	o412 b1472 b2278
+B	b2279	t2278
+T	t2279	o412 b421 b2279
+B	b2280	t2279
+P	p2280	String "(assumT 2 thenT (assertT << all_list{'st; c. l2ok{'c} = btrue in bool} => list_ind{map{x. l2ok{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool >> thenLT [l2ok_list_all_aux thenT tryT (completeT autoT); dT (-1) thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))]))"
+O	o2280	ext_rule p2280
+T	t2280	o b1023 b7
+B	b2281	t2280
+T	t2281	o b420 b2281
+B	b2282	t2281
+T	t2282	o440 b1482 b2282
+B	b2283	t2282
+T	t2283	o439 b2283 b454
+B	b2284	t2283
+T	t2284	o438 b2284 b7
+B	b2285	t2284
+T	t2285	o2280 b437 b2285 b7 b7
+B	b2286	t2285
+T	t2286	o435 b2286
+B	b2287	t2286
+T	t2287	o1006 b7 b2280 b2287 b7
+B	b2288	t2287
+T	t2288	o410 b2288
+B	b2289	t2288
+P	p2289	String l2ok_l2run
+O	o2289	rule p2289
+NVirl2_sig!L2Run	L2Run	L2Run Virl2_sig
+O	o2290	L2Run
+T	t2290	o2290
+B	b2290	t2290
+T	t2291	o415 b2290 b538 b538
+S	s2291	t414\\ h\\ t2291
+B	b2291	s2291
+T	t2292	o413 b2291
+B	b2292	t2292
+T	t2293	o412 b2292 b608
+B	b2293	t2293
+P	p2293	String "(genAssumT [1] thenT tryT (completeT autoT) thenMT rw (sweepDnC unfold_L2Run) 2 thenMT (lang_elim 2 thenLT [tryT (completeT autoT); rw (higherC l2ok_var) 0 thenT tryT (completeT autoT); ((assertT << 'op in Operator >> thenAT tryT (completeT (dT 4 thenT autoT))) thenMT (assertT << 'subs in list{BTerm} >> thenAT tryT (completeT (subtypeT << list{Lang{listmem_set{l2run_ops; Operator}}} >> thenT autoT))) thenMT (assertT << compatible_shapes{'bdepth; shape{'op}; 'subs} >> thenAT tryT (completeT (lcompat_itt thenT nthHypT 6)))) thenMT (rw (higherC l2ok_mk) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << is_l4op{'op} ~ bfalse >> thenAT tryT (completeT (boolSqequal thenT l2run_not_l4 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))))) thenMT (assertT << is_same_op{'op; lock_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT l2run_not_lockty thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0 thenT rw (higherC (hypC (-2))) 0 thenT rw reduceC 0 thenT l2ok_list_all thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))])]))"
+O	o2293	ext_rule p2293
+T	t2294	o b2291 b7
+B	b2294	t2294
+T	t2295	o440 b607 b2294
+B	b2295	t2295
+T	t2296	o560 b2295 b454
+B	b2296	t2296
+T	t2297	o438 b2296 b7
+B	b2297	t2297
+T	t2298	o2293 b437 b2297 b7 b7
+B	b2298	t2298
+T	t2299	o435 b2298
+B	b2299	t2299
+T	t2755	o2289 b7 b2293 b2299 b7
+B	b2792	t2755
+T	t2793	o410 b2792
+B	b2793	t2793
+P	p2793	String ce_typing
+O	o2793	rule p2793
+T	t2794	o415 b2290 b950 b950
+S	s2794	t414\\ h\\ t2794
+B	b2794	s2794
+T	t2795	o413 b2794
+B	b2795	t2795
+T	t2796	o412 b2795 b2738
+B	b2796	t2796
+T	t2797	o412 b2733 b2796
+B	b2797	t2797
+T	t2798	o412 b949 b2797
+B	b2798	t2798
+T	t2799	o412 b945 b2798
+B	b2799	t2799
+T	t2800	o412 b941 b2799
+B	b2800	t2800
+P	p2800	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT tc4m_tc2m thenT tryT (completeT autoT) thenT tryT (completeT (l2ok_l2run thenT tryT (completeT autoT))))"
+O	o2800	ext_rule p2800
+T	t2801	o b2794 b7
+B	b2801	t2801
+T	t2802	o b2732 b2801
+B	b2802	t2802
+T	t2803	o b948 b2802
+B	b2803	t2803
+T	t2804	o b944 b2803
+B	b2804	t2804
+T	t2805	o b940 b2804
+B	b2805	t2805
+T	t2806	o440 b2737 b2805
+B	b2806	t2806
+T	t2807	o439 b2806 b454
+B	b2807	t2807
+T	t2808	o438 b2807 b7
+B	b2808	t2808
+T	t2809	o2800 b437 b2808 b7 b7
+B	b2809	t2809
+T	t2810	o435 b2809
+B	b2810	t2810
+T	t2811	o2793 b7 b2800 b2810 b7
+B	b2811	t2811
+T	t2812	o410 b2811
+B	b2812	t2812
+P	p2812	String ce_tc
+O	o2812	rule p2812
+T	t2813	o412 b2795 b2759
+B	b2813	t2813
+T	t2814	o412 b2733 b2813
+B	b2814	t2814
+T	t2815	o412 b949 b2814
+B	b2815	t2815
+T	t2816	o412 b945 b2815
+B	b2816	t2816
+P	p2816	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT tc4_tc2 thenT tryT (completeT autoT) thenT tryT (completeT (l2ok_l2run thenT tryT (completeT autoT))))"
+O	o2816	ext_rule p2816
+T	t2817	o440 b2758 b2804
+B	b2817	t2817
+T	t2818	o439 b2817 b454
+B	b2818	t2818
+T	t2819	o438 b2818 b7
+B	b2819	t2819
+T	t2820	o2816 b437 b2819 b7 b7
+B	b2820	t2820
+T	t2821	o435 b2820
+B	b2821	t2821
+T	t2822	o2812 b7 b2816 b2821 b7
+B	b2822	t2822
+T	t2823	o410 b2822
+B	b2823	t2823
+T	t2824	o b2823 b7
+B	b2824	t2824
+T	t2825	o b2812 b2824
+B	b2825	t2825
+T	t2826	o b2793 b2825
+B	b2826	t2826
+T	t2827	o b2289 b2826
+B	b2827	t2827
+T	t2828	o b1005 b2827
+B	b2828	t2828
+T	t2829	o b910 b2828
+B	b2829	t2829
+T	t2830	o b763 b2829
+B	b2830	t2830
+T	t2831	o b708 b2830
+B	b2831	t2831
+T	t2832	o b659 b2831
+B	b2832	t2832
+T	t2833	o b2680 b2832
+B	b2833	t2833
+T	t2834	o b2357 b2833
+B	b2834	t2834
+T	t2835	o b2341 b2834
+B	b2835	t2835
+T	t2836	o b2330 b2835
+B	b2836	t2836
+T	t2837	o b2319 b2836
+B	b2837	t2837
+T	t2838	o b2308 b2837
+B	b2838	t2838
+T	t2839	o b1021 b2838
+B	b2839	t2839
+T	t2840	o b624 b2839
+B	b2840	t2840
+T	t2841	o b621 b2840
+B	b2841	t2841
+T	t2842	o b606 b2841
+B	b2842	t2842
+T	t2843	o b547 b2842
+B	b2843	t2843
+T	t2844	o b321 b2843
+B	b2844	t2844
+T	t2845	o b154 b2844
+B	b2845	t2845
+T	t2846	o b139 b2845
+B	b2846	t2846
+T	t2847	o b88 b2846
+B	b2847	t2847
+T	t2848	o b28 b2847
+B	b2848	t2848
+T	t2849	o b410 b2848
+B	b2849	t2849
+T	t2850	o b402 b2849
+B	b2850	t2850
+T	t2851	o b2 b2850

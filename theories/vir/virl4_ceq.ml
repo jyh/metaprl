@@ -150,3 +150,38 @@ interactive tc4_tc2 :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- l2ok{'e} = btrue in bool } -->
    sequent { <H> >- tc4{'n; 'dl; 'e} ~ tc2{'n; 'dl; 'e} }
+
+(* l2ok on L2Run (virl4_cet's lockfree_var / lockfree_list_all / lockfree_l2run, with l2ok's extra L4-only test). *)
+interactive_rw l2ok_var :
+   ('l in nat) --> ('r in nat) -->
+   l2ok{var{'l; 'r}} <--> btrue
+
+interactive l2ok_list_all_aux :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- all_list{'st; c. l2ok{'c} = btrue in bool} => list_ind{map{x. l2ok{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool }
+
+interactive l2ok_list_all :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- all_list{'st; c. l2ok{'c} = btrue in bool} } -->
+   sequent { <H> >- list_ind{map{x. l2ok{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool }
+
+(* Every L2Run term is l2ok (no L4-only operator and no lock type in l2run_ops). *)
+interactive l2ok_l2run :
+   [wf] sequent { <H> >- 't in L2Run } -->
+   sequent { <H> >- l2ok{'t} = btrue in bool }
+
+(* CE, the typing half (F16), as declared: on a closed L2Run term, L4's checker computes what L2's checker computes. *)
+interactive ce_typing :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in L2Run } -->
+   sequent { <H> >- tc4m{'m; 'n; 'dl; 'e} ~ tc2m{'m; 'n; 'dl; 'e} }
+
+interactive ce_tc :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in L2Run } -->
+   sequent { <H> >- tc4{'n; 'dl; 'e} ~ tc2{'n; 'dl; 'e} }

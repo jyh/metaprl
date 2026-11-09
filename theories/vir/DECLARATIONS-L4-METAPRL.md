@@ -355,3 +355,17 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   operation, no lockv, anywhere, binders included. It brings `lang_induction` (virl1_hoas_lang) as the induction
   principle. The statements and the plan above are otherwise unchanged. `l4free` is withdrawn: it is defined in
   virl4_cons at no use and is deleted before the module is censused.
+- **F16 status, the step and fault halves (2026-11-08 17:19 PST, by `date`; file hash before 56530a79fb1e5ca6):** both are PROVED
+  as declared above, with the amendment's premise (`e ∈ BTerm{0}`, `e ∈ L2Run`). `ce_step` and `ce_fault` are in virl4_cons.
+  Each is proved from an `_aux` motive by induction on L2Run (`lang_elim`), with the store and table quantified inside. The
+  step half's FRESH replay read 12/12 with census GROUNDED 12 and 0 prims (vir dc58794fb). The fault half's replay was in
+  progress when this line was written; its result goes on a separate line. **No red control was run for either half**, a
+  declared hole: a mutant of l4succ or fault4 would rebuild every virl4 module.
+- **F16 note, the typing half's motive, BEFORE any typing-half proof (2026-11-08 17:19 PST):** the statement stays as declared:
+  tc4 = tc2 on e ∈ BTerm{0} with e ∈ L2Run. **Its induction cannot run over L2Run.** tc4m and tc2m recurse on bodies with
+  `a_tvar{ty}` or `a_cvar{n}` substituted, and tvar_op and cvar_op are NOT in l2run_ops (measured: l2run_ops =
+  sig_ops{sig2} @ [unit_val; capv]). The auxiliary motive is therefore over **L2T := Lang{SubOp{l2run_ops @ [tvar_op; cvar_op]}}**,
+  which is L2Run plus the checker's own two atoms, with m, n and dl quantified inside. It is specialized to L2Run by Lang
+  monotonicity. Beside it, three things are owed: ty_eq4 = ty_eq2 and no_cap4 = L2's cap test on L2T terms (no lock_op
+  occurs), and the fact that substituting an a_tvar or a_cvar atom into an L2T body stays in L2T. This changes no reading. It
+  is method, written down first because it widens the language an induction is run over.

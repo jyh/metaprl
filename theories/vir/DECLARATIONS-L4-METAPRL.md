@@ -397,3 +397,12 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   tc2m is l2ok, for every mode, counter and name list. The stated premise e ∈ L2Run enters by `l2ok_l2run` (lang_elim,
   as lockfree_l2run). The lang_elim-on-L2Run reading of the 17:38 amendment is superseded by this one; the statement is
   unchanged and this changes no reading.
+- **Amendment to the typing half's method, the RESULT fact, BEFORE the main statement's proof (2026-11-08 19:03 PST, by `date`; file hash before 5377129ad55f6e87):**
+  the main motive `ceP` is virl2_sems's `srcP` with tc4m on the left and tc2m on the right, and NOTHING ELSE: the fact
+  "every inl result of tc2m on an l2ok instance is l2ok" is NOT a conjunct of ceP. It is its own lemma group (`virl4_cer`,
+  a raw bterm induction of virl4_tc2t's shape over the same tokS instances), used by ceP's node case wherever ty_eq4,
+  no_cap4 or tc_arrow4 meets a child's result (through l2ok ⇒ lockfree and ty_eq4_lf / no_cap4_lf / tc_arrow4_lf). Why:
+  it keeps ceP's node case a mechanical port of sems's generated srcP_mk script, and every FIRST argument of ty_eq4 /
+  tc_arrow4 in tc4m is a child's result or the instance's own annotation, so ty_eq4_lf (first argument) suffices and no
+  second-argument lemma is owed. The declared conclusion (tc4m ~ tc2m, and every inl result of tc2m is l2ok) is unchanged,
+  stated as two lemmas; this changes no reading.

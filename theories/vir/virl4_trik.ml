@@ -51,6 +51,25 @@ define unfold_starK : starK{'P; 'R} <-->
 (* The embedding of L2's assertions: constant in the knowledge. *)
 define unfold_liftK : liftK{'P} <--> lambda{g. 'P}
 
+(* The lock rules' store pieces (LOCK-PLAN): a region's part of a store and the rest, by FILTERS (every match, not the first). *)
+define unfold_hkeep : hkeep{'h; 'p; 'n} <-->
+   list_ind{'h; nil; c, t, r. ifthenelse{band{le_bool{'p; fst{'c}}; lt_bool{fst{'c}; 'p +@ 'n}}; 'c :: 'r; 'r}}
+define unfold_rkeep : rkeep{'l; 'p} <--> list_ind{'l; nil; c, t, r. ifthenelse{beq_int{fst{'c}; 'p}; 'c :: 'r; 'r}}
+define unfold_rdrop : rdrop{'l; 'p} <--> list_ind{'l; nil; c, t, r. ifthenelse{beq_int{fst{'c}; 'p}; 'r; 'c :: 'r}}
+
+(* Their one-step reductions (as virl2_stok's hfree_nil / hfree_cons), so reduceC walks them. *)
+interactive_rw hkeep_nil {| reduce |} : hkeep{nil; 'p; 'n} <--> nil
+interactive_rw hkeep_cons {| reduce |} : hkeep{('k, 'w) :: 't; 'p; 'n} <-->
+   ifthenelse{band{le_bool{'p; 'k}; lt_bool{'k; 'p +@ 'n}}; ('k, 'w) :: hkeep{'t; 'p; 'n}; hkeep{'t; 'p; 'n}}
+interactive_rw rkeep_nil {| reduce |} : rkeep{nil; 'p} <--> nil
+interactive_rw rkeep_cons {| reduce |} : rkeep{('k, 'w) :: 't; 'p} <--> ifthenelse{beq_int{'k; 'p}; ('k, 'w) :: rkeep{'t; 'p}; rkeep{'t; 'p}}
+interactive_rw rdrop_nil {| reduce |} : rdrop{nil; 'p} <--> nil
+interactive_rw rdrop_cons {| reduce |} : rdrop{('k, 'w) :: 't; 'p} <--> ifthenelse{beq_int{'k; 'p}; rdrop{'t; 'p}; ('k, 'w) :: rdrop{'t; 'p}}
+
+(* A store's part in the region [p, p+n) with its table entry at p, and the rest (LOCK-PLAN S5). *)
+define unfold_skeep : skeep{'s; 'p; 'n} <--> (hkeep{st_h{'s}; 'p; 'n}, rkeep{st_r{'s}; 'p})
+define unfold_sdrop : sdrop{'s; 'p; 'n} <--> (hfree{st_h{'s}; 'p; 'n}, rdrop{st_r{'s}; 'p})
+
 dform kent_df : KEnt = `"KEnt"
 dform know_df : Know = `"Know"
 dform assnk_df : AssnK = `"AssnK"
@@ -282,6 +301,98 @@ interactive triple4K_let 'R :
    sequent { <H> >- triple4K{'J; 'P; 'e1; 'R} } -->
    sequent { <H>; v: BTerm{0} >- triple4K{'J; 'R 'v; 'e2['v]; 'Q} } -->
    sequent { <H> >- triple4K{'J; 'P; e_let{'ty; 'e1; x. 'e2['x]}; 'Q} }
+
+(* The filters, pointwise (LOCK-PLAN S1, S3, S4; S2 is virl2_stok's lget_hfree). *)
+interactive hkeep_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- hkeep{'h; 'p; 'n} in Heap }
+interactive rkeep_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in Heap } --> [wf] sequent { <H> >- 'p in int } --> sequent { <H> >- rkeep{'l; 'p} in Heap }
+interactive rdrop_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in Heap } --> [wf] sequent { <H> >- 'p in int } --> sequent { <H> >- rdrop{'l; 'p} in Heap }
+
+(* The two contradictions the filter inductions meet, closed once: a key inside the range is not a key outside it,
+ * and a key equal to p is not a key unequal to p. *)
+interactive beq_range_ne 'p 'n :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'u in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- band{le_bool{'p; 'u}; lt_bool{'u; 'p +@ 'n}} = btrue in bool } -->
+   sequent { <H> >- band{le_bool{'p; 'a}; lt_bool{'a; 'p +@ 'n}} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'u; 'a} = bfalse in bool }
+interactive beq_range_ne2 'p 'n :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'u in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- band{le_bool{'p; 'u}; lt_bool{'u; 'p +@ 'n}} = bfalse in bool } -->
+   sequent { <H> >- band{le_bool{'p; 'a}; lt_bool{'a; 'p +@ 'n}} = btrue in bool } -->
+   sequent { <H> >- beq_int{'u; 'a} = bfalse in bool }
+interactive beq_key_ne 'p :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'u in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- beq_int{'u; 'p} = btrue in bool } -->
+   sequent { <H> >- beq_int{'a; 'p} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'u; 'a} = bfalse in bool }
+
+interactive beq_key_ne2 'p :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'u in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- beq_int{'u; 'p} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'a; 'p} = btrue in bool } -->
+   sequent { <H> >- beq_int{'u; 'a} = bfalse in bool }
+
+interactive lget_hkeep_aux :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all h: Heap. lget{hkeep{'h; 'p; 'n}; 'a} =
+      ifthenelse{band{le_bool{'p; 'a}; lt_bool{'a; 'p +@ 'n}}; lget{'h; 'a}; inr{it}} in int + unit }
+interactive lget_rkeep_aux :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all l: Heap. lget{rkeep{'l; 'p}; 'a} = ifthenelse{beq_int{'a; 'p}; lget{'l; 'a}; inr{it}} in int + unit }
+interactive lget_rdrop_aux :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- all l: Heap. lget{rdrop{'l; 'p}; 'a} = ifthenelse{beq_int{'a; 'p}; inr{it}; lget{'l; 'a}} in int + unit }
+
+(* S1, S3, S4 at one list, and S5: a store is the disjoint union of its region part and the rest. *)
+interactive lget_hkeep :
+   [wf] sequent { <H> >- 'l in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{hkeep{'l; 'p; 'n}; 'a} =
+      ifthenelse{band{le_bool{'p; 'a}; lt_bool{'a; 'p +@ 'n}}; lget{'l; 'a}; inr{it}} in int + unit }
+interactive lget_rkeep :
+   [wf] sequent { <H> >- 'l in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{rkeep{'l; 'p}; 'a} = ifthenelse{beq_int{'a; 'p}; lget{'l; 'a}; inr{it}} in int + unit }
+interactive lget_rdrop :
+   [wf] sequent { <H> >- 'l in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{rdrop{'l; 'p}; 'a} = ifthenelse{beq_int{'a; 'p}; inr{it}; lget{'l; 'a}} in int + unit }
+
+interactive skeep_wf {| intro [] |} :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- skeep{'s; 'p; 'n} in Store }
+interactive sdrop_wf {| intro [] |} :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- sdrop{'s; 'p; 'n} in Store }
+
+interactive ljoin_hsplit :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- ljoin{'h; hkeep{'h; 'p; 'n}; hfree{'h; 'p; 'n}} }
+interactive ljoin_rsplit :
+   [wf] sequent { <H> >- 'l in Heap } --> [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- ljoin{'l; rkeep{'l; 'p}; rdrop{'l; 'p}} }
+interactive st_union_split :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- st_union{'s; skeep{'s; 'p; 'n}; sdrop{'s; 'p; 'n}} }
+
+(* S6, acquire's split: a thread holding the empty store takes the region out of the pool (s0 = emp + si + sf becomes
+ * s0 = skeep si + sdrop si + sf).  ljoin_emp_swap is the pointwise step: joining an empty side changes nothing. *)
+interactive ljoin_emp_swap 'l1 'l2 :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'l1 in Heap } --> [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'l3 in Heap } --> [wf] sequent { <H> >- 'l4 in Heap } -->
+   sequent { <H> >- all a: int. lget{'l1; 'a} = inr{it} in int + unit } -->
+   sequent { <H> >- ljoin{'m; 'l1; 'l2} } -->
+   sequent { <H> >- ljoin{'l2; 'l3; 'l4} } -->
+   sequent { <H> >- ljoin{'m; 'l3; 'l4} }
+interactive st_union3_acq 's :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- holds{emp; 's} } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } -->
+   sequent { <H> >- st_union3{'s0; skeep{'si; 'p; 'n}; sdrop{'si; 'p; 'n}; 'sf} }
 
 (* The successor post of safe4K_succ, at each of its three binders, as a type (a witness's wf goal, closed by one lemma). *)
 interactive postK3_wf :

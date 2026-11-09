@@ -72,6 +72,20 @@ interactive_rw rdrop_cons {| reduce |} : rdrop{('k, 'w) :: 't; 'p} <--> ifthenel
 define unfold_skeep : skeep{'s; 'p; 'n} <--> (hkeep{st_h{'s}; 'p; 'n}, rkeep{st_r{'s}; 'p})
 define unfold_sdrop : sdrop{'s; 'p; 'n} <--> (hfree{st_h{'s}; 'p; 'n}, rdrop{st_r{'s}; 'p})
 
+(* The table after acquiring l: held column set to 1 at l (lockop_acquire's successor table). *)
+define unfold_kacq : kacq{'k; 'l} <--> (fst{'k}, (lset{fst{snd{'k}}; 'l; 1}, snd{snd{'k}}))
+
+(* The lock rules' assertions (F17).  lrat{p; n; c}: RegionAt(p, n, c) — the region table maps p to n and nothing else,
+ * the heap holds exactly the cells of [p, p+n), with contents c.  islock: the entry is known and the store is empty.
+ * acqpost: acquire's post, v. ⌜v = capv p⌝ ∗ islock ∗ ∃c. RegionAt(p, n, c) ∗ ⌜J i c⌝ (the value equation in BTerm{0}). *)
+define unfold_lrat : lrat{'p; 'n; 'c} <--> lambda{s.
+   ((rcont{st_h{'s}; 'p; 'n} = inl{'c} in list{int} + unit) &
+    (all q: int. lget{st_r{'s}; 'q} = ifthenelse{beq_int{'q; 'p}; inl{'n}; inr{it}} in int + unit) &
+    (all a: int. (lget{st_h{'s}; 'a} = inr{it} in int + unit or ('p <= 'a & 'a < 'p +@ 'n))))}
+define unfold_islock : islock{'l; 'p; 'n; 'i} <--> lambda{g. lambda{s. (mem{('l, ('p, ('n, 'i))); 'g; KEnt} & (emp 's))}}
+define unfold_acqpost : acqpost{'J; 'l; 'p; 'n; 'i} <--> lambda{v.
+   starK{liftK{pure{('v = capv{'p} in BTerm{0})}}; starK{islock{'l; 'p; 'n; 'i}; liftK{aex{list{int}; c. star{lrat{'p; 'n; 'c}; pure{('J 'i 'c)}}}}}}}
+
 dform kent_df : KEnt = `"KEnt"
 dform know_df : Know = `"Know"
 dform assnk_df : AssnK = `"AssnK"
@@ -395,6 +409,212 @@ interactive st_union3_acq 's :
    sequent { <H> >- holds{emp; 's} } -->
    sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } -->
    sequent { <H> >- st_union3{'s0; skeep{'si; 'p; 'n}; sdrop{'si; 'p; 'n}; 'sf} }
+
+(* rcont, one cell at a time (R1), and it reads only the cells of [q, q+m) (R2). *)
+interactive_rw rcont_zero {| reduce |} : rcont{'h; 'p; 0} <--> inl{nil}
+interactive_rw rcont_succ : ('m in nat) --> rcont{'h; 'p; 'm +@ 1} <-->
+   decide{rcont{'h; 'p; 'm}; l. decide{lget{'h; 'p +@ (('m +@ 1) -@ 1)}; v. inl{append{'l; 'v :: nil}}; x. inr{it}}; x. inr{it}}
+interactive rcont_cong_aux :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'h2 in Heap } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- all m: nat. ((all a: int. ('q <= 'a => 'a < 'q +@ 'm => lget{'h; 'a} = lget{'h2; 'a} in int + unit)) =>
+      rcont{'h; 'q; 'm} = rcont{'h2; 'q; 'm} in list{int} + unit) }
+
+(* R3: a region read inside the kept part is the store's; a region disjoint from [p, p+n) reads the same after hfree. *)
+interactive rcont_hkeep :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'm in nat } --> sequent { <H> >- 'm <= 'n } -->
+   sequent { <H> >- rcont{hkeep{'h; 'p; 'n}; 'p; 'm} = rcont{'h; 'p; 'm} in list{int} + unit }
+interactive rcont_hfree :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- 'q +@ 'm <= 'p or 'p +@ 'n <= 'q } -->
+   sequent { <H> >- rcont{hfree{'h; 'p; 'n}; 'q; 'm} = rcont{'h; 'q; 'm} in list{int} + unit }
+
+(* T1: a return at a value w is safe at every n once the post holds of w (no step, no fault). *)
+interactive safe4K_ret 'w :
+   [wf] sequent { <H> >- 'm in nat } --> [wf] sequent { <H> >- e_ret{'a} in BTerm{0} } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'w} } -->
+   sequent { <H> >- holdsK{'Q 'w; 'g; 's} } -->
+   sequent { <H> >- safe4K{'m; e_ret{'a}; 's; 'g; 'J; 'Q} }
+
+(* I1's pieces.  A: two free locks with one base are one lock, so a second free lock's base is not p. *)
+interactive base_ne 'k 'J 'si 'l 'l2 :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'p2 in int } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- lkfree{'k; 'l} } --> sequent { <H> >- lkfree{'k; 'l2} } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit } --> sequent { <H> >- lget{fst{'k}; 'l2} = inl{'p2} in int + unit } -->
+   sequent { <H> >- "not"{'l = 'l2 in int} } -->
+   sequent { <H> >- beq_int{'p2; 'p} = bfalse in bool }
+(* B: two regions of a store_ok store at distinct bases do not overlap. *)
+interactive region_disj 's0 :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'n2 in int } -->
+   sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- lget{st_r{'s0}; 'p2} = inl{'n2} in int + unit } -->
+   sequent { <H> >- beq_int{'p2; 'p} = bfalse in bool } -->
+   sequent { <H> >- 'p2 +@ 'n2 <= 'p or 'p +@ 'n <= 'p2 }
+(* C: the pool's regions are regions of the whole store. *)
+interactive pool_in_s0 's 'si 'sf :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'm in int } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- lget{st_r{'si}; 'q} = inl{'m} in int + unit } -->
+   sequent { <H> >- lget{st_r{'s0}; 'q} = inl{'m} in int + unit }
+(* D, E: a lock free after the acquire of l is another lock, free before; and conversely. *)
+interactive lkfree_kacq :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- lkfree{kacq{'k; 'l}; 'l2} } -->
+   sequent { <H> >- "not"{'l = 'l2 in int} & lkfree{'k; 'l2} }
+interactive lkfree_kacq_intro :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- "not"{'l = 'l2 in int} } --> sequent { <H> >- lkfree{'k; 'l2} } -->
+   sequent { <H> >- lkfree{kacq{'k; 'l}; 'l2} }
+
+(* F: locks at different bases are different locks.  G: a region holding a outside [p, p+n) is not the region at p. *)
+interactive lock_ne 'k 'p 'q :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit } --> sequent { <H> >- lget{fst{'k}; 'l2} = inl{'q} in int + unit } -->
+   sequent { <H> >- beq_int{'q; 'p} = bfalse in bool } -->
+   sequent { <H> >- "not"{'l = 'l2 in int} }
+interactive region_base_ne 'r 'n 'm 'a :
+   [wf] sequent { <H> >- 'r in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'm in int } --> [wf] sequent { <H> >- 'a in int } -->
+   sequent { <H> >- lget{'r; 'p} = inl{'n} in int + unit } --> sequent { <H> >- lget{'r; 'q} = inl{'m} in int + unit } -->
+   sequent { <H> >- 'q <= 'a } --> sequent { <H> >- 'a < 'q +@ 'm } -->
+   sequent { <H> >- band{le_bool{'p; 'a}; lt_bool{'a; 'p +@ 'n}} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'q; 'p} = bfalse in bool }
+
+(* The projections of the acquired table and of the split stores. *)
+interactive kacq_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> sequent { <H> >- kacq{'k; 'l} in Locks }
+interactive_rw fst_kacq {| reduce |} : fst{kacq{'k; 'l}} <--> fst{'k}
+interactive_rw held_kacq {| reduce |} : fst{snd{kacq{'k; 'l}}} <--> lset{fst{snd{'k}}; 'l; 1}
+interactive_rw idx_kacq {| reduce |} : snd{snd{kacq{'k; 'l}}} <--> snd{snd{'k}}
+interactive_rw st_h_skeep {| reduce |} : st_h{skeep{'s; 'p; 'n}} <--> hkeep{st_h{'s}; 'p; 'n}
+interactive_rw st_r_skeep {| reduce |} : st_r{skeep{'s; 'p; 'n}} <--> rkeep{st_r{'s}; 'p}
+interactive_rw st_h_sdrop {| reduce |} : st_h{sdrop{'s; 'p; 'n}} <--> hfree{st_h{'s}; 'p; 'n}
+interactive_rw st_r_sdrop {| reduce |} : st_r{sdrop{'s; 'p; 'n}} <--> rdrop{st_r{'s}; 'p}
+
+(* I1: the pool after the acquire of a free lock l at base p (length n) is sdrop{si; p; n}, and invs holds of it. *)
+interactive invs_acq 's0 :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- lkfree{'k; 'l} } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit } --> sequent { <H> >- lget{st_r{'si}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- all q: int. all m: int. (lget{st_r{'si}; 'q} = inl{'m} in int + unit => lget{st_r{'s0}; 'q} = inl{'m} in int + unit) } -->
+   sequent { <H> >- invs{'J; kacq{'k; 'l}; sdrop{'si; 'p; 'n}} }
+
+(* K1: the tie survives the acquire (the held cell of l becomes 1; every other entry is unchanged). *)
+interactive held_kacq01 :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- lkfree{'k; 'l} } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l2} = inl{0} in int + unit or lget{fst{snd{'k}}; 'l2} = inl{1} in int + unit } -->
+   sequent { <H> >- lget{lset{fst{snd{'k}}; 'l; 1}; 'l2} = inl{0} in int + unit or lget{lset{fst{snd{'k}}; 'l; 1}; 'l2} = inl{1} in int + unit }
+interactive ktie_acq 'J :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- ktie{'g; 'k; 'si} } --> sequent { <H> >- lkfree{'k; 'l} } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit } -->
+   sequent { <H> >- ktie{'g; kacq{'k; 'l}; sdrop{'si; 'p; 'n}} }
+
+(* The post's pieces. *)
+interactive invj_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- 'J 'i 'c in univ[1:l] }
+interactive lrat_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- lrat{'p; 'n; 'c} in Assn }
+interactive islock_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- islock{'l; 'p; 'n; 'i} in AssnK }
+interactive acqpost_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- acqpost{'J; 'l; 'p; 'n; 'i} in BTerm{0} -> AssnK }
+interactive st0_wf {| intro [] |} : sequent { <H> >- st0 in Store }
+interactive emp_st0 : sequent { <H> >- holds{emp; st0} }
+interactive st_union_st0_l :
+   [wf] sequent { <H> >- 's in Store } --> sequent { <H> >- st_union{'s; st0; 's} }
+interactive st_union_st0_r :
+   [wf] sequent { <H> >- 's in Store } --> sequent { <H> >- st_union{'s; 's; st0} }
+interactive lrat_skeep :
+   [wf] sequent { <H> >- 'si in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- lget{st_r{'si}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- rcont{st_h{'si}; 'p; 'n} = inl{'c} in list{int} + unit } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; skeep{'si; 'p; 'n}} }
+
+interactive holdsK_here :
+   [wf] sequent { <H> >- 'P in AssnK } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holds{'P 'g; 's} } -->
+   sequent { <H> >- holdsK{'P; 'g; 's} }
+(* P1: acquire's post holds of the region taken out of the pool, at any knowledge holding the entry. *)
+interactive post_acq 'c :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} } -->
+   sequent { <H> >- lget{st_r{'si}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- rcont{st_h{'si}; 'p; 'n} = inl{'c} in list{int} + unit } -->
+   sequent { <H> >- 'J 'i 'c } -->
+   sequent { <H> >- holdsK{acqpost{'J; 'l; 'p; 'n; 'i} capv{'p}; 'g; skeep{'si; 'p; 'n}} }
+
+(* The rule's eliminations. *)
+interactive inl_inj :
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- inl{'a} = inl{'b} in int + unit } -->
+   sequent { <H> >- 'a = 'b in int }
+interactive lget_det 'h 'a 'b :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'x in int } --> [wf] sequent { <H> >- 'y in int } -->
+   sequent { <H> >- 'a = 'b in int } -->
+   sequent { <H> >- lget{'h; 'a} = inl{'x} in int + unit } --> sequent { <H> >- lget{'h; 'b} = inl{'y} in int + unit } -->
+   sequent { <H> >- 'x = 'y in int }
+interactive ksub_mem 'g :
+   [wf] sequent { <H> >- 'x in KEnt } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'g1 in Know } -->
+   sequent { <H> >- ksub{'g; 'g1} } --> sequent { <H> >- mem{'x; 'g; KEnt} } -->
+   sequent { <H> >- mem{'x; 'g1; KEnt} }
+interactive islock_e :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{islock{'l; 'p; 'n; 'i}; 'g; 's} } -->
+   sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} & holds{emp; 's} }
+interactive ktie_e 'g :
+   [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- ktie{'g; 'k; 'si} } --> sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit & lget{snd{snd{'k}}; 'l} = inl{'i} in int + unit &
+      (lget{fst{snd{'k}}; 'l} = inl{0} in int + unit or lget{fst{snd{'k}}; 'l} = inl{1} in int + unit) &
+      (lkfree{'k; 'l} => lget{st_r{'si}; 'p} = inl{'n} in int + unit) }
+interactive inv_at 'k 'l :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- lkfree{'k; 'l} } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit } --> sequent { <H> >- lget{st_r{'si}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- lget{snd{snd{'k}}; 'l} = inl{'i} in int + unit } -->
+   sequent { <H> >- exst c: list{int}. (rcont{st_h{'si}; 'p; 'n} = inl{'c} in list{int} + unit & ('J 'i 'c)) }
+interactive pool_all 's 'sf :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } -->
+   sequent { <H> >- all q: int. all m: int. (lget{st_r{'si}; 'q} = inl{'m} in int + unit => lget{st_r{'s0}; 'q} = inl{'m} in int + unit) }
+
+(* F17's acquire rule. *)
+interactive triple4K_acquire :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}} in BTerm{0} } -->
+   sequent { <H> >- triple4K{'J; islock{'l; 'p; 'n; 'i}; e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}};
+      acqpost{'J; 'l; 'p; 'n; 'i}} }
 
 (* The successor post of safe4K_succ, at each of its three binders, as a type (a witness's wf goal, closed by one lemma). *)
 interactive postK3_wf :

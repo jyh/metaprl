@@ -1206,12 +1206,18 @@ T	t438	o417 b418 b426 b437
 B	b438	t438
 T	t439	o416 b438
 B	b439	t439
+P	p6	Number 500
+P	p7	Number 629
+O	o9	location p6 p7
 O	o439	location p p
 NSummary!rule	rule	rule Summary
 P	p439	String is_l4op_wf
 O	o440	rule p439
 NSummary!meta_implies	meta_implies	meta_implies Summary
 O	o441	meta_implies
+NSummary!meta_labeled	meta_labeled	meta_labeled Summary
+P	p13	String wf
+O	o17	meta_labeled p13
 NSummary!meta_theorem	meta_theorem	meta_theorem Summary
 O	o442	meta_theorem
 NBase_rewrite	Base_rewrite	Base_rewrite NIL
@@ -1233,6 +1239,8 @@ S	s	t443\\ h\\ t446
 B	b447	s
 T	t447	o442 b447
 B	b448	t447
+T	t23	o17 b448
+B	b23	t23
 NItt_bool!bool	bool	bool Itt_bool
 O	o448	bool
 T	t448	o448
@@ -1244,8 +1252,8 @@ S	s450	t443\\ h\\ t450
 B	b451	s450
 T	t451	o442 b451
 B	b452	t451
-T	t452	o441 b448 b452
-B	b453	t452
+T	t24	o441 b23 b452
+B	b24	t24
 NSummary!interactive	interactive	interactive Summary
 O	o453	interactive
 NSummary!ext_rule	ext_rule	ext_rule Summary
@@ -1335,10 +1343,13 @@ T	t482	o477 b436 b481
 B	b482	t482
 T	t483	o b482 b7
 B	b483	t483
-T	t484	o440 b7 b453 b476 b483
-B	b484	t484
-T	t485	o439 b484
-B	b485	t485
+T	t27	o440 b7 b24 b476 b483
+B	b27	t27
+T	t28	o9 b27
+B	b28	t28
+P	p35	Number 677
+P	p36	Number 810
+O	o36	location p35 p36
 P	p485	String l2run_not_l4
 O	o485	rule p485
 NItt_list2!listmem_set	listmem_set	listmem_set Itt_list2
@@ -1355,6 +1366,8 @@ S	s489	t443\\ h\\ t489
 B	b489	s489
 T	t490	o442 b489
 B	b490	t490
+T	t41	o17 b490
+B	b41	t41
 NItt_bool!bfalse	bfalse	bfalse Itt_bool
 O	o490	bfalse
 T	t491	o490
@@ -1364,8 +1377,8 @@ S	s492	t443\\ h\\ t492
 B	b492	s492
 T	t493	o442 b492
 B	b493	t493
-T	t494	o441 b490 b493
-B	b494	t494
+T	t42	o441 b41 b493
+B	b42	t42
 P	p494	String "(assumT 1 thenT rw (sweepDnC unfold_listmem_set) 2 thenT dT 2 thenT rw (repeatC (sweepDnC (unfold_l2run_ops orelseC unfold_l2src_ops orelseC unfold_sig_ops orelseC unfold_sig2 orelseC unfold_core_ops orelseC unfold_sig_b orelseC unfold_sig_p orelseC unfold_sig_o)) thenC reduceC) 4 thenLT [repeatT (firstT [completeT (hypSubstT 4 0 thenT rw (repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC) 0 thenT autoT); dT 4]); autoT])"
 O	o494	ext_rule p494
 T	t495	o b489 b7
@@ -1380,10 +1393,13 @@ T	t499	o494 b455 b498 b7 b7
 B	b499	t499
 T	t500	o453 b499
 B	b500	t500
-T	t501	o485 b7 b494 b500 b7
-B	b501	t501
-T	t502	o439 b501
-B	b502	t502
+T	t45	o485 b7 b42 b500 b7
+B	b45	t45
+T	t49	o36 b45
+B	b49	t49
+P	p58	Number 901
+P	p59	Number 1038
+O	o59	location p58 p59
 P	p502	String l2run_not_lock
 O	o502	rule p502
 T	t503	o432 b446
@@ -1393,8 +1409,8 @@ S	s504	t443\\ h\\ t504
 B	b504	s504
 T	t505	o442 b504
 B	b505	t505
-T	t506	o441 b490 b505
-B	b506	t506
+T	t61	o441 b41 b505
+B	b61	t61
 T	t507	o458 b504 b495
 B	b507	t507
 T	t508	o457 b507 b472
@@ -1405,10 +1421,42 @@ T	t510	o494 b455 b509 b7 b7
 B	b510	t510
 T	t511	o453 b510
 B	b511	t511
-T	t512	o502 b7 b506 b511 b7
-B	b512	t512
-T	t513	o439 b512
-B	b513	t513
+T	t62	o502 b7 b61 b511 b7
+B	b62	t62
+T	t64	o59 b62
+B	b64	t64
+P	p66	String l2run_not_acquire
+O	o66	rule p66
+NVirl4_sig!acquire_op	acquire_op	acquire_op Virl4_sig
+O	o67	acquire_op
+T	t70	o67
+B	b70	t70
+T	t74	o428 b446 b70
+B	b74	t74
+T	t75	o444 b449 b74 b491
+S	s75	t443\\ h\\ t75
+B	b75	s75
+T	t77	o442 b75
+B	b77	t77
+T	t83	o441 b490 b77
+B	b83	t83
+T	t87	o458 b75 b495
+B	b87	t87
+T	t88	o457 b87 b472
+B	b88	t88
+T	t90	o456 b88 b7
+B	b90	t90
+T	t98	o494 b455 b90 b7 b7
+B	b98	t98
+T	t99	o453 b98
+B	b99	t99
+T	t101	o66 b7 b83 b99 b7
+B	b101	t101
+T	t102	o439 b101
+B	b102	t102
+P	p106	Number 1331
+P	p116	Number 1443
+O	o116	location p106 p116
 P	p513	String aeval4_l2
 O	o513	rule p513
 NVirl2_sig!L2Run	L2Run	L2Run Virl2_sig
@@ -1422,6 +1470,8 @@ S	s516	t443\\ h\\ t516
 B	b516	s516
 T	t517	o442 b516
 B	b517	t517
+T	t119	o17 b517
+B	b119	t119
 NPerv!rewrite	rewrite	rewrite Perv
 O	o517	rewrite
 NVirl4_step!aeval4	aeval4	aeval4 Virl4_step
@@ -1438,8 +1488,8 @@ S	s520	t443\\ h\\ t520
 B	b520	s520
 T	t521	o442 b520
 B	b521	t521
-T	t522	o441 b517 b521
-B	b522	t522
+T	t120	o441 b119 b521
+B	b120	t120
 P	p522	String "(genAssumT [1] thenT tryT (completeT autoT) thenMT rw (sweepDnC unfold_L2Run) 2 thenMT (dT 2 thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); rw (sweepDnC unfold_aeval4 thenC sweepDnC unfold_aeval2 thenC reduceC) 0 thenT autoT; (rw (addrC [1] (unfold_aeval4 thenC higherC (Virl1_hoas_lang.dest_bterm_mk_bterm2 << listmem_set{l2run_ops; Operator} >>))) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT rw reduceC 0 thenMT (splitITE 0 thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); (same_op_e 7 thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); idT]) thenMT (assertT << is_l4op{'op} = bfalse in bool >> thenLT [l2run_not_l4 thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); idT]) thenMT (hypSubstT 8 9 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0])))) thenMT (rw (repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC) 9 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0])))) thenMT dT 9; autoT])]))"
 O	o522	ext_rule p522
 P	p523	String ""
@@ -1456,10 +1506,13 @@ T	t527	o522 b455 b526 b7 b7
 B	b527	t527
 T	t528	o453 b527
 B	b528	t528
-T	t529	o513 b7 b522 b528 b7
-B	b529	t529
-T	t530	o439 b529
-B	b530	t530
+T	t132	o513 b7 b120 b528 b7
+B	b132	t132
+T	t136	o116 b132
+B	b136	t136
+P	p144	Number 1540
+P	p145	Number 2884
+O	o145	location p144 p145
 NSummary!cond_rewrite	cond_rewrite	cond_rewrite Summary
 P	p530	String l2step_mkb
 O	o530	cond_rewrite p530
@@ -1903,8 +1956,11 @@ T	t702	o453 b702
 B	b703	t702
 T	t703	o530 b7 b544 b549 b632 b703 b7
 B	b704	t703
-T	t704	o439 b704
-B	b705	t704
+T	t149	o145 b704
+B	b149	t149
+P	p151	Number 2964
+P	p158	Number 3078
+O	o158	location p151 p158
 P	p705	String argev4_l2
 O	o705	rule p705
 Val	al	al\\ H\\
@@ -1914,6 +1970,8 @@ S	s706	t443\\ h\\ t706
 B	b707	s706
 T	t707	o442 b707
 B	b708	t707
+T	t164	o17 b708
+B	b164	t164
 NVirl4_step!argev4	argev4	argev4 Virl4_step
 O	o708	argev4
 T	t708	o708 b706
@@ -1925,8 +1983,8 @@ S	s710	t443\\ h\\ t710
 B	b711	s710
 T	t711	o442 b711
 B	b712	t711
-T	t712	o441 b708 b712
-B	b713	t712
+T	t166	o441 b164 b712
+B	b166	t166
 P	p713	String "(genAssumT [1] thenT tryT (completeT autoT) thenMT rw (sweepDnC unfold_L2Run) 2 thenMT (lang_elim 2 thenLT [tryT (completeT autoT); rw (sweepDnC unfold_argev4 thenC sweepDnC unfold_argev thenC higherC reduce_fix thenC reduceC) 0 thenT autoT; rw (sweepDnC unfold_argev4 thenC sweepDnC unfold_argev) 7 thenMT ((rw (addrC [1] (unfold_argev4 thenC higherC reduce_fix thenC higherC reduce_beta thenC higherC (Virl1_hoas_lang.dest_bterm_mk_bterm2 << listmem_set{l2run_ops; Operator} >>))) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT (rw (addrC [2] (unfold_argev thenC higherC reduce_fix thenC higherC reduce_beta thenC higherC (Virl1_hoas_lang.dest_bterm_mk_bterm2 << listmem_set{l2run_ops; Operator} >>))) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT])))) thenMT (splitITE 0 thenLT [tryT (completeT (dT 4 thenT rw (sweepDnC (unfold_nil_op orelseC unfold_cons_op)) 0 thenT autoT)); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); splitITE 0 thenLT [tryT (completeT (dT 4 thenT rw (sweepDnC (unfold_nil_op orelseC unfold_cons_op)) 0 thenT autoT)); same_op_e 9 thenLT [tryT (completeT (firstT [completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_cons_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_cons_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (hypSubstT 10 6 thenAT tryT (completeT (firstT [completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_cons_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (rw (sweepDnC unfold_cons_op thenC reduceC) 6 thenAT tryT (completeT (firstT [completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_cons_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))) thenMT (assertT << 1 < length{'subs} >> thenLT [thinT 7 thenT moveToConclT 6 thenT dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT tryT (completeT autoT) thenMT repeatT (dT (-1)) thenT autoT])); thinT 10 thenT dT 9 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT tryT (completeT autoT) thenMT repeatT (dT (-1)) thenT autoT])); thinT 11 thenT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC 0 thenT tryT (completeT autoT) thenT assertT << length{'v2} >= 0 >> thenLT [tryT (completeT autoT); omegaT thenT tryT (completeT autoT)]])]]; (withT << 0 +@ 1 >> (dT 7) thenLT [tryT (completeT autoT); tryT (completeT (firstT [completeT autoT; completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT omegaT))])); idT]) thenMT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 12 thenAT tryT (completeT (firstT [completeT autoT; completeT omegaT]))) thenMT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenAT tryT (completeT (firstT [completeT autoT; completeT omegaT]))) thenMT ((assertT << aeval4{nth{'subs; 0}} ~ aeval2{nth{'subs; 0}} >> thenLT [aeval4_l2 thenT tryT (completeT (rw (sweepDnC unfold_L2Run) 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (firstT [completeT autoT; completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT omegaT))])))); rw (higherC (hypC (-1))) 0]) thenMT (rw (higherC (hypC 12)) 0) thenMT dT 0)])]; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0])))]])]))"
 O	o713	ext_rule p713
 T	t713	o b707 b7
@@ -1941,10 +1999,13 @@ T	t717	o713 b455 b717 b7 b7
 B	b718	t717
 T	t718	o453 b718
 B	b719	t718
-T	t719	o705 b7 b713 b719 b7
-B	b720	t719
-T	t720	o439 b720
-B	b721	t720
+T	t167	o705 b7 b166 b719 b7
+B	b167	t167
+T	t172	o158 b167
+B	b172	t172
+P	p174	Number 3195
+P	p175	Number 3363
+O	o175	location p174 p175
 P	p721	String lcompat_itt
 O	o721	rule p721
 NVirl1_hoas_lang	Virl1_hoas_lang	Virl1_hoas_lang NIL
@@ -1980,12 +2041,17 @@ T	t732	o453 b732
 B	b733	t732
 T	t733	o721 b7 b727 b733 b7
 B	b734	t733
-T	t734	o439 b734
-B	b735	t734
+T	t182	o175 b734
+B	b182	t182
+P	p186	Number 3460
+P	p187	Number 3686
+O	o187	location p186 p187
 P	p735	String compat_len
 O	o735	rule p735
 T	t735	o442 b691
 B	b736	t735
+T	t191	o17 b736
+B	b191	t191
 NItt_int_base	Itt_int_base	Itt_int_base NIL
 NItt_int_base!int	int	int Itt_int_base
 O	o736	int
@@ -1998,6 +2064,8 @@ S	s738	t443\\ h\\ t738
 B	b739	s738
 T	t739	o442 b739
 B	b740	t739
+T	t192	o17 b740
+B	b192	t192
 NItt_logic	Itt_logic	Itt_logic NIL
 NItt_logic!all	all	all Itt_logic
 O	o740	all
@@ -2024,10 +2092,10 @@ S	s748	t443\\ h\\ t748
 B	b748	s748
 T	t749	o442 b748
 B	b749	t749
-T	t750	o441 b740 b749
-B	b750	t750
-T	t751	o441 b736 b750
-B	b751	t751
+T	t200	o441 b192 b749
+B	b200	t200
+T	t201	o441 b191 b200
+B	b201	t201
 P	p751	String "(genAssumT [2] thenT tryT (completeT autoT) thenMT assumT 1 thenMT dT 2 thenLT [dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT 3 thenLT [tryT (completeT (dT 0 thenT rw reduceC 0 thenT autoT)); tryT (completeT (dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))]]; dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT 6 thenLT [tryT (completeT (dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT dT (-1) thenMT rw reduceC 0 thenMT (withT << 'v >> (dT 5) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT (-1) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); omegaT thenT tryT (completeT autoT)]])]]]])"
 O	o751	ext_rule p751
 T	t752	o b739 b7
@@ -2044,10 +2112,13 @@ T	t757	o751 b455 b756 b7 b7
 B	b757	t757
 T	t758	o453 b757
 B	b758	t758
-T	t759	o735 b7 b751 b758 b7
-B	b759	t759
-T	t760	o439 b759
-B	b760	t760
+T	t209	o735 b7 b201 b758 b7
+B	b209	t209
+T	t210	o187 b209
+B	b210	t210
+P	p213	Number 3808
+P	p214	Number 3960
+O	o214	location p213 p214
 P	p760	String cfg4_list_sq
 O	o760	rule p760
 NVirl4_step!Cfg4	Cfg4	Cfg4 Virl4_step
@@ -2063,6 +2134,8 @@ S	s763	t443\\ h\\ t763
 B	b764	s763
 T	t764	o442 b764
 B	b765	t764
+T	t218	o17 b765
+B	b218	t218
 Vy	y	y\\ H\\
 B	b766	y
 T	t766	o444 b762 b763 b766
@@ -2077,8 +2150,8 @@ T	t769	o442 b769
 B	b770	t769
 T	t770	o441 b768 b770
 B	b771	t770
-T	t771	o441 b765 b771
-B	b772	t771
+T	t220	o441 b218 b771
+B	b220	t220
 P	p772	String "(assumT 1 thenT assumT 2 thenT sqsimple_sq << list{Cfg4} >> thenLT [rw (repeatC (sweepDnC (unfold_Cfg4 orelseC unfold_Locks orelseC unfold_Store orelseC unfold_Heap))) 0 thenT autoT; nthHypT (-1)])"
 O	o772	ext_rule p772
 T	t772	o b767 b7
@@ -2095,10 +2168,13 @@ T	t777	o772 b455 b777 b7 b7
 B	b778	t777
 T	t778	o453 b778
 B	b779	t778
-T	t779	o760 b7 b772 b779 b7
-B	b780	t779
-T	t780	o439 b780
-B	b781	t780
+T	t222	o760 b7 b220 b779 b7
+B	b222	t222
+T	t229	o214 b222
+B	b229	t229
+P	p231	Number 4079
+P	p236	Number 4361
+O	o236	location p231 p236
 P	p781	String let0_wf
 O	o781	rule p781
 NItt_int_base!number	number	number Itt_int_base
@@ -2114,6 +2190,8 @@ S	s784	t443\\ h\\ t784
 B	b785	s784
 T	t785	o442 b785
 B	b786	t785
+T	t241	o17 b786
+B	b241	t241
 Ve	e	e\\ H\\
 B	b787	e
 T	t787	o444 b783 b787 b787
@@ -2121,6 +2199,8 @@ S	s787	t443\\ h\\ t787
 B	b788	s787
 T	t788	o442 b788
 B	b789	t788
+T	t242	o17 b789
+B	b242	t242
 Vb	b790	b\\ H\\
 B	b791	b790
 T	t791	o444 b535 b791 b791
@@ -2128,6 +2208,8 @@ S	s791	t443\\ h\\ t791
 B	b792	s791
 T	t792	o442 b792
 B	b793	t792
+T	t250	o17 b793
+B	b250	t250
 NItt_int_base!add	add	add Itt_int_base
 O	o793	add
 P	p793	Number 1
@@ -2160,12 +2242,12 @@ T	t804	o442 b803
 B	b804	t804
 T	t805	o441 b798 b804
 B	b805	t805
-T	t806	o441 b793 b805
-B	b806	t806
-T	t807	o441 b789 b806
-B	b807	t807
-T	t808	o441 b786 b807
-B	b808	t808
+T	t251	o441 b250 b805
+B	b251	t251
+T	t256	o441 b242 b251
+B	b256	t256
+T	t257	o441 b241 b256
+B	b257	t257
 P	p808	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT mk_term_wf2 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenLT [tryT (completeT (rw (sweepDnC unfold_let_op) 0 thenT autoT)); (rw (sweepDnC unfold_let_op thenC reduceC) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (depth_eq0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); dT 0])])"
 O	o808	ext_rule p808
 T	t809	o b797 b7
@@ -2186,10 +2268,13 @@ T	t816	o808 b455 b815 b7 b7
 B	b816	t816
 T	t817	o453 b816
 B	b817	t817
-T	t818	o781 b7 b808 b817 b7
-B	b818	t818
-T	t819	o439 b818
-B	b819	t819
+T	t260	o781 b7 b257 b817 b7
+B	b260	t260
+T	t264	o236 b260
+B	b264	t264
+P	p268	Number 4572
+P	p269	Number 4838
+O	o269	location p268 p269
 P	p819	String ce_step_aux
 O	o819	rule p819
 T	t820	o795 b515
@@ -2256,8 +2341,8 @@ S	s842	t443\\ h\\ t842
 B	b842	s842
 T	t843	o442 b842
 B	b843	t843
-T	t844	o441 b517 b843
-B	b844	t844
+T	t273	o441 b119 b843
+B	b273	t273
 P	p844	String "(genAssumT [1] thenT tryT (completeT autoT) thenMT rw (sweepDnC unfold_L2Run) 2 thenMT (lang_elim 2 thenLT [tryT (completeT autoT); dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); rw (higherC unfold_l4succ thenC higherC unfold_l2step thenC higherC reduce_fix thenC reduceC) 0 thenT rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT autoT]]]; ((assertT << 'op in Operator >> thenAT tryT (completeT (dT 4 thenT autoT))) thenMT (assertT << 'subs in list{BTerm} >> thenAT tryT (completeT (subtypeT << list{Lang{listmem_set{l2run_ops; Operator}}} >> thenT autoT))) thenMT (assertT << compatible_shapes{'bdepth; shape{'op}; 'subs} >> thenAT tryT (completeT (lcompat_itt thenT nthHypT 6)))) thenMT ((dT 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (higherC reduce_bdepth_mk_bterm) (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (dT 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (dT 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))) thenMT ((rw (higherC l4succ_mkb) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (higherC l2step_mkb) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))) thenMT (splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 14 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_let_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_let_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (hypSubstT 15 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_let_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << length{'subs} = 3 in int >> thenLT [assertT << all st: list{BTerm}. (compatible_shapes{'bdepth; 0 :: 0 :: 1 :: nil; 'st} => length{'st} = length{0 :: 0 :: 1 :: nil} in int) >> thenLT [compat_len thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 'subs >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT (-1) thenLT [nthHypT 10; rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))]]]; idT]) thenMT (withT << 0 +@ 1 >> (dT 7) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); tryT (completeT (firstT [completeT autoT; completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (omegaT thenT tryT (completeT autoT))))])); idT]) thenMT (thinT 16 thenT thinT 9 thenT thinT 7 thenT thinT 6 thenT moveToConclT 13 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (dT 0 thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (l4succ0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (rw (sweepDnC unfold_opt2l) 0 thenT autoT); completeT (decideEquality << Perv!bind{z. Cfg4 + unit} >> << (BTerm{0} * Store) + unit >> thenLT [completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); rw (sweepDnC unfold_Cfg4) 0 thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); dT 0]); autoT]); completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); dT 0]))); dT (-1) thenLT [tryT (completeT (firstT [completeT autoT; completeT (hypSubstT 15 0 thenT hypSubstT 6 0 thenT firstT [completeT autoT; completeT (omegaT thenT autoT)]); completeT (revHypSubstT 15 0 thenT hypSubstT 6 0 thenT firstT [completeT autoT; completeT (omegaT thenT autoT)])])); withT << 's >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 'k >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (assertT << l4succ{('u1, ('s, 'k))} ~ opt2l{decide{l2step{('u1, 's)}; c. inl{(fst{'c}, (snd{'c}, 'k))}; x. inr{it}}} >> thenLT [tryT (completeT (cfg4_list_sq thenLT [tryT (completeT (l4succ0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); nthHypT (-1)])); rw (higherC (hypC (-1))) 0]) thenMT (thinT 20 thenT thinT 19 thenT moveToConclT 15 thenT (lang_induction 12 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); tryT (completeT (rw reduceC 0 thenT tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT rw (sweepDnC unfold_Cfg4) 0 thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); dT 0]))))); (rw (higherC (Virl1_hoas_lang.dest_bterm_mk_bterm2 << listmem_set{l2run_ops; Operator} >>)) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT ((dT 0 thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); (rw (higherC reduce_bdepth_mk_bterm) (-1) thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT idT]) thenMT (splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 19 thenT rw (sweepDnC unfold_ret_op) 0 thenT autoT)])); same_op_e 23 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 19 thenT autoT); completeT (rw (sweepDnC unfold_ret_op) 0 thenT autoT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 19 thenT autoT); completeT (rw (sweepDnC unfold_ret_op) 0 thenT autoT)])); (hypSubstT 24 21 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_ret_op thenC reduceC) 21 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (moveToConclT 21 thenT (dT 20 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u3 in BTerm{0} >> thenLT [bterm2_shift << 'bdepth1 >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))) thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (revHypSubstT 20 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (hypSubstT 20 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (revHypSubstT 24 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (hypSubstT 24 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (omegaT thenT tryT (completeT autoT))])); idT]) thenMT (assertT << aeval4{'u3} ~ aeval2{'u3} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT rw (sweepDnC unfold_Cfg4) 0 thenT prodHypsT thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (subst_wf_eq << 0 >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))) thenT tryT (completeT (firstT [completeT (revHypSubstT 15 0 thenT hypSubstT 6 0 thenT autoT); completeT (omegaT thenT tryT (completeT autoT))]))); dT 0]))))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])]))]; (assertT << mk_bterm{'bdepth1; 'op1; 'subs} in BTerm{0} >> thenLT [bterm2_shift << 'bdepth1 >> thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))); completeT (rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT])) thenT autoT); tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (revHypSubstT 22 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (hypSubstT 22 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (omegaT thenT tryT (completeT autoT))]))])) thenT tryT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT tryT (completeT (firstT [completeT autoT; completeT (Virl1_hoas_lang.lang_intro_mk_bterm_wf1 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]))); idT]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT rw (sweepDnC unfold_Cfg4) 0 thenT prodHypsT thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (let0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))) thenT tryT (completeT (firstT [completeT (revHypSubstT 15 0 thenT hypSubstT 6 0 thenT autoT); completeT (hypSubstT 15 0 thenT hypSubstT 6 0 thenT autoT); completeT (omegaT thenT tryT (completeT autoT))]))); dT 0]))))]))]))]]]])]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])])]))]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); assertT << is_l4op{'op} = bfalse in bool >> thenLT [l2run_not_l4 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); same_op_e 15 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_par_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_par_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (hypSubstT 17 16 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 16 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT dT 16]]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 16 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_app_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_app_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (hypSubstT 17 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_app_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (thinT 9 thenT thinT 6 thenT thinT 6 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << aeval4{'u} ~ aeval2{'u} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (assertT << aeval4{'u1} ~ aeval2{'u1} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (app_val0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (argev40_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT rw (sweepDnC unfold_Cfg4) 0 thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); dT 0]))))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])]))]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 17 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_if_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_if_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (hypSubstT 18 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_if_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (thinT 9 thenT thinT 6 thenT thinT 6 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u2 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << aeval4{'u} ~ aeval2{'u} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (app_val0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (argev40_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT rw (sweepDnC unfold_Cfg4) 0 thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); dT 0]))))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])])]))]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 18 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_eff_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_eff_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (hypSubstT 19 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_eff_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (thinT 9 thenT thinT 6 thenT thinT 6 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u2 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT ((assertT << argev4{'u2} ~ argev{'u2} >> thenLT [tryT (completeT (argev4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (lang_induction 16 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); tryT (completeT (rw reduceC 0 thenT tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT rw (sweepDnC unfold_Cfg4) 0 thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); dT 0]))))); (rw (higherC (Virl1_hoas_lang.dest_bterm_mk_bterm2 << listmem_set{l2run_ops; Operator} >>)) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT (((rw (higherC unfold_effstep4) 0) thenMT (assertT << is_lockop{'op1} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT l2run_not_lock thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0])) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (effop0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT tryT (completeT (dT 28 thenT autoT))); completeT (argev0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT rw (sweepDnC unfold_Cfg4) 0 thenT prodHypsT thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (subst_wf_eq << 0 >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))) thenT tryT (completeT (omegaT thenT tryT (completeT autoT)))); dT 0])))))]))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])])])]))]; tryT (completeT (rw (sweepDnC unfold_opt2l thenC reduceC) 0 thenT autoT))]]]]])]))"
 O	o844	ext_rule p844
 T	t845	o458 b842 b523
@@ -2270,10 +2355,13 @@ T	t848	o844 b455 b847 b7 b7
 B	b848	t848
 T	t849	o453 b848
 B	b849	t849
-T	t850	o819 b7 b844 b849 b7
-B	b850	t850
-T	t851	o439 b850
-B	b851	t851
+T	t275	o819 b7 b273 b849 b7
+B	b275	t275
+T	t284	o269 b275
+B	b284	t284
+P	p290	Number 4840
+P	p298	Number 5181
+O	o298	location p290 p298
 P	p851	String ce_step
 O	o851	rule p851
 T	t852	o444 b514 b787 b787
@@ -2281,6 +2369,8 @@ S	s852	t443\\ h\\ t852
 B	b852	s852
 T	t853	o442 b852
 B	b853	t853
+T	t302	o17 b853
+B	b302	t302
 Vs	s853	s\\ H\\
 B	b854	s853
 T	t854	o444 b822 b854 b854
@@ -2288,6 +2378,8 @@ S	s854	t443\\ h\\ t854
 B	b855	s854
 T	t855	o442 b855
 B	b856	t855
+T	t307	o17 b856
+B	b307	t307
 Vk	k	k\\ H\\
 B	b857	k
 T	t857	o444 b823 b857 b857
@@ -2295,6 +2387,8 @@ S	s857	t443\\ h\\ t857
 B	b858	s857
 T	t858	o442 b858
 B	b859	t858
+T	t308	o17 b859
+B	b308	t308
 T	t859	o545 b854 b857
 B	b860	t859
 T	t860	o545 b787 b860
@@ -2320,14 +2414,14 @@ S	s869	t443\\ h\\ t869
 B	b870	s869
 T	t870	o442 b870
 B	b871	t870
-T	t871	o441 b859 b871
-B	b872	t871
-T	t872	o441 b856 b872
-B	b873	t872
-T	t873	o441 b853 b873
-B	b874	t873
-T	t874	o441 b789 b874
-B	b875	t874
+T	t311	o441 b308 b871
+B	b311	t311
+T	t315	o441 b307 b311
+B	b315	t315
+T	t320	o441 b302 b315
+B	b320	t320
+T	t321	o441 b242 b320
+B	b321	t321
 P	p875	String "(assumT 1 thenT assumT 2 thenT bterm2_forward (-2) thenT assertT << bdepth{'e} = 0 in nat => all s: Store. all k: Locks. l4succ{('e, ('s, 'k))} = opt2l{decide{l2step{('e, 's)}; c. inl{(fst{'c}, (snd{'c}, 'k))}; x. inr{it}}} in list{Cfg4} >> thenLT [ce_step_aux thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT (-1) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 's >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 'k >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); nthHypT (-1)]]]])"
 O	o875	ext_rule p875
 T	t875	o b858 b7
@@ -2348,40 +2442,120 @@ T	t882	o875 b455 b882 b7 b7
 B	b883	t882
 T	t883	o453 b883
 B	b884	t883
-T	t884	o851 b7 b875 b884 b7
-B	b885	t884
-T	t885	o439 b885
-B	b886	t885
-T	t886	o b886 b7
-B	b887	t886
-T	t887	o b851 b887
-B	b888	t887
-T	t888	o b819 b888
-B	b889	t888
-T	t889	o b781 b889
-B	b890	t889
-T	t890	o b760 b890
-B	b891	t890
-T	t891	o b735 b891
-B	b892	t891
-T	t892	o b721 b892
-B	b893	t892
-T	t893	o b705 b893
-B	b894	t893
-T	t894	o b530 b894
-B	b895	t894
-T	t895	o b513 b895
-B	b896	t895
-T	t896	o b502 b896
-B	b897	t896
-T	t897	o b485 b897
-B	b898	t897
-T	t898	o b439 b898
-B	b899	t898
-T	t899	o b415 b899
-B	b900	t899
-T	t900	o b407 b900
-B	b901	t900
-T	t901	o b402 b901
-B	b902	t901
-T	t902	o b2 b902
+T	t323	o851 b7 b321 b884 b7
+B	b323	t323
+T	t324	o298 b323
+B	b324	t324
+P	p329	String ce_fault_aux
+O	o329	rule p329
+NVirl4_step!fault4	fault4	fault4 Virl4_step
+O	o330	fault4
+T	t334	o330 b827
+B	b334	t334
+NVirl2_step!is_fault	is_fault	is_fault Virl2_step
+O	o339	is_fault
+T	t342	o339 b829
+B	b342	t342
+T	t345	o444 b449 b334 b342
+B	b345	t345 k
+T	t346	o740 b823 b345
+B	b346	t346 s
+T	t354	o740 b822 b346
+B	b354	t354
+T	t355	o741 b821 b354
+S	s355	t443\\ h\\ t355
+B	b355	s355
+T	t358	o442 b355
+B	b358	t358
+T	t362	o441 b517 b358
+B	b362	t362
+P	p368	String "(genAssumT [1] thenT tryT (completeT autoT) thenMT rw (sweepDnC unfold_L2Run) 2 thenMT (lang_elim 2 thenLT [tryT (completeT autoT); dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT 0 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); rw (higherC unfold_fault4 thenC higherC unfold_is_fault thenC sweepDnC unfold_is_terminal thenC higherC unfold_l2step thenC higherC reduce_fix thenC reduceC) 0 thenT autoT]]]; ((assertT << 'op in Operator >> thenAT tryT (completeT (dT 4 thenT autoT))) thenMT (assertT << 'subs in list{BTerm} >> thenAT tryT (completeT (subtypeT << list{Lang{listmem_set{l2run_ops; Operator}}} >> thenT autoT))) thenMT (assertT << compatible_shapes{'bdepth; shape{'op}; 'subs} >> thenAT tryT (completeT (lcompat_itt thenT nthHypT 6)))) thenMT ((dT 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (higherC reduce_bdepth_mk_bterm) (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (dT 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (dT 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))) thenMT ((rw (higherC unfold_fault4 thenC higherC reduce_fix thenC reduceC) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT rw (higherC (makeFoldC << fault4{'c<||>} >> unfold_fault4)) 0 thenMT (rw (higherC unfold_is_fault thenC sweepDnC unfold_is_terminal thenC reduceC) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (higherC l2step_mkb) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))) thenMT (splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_ret_op orelseC unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); tryT (completeT (rw reduceC 0 thenT autoT)); splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_ret_op orelseC unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 15 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_let_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_let_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (assertT << is_same_op{'op; ret_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT hypSubstT 16 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 0 thenT autoT)); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0]) thenMT thinT (-1) thenMT (hypSubstT 16 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_let_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << length{'subs} = 3 in int >> thenLT [assertT << all st: list{BTerm}. (compatible_shapes{'bdepth; 0 :: 0 :: 1 :: nil; 'st} => length{'st} = length{0 :: 0 :: 1 :: nil} in int) >> thenLT [compat_len thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 'subs >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT (-1) thenLT [nthHypT 10; rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))]]]; idT]) thenMT (withT << 0 +@ 1 >> (dT 7) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); tryT (completeT (firstT [completeT autoT; completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (omegaT thenT tryT (completeT autoT))))])); idT]) thenMT (thinT 17 thenT thinT 9 thenT thinT 7 thenT thinT 6 thenT moveToConclT 14 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (dT 0 thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (fault40_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (is_fault0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); dT 0]))); dT (-1) thenLT [tryT (completeT (firstT [completeT autoT; completeT (hypSubstT 16 0 thenT hypSubstT 6 0 thenT firstT [completeT autoT; completeT (omegaT thenT autoT)]); completeT (revHypSubstT 16 0 thenT hypSubstT 6 0 thenT firstT [completeT autoT; completeT (omegaT thenT autoT)])])); withT << 's >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 'k >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (assertT << fault4{('u1, ('s, 'k))} ~ is_fault{('u1, 's)} >> thenLT [tryT (completeT (boolSqequal thenT nthHypT (-1))); rw (higherC (hypC (-1))) 0 thenT (rw (higherC unfold_is_fault thenC sweepDnC unfold_is_terminal thenC sweepDnC unfold_retv4 thenC reduceC) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenMT (thinT 21 thenT thinT 20 thenT moveToConclT 16 thenT (lang_induction 13 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); tryT (completeT (rw (higherC unfold_l2step thenC higherC reduce_fix thenC reduceC) 0 thenT autoT)); (rw (higherC (Virl1_hoas_lang.dest_bterm_mk_bterm2 << listmem_set{l2run_ops; Operator} >>)) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT ((dT 0 thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rwHypsT (sweepDnC unfold_Cfg4) thenT rw (sweepDnC unfold_Cfg4) 0 thenT dT 0 thenT tryT (completeT autoT) thenT instLetT thenT autoT); completeT (l4succ0_wf thenT tryT (completeT (onSomeHypT nthHypT))); completeT (l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (unfold_let_op orelseC unfold_par_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_ret_op) thenC reduceC) 0 thenT autoT); completeT omegaT; completeT (rw (repeatC (higherC (t_hd_nth orelseC t_nth_tl))) 0 thenT tryT (rw reduceC 0) thenT autoT); dT 0]))); (rw (higherC reduce_bdepth_mk_bterm) (-1) thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT idT]) thenMT (splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 20 thenT autoT); completeT (rw (sweepDnC unfold_ret_op) 0 thenT autoT)])); same_op_e 24 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 20 thenT autoT); completeT (rw (sweepDnC unfold_ret_op) 0 thenT autoT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 20 thenT autoT); completeT (rw (sweepDnC unfold_ret_op) 0 thenT autoT)])); (hypSubstT 25 22 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_ret_op thenC reduceC) 22 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (moveToConclT 22 thenT (dT 21 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u3 in BTerm{0} >> thenLT [bterm2_shift << 'bdepth1 >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))) thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (revHypSubstT 21 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (hypSubstT 21 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (revHypSubstT 25 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (hypSubstT 25 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (omegaT thenT tryT (completeT autoT))])); idT]) thenMT (assertT << aeval4{'u3} ~ aeval2{'u3} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw reduceC 0 thenT autoT)))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])]))]; (assertT << mk_bterm{'bdepth1; 'op1; 'subs} in BTerm{0} >> thenLT [bterm2_shift << 'bdepth1 >> thenT tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))); completeT (rw (higherC reduce_bdepth_mk_bterm) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT])) thenT autoT); tryT (completeT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (revHypSubstT 23 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (hypSubstT 23 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (omegaT thenT tryT (completeT autoT))]))])) thenT tryT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT tryT (completeT (firstT [completeT autoT; completeT (Virl1_hoas_lang.lang_intro_mk_bterm_wf1 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]))); idT]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw reduceC 0 thenT autoT)))]))]))]]]])]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])])]))]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_ret_op orelseC unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); assertT << is_l4op{'op} = bfalse in bool >> thenLT [l2run_not_l4 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); same_op_e 16 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_par_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_par_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (hypSubstT 18 17 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 17 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT dT 17]]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_ret_op orelseC unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 17 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_eff_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_eff_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (assertT << is_same_op{'op; ret_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT hypSubstT 18 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 0 thenT autoT)); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0]) thenMT thinT (-1) thenMT (assertT << is_same_op{'op; app_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT hypSubstT 18 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 0 thenT autoT)); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0]) thenMT thinT (-1) thenMT (assertT << is_same_op{'op; if_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT hypSubstT 18 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 0 thenT autoT)); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0]) thenMT thinT (-1) thenMT (hypSubstT 18 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_eff_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (thinT 9 thenT thinT 6 thenT thinT 6 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u2 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT ((assertT << argev4{'u2} ~ argev{'u2} >> thenLT [tryT (completeT (argev4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (lang_induction 15 thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); tryT (completeT (rw reduceC 0 thenT autoT)); (rw (higherC (Virl1_hoas_lang.dest_bterm_mk_bterm2 << listmem_set{l2run_ops; Operator} >>)) 0 thenAT tryT (completeT (firstT [completeT (onSomeHypT nthHypT); completeT autoT]))) thenMT (((rw (higherC unfold_effstep4) 0) thenMT (assertT << is_lockop{'op1} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT l2run_not_lock thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0])) thenMT ((rw (higherC unfold_blocks4) 0) thenMT (assertT << is_same_op{'op1; acquire_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT l2run_not_acquire thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0])) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (effop0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT tryT (completeT (dT 27 thenT autoT))); completeT (argev0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw reduceC 0 thenT autoT))))]))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])])])]))]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_ret_op orelseC unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 18 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_app_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_app_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (assertT << is_same_op{'op; ret_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT hypSubstT 19 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 0 thenT autoT)); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0]) thenMT thinT (-1) thenMT (hypSubstT 19 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_app_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (thinT 9 thenT thinT 6 thenT thinT 6 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << aeval4{'u} ~ aeval2{'u} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (assertT << aeval4{'u1} ~ aeval2{'u1} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (app_val0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (argev40_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw reduceC 0 thenT autoT)))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])]))]; splitITE 0 thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_ret_op orelseC unfold_let_op orelseC unfold_par_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_eff_op)) 0 thenT autoT)])); same_op_e 19 thenLT [tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_if_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (dT 4 thenT autoT); completeT (rw (sweepDnC unfold_if_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); (assertT << is_same_op{'op; ret_op} ~ bfalse >> thenLT [tryT (completeT (boolSqequal thenT hypSubstT 20 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenT rw ((repeatC (sweepDnC (unfold_acquire_op orelseC unfold_add_op orelseC unfold_alloc_op orelseC unfold_and_op orelseC unfold_app_op orelseC unfold_arrow_op orelseC unfold_bool_op orelseC unfold_cap_op orelseC unfold_capv_op orelseC unfold_cons_op orelseC unfold_eff_op orelseC unfold_eq_op orelseC unfold_false_op orelseC unfold_fix_op orelseC unfold_free_op orelseC unfold_if_op orelseC unfold_int_op orelseC unfold_lam_op orelseC unfold_le_op orelseC unfold_let_op orelseC unfold_load_op orelseC unfold_lock_op orelseC unfold_lockv_op orelseC unfold_lt_op orelseC unfold_mul_op orelseC unfold_newlock_op orelseC unfold_nil_op orelseC unfold_not_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_num_z_op orelseC unfold_or_op orelseC unfold_par_op orelseC unfold_prim_op orelseC unfold_release_op orelseC unfold_ret_op orelseC unfold_store_op orelseC unfold_sub_op orelseC unfold_true_op orelseC unfold_unit_op orelseC unfold_unit_val_op orelseC unfold_is_l4op orelseC unfold_is_lockop)) thenC reduceC)) 0 thenT autoT)); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0]) thenMT thinT (-1) thenMT (hypSubstT 20 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (rw (sweepDnC unfold_if_op thenC reduceC) 10 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (thinT 9 thenT thinT 6 thenT thinT 6 thenT moveToConclT 7 thenT (dT 5 thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT])); thinT (-1) thenT (dT (-1) thenLT [dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); (rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT repeatT (dT (-1)) thenMT (rw reduceC 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))) thenMT (assertT << 'u in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u1 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << 'u2 in BTerm{0} >> thenLT [tryT (bterm2_shift << 'bdepth >> thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT))))); idT]) thenMT (assertT << aeval4{'u} ~ aeval2{'u} >> thenLT [tryT (completeT (aeval4_l2 thenT rw (sweepDnC unfold_L2Run) 0 thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))); rw (higherC (hypC (-1))) 0]) thenMT (splitAllT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (aeval2_0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (app_val0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (l2step0_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))); completeT (argev40_wf thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))))]) thenT tryT (completeT (rw reduceC 0 thenT autoT)))]; tryT (completeT (dT 0 thenLT [tryT (completeT (rw reduceC 0 thenT autoT thenT tryT (completeT (rw (sweepDnC (makeFoldC << Lang{Operator} >> Virl1_bridge.lang_operator_bterm)) 0 thenT Virl1_hoas_lang.lang_is_btrem << Lang{listmem_set{l2run_ops; Operator}} >> thenT autoT)))); rw reduceC (-1) thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT repeatT (dT (-1)) thenT autoT]))])])])]))]; tryT (completeT (rw reduceC 0 thenT autoT))]]]]]])]))"
+O	o368	ext_rule p368
+T	t403	o458 b355 b523
+B	b403	t403
+T	t408	o523 b403 b472
+B	b408	t408
+T	t409	o456 b408 b7
+B	b409	t409
+T	t410	o368 b455 b409 b7 b7
+B	b410	t410
+T	t416	o453 b410
+B	b416	t416
+T	t417	o329 b7 b362 b416 b7
+B	b417	t417
+T	t419	o439 b417
+B	b419	t419
+P	p419	String ce_fault
+O	o421	rule p419
+T	t422	o330 b861
+B	b427	t422
+T	t427	o339 b863
+B	b428	t427
+T	t428	o444 b449 b427 b428
+S	s428	t443\\ h\\ t428
+B	b440	s428
+T	t440	o442 b440
+B	b441	t440
+T	t441	o441 b859 b441
+B	b442	t441
+T	t442	o441 b856 b442
+B	b443	t442
+T	t444	o441 b853 b443
+B	b444	t444
+T	t453	o441 b789 b444
+B	b454	t453
+P	p454	String "(assumT 1 thenT assumT 2 thenT bterm2_forward (-2) thenT assertT << bdepth{'e} = 0 in nat => all s: Store. all k: Locks. fault4{('e, ('s, 'k))} = is_fault{('e, 's)} in bool >> thenLT [ce_fault_aux thenT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT (-1) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 's >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); withT << 'k >> (dT (-1)) thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); nthHypT (-1)]]]])"
+O	o462	ext_rule p454
+T	t477	o458 b440 b879
+B	b477	t477
+T	t478	o457 b477 b472
+B	b478	t478
+T	t486	o456 b478 b7
+B	b486	t486
+T	t534	o462 b455 b486 b7 b7
+B	b545	t534
+T	t545	o453 b545
+B	b552	t545
+T	t552	o421 b7 b454 b552 b7
+B	b574	t552
+T	t574	o439 b574
+B	b741	t574
+T	t741	o b741 b7
+B	b903	t741
+T	t903	o b419 b903
+B	b904	t903
+T	t904	o b324 b904
+B	b905	t904
+T	t905	o b284 b905
+B	b906	t905
+T	t906	o b264 b906
+B	b907	t906
+T	t907	o b229 b907
+B	b908	t907
+T	t908	o b210 b908
+B	b909	t908
+T	t909	o b182 b909
+B	b910	t909
+T	t910	o b172 b910
+B	b911	t910
+T	t911	o b149 b911
+B	b912	t911
+T	t912	o b136 b912
+B	b913	t912
+T	t913	o b102 b913
+B	b914	t913
+T	t914	o b64 b914
+B	b915	t914
+T	t915	o b49 b915
+B	b916	t915
+T	t916	o b28 b916
+B	b917	t916
+T	t917	o b439 b917
+B	b918	t917
+T	t918	o b415 b918
+B	b919	t918
+T	t919	o b407 b919
+B	b920	t919
+T	t920	o b402 b920
+B	b921	t920
+T	t921	o b2 b921

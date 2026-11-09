@@ -369,3 +369,6 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   monotonicity. Beside it, three things are owed: ty_eq4 = ty_eq2 and no_cap4 = L2's cap test on L2T terms (no lock_op
   occurs), and the fact that substituting an a_tvar or a_cvar atom into an L2T body stays in L2T. This changes no reading. It
   is method, written down first because it widens the language an induction is run over.
+- **F16 status, the fault half's replay (2026-11-08 17:30 PST; file hash before 0d2ec258ba8e505d):** the 15-lemma FRESH replay
+  (step and fault halves together) read 15/15, with census virl4_cons GROUNDED 15 and 0 prims, and every other virl4 module
+  unchanged. The typing half is not started.

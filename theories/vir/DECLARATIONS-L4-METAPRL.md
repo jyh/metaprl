@@ -648,3 +648,18 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     safe4K{m}; a step takes safe4K{m+1} in the world gw := g1 (ksub_refl) and keeps the successor's split, dropping ksub. It is
     virl4_tri's adeq4_aux with the knowledge added.
   - **LIMIT:** no red control on adeq4K (its premises are the rule's; a mutant would be of safe4K itself).
+- **Q8 (F8) on triple4K, its route DECLARED BEFORE ANY OF IT IS BUILT (2026-11-09 10:02 PST, by `date`; file hash before 6c150afa586c09a8):**
+  - **The statement:** `triple4K{J; liftK{emp}; l4t1; λv. liftK{False}}` **for every J with J 0 [0]** (l4t1's `newlock(c, 0)` puts the
+    one-cell region [0] into the pool, and invs then needs J 0 [0]; for a J without it the program is still deadlocked but the triple
+    is not the one Q8 asks for). The closed instance by adeq4K: no reachable configuration of l4t1 faults or terminates.
+  - **The route (three new rules, each general):** (i) **triple4K_effbind** — from {P} e_eff{ty; o; args; x. e_ret{x}} {R}K and, for
+    every closed v, {R v} e[v] {Q}K, conclude {P} e_eff{ty; o; args; x. e[x]} {Q}K (the lock rules are stated at `x. e_ret{x}`;
+    every program, l4t1 and N1/N4 included, continues after its op, so this rule is owed anyway); (ii) **triple4K_alloc** — alloc
+    on triple4K, semantic, from L2's step_alloc, fresh_h/fresh_r and the union algebra (ljoin_app, ljoin_cons2), the region going to
+    the thread's store; (iii) **triple4K_acquire_own** — {islock(ℓ,p,n,i) ∗ lrat-region at p} acquire(lockv ℓ) {_. False}K: the
+    thread owns ℓ's region, so held = 1 by held_one, so the step BLOCKS (no successor, not a fault, not terminal) at every index.
+    Then Q8 = alloc ; newlock (pre: lrat{p; 1; [0]} ∗ J 0 [0]) ; acquire ; acquire_own, joined by effbind (and frame for islock).
+  - **Withdrawn, in the same breath as my 10:01:14 post:** that post recommended an "L2-op lift rule" (an L2 triple ⇒ triple4K). It does
+    not work as stated: a semantic L2 triple fixes the thread split only at terminals, while safe4K needs a split at every step.
+  - **Red controls (to run):** acquire_own with the lrat conjunct dropped must open at held = inl 1; Q8 with J 0 [0] dropped must open
+    at newlock's J premise.

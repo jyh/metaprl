@@ -587,3 +587,20 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   at ℓb's base whether ℓb is free or held (the region is in s0 in both cases; only who owns it changes), which is the store reading
   H5(a) names. **If a proof of either turns out to need the triple logic, that is a change of route and is declared before it is
   taken.** lrat remains a new L4 assertion used by the lock rules only (the 06:43 entry).
+- **F17 NEWLOCK, declared before it is built (2026-11-09 07:13 PST, by `date`; file hash before ddc8fbbcf0406e75):** the rule as it will be stated in virl4_trik:
+  for J ∈ InvT, p, i ∈ int, n ∈ nat, an index atom j ∈ BTerm{0} with `aeval4{j} ~ inl{j}` (a value) and `vdec{j} = i`, and
+  `e_eff{ty; newlock_op; args_cons{capv{p}; args_cons{j; args_nil}}; x. e_ret{x}}` ∈ BTerm{0}:
+  `triple4K{J; liftK{aex{list{int}; c. star{lrat{p; n; c}; pure{J i c}}}}; that term; nlpost{p; n; i}}` with
+  `nlpost{p; n; i} = λv. aexK{int; l. starK{liftK{pure{v = lockv{l} in BTerm{0}}}; islock{l; p; n; i}}}` (an ∃ over the new id
+  inside the knowledge-indexed assertion; its exact form is quoted at the status entry) — F17's
+  {RegionAt(p,n,c) ∗ ⌜J i c⌝} newlock(capv p, i) {v. ∃ℓ. ⌜v = lockv ℓ⌝ ∗ islock(ℓ,p,n,i)}, RegionAt = lrat.
+  The index ARGUMENT is the atom j and the table records vdec j (F13); the rule is at i = vdec j.
+  - **How it will go:** the pre gives lrat{p; n; c} of s with J i c. In each tied world gw, s0 holds p (through the unions), so
+    lockop steps to `e_ret{lockv ℓ}` with ℓ = lfresh{fst k}, table ((ℓ,p) :: base, (ℓ,0) :: held, (ℓ, vdec j) :: index).
+    ℓ is fresh (a new lemma: lfresh{b} is not a key of b), so every old entry of gw keeps its columns. Successor: thread st0, pool
+    s ⊕ si (as release), knowledge **g1 = (ℓ, p, n, i) :: gw** (ksub gw g1). invs: ℓ free with region p, length n, contents c, J i c;
+    other free locks as in si; distinct bases (a free lock of k at p would put p in si too — release's free_not_p); clauses 3–4 as
+    release. ktie{g1; k′; s ⊕ si}: the new entry by construction (held 0, free, p ↦ n read from s); old entries as before, ℓ ≠ their
+    ids; the length clause between the new entry and an old one with id ℓ cannot arise (old ids are table keys, ℓ is not).
+  - **Red control (to run):** the freshness premise's mutant — with lfresh replaced by a key of the table the old entries' columns
+    are overwritten and ktie must open.

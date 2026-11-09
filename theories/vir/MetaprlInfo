@@ -77,3 +77,4 @@ MPFILES[] =
     virl4_prog
     virl4_tri
     virl4_rules
+    virl4_cons

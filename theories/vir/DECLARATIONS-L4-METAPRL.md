@@ -491,3 +491,9 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   - **Unchanged:** Know, holdsK, starK, liftK, islock, triple4K, the three rule forms, adeq4K from nil, the red controls, and vir's five
     conditions as mapped at e72d35952. **Superseded on the record, not deleted:** virl4_trik's frame (bd41ef229) and let (this shift)
     were proved on the first-amendment safe4K; both are re-proved on this one, and the earlier commits stand as history.
+- **F17 text fix, vir's reading 23:08 (@99,328,903) (2026-11-08 23:09 PST, by `date`; file hash before e20ea606fe5f7adf):** the step-clause sentence *"g grows only
+  where the thread's own step makes a lock (newlock); the environment's newlocks are not in g (a thread knows only what it was told)"*,
+  and the same claim in my condition-2 mapping at e72d35952, are **STRUCK**: they were never true of the definition (∃g1 was never
+  restricted to newlock) and are false under the second amendment (g1 extends a universal world g'). **The true statement:** the
+  knowledge never shrinks along a step (ksub), and every entry names a lock in ⟶₄'s real table (ktie, in every world the step is
+  taken in). Condition 2 is read as that. The module header's "grown only by the thread's own steps" is corrected the same way.

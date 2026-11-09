@@ -18,10 +18,12 @@ define unfold_AssnK : AssnK <--> (Know -> Assn)
 (* g0 is within g: every entry of g0 is an entry of g. *)
 define unfold_ksub : ksub{'g0; 'g} <--> (all x: KEnt. (mem{'x; 'g0; KEnt} => mem{'x; 'g; KEnt}))
 
-(* The tie to the real table: each entry's base and index are the table's columns, and a free lock's length is the pool's. *)
+(* The tie to the real table: each entry's base and index are the table's columns, its held cell is 0 or 1 (F17's third
+ * amendment), and a free lock's length is the pool's. *)
 define unfold_ktie : ktie{'g; 'k; 'si} <-->
    ((all l: int. all p: int. all n: int. all i: int. (mem{('l, ('p, ('n, 'i))); 'g; KEnt} =>
       (lget{fst{'k}; 'l} = inl{'p} in int + unit & lget{snd{snd{'k}}; 'l} = inl{'i} in int + unit &
+       (lget{fst{snd{'k}}; 'l} = inl{0} in int + unit or lget{fst{snd{'k}}; 'l} = inl{1} in int + unit) &
        (lkfree{'k; 'l} => lget{st_r{'si}; 'p} = inl{'n} in int + unit)))) &
     (all l: int. all p: int. all n: int. all i: int. all p2: int. all n2: int. all i2: int.
        (mem{('l, ('p, ('n, 'i))); 'g; KEnt} => mem{('l, ('p2, ('n2, 'i2))); 'g; KEnt} => 'n = 'n2 in int)))

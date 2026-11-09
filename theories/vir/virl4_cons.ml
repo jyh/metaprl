@@ -53,3 +53,23 @@ interactive_rw l2step_mkb :
 interactive argev4_l2 :
    [wf] sequent { <H> >- 'al in L2Run } -->
    sequent { <H> >- argev4{'al} ~ argev{'al} }
+
+(* The two compatible_shapes (Lang's and BTerm's) are the same all2: a Lang node's shape fact feeds l4succ_mkb. *)
+interactive lcompat_itt :
+   sequent { <H> >- Virl1_hoas_lang!compatible_shapes{'d; 'sh; 'st} } -->
+   sequent { <H> >- Itt_hoas_bterm!compatible_shapes{'d; 'sh; 'st} }
+
+(* CE, the step half (F16): on a closed L2Run term, L4's successor list is L2's step with the lock table carried. The
+ * motive quantifies the store and the table inside, for the let case's recursive call. *)
+interactive ce_step_aux :
+   [wf] sequent { <H> >- 't in L2Run } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all s: Store. all k: Locks.
+      l4succ{('t, ('s, 'k))} = opt2l{decide{l2step{('t, 's)}; c. inl{(fst{'c}, (snd{'c}, 'k))}; x. inr{it}}} in list{Cfg4} }
+
+interactive ce_step :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in L2Run } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- l4succ{('e, ('s, 'k))} = opt2l{decide{l2step{('e, 's)}; c. inl{(fst{'c}, (snd{'c}, 'k))}; x. inr{it}}}
+      in list{Cfg4} }

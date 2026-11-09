@@ -413,3 +413,14 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   is virl4_tc2t's, over tc2t's tok2 instances (list{BTerm{0} + (int + int)}). ceP's node case uses only `cer0_wf`, which is
   stated on closed terms with no token list, so the token kind of the induction does not enter it. This changes no reading.
   The main statement (tc4 = tc2) is not proved; ceP_mk is next.
+- **F16 status, the TYPING half (2026-11-08 21:55 PST, by `date`; file hash before a57a36962014849e):** PROVED as declared.
+  `virl4_ceq`: `ce_typing` — on e ∈ BTerm{0} with e ∈ L2Run, tc4m{m; n; dl; e} ~ tc2m{m; n; dl; e} for every mode m, counter n
+  and name list dl — and its top-level form `ce_tc` (tc4{n; dl; e} ~ tc2{n; dl; e}). 25/25 FRESH, census GROUNDED 25, 0 prims;
+  every other virl4 module unchanged. The route is the one the 17:38 amendment named: `ce_tait`, a raw bterm induction over
+  the four motives ceP / ceArg / ceRest / ceEffa (virl2_sems's src_tait shape), gives `tc4m_tc2m` on closed l2ok terms; then
+  `l2ok_l2run` (every L2Run term is l2ok, by lang_elim, the twin of virl4_cet's lockfree_l2run) discharges the l2ok premise.
+  The node case's three effect-argument reads use new lemmas `ce_argl_at` and `ce_argl_b1/b2/b3a/b3b` (a position of a closed
+  l2ok term's argument list is a closed l2ok term, from virl2_sem's argl_cl and virl4_cem's l2ok_argl_aux). This changes no
+  reading. With the step and fault halves (17:19), all three CE statements of F16 are proved.
+  **LIMITS:** no red control (a mutant of the statement) was run on this module; the census says every rule is grounded in
+  the kernel, not that the statement is the one a reader wants — that is the reading above, unchanged since 16:20.

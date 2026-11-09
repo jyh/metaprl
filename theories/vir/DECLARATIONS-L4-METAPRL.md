@@ -722,3 +722,14 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   - **Red controls (declared now):** N1-S with inv(v) := v ≥ 1 opens at newlock's J 0 [0]; N4-S with F7's TWO brackets opens at the
     second release's J (the bucket can be −1). lrat_bridge's own control: drop `length c = n` and the ⇐ direction opens.
   - **Order:** lrat_bridge, then the op rules, then N1-S, then N4-S. Anything this route did not foresee is declared before it is taken.
+- **N1-S / N4-S route, CORRECTED before anything is built (2026-11-09 13:43 PST, by `date`; file hash before e345f8ba5b904ac6).** The entry above chose arm (B)
+  on a premise that reading L3 refutes. L3's F proof does NOT state its region as `pto ∗ rpiece`: it uses `l3_rat{p; f}` (virl3_tri),
+  an EXACT-FOOTPRINT RegionAt(p, 87, f) with a contents function, the same shape as lrat{p; n; c} with contents as a list. So a bridge
+  to cells ∗ rpiece reaches the shape neither N1 nor L3 uses, and "L2's words" buys nothing: the op rules are new semantic proofs on
+  safe4K in either arm. **Taken instead, (B′):** ONE family of triple4K op rules over lrat directly (load reads c_i, store sets c_i,
+  0 ≤ i < n, in bind form with a frame R), which serves N1's cell, N4's bucket and N4's own regions. For N4's regions, add one pure
+  assertion lemma `lrat_l3rat`: `holds{lrat{p; 87; c}; s}` ⇔ `holds{l3_rat{p; f}; s}` with c the list of f 0 … f 86, so that L3's pre and
+  post are stated in L3's words at the row. lrat_bridge to cells ∗ rpiece is WITHDRAWN, not built. The rest of the entry above
+  (the other rules, N1-S's steps with "bridge" read as "nothing: the rules are over lrat", N4-S's steps, the red controls, the
+  order) stands, with lrat_bridge's control replaced by lrat_l3rat's: drop its length conjunct and ⇐ opens. ⚠️ The inputs and F7 say
+  w is 83 cells, while l3_rat is at 87; lrat_l3rat is stated at l3_rat's 87, and the 83 is re-read at N4-S's status.

@@ -216,3 +216,27 @@ interactive triple4K_frame :
    [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
    sequent { <H> >- triple4K{'J; 'P; 'e; 'Q} } -->
    sequent { <H> >- triple4K{'J; starK{'P; 'R}; 'e; lambda{v. starK{'Q 'v; 'R}}} }
+
+(* THE let RULE with knowledge (F15 let's statement on triple4K): the body premise is read at the bound term's final
+   knowledge, which the let reaches unchanged (a let-at-ret step is the thread's, touches no lock, and keeps g). *)
+interactive safe4K_let_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
+   sequent { <H> >- all v: BTerm{0}. all m: nat. all s1: Store. all g: Know. (holdsK{'R 'v; 'g; 's1} => safe4K{'m; 'e2['v]; 's1; 'g; 'J; 'Q}) } -->
+   sequent { <H> >- all n: nat. all e1: BTerm{0}. all s: Store. all g: Know.
+      (safe4K{'n; 'e1; 's; 'g; 'J; 'R} => safe4K{'n; e_let{'ty; 'e1; x. 'e2['x]}; 's; 'g; 'J; 'Q}) }
+
+interactive triple4K_let 'R :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e2['v] in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> AssnK } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e1; 'R} } -->
+   sequent { <H>; v: BTerm{0} >- triple4K{'J; 'R 'v; 'e2['v]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; 'P; e_let{'ty; 'e1; x. 'e2['x]}; 'Q} }

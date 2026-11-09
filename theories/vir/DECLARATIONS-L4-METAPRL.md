@@ -579,3 +579,11 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     from s; any other free entry reads from si. The post islock at st0 holds by the entry in gw.
   - **Red control (to run):** ktie's held clause dropped ⇒ the held-0 contradiction is unreachable for a held cell of 2, and the step
     faults; the release must open exactly there.
+- **N1-V / N4-V's route, declared before either is built (vir's ask 06:42, @99,411,706) (2026-11-09 07:12 PST, by `date`; file hash before f43ade2d40edd33c):**
+  **neither arm of the ask — no bridge from lrat and no load/store rules over lrat.** N1-V and N4-V stay what H5(a) and F17's
+  first clause say they are: CONFIGURATION INVARIANTS ON ⟶₄, proved by induction over the reachable configurations (reach4) from
+  the program's start, reading the TERM (thread progress), the concrete store s0 and the lock table k directly. Neither uses
+  triple4K, lrat, islock or the knowledge g, so neither depends on how lrat relates to L2's region/pto. N4's `b(s)` is read from s0
+  at ℓb's base whether ℓb is free or held (the region is in s0 in both cases; only who owns it changes), which is the store reading
+  H5(a) names. **If a proof of either turns out to need the triple logic, that is a change of route and is declared before it is
+  taken.** lrat remains a new L4 assertion used by the lock rules only (the 06:43 entry).

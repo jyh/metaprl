@@ -505,3 +505,32 @@ interactive ce_l2ok2 :
    sequent { <H> >- "assert"{l2ok{tokS{'y1}}} } -->
    sequent { <H> >- "assert"{l2ok{tokS{'y2}}} } -->
    sequent { <H> >- l2ok{subst{subst{substl{'c; map{y. tokS{'y}; 'tau}}; tokS{'y1}}; tokS{'y2}}} = btrue in bool }
+
+(* The node case of the prim branch's tail body. *)
+interactive ceRest_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. ceP{'c}} } -->
+   sequent { <H> >- ceRest{mk_bterm{'d; 'op; 'st}} }
+
+(* The node case of the prim branch's argument body. *)
+interactive ceArg_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. ceP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. ceRest{'c}} } -->
+   sequent { <H> >- ceArg{mk_bterm{'d; 'op; 'st}} }
+
+(* The node case of the eff branch's argument-list body. *)
+interactive ceEffa_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. ceP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. ceEffa{'c}} } -->
+   sequent { <H> >- ceEffa{mk_bterm{'d; 'op; 'st}} }

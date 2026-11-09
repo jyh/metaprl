@@ -71,6 +71,20 @@ interactive compat_len :
    [wf] sequent { <H> >- 'sh in list{int} } -->
    sequent { <H> >- all st: list{BTerm}. (compatible_shapes{'d; 'sh; 'st} => length{'st} = length{'sh} in int) }
 
+(* An equality of successor lists is a squiggle (every component type is sqsimple): the let case rewrites by its IH. *)
+interactive cfg4_list_sq :
+   [wf] sequent { <H> >- 'x in list{Cfg4} } -->
+   sequent { <H> >- 'x = 'y in list{Cfg4} } -->
+   sequent { <H> >- 'x ~ 'y }
+
+(* A let node with a closed head and bound expression and a depth-1 body is closed (the let case's rebuilt term). *)
+interactive let0_wf :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   sequent { <H> >- 0 +@ 1 = bdepth{'b} in int } -->
+   sequent { <H> >- mk_term{let_op; 'a :: 'e :: 'b :: nil} in BTerm{0} }
+
 (* CE, the step half (F16): on a closed L2Run term, L4's successor list is L2's step with the lock table carried. The
  * motive quantifies the store and the table inside, for the let case's recursive call. *)
 interactive ce_step_aux :

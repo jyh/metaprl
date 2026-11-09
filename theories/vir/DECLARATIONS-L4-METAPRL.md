@@ -372,3 +372,15 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
 - **F16 status, the fault half's replay (2026-11-08 17:30 PST; file hash before 0d2ec258ba8e505d):** the 15-lemma FRESH replay
   (step and fault halves together) read 15/15, with census virl4_cons GROUNDED 15 and 0 prims, and every other virl4 module
   unchanged. The typing half is not started.
+- **Amendment to the F16 typing-half note, BEFORE any typing-half proof (2026-11-08 17:38 PST, by `date`; file hash before
+  1cd29bb9e9c98b96):** the statement is unchanged (tc4 = tc2 on e ∈ BTerm{0} with e ∈ L2Run). The METHOD changes, found by
+  measuring the L2 arm's own proof of the same shape (virl2_sems: tc2m ~ tc2r): **L2T is withdrawn.** The induction is
+  `lang_elim` on **L2Run itself**, with the outer binders instantiated by TOKENS (a_tvar{ty} or a_cvar{k}) through `substl`, as
+  virl2_sems and virl2_cons1 do. The recursive calls on `subst{body; a_tvar{t}}` are then instances of the child's motive at a
+  longer token list, so no language needs to contain the tokens. The conclusion is a SQUIGGLE, tc4m ~ tc2m, for every mode,
+  counter and name list (a squiggle is never an antecedent). Two things are owed first, each its own lemma group:
+  (1) **tc2m is total on closed token instances** (tc2m ∈ BTerm{0} + unit), a port of virl2_semt's tc2r_tait to tc2m. The case
+  splits on a child's result need a TYPED result; tc2r is total but differs from tc2m on capv, and L2Run contains capv.
+  (2) **lock-freeness**: a boolean `lf` (no lock_op anywhere in a term), true on L2Run, under which ty_eq4 = ty_eq2,
+  no_cap4 = no_cap and tc_arrow4 = tc_arrow2. The motive carries that every inl result of tc2m is lf, and the tvar tokens are
+  lf. This changes no reading.

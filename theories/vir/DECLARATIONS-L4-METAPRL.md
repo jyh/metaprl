@@ -563,3 +563,19 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   exact footprint, contents a list), neither L2's region{p; n} (cells ∗ rpiece, contents existential) nor virl3_tri's l3_rat (length
   87, contents by a function), and it is not lifted. liftK's embedding of L2 assertions is unchanged. **OWED before N1-V / N4-V are
   proved:** a declaration of which way they go — a bridge from lrat to L2's region/pto, or load/store rules of their own over lrat.
+- **F17 RELEASE, declared before it is built (2026-11-09 06:48 PST, by `date`; file hash before 4e75d147b43472ad):** the rule as it will be stated in virl4_trik:
+  for J ∈ InvT, l, p, i ∈ int, n ∈ nat, and `e_eff{ty; release_op; args_cons{lockv{l}; args_cons{capv{p}; args_nil}}; x. e_ret{x}}` ∈ BTerm{0}:
+  `triple4K{J; relpre{J; l; p; n; i}; that term; λv. islock{l; p; n; i}}`, where (a definition, quoted exactly)
+  `relpre{J; l; p; n; i} = starK{islock{l; p; n; i}; liftK{aex{list{int}; c. star{lrat{p; n; c}; pure{J i c}}}}}` — F17's
+  {islock(ℓ,p,n,i) ∗ ∃c. RegionAt(p,n,c) ∗ ⌜J i c⌝} release(lockv ℓ, capv p) {_. islock(ℓ,p,n,i)}, with RegionAt = lrat (the 06:43 entry).
+  - **How it will go:** the pre gives, at s itself, the entry in g and lrat{p; n; c} with J i c (the two emp sides are dropped pointwise).
+    In each world gw ⊇ g tied to (k, si) with s0 = s ⊕ si ⊕ sf: ktie gives base p, index i, held 0 or 1; **held 0 is impossible** — ℓ
+    would be free, so ktie puts p in si's region table while lrat puts it in s's, and the union's region table is disjoint. So held = 1,
+    p = p, and lockop steps to `e_ret{a_unit}` with table krel{k; ℓ} (held column 0 at ℓ, nothing else changed). The successor's thread
+    store is st0, its pool is s1 = s ⊕ si (st_union3's own witness), its knowledge gw. invs{J; krel; s1}: ℓ newly free with region p,
+    length n, contents c (rcont read through the union), J i c from the pre; every other free lock as in si; distinct bases (a second
+    free lock at p would put p in si too); s1's regions are p (owner ℓ) and si's; s1's cells lie in [p, p+n) or in si's regions.
+    ktie{gw; krel; s1}: columns kept; held stays in {0, 1}; a free entry at ℓ has base p and (ktie's length clause) length n, read
+    from s; any other free entry reads from si. The post islock at st0 holds by the entry in gw.
+  - **Red control (to run):** ktie's held clause dropped ⇒ the held-0 contradiction is unreachable for a held cell of 2, and the step
+    faults; the release must open exactly there.

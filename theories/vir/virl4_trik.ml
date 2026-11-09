@@ -1,0 +1,186 @@
+(*
+ * O95 VIR L4, the MetaPRL arm: the triple WITH LOCK KNOWLEDGE (DECLARATIONS-L4 F17, declared before this module).
+ * virl4_tri's safe4 with a knowledge g carried: g lists lock IDENTITIES (id, base, length, invariant index), tied at every
+ * step to the real lock table (ktie), grown only by the thread's own steps.  Assertions read g; satisfaction is up-closed
+ * in g by construction (holdsK).  virl4_tri and virl4_rules are not edited; this is a separate module pair.
+ *)
+extends Virl4_rules
+
+open Basic_tactics
+open Itt_squiggle
+
+(* A knowledge entry is (l, (p, (n, i))): lock id, region base, region length, invariant index. *)
+define unfold_KEnt : KEnt <--> int * (int * (int * int))
+define unfold_Know : Know <--> list{KEnt}
+define unfold_AssnK : AssnK <--> (Know -> Assn)
+
+(* g0 is within g: every entry of g0 is an entry of g. *)
+define unfold_ksub : ksub{'g0; 'g} <--> (all x: KEnt. (mem{'x; 'g0; KEnt} => mem{'x; 'g; KEnt}))
+
+(* The tie to the real table: each entry's base and index are the table's columns, and a free lock's length is the pool's. *)
+define unfold_ktie : ktie{'g; 'k; 'si} <-->
+   (all l: int. all p: int. all n: int. all i: int. (mem{('l, ('p, ('n, 'i))); 'g; KEnt} =>
+      (lget{fst{'k}; 'l} = inl{'p} in int + unit & lget{snd{snd{'k}}; 'l} = inl{'i} in int + unit &
+       (lkfree{'k; 'l} => lget{st_r{'si}; 'p} = inl{'n} in int + unit))))
+
+(* Satisfaction, up-closed in the knowledge. *)
+define unfold_holdsK : holdsK{'P; 'g; 's} <--> (exst g0: Know. (ksub{'g0; 'g} & holds{'P 'g0; 's}))
+
+(* The step-indexed safety with knowledge, as a function of (e, s, g) by ind on n. *)
+define unfold_safe4K : safe4K{'n; 'e; 's; 'g; 'J; 'Q} <-->
+   (ind{'n; lambda{e. lambda{s. lambda{g. "true"}}}; m, r. lambda{e. lambda{s. lambda{g.
+      ((all u: "assert"{is_terminal{'e}}. decide{retv4{'e}; w. holdsK{'Q 'w; 'g; 's}; x. void}) &
+       (all sf: Store. all si: Store. all s0: Store. all k: Locks.
+          (invs{'J; 'k; 'si} => ktie{'g; 'k; 'si} => st_union3{'s0; 's; 'si; 'sf} => store_ok{'s0} =>
+             ("not"{fault4{('e, ('s0, 'k))} = btrue in bool} &
+              (all c: Cfg4. (mem{'c; l4succ{('e, ('s0, 'k))}; Cfg4} =>
+                 exst s1: Store. exst si1: Store. exst g1: Know.
+                    (ksub{'g; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
+                     st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & ('r fst{'c} 's1 'g1))))))))}}}} 'e 's 'g)
+
+define unfold_triple4K : triple4K{'J; 'P; 'e; 'Q} <-->
+   (all n: nat. all s: Store. all g: Know. (holdsK{'P; 'g; 's} => safe4K{'n; 'e; 's; 'g; 'J; 'Q}))
+
+(* Star on the store part, each side up-closed on its own then joined at the same knowledge (F17 amendment). *)
+define unfold_starK : starK{'P; 'R} <-->
+   lambda{g. lambda{s. exst s1: Store. exst s2: Store. (st_union{'s; 's1; 's2} & holdsK{'P; 'g; 's1} & holdsK{'R; 'g; 's2})}}
+
+(* The embedding of L2's assertions: constant in the knowledge. *)
+define unfold_liftK : liftK{'P} <--> lambda{g. 'P}
+
+dform kent_df : KEnt = `"KEnt"
+dform know_df : Know = `"Know"
+dform assnk_df : AssnK = `"AssnK"
+dform ksub_df : ksub{'g0; 'g} = `"ksub(" slot{'g0} `"; " slot{'g} `")"
+dform ktie_df : ktie{'g; 'k; 'si} = `"ktie(" slot{'g} `"; " slot{'k} `"; " slot{'si} `")"
+dform holdsK_df : holdsK{'P; 'g; 's} = `"holdsK(" slot{'P} `"; " slot{'g} `"; " slot{'s} `")"
+dform safe4K_df : safe4K{'n; 'e; 's; 'g; 'J; 'Q} = `"safe4K{" slot{'n} `"; " slot{'e} `"; " slot{'s} `"; " slot{'g} `"}"
+dform triple4K_df : triple4K{'J; 'P; 'e; 'Q} = `"{" slot{'P} `"} " slot{'e} `" {" slot{'Q} `"}K"
+
+(* Well-formedness. *)
+interactive kent_univ {| intro [] |} : sequent { <H> >- KEnt in univ[1:l] }
+interactive kent_wf {| intro [] |} : sequent { <H> >- KEnt Type }
+interactive know_univ {| intro [] |} : sequent { <H> >- Know in univ[1:l] }
+interactive know_wf {| intro [] |} : sequent { <H> >- Know Type }
+interactive assnk_univ {| intro [] |} : sequent { <H> >- AssnK in univ[2:l] }
+interactive assnk_wf {| intro [] |} : sequent { <H> >- AssnK Type }
+
+interactive ksub_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'g0 in Know } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   sequent { <H> >- ksub{'g0; 'g} in univ[1:l] }
+
+interactive ktie_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'si in Store } -->
+   sequent { <H> >- ktie{'g; 'k; 'si} in univ[1:l] }
+
+interactive holdsK_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{'P; 'g; 's} in univ[1:l] }
+
+interactive safe4K_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- safe4K{'n; 'e; 's; 'g; 'J; 'Q} in univ[1:l] }
+
+interactive triple4K_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e; 'Q} in univ[1:l] }
+
+(* The step equations (the definition read one level). *)
+interactive_rw safe4K_zero : safe4K{0; 'e; 's; 'g; 'J; 'Q} <--> "true"
+
+interactive_rw safe4K_succ : ('n in nat) --> safe4K{'n +@ 1; 'e; 's; 'g; 'J; 'Q} <-->
+   ((all u: "assert"{is_terminal{'e}}. decide{retv4{'e}; w. holdsK{'Q 'w; 'g; 's}; x. void}) &
+    (all sf: Store. all si: Store. all s0: Store. all k: Locks.
+       (invs{'J; 'k; 'si} => ktie{'g; 'k; 'si} => st_union3{'s0; 's; 'si; 'sf} => store_ok{'s0} =>
+          ("not"{fault4{('e, ('s0, 'k))} = btrue in bool} &
+           (all c: Cfg4. (mem{'c; l4succ{('e, ('s0, 'k))}; Cfg4} =>
+              exst s1: Store. exst si1: Store. exst g1: Know.
+                 (ksub{'g; 'g1} & invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} &
+                  st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q})))))))
+
+(* The same as types. *)
+interactive ksub_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'g0 in Know } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   sequent { <H> >- ksub{'g0; 'g} Type }
+
+interactive ktie_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'si in Store } -->
+   sequent { <H> >- ktie{'g; 'k; 'si} Type }
+
+interactive holdsK_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{'P; 'g; 's} Type }
+
+interactive safe4K_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- safe4K{'n; 'e; 's; 'g; 'J; 'Q} Type }
+
+interactive starK_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'R in AssnK } -->
+   sequent { <H> >- starK{'P; 'R} in AssnK }
+
+interactive liftK_univ {| intro [] |} :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   sequent { <H> >- liftK{'P} in AssnK }
+
+(* The knowledge order. *)
+interactive ksub_refl {| intro [] |} :
+   [wf] sequent { <H> >- 'g in Know } -->
+   sequent { <H> >- ksub{'g; 'g} }
+
+interactive ksub_trans 'g1 :
+   [wf] sequent { <H> >- 'g0 in Know } -->
+   [wf] sequent { <H> >- 'g1 in Know } -->
+   [wf] sequent { <H> >- 'g2 in Know } -->
+   sequent { <H> >- ksub{'g0; 'g1} } -->
+   sequent { <H> >- ksub{'g1; 'g2} } -->
+   sequent { <H> >- ksub{'g0; 'g2} }
+
+(* Satisfaction is up-closed (every assertion is persistent in the knowledge). *)
+interactive holdsK_mono 'g :
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'g1 in Know } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- ksub{'g; 'g1} } -->
+   sequent { <H> >- holdsK{'P; 'g; 's} } -->
+   sequent { <H> >- holdsK{'P; 'g1; 's} }
+
+(* The embedding reads L2's statement. *)
+interactive holdsK_lift_intro :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holds{'P; 's} } -->
+   sequent { <H> >- holdsK{liftK{'P}; 'g; 's} }
+
+interactive holdsK_lift_elim 'g :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{liftK{'P}; 'g; 's} } -->
+   sequent { <H> >- holds{'P; 's} }

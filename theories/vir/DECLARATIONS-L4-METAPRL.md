@@ -663,3 +663,18 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     not work as stated: a semantic L2 triple fixes the thread split only at terminals, while safe4K needs a split at every step.
   - **Red controls (to run):** acquire_own with the lrat conjunct dropped must open at held = inl 1; Q8 with J 0 [0] dropped must open
     at newlock's J premise.
+- **Q8 route, AMENDED before Q8 is built (2026-11-09 10:46 PST, by `date`; file hash before 3195ec2ade960cbe):** what building the three rules showed.
+  - **effbind carries a VALUE side premise, per op.** The ret's terminal clause reads its post at `w` where `aeval4 r = inl w`, so the
+    rule needs `aeval4 r = inl r` for the op's result r. Stated over the op's own arguments: for every vs with `argev4 al = inl vs` and
+    every rs with `effstep4 o vs sk = inl rs`, `aeval4 (fst rs) = inl (fst rs)`. Discharged for Q8's lock ops by `effval_newlock`
+    (lockv) and `effval_acquire` (capv); alloc's (capv) is owed with alloc.
+  - **acquire_own is stated twice:** at release's pre (`relpre`), and at acquire's post (`acqpost J l p n i w`, by `acqpost_e`:
+    the value equation's piece is empty, so the region is the store's). Q8 uses the second; both are for EVERY post Q.
+  - **Two structural rules, owed by every program whose ops return values into later args (Q8, N1, N4):** `triple4K_pre`
+    (precondition strengthening) and `triple4K_vsub` (from `P ⇒ ∃l. v = t[l] ∗ P2 l` and every `{P2 l} e[t l] {Q}`, conclude
+    `{P} e[v] {Q}`): newlock's post names its value as `∃l. v = lockv l`, and acquire's rule is stated at `lockv{l}`.
+  - **alloc, still semantic, in BIND form at an empty frame:** `{emp} alloc(a); x. e[x] {Q}` from every q's `{lrat q n c} e[capv q] {Q}`
+    (a a numeral with vdec a = n > 0, and c the content rcont reads from zeros{q; n}). Q8's alloc is first, so its frame is emp; a
+    general frame is not owed by Q8 and is not built here.
+  - Proved so far (probe, in one session, then status_all 184/184 before the last nine): effbind and its lemmas, acquire_own (both),
+    acqpost_e, pre, vsub, effval_newlock, effval_acquire. A fresh t13 replay (t12 + these 21) is running.

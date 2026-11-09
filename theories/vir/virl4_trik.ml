@@ -1030,3 +1030,151 @@ interactive triple4K_par 'Q1 'Q2 :
    sequent { <H> >- triple4K{'J; 'P2; 'e2; 'Q2} } -->
    sequent { <H>; v1: BTerm{0}; v2: BTerm{0} >- triple4K{'J; starK{'Q1 'v1; 'Q2 'v2}; 'e['v1; 'v2]; 'Q} } -->
    sequent { <H> >- triple4K{'J; starK{'P1; 'P2}; e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}; 'Q} }
+
+(* ---- Q8 (F8; DECLARATIONS 33b33f7e6).  EFFBIND: an op's triple at x. e_ret{x} and the continuation's triple give the op with
+   its continuation.  The one step of e_eff{...; x. e[x]} is the step of e_eff{...; x. e_ret{x}} with e[r] for e_ret{r}; the post
+   at r is read off the ret's terminal clause, which needs the op's result to be a value (aeval4 r = inl r), a side premise per op. *)
+interactive eff_fault_bind :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   sequent { <H> >- fault4{(e_eff{'ty; 'o; 'al; x. 'e['x]}, 'sk)} ~ fault4{(e_eff{'ty; 'o; 'al; x. e_ret{'x}}, 'sk)} }
+interactive cfg_fst_wf :
+   [wf] sequent { <H> >- 'c in Cfg4 } --> sequent { <H> >- fst{'c} in BTerm{0} }
+interactive cfg_snd_wf :
+   [wf] sequent { <H> >- 'c in Cfg4 } --> sequent { <H> >- snd{'c} in Store * Locks }
+interactive ret0_wf :
+   [wf] sequent { <H> >- 'r in BTerm{0} } --> sequent { <H> >- e_ret{'r} in BTerm{0} }
+(* Intro forms of opt_e / dec_e (virl4_tri), for a goal that is a successor membership. *)
+interactive opt_i :
+   [wf] sequent { <H> >- 'T Type } --> [wf] sequent { <H> >- 'x in 'T } --> [wf] sequent { <H> >- 'y in 'T + unit } -->
+   sequent { <H> >- 'y = inl{'x} in 'T + unit } -->
+   sequent { <H> >- mem{'x; opt2l{'y}; 'T} }
+interactive dec_i 'A 'a0 :
+   [wf] sequent { <H> >- 'A Type } --> [wf] sequent { <H> >- 'y in 'A + unit } -->
+   [wf] sequent { <H>; a: 'A >- 'F['a] in Cfg4 + unit } --> [wf] sequent { <H> >- 'a0 in 'A } -->
+   sequent { <H> >- 'y = inl{'a0} in 'A + unit } --> sequent { <H> >- 'F['a0] = inl{'R} in Cfg4 + unit } -->
+   sequent { <H> >- decide{'y; a. 'F['a]; b. inr{it}} = inl{'R} in Cfg4 + unit }
+interactive inl_injT 'T :
+   [wf] sequent { <H> >- 'T Type } --> [wf] sequent { <H> >- 'a in 'T } --> [wf] sequent { <H> >- 'b in 'T } -->
+   sequent { <H> >- inl{'a} = inl{'b} in 'T + unit } -->
+   sequent { <H> >- 'a = 'b in 'T }
+interactive eff_succ_bind :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e['v] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; 'o; 'al; x. e_ret{'x}} in BTerm{0} } -->
+   sequent { <H>; vs: list{BTerm{0}}; sk1: Store * Locks; rs: BTerm{0} * (Store * Locks);
+      argev4{'al} = inl{'vs} in list{BTerm{0}} + unit; effstep4{'o; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit } -->
+   sequent { <H> >- mem{'c; l4succ{(e_eff{'ty; 'o; 'al; x. 'e['x]}, 'sk)}; Cfg4} } -->
+   sequent { <H> >- exst r: BTerm{0}. (aeval4{'r} = inl{'r} in BTerm{0} + unit &
+      mem{(e_ret{'r}, snd{'c}); l4succ{(e_eff{'ty; 'o; 'al; x. e_ret{'x}}, 'sk)}; Cfg4} & fst{'c} = 'e['r] in BTerm{0}) }
+interactive safe4K_ret_post 'm 'J :
+   [wf] sequent { <H> >- 'm in nat } --> [wf] sequent { <H> >- 'r in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'r} = inl{'r} in BTerm{0} + unit } -->
+   sequent { <H> >- safe4K{'m +@ 1; e_ret{'r}; 's; 'g; 'J; 'R} } -->
+   sequent { <H> >- holdsK{'R 'r; 'g; 's} }
+(* The continuation's safety at every index from the ret's: at 0 trivially, at m+1 the post at r holds (safe4K_ret_post). *)
+interactive safe4K_retbind 'R 'r :
+   [wf] sequent { <H> >- 'm in nat } --> [wf] sequent { <H> >- 'r in BTerm{0} } --> [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> AssnK } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'r} = inl{'r} in BTerm{0} + unit } -->
+   sequent { <H> >- safe4K{'m; e_ret{'r}; 's; 'g; 'J; 'R} } -->
+   sequent { <H> >- all m1: nat. (holdsK{'R 'r; 'g; 's} => safe4K{'m1; 'e2; 's; 'g; 'J; 'Q}) } -->
+   sequent { <H> >- safe4K{'m; 'e2; 's; 'g; 'J; 'Q} }
+interactive safe4K_effbind :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; 'o; 'al; x. e_ret{'x}} in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e['v] in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> AssnK } -->
+   sequent { <H>; vs: list{BTerm{0}}; sk1: Store * Locks; rs: BTerm{0} * (Store * Locks);
+      argev4{'al} = inl{'vs} in list{BTerm{0}} + unit; effstep4{'o; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit } -->
+   sequent { <H> >- all v: BTerm{0}. all m: nat. all s1: Store. all g1: Know. (holdsK{'R 'v; 'g1; 's1} => safe4K{'m; 'e['v]; 's1; 'g1; 'J; 'Q}) } -->
+   sequent { <H> >- all n: nat. all s: Store. all g: Know.
+      (safe4K{'n; e_eff{'ty; 'o; 'al; x. e_ret{'x}}; 's; 'g; 'J; 'R} => safe4K{'n; e_eff{'ty; 'o; 'al; x. 'e['x]}; 's; 'g; 'J; 'Q}) }
+interactive triple4K_effbind 'R :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; 'o; 'al; x. e_ret{'x}} in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H>; v: BTerm{0} >- 'e['v] in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} -> AssnK } -->
+   sequent { <H>; vs: list{BTerm{0}}; sk1: Store * Locks; rs: BTerm{0} * (Store * Locks);
+      argev4{'al} = inl{'vs} in list{BTerm{0}} + unit; effstep4{'o; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit } -->
+   sequent { <H> >- triple4K{'J; 'P; e_eff{'ty; 'o; 'al; x. e_ret{'x}}; 'R} } -->
+   sequent { <H>; v: BTerm{0} >- triple4K{'J; 'R 'v; 'e['v]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; 'P; e_eff{'ty; 'o; 'al; x. 'e['x]}; 'Q} }
+
+(* ACQUIRE_OWN (Q8, DECLARATIONS 33b33f7e6): acquire of a lock whose region the thread OWNS blocks.  The pre is release's: islock
+   and the region at p.  The thread's store holds p, so held = 1 (held_one); acquire then has no step (lockop is inr), and it is
+   not a fault (blocks4); so at every index there is no successor and no fault, and the triple holds for every post. *)
+interactive triple4K_acquire_own :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- triple4K{'J; relpre{'J; 'l; 'p; 'n; 'i}; e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}}; 'Q} }
+
+(* acquire's post, eliminated as release's pre is (relpre_e): the value equation's piece is empty, so the region is the store's. *)
+interactive acqpost_e 'w :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- holdsK{acqpost{'J; 'l; 'p; 'n; 'i} 'w; 'g; 's} } -->
+   sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} & exst c: list{int}. (holds{lrat{'p; 'n; 'c}; 's} & ('J 'i 'c)) }
+(* ACQUIRE_OWN from acquire's post: the second acquire of Q8 blocks. *)
+interactive triple4K_acquire_own_ap 'w :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- triple4K{'J; acqpost{'J; 'l; 'p; 'n; 'i} 'w; e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}}; 'Q} }
+
+(* Precondition strengthening, and a value substitution out of the precondition (v = t[l] for some l, the triple read at t[l]). *)
+interactive triple4K_pre 'P :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'P in AssnK } --> [wf] sequent { <H> >- 'P2 in AssnK } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H>; g: Know; s: Store; holdsK{'P2; 'g; 's} >- holdsK{'P; 'g; 's} } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e; 'Q} } -->
+   sequent { <H> >- triple4K{'J; 'P2; 'e; 'Q} }
+interactive triple4K_vsub 'v 'T bind{l. 'P2['l]} bind{l. 't['l]} bind{z. 'e['z]} :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'P in AssnK } --> [wf] sequent { <H> >- 'T Type } -->
+   [wf] sequent { <H>; l: 'T >- 't['l] in BTerm{0} } --> [wf] sequent { <H>; l: 'T >- 'P2['l] in AssnK } -->
+   [wf] sequent { <H>; z: BTerm{0} >- 'e['z] in BTerm{0} } --> [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H>; g: Know; s: Store; holdsK{'P; 'g; 's} >- exst l: 'T. ('v = 't['l] in BTerm{0} & holdsK{'P2['l]; 'g; 's}) } -->
+   sequent { <H>; l: 'T >- triple4K{'J; 'P2['l]; 'e['t['l]]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e['v]; 'Q} }
+
+(* The effbind value premise for Q8's lock operations: a lock operation returns a value (lockv / capv). *)
+interactive aeval_fst_tr :
+   [wf] sequent { <H> >- 'X in Cfg4 } --> [wf] sequent { <H> >- 'rs in Cfg4 } -->
+   sequent { <H> >- aeval4{fst{'X}} = inl{fst{'X}} in BTerm{0} + unit } -->
+   sequent { <H> >- inl{'X} = inl{'rs} in Cfg4 + unit => aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }
+interactive ite_aeval :
+   [wf] sequent { <H> >- 'b in bool } --> [wf] sequent { <H> >- 'X in Cfg4 } --> [wf] sequent { <H> >- 'rs in Cfg4 } -->
+   sequent { <H> >- aeval4{fst{'X}} = inl{fst{'X}} in BTerm{0} + unit } -->
+   sequent { <H> >- ifthenelse{'b; inl{'X}; inr{it}} = inl{'rs} in Cfg4 + unit => aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }
+interactive effval_newlock 'q 'j 'vs 'sk1 :
+   [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'j in BTerm{0} } --> [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'sk1 in Store * Locks } --> [wf] sequent { <H> >- 'rs in BTerm{0} * (Store * Locks) } -->
+   sequent { <H> >- aeval4{'j} ~ inl{'j} } -->
+   sequent { <H> >- argev4{args_cons{capv{'q}; args_cons{'j; args_nil}}} = inl{'vs} in list{BTerm{0}} + unit } -->
+   sequent { <H> >- effstep4{newlock_op; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit } -->
+   sequent { <H> >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }
+interactive effval_acquire 'l 'vs 'sk1 :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'sk1 in Store * Locks } --> [wf] sequent { <H> >- 'rs in BTerm{0} * (Store * Locks) } -->
+   sequent { <H> >- argev4{args_cons{lockv{'l}; args_nil}} = inl{'vs} in list{BTerm{0}} + unit } -->
+   sequent { <H> >- effstep4{acquire_op; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit } -->
+   sequent { <H> >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }

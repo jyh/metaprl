@@ -316,3 +316,17 @@ statement, its four readings and its plan are the ones proved. What the plan nam
   already uses, because the join (`join4`, `join4_0_wf`) reads the body as that bind; deriving it from the par's own wf
   would cost a shape inversion of the par node that adds nothing to the rule. Two wf premises more than F15 par listed,
   said here so vir's count reads them.
+
+## F15 par status (2026-11-08 16:17 PST, by `date`; file hash before 1ac157549dad8554)
+**`triple4_par` is PROVED** (virl4_rules 34/34 FRESH at 4e14af95f), against the declaration above (9ddae8cd6) and its one
+amendment (edb4a3917, the body's bind wf), both written before any of it was proved; the statement and the four readings
+are the ones proved.
+- (ii) holds as declared: `safe4_mono_aux` (safe4{n+1} ⇒ safe4{n}, induction on n) is proved and used for the idle side.
+- (iii) holds as declared: for a left step the right side's store rides in the environment frame (`frame_in_e` with sR the
+  right store, back out by `frame_out_e`); the right step is the same after `comm_e`; both sides see the one pool si.
+- (i)/(iv): the join is the body at e[v1; v2] at the same s, pool and frame, its pre-condition built by `star4_intro` from
+  the two terminal clauses; `par_nofault` reads both terminal clauses (retv4 inl at each terminal side), so a stuck join
+  is excluded by them and by no side condition.
+- Kit: `par_succ_cases` / `par_succ_e` (join · left · right, from step4_par, already general), `par_nofault` (from
+  fault4_par), `tr_true` / `ntr_false` / `nottrue_false` (booleans read off propositions), `star4_intro` (L2's
+  star_intro restated for this module's ML). No reading of F6 changes; the census at this sha is the verdict.

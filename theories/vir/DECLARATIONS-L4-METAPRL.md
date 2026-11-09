@@ -529,3 +529,24 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     union), so ℓ is not free (ktie's length clause would put p in the pool), so held ≠ 0, so held = 1 by the new clause.
   - **Unchanged:** every other clause of F17 and its two amendments, the three rule forms, adeq4K from nil, the red controls. The frame,
     let and par proofs pass ktie through unchanged and are re-run on this definition; `ktie_univ` is re-proved.
+- **F17 status, ACQUIRE on the third amendment (2026-11-09 06:40 PST, by `date`; file hash before 70f5f2f40fd4803b):** `triple4K_acquire` is
+  **PROVED**: virl4_trik 107/107 FRESH, census GROUNDED 107, 0 prims, every other virl4 module unchanged, at 54766f1d3.
+  - **The rule, as stated in the module:** for J ∈ InvT, l, p, i ∈ int, n ∈ nat, and `e_eff{ty; acquire_op; args_cons{lockv{l}; args_nil};
+    x. e_ret{x}}` ∈ BTerm{0}: `triple4K{J; islock{l; p; n; i}; that term; acqpost{J; l; p; n; i}}`, where
+    `acqpost = λv. starK{liftK{pure{v = capv{p} in BTerm{0}}}; starK{islock{l; p; n; i}; liftK{aex{list{int}; c. star{lrat{p; n; c}; pure{J i c}}}}}}`.
+  - **The assertion forms (exact):** `islock{l; p; n; i} = λg. λs. mem{(l, (p, (n, i))); g; KEnt} ∧ emp s`. `lrat{p; n; c}` (RegionAt
+    with contents) `= λs. rcont{st_h s; p; n} = inl c ∧ (∀q. lget{st_r s; q} = if q = p then inl n else inr) ∧ (∀a. lget{st_h s; a} = inr
+    ∨ p ≤ a < p + n)`: the region table maps p to n and nothing else, and the heap holds exactly the cells of [p, p+n), with contents c.
+    The value equation is an equality in BTerm{0}, not ~ (a ~ type is well-formed here only when it holds, so it cannot be a pure
+    assertion over every v). n is a nat premise because rcont is typed at nat.
+  - **How it goes:** at n+1 the term is not terminal; in each world gw ⊇ g tied to (k, si), islock's entry is in gw, so ktie gives the
+    base p, the index i and (third amendment) the held cell 0 or 1. Held 0: lockop steps to `e_ret{capv p}` with table kacq{k; l}
+    (held 1 at l); the successor's thread store is `skeep{si; p; n}` (the region's part), the pool is `sdrop{si; p; n}` (the rest),
+    the knowledge is gw. invs (I1, `invs_acq`: the other free locks keep their regions, disjoint from [p, p+n) by store_ok's
+    non-overlap on s0 and by invs' distinct bases), ktie (K1, `ktie_acq`), the union (S6, `st_union3_acq`), and the post at
+    `e_ret{capv p}` (T1 `safe4K_ret`, P1 `post_acq`, with c and J i c from invs at l). Held 1: blocks4 holds, so no fault and no successor.
+  - **Kit added (all proved here):** filters hkeep/rkeep/rdrop and skeep/sdrop with their lookups (S1, S3, S4; S2 is virl2_stok's
+    lget_hfree), st_union_split (S5), st_union3_acq (S6), rcont_cong_aux / rcont_hkeep / rcont_hfree, safe4K_ret, base_ne,
+    region_disj, pool_in_s0, lock_ne, region_base_ne, lkfree_kacq(_intro), invs_acq, held_kacq01, ktie_acq, lrat_skeep, post_acq,
+    islock_e, ksub_mem, ktie_e, inv_at, lget_det, inl_inj.
+  - **LIMIT:** no red control has been run on acquire yet; the held-clause mutant and ktie's base-clause mutant come next.

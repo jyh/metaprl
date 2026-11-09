@@ -515,3 +515,17 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   - **Red control (MUTANT-kmono, tools 56b48da):** each successor extending g instead of the world gw (`ksub{gw; g1}` -> `ksub{g; g1}`,
     same binders, the tactic unchanged): `safe4K_kmono_aux` opens exactly at its step goal, successors at g1 needing ksub(g1; g2) where
     the hypothesis gives only ksub(g; g2). Restored byte-equal, proved again. LIMIT: one clause mutated; par not replayed under it.
+- **Third amendment to F17, BEFORE the lock rules (2026-11-09 04:28 PST, by `date`; file hash before 30225279bf3fe364):** ktie gains a
+  **held-column clause**. Found while stating `triple4K_acquire`, before any of it is built.
+  - **The defect:** ktie ties an entry's base column (fst k) and index column (snd (snd k)), and the pool's length when the lock is
+    free, but says nothing of the held column (fst (snd k)). safe4K quantifies over every table k tied to the world, so it admits a k
+    whose held cell for ℓ is missing (inr) or holds a number other than 0 and 1. ⟶₄'s acquire on such a k has no step (lockop is
+    inr) and is not blocks4 (that needs held = 1), so it is fault4: acquire would be unprovable from islock alone. release meets the
+    same table (it needs held = 1, and only acquire blocks).
+  - **The change:** ktie's first clause adds, for every entry (ℓ, p, n, i) of g, `lget{fst{snd{k}}; ℓ} = inl{0} or lget{fst{snd{k}}; ℓ}
+    = inl{1}`. Every ⟶₄ step keeps it (newlock writes 0, acquire 1, release 0, an L2 op keeps the table), so it is a real property of
+    every reachable table, and adeq4K's g = nil makes it vacuous at the start.
+  - **What release then gets:** the thread holds RegionAt(p, n, c), so the pool cannot also hold p (s0's region table is a disjoint
+    union), so ℓ is not free (ktie's length clause would put p in the pool), so held ≠ 0, so held = 1 by the new clause.
+  - **Unchanged:** every other clause of F17 and its two amendments, the three rule forms, adeq4K from nil, the red controls. The frame,
+    let and par proofs pass ktie through unchanged and are re-run on this definition; `ktie_univ` is re-proved.

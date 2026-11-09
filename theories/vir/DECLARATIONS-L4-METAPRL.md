@@ -550,3 +550,11 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     region_disj, pool_in_s0, lock_ne, region_base_ne, lkfree_kacq(_intro), invs_acq, held_kacq01, ktie_acq, lrat_skeep, post_acq,
     islock_e, ksub_mem, ktie_e, inv_at, lget_det, inl_inj.
   - **LIMIT:** no red control has been run on acquire yet; the held-clause mutant and ktie's base-clause mutant come next.
+- **F17 red controls for acquire (2026-11-09 06:41 PST, by `date`; file hash before 4c8a17c118eb8e5f; tools d53c117):** two mutants of ktie, each applied to
+  the theory at 54766f1d3, rebuilt, and `ktie_e` (acquire's only source of the table facts it uses) driven with a tactic that closes
+  every other conjunct. **MUTANT-held** (the third amendment's clause dropped): exactly one goal opens,
+  `lget{fst{snd{k}}; l} = inl{0} or ... = inl{1}`, and no hypothesis mentions the held column. **MUTANT-base** (the base clause
+  dropped): exactly one goal opens, `lget{fst{k}; l} = inl{p}`, the fact acquire's `v = capv p` rests on. Both restored byte-equal
+  (cmp) and green again (ktie_e and triple4K_acquire close). LIMIT: the mutants are driven at ktie_e, not by a full replay of
+  triple4K_acquire under each; acquire's statement is false without either clause (a held cell outside {0, 1} faults; another base
+  returns another capv), so no other proof route exists to find.

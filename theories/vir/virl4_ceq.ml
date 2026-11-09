@@ -26,3 +26,105 @@ interactive l2ok_lf :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- l2ok{'t} = btrue in bool } -->
    sequent { <H> >- lockfree{'t} = btrue in bool }
+
+(* An l2ok test on a par node is false (par is L4-only). *)
+interactive l2ok_par_node :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_same_op{'op; par_op}} } -->
+   sequent { <H> >- l2ok{mk_bterm{'d; 'op; 'st}} = bfalse in bool }
+
+(* dest_bterm congruence on an l2ok term: the node branch also knows its operator is not L4-only (eff's lock ops). *)
+interactive ce_dest_sq_l2ok :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- "assert"{l2ok{'t}} } -->
+   sequent { <H>; d: nat; o: Operator; s: list{BTerm}; v: "assert"{bnot{bor{is_l4op{'o}; is_same_op{'o; lock_op}}}} >- 'F['d; 'o; 's] ~ 'G['d; 'o; 's] } -->
+   sequent { <H> >- dest_bterm{'t; l, r. 'V['l; 'r]; d, o, s. 'F['d; 'o; 's]} ~ dest_bterm{'t; l, r. 'V['l; 'r]; d, o, s. 'G['d; 'o; 's]} }
+
+(* A node whose operator is not L4-only is not a lock operation (eff's newlock / acquire / release branches). *)
+interactive ce_refute_newlock 'o :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   sequent { <H> >- "assert"{bnot{bor{is_l4op{'o}; is_same_op{'o; lock_op}}}} } -->
+   sequent { <H> >- "assert"{is_same_op{'o; newlock_op}} } -->
+   sequent { <H> >- 'C }
+
+interactive ce_refute_acquire 'o :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   sequent { <H> >- "assert"{bnot{bor{is_l4op{'o}; is_same_op{'o; lock_op}}}} } -->
+   sequent { <H> >- "assert"{is_same_op{'o; acquire_op}} } -->
+   sequent { <H> >- 'C }
+
+interactive ce_refute_release 'o :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   sequent { <H> >- "assert"{bnot{bor{is_l4op{'o}; is_same_op{'o; lock_op}}}} } -->
+   sequent { <H> >- "assert"{is_same_op{'o; release_op}} } -->
+   sequent { <H> >- 'C }
+
+(* A position of the argument list of a closed l2ok term is a closed l2ok term (eff's argument reads). *)
+interactive ce_argl_at 'A :
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- l2ok{'A} = btrue in bool } -->
+   sequent { <H> >- Virl2_typing!argl{'A} = inl{'xs} in list{BTerm} + unit } -->
+   sequent { <H> >- 'k < length{'xs} } -->
+   sequent { <H> >- nth{'xs; 'k} in {rr: BTerm{0} | "assert"{l2ok{'rr}}} }
+
+(* The eff code's band-guarded argument reads (virl4_cer's effar_b1/b2/b3a/b3b shapes, from ce_argl_at). *)
+interactive ce_argl_b1 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- l2ok{'A} = btrue in bool } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 1}; 'b}} } -->
+   sequent { <H> >- hd{'xs} in {rr: BTerm{0} | "assert"{l2ok{'rr}}} }
+
+interactive ce_argl_b2 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- l2ok{'A} = btrue in bool } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 2}; 'b}} } -->
+   sequent { <H> >- hd{tl{'xs}} in {rr: BTerm{0} | "assert"{l2ok{'rr}}} }
+
+interactive ce_argl_b3a 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- l2ok{'A} = btrue in bool } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
+   sequent { <H> >- hd{tl{'xs}} in {rr: BTerm{0} | "assert"{l2ok{'rr}}} }
+
+interactive ce_argl_b3b 'A 'b :
+   [wf] sequent { <H> >- 'A in BTerm{0} } -->
+   [wf] sequent { <H> >- 'xs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- l2ok{'A} = btrue in bool } -->
+   sequent { <H> >- Virl2_typing!argl{'A} ~ inl{'xs} } -->
+   sequent { <H> >- "assert"{band{beq_int{length{'xs}; 3}; 'b}} } -->
+   sequent { <H> >- hd{tl{tl{'xs}}} in {rr: BTerm{0} | "assert"{l2ok{'rr}}} }
+
+(* virl4_cer's cer0_wf, its two term premises given as one set membership. *)
+interactive ce_cer0_set :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in {rr: BTerm{0} | "assert"{l2ok{'rr}}} } -->
+   sequent { <H> >- tc2m{'m; 'n; 'dl; 'e} in {rr: BTerm{0} | "assert"{l2ok{'rr}}} + unit }
+
+(* The main motive's node case (a port of virl2_sems's srcP_mk: tc4m on the left, tc2m on the right). *)
+interactive ceP_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; c. ceP{'c}} } -->
+   sequent { <H> >- all_list{'st; c. ceArg{'c}} } -->
+   sequent { <H> >- all_list{'st; c. ceRest{'c}} } -->
+   sequent { <H> >- all_list{'st; c. ceEffa{'c}} } -->
+   sequent { <H> >- ceP{mk_bterm{'d; 'op; 'st}} }

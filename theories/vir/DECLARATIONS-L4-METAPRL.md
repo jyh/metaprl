@@ -389,3 +389,11 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   FRESH, census GROUNDED 32, 0 prims (vir d80864262). (2) `virl4_cet`: lockfree, lockfree_l2run, ty_eq4_lf, no_cap4_lf,
   tc_arrow4_lf; 17/17 FRESH, census GROUNDED 17, 0 prims (vir 3508d0d7c). Every other virl4 module unchanged. The main
   statement (tc4 = tc2) is not started.
+- **Amendment to the typing half's method, BEFORE the main statement's proof (2026-11-08 18:37 PST, by `date`; file hash before 1b9190faee14b0ba):**
+  the main induction takes virl2_sems's exact shape, so its 1.3 MB script can be ported: RAW `bterm_induction` with
+  source tokens (tokS: a_tvar / a_cvar), and a BOOLEAN condition on the INSTANCE in place of sems's capv-free `cvf`:
+  **`l2ok{t}`** is false at a node whose operator is L4-only (is_l4op: par, lockv, the lock operations) or lock_op, else
+  the band over the subterms (cvf's own recursion, with that test). The conclusion: tc4m ~ tc2m, and every inl result of
+  tc2m is l2ok, for every mode, counter and name list. The stated premise e ∈ L2Run enters by `l2ok_l2run` (lang_elim,
+  as lockfree_l2run). The lang_elim-on-L2Run reading of the 17:38 amendment is superseded by this one; the statement is
+  unchanged and this changes no reading.

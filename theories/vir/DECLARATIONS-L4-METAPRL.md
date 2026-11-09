@@ -638,3 +638,13 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   `lget{fst k; l} = inl p1` in context, which a table holding key 0 falsifies. Restored byte-equal (cmp); ktie_new, invs_new and
   triple4K_newlock close again. LIMIT: driven at ktie_new's first clause; the declared form ("the freshness premise's mutant") is met
   as a mutant of the id, since lfresh is a definition, not a premise; the length clause's two freshness uses were not driven.
+- **F17 status, adeq4K FROM NO KNOWLEDGE (2026-11-09 10:01 PST, by `date`; file hash before 5d479d6937a6d505):** `adeq4K` is **PROVED** as F17 condition 4
+  declares it (F14's adeq4 for triple4K at g = nil): virl4_trik 172/172 FRESH, census GROUNDED 172, 0 prims, at f54e75efc.
+  - **The statement:** from `triple4K{J; P; e; Q}`, `holdsK{P; nil; s}`, `invs{J; k; si}`, `st_union3{s0; s; si; sf}` and
+    `store_ok{s0}`: every c with `reach4{(e, (s0, k)); c}` is not a fault4, and if terminal there are s1, si1, g1 with invs at c's
+    table, `st_union3{c's store; s1; si1; sf}` and `holdsK{Q w; g1; s1}` at its value w. No ktie premise: ktie{nil; k; si} is
+    proved (ktie_nil).
+  - **How:** adeq4K_aux, by induction on the step count, carries for every index m some split (s1, si1, g1) with invs, ktie and
+    safe4K{m}; a step takes safe4K{m+1} in the world gw := g1 (ksub_refl) and keeps the successor's split, dropping ksub. It is
+    virl4_tri's adeq4_aux with the knowledge added.
+  - **LIMIT:** no red control on adeq4K (its premises are the rule's; a mutant would be of safe4K itself).

@@ -347,3 +347,11 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   only), so `argev4 = argev` on an argument list none of whose heads is lockv. `effstep4` at a non-lock operation is
   `effop` with k carried (its own definition). Then one bterm induction per half, with a case per head form, as
   l4succ_store_aux is built.
+- **Amendment to F16, BEFORE any CE statement is proved (2026-11-08 16:24 PST; file hash before 96d5aedddd6a2d6b):** the predicate is
+  **membership in L2Run** (virl2_sig: `Lang{SubOp{sig_ops{sig2} @ [unit_val; capv]}}`, L2's own configuration
+  language), NOT a new recursion. CE's premises read `e ∈ BTerm{0}` and `e ∈ L2Run`. Why, found while building: the
+  deep recursion `l4free` cannot be shown boolean on arbitrary terms without an induction whose own statement does not
+  type-check (its wf needs its result), whereas L2Run is the object's language for exactly F9's terms: no par, no lock
+  operation, no lockv, anywhere, binders included. It brings `lang_induction` (virl1_hoas_lang) as the induction
+  principle. The statements and the plan above are otherwise unchanged. `l4free` is withdrawn: it is defined in
+  virl4_cons at no use and is deleted before the module is censused.

@@ -620,3 +620,15 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   `pure{J i c}`): `relpre_e` opens exactly one goal, `holds{lrat{p; n; c}; s}`, with s the union of two empty stores. Both restored
   byte-equal (cmp) and green (held_one, relpre_e, triple4K_release close). LIMIT: driven at the two lemmas, not by a full replay of
   triple4K_release under each.
+- **F17 status, NEWLOCK (2026-11-09 08:54 PST, by `date`; file hash before 6d711b7d20888a15):** `triple4K_newlock` is **PROVED** as declared at 54bdb0c38:
+  virl4_trik 166/166 FRESH, census GROUNDED 166, 0 prims, every other virl4 module unchanged, at 1ee761631.
+  - **The rule, as stated:** premises J ∈ InvT, p, i ∈ int, n ∈ nat, j ∈ BTerm{0}, `aeval4{j} ~ inl{j}`, `vdec{j} = i`;
+    `triple4K{J; nlpre{J; p; n; i}; e_eff{ty; newlock_op; args_cons{capv{p}; args_cons{j; args_nil}}; x. e_ret{x}}; nlpost{p; n; i}}`.
+  - **The forms (exact):** `nlpre{J; p; n; i} = liftK{aex{list{int}; c. star{lrat{p; n; c}; pure{J i c}}}}`;
+    `nlpost{p; n; i} = λv. λg. λs. ∃l: int. (v = lockv{l} in BTerm{0}) ∧ mem{(l, (p, (n, i))); g; KEnt} ∧ emp s` (islock's body,
+    written out under the ∃); the new table `knew{k; p; j} = ((lfresh{fst k}, p) :: fst k, ((lfresh{fst k}, 0) :: fst (snd k),
+    (lfresh{fst k}, vdec{j}) :: snd (snd k)))` = lockop_newlock's.
+  - **As declared:** freshness (lfresh_gt_aux, lfresh_fresh: lfresh{b} is not a key of b), the step (s0 has p: s0_has), successor
+    thread st0, pool the st_union3 witness s ⊕ si, **knowledge (lfresh{fst k}, (p, (n, i))) :: gw** (ksub_cons); invs_new (I3),
+    ktie_new (K2), st_union3_rel, post_new.
+  - **LIMIT:** no red control run yet on newlock.

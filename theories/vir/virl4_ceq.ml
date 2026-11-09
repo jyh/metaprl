@@ -128,3 +128,25 @@ interactive ceP_mk :
    sequent { <H> >- all_list{'st; c. ceRest{'c}} } -->
    sequent { <H> >- all_list{'st; c. ceEffa{'c}} } -->
    sequent { <H> >- ceP{mk_bterm{'d; 'op; 'st}} }
+
+(* The induction: all four motives at once (virl2_sems's src_tait). *)
+interactive ce_tait :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- ceP{'t} & ceArg{'t} & ceRest{'t} & ceEffa{'t} }
+
+(* On a closed l2ok term, L4's checker computes what L2's checker computes (virl2_sems's tc2r_src shape). *)
+interactive tc4m_tc2m :
+   [wf] sequent { <H> >- 'm in bool } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- l2ok{'e} = btrue in bool } -->
+   sequent { <H> >- tc4m{'m; 'n; 'dl; 'e} ~ tc2m{'m; 'n; 'dl; 'e} }
+
+(* The checkers' top-level form. *)
+interactive tc4_tc2 :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'dl in list{int} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- l2ok{'e} = btrue in bool } -->
+   sequent { <H> >- tc4{'n; 'dl; 'e} ~ tc2{'n; 'dl; 'e} }

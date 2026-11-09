@@ -632,3 +632,9 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     thread st0, pool the st_union3 witness s ⊕ si, **knowledge (lfresh{fst k}, (p, (n, i))) :: gw** (ksub_cons); invs_new (I3),
     ktie_new (K2), st_union3_rel, post_new.
   - **LIMIT:** no red control run yet on newlock.
+- **F17 red control for newlock (2026-11-09 08:56 PST, by `date`; file hash before a46863e00a7347c8; tools 4eff186):** **MUTANT-new-fresh** — the new table's id
+  `lfresh{fst k}` replaced by the fixed key 0 (in knew, its three projections and ktie_new's new entry), rebuilt, and ktie_new's
+  old-entry case driven: it opens exactly one obligation, `beq_int{0; l} = bfalse` (the new id is not an old entry's id), with only
+  `lget{fst k; l} = inl p1` in context, which a table holding key 0 falsifies. Restored byte-equal (cmp); ktie_new, invs_new and
+  triple4K_newlock close again. LIMIT: driven at ktie_new's first clause; the declared form ("the freshness premise's mutant") is met
+  as a mutant of the id, since lfresh is a definition, not a premise; the length clause's two freshness uses were not driven.

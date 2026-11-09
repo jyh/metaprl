@@ -89,6 +89,13 @@ define unfold_acqpost : acqpost{'J; 'l; 'p; 'n; 'i} <--> lambda{v.
 define unfold_krel : krel{'k; 'l} <--> (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}}))
 define unfold_relpre : relpre{'J; 'l; 'p; 'n; 'i} <-->
    starK{islock{'l; 'p; 'n; 'i}; liftK{aex{list{int}; c. star{lrat{'p; 'n; 'c}; pure{('J 'i 'c)}}}}}
+(* Newlock (F17): the pre RegionAt(p, n, c) * J i c (lifted), the table after newlock(capv p, j) (lockop_newlock's), and the post
+ * v. exists l. v = lockv l * islock(l, p, n, i), written out. *)
+define unfold_nlpre : nlpre{'J; 'p; 'n; 'i} <--> liftK{aex{list{int}; c. star{lrat{'p; 'n; 'c}; pure{('J 'i 'c)}}}}
+define unfold_knew : knew{'k; 'p; 'j} <-->
+   ((lfresh{fst{'k}}, 'p) :: fst{'k}, ((lfresh{fst{'k}}, 0) :: fst{snd{'k}}, (lfresh{fst{'k}}, vdec{'j}) :: snd{snd{'k}}))
+define unfold_nlpost : nlpost{'p; 'n; 'i} <--> lambda{v. lambda{g. lambda{s.
+   exst l: int. (('v = lockv{'l} in BTerm{0}) & mem{('l, ('p, ('n, 'i))); 'g; KEnt} & (emp 's))}}}
 
 dform kent_df : KEnt = `"KEnt"
 dform know_df : Know = `"Know"
@@ -795,6 +802,117 @@ interactive triple4K_release :
    [wf] sequent { <H> >- e_eff{'ty; release_op; args_cons{lockv{'l}; args_cons{capv{'p}; args_nil}}; x. e_ret{'x}} in BTerm{0} } -->
    sequent { <H> >- triple4K{'J; relpre{'J; 'l; 'p; 'n; 'i}; e_eff{'ty; release_op; args_cons{lockv{'l}; args_cons{capv{'p}; args_nil}}; x. e_ret{'x}};
       lambda{v. islock{'l; 'p; 'n; 'i}}} }
+
+(* ---- NEWLOCK (F17; DECLARATIONS 54bdb0c38).  lfresh is not a key. *)
+interactive_rw lfresh_nil : lfresh{nil} <--> 0
+interactive_rw lfresh_cons : lfresh{('k, 'w) :: 't} <--> max{'k +@ 1; lfresh{'t}}
+interactive lfresh_gt_aux :
+   sequent { <H> >- all b: Heap. all a: int. all v: int. (lget{'b; 'a} = inl{'v} in int + unit => 'a < lfresh{'b}) }
+interactive lfresh_fresh :
+   [wf] sequent { <H> >- 'b in Heap } --> sequent { <H> >- lget{'b; lfresh{'b}} = inr{it} in int + unit }
+interactive lfresh_beq 'v :
+   [wf] sequent { <H> >- 'b in Heap } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- lget{'b; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- beq_int{lfresh{'b}; 'a} = bfalse in bool }
+interactive fresh_ne 'b 'l 'q :
+   [wf] sequent { <H> >- 'b in Heap } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- lget{'b; 'l} = inl{'q} in int + unit } --> sequent { <H> >- 'l = lfresh{'b} in int } -->
+   sequent { <H> >- "false" }
+interactive beq_refl :
+   [wf] sequent { <H> >- 'a in int } --> sequent { <H> >- beq_int{'a; 'a} = btrue in bool }
+
+(* The new table and its lookups. *)
+interactive lget_cons_eq :
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'w in int } --> [wf] sequent { <H> >- 't in Heap } -->
+   sequent { <H> >- lget{('a, 'w) :: 't; 'a} = inl{'w} in int + unit }
+interactive lget_cons_ne :
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'w in int } --> [wf] sequent { <H> >- 't in Heap } -->
+   [wf] sequent { <H> >- 'b in int } --> sequent { <H> >- beq_int{'a; 'b} = bfalse in bool } -->
+   sequent { <H> >- lget{('a, 'w) :: 't; 'b} = lget{'t; 'b} in int + unit }
+interactive knew_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   sequent { <H> >- knew{'k; 'p; 'j} in Locks }
+interactive_rw fst_knew {| reduce |} : fst{knew{'k; 'p; 'j}} <--> (lfresh{fst{'k}}, 'p) :: fst{'k}
+interactive_rw held_knew {| reduce |} : fst{snd{knew{'k; 'p; 'j}}} <--> (lfresh{fst{'k}}, 0) :: fst{snd{'k}}
+interactive_rw idx_knew {| reduce |} : snd{snd{knew{'k; 'p; 'j}}} <--> (lfresh{fst{'k}}, vdec{'j}) :: snd{snd{'k}}
+interactive lkfree_knew 'p 'j :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- lkfree{knew{'k; 'p; 'j}; 'l2} } -->
+   sequent { <H> >- lfresh{fst{'k}} = 'l2 in int or (beq_int{lfresh{fst{'k}}; 'l2} = bfalse in bool & lkfree{'k; 'l2}) }
+interactive lkfree_knew_new :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   sequent { <H> >- lkfree{knew{'k; 'p; 'j}; lfresh{fst{'k}}} }
+interactive lkfree_knew_old :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- beq_int{lfresh{fst{'k}}; 'l2} = bfalse in bool } --> sequent { <H> >- lkfree{'k; 'l2} } -->
+   sequent { <H> >- lkfree{knew{'k; 'p; 'j}; 'l2} }
+interactive kent_eq_e :
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'c in int } -->
+   [wf] sequent { <H> >- 'd in int } --> [wf] sequent { <H> >- 'a1 in int } --> [wf] sequent { <H> >- 'b1 in int } -->
+   [wf] sequent { <H> >- 'c1 in int } --> [wf] sequent { <H> >- 'd1 in int } -->
+   sequent { <H> >- ('a, ('b, ('c, 'd))) = ('a1, ('b1, ('c1, 'd1))) in KEnt } -->
+   sequent { <H> >- 'a = 'a1 in int & 'b = 'b1 in int & 'c = 'c1 in int & 'd = 'd1 in int }
+interactive know_cons_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'x in KEnt } --> [wf] sequent { <H> >- 'g in Know } --> sequent { <H> >- 'x :: 'g in Know }
+interactive kent_mk_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'c in int } -->
+   [wf] sequent { <H> >- 'd in int } --> sequent { <H> >- ('a, ('b, ('c, 'd))) in KEnt }
+interactive ksub_cons :
+   [wf] sequent { <H> >- 'x in KEnt } --> [wf] sequent { <H> >- 'g in Know } --> sequent { <H> >- ksub{'g; 'x :: 'g} }
+
+(* The pre at s, and the region in s0. *)
+interactive nlpre_e 'g :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{nlpre{'J; 'p; 'n; 'i}; 'g; 's} } -->
+   sequent { <H> >- exst c: list{int}. (holds{lrat{'p; 'n; 'c}; 's} & ('J 'i 'c)) }
+interactive nlpre_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'i in int } --> sequent { <H> >- nlpre{'J; 'p; 'n; 'i} in AssnK }
+interactive nlpost_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- nlpost{'p; 'n; 'i} in BTerm{0} -> AssnK }
+interactive s0_has 's 'si 'sf :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit }
+
+(* I3: the pool after newlock is s1 = s (+) si, the new lock free at p. *)
+interactive invs_new 's 'si 'c 'n 'i :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- st_union{'s1; 's; 'si} } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } --> sequent { <H> >- 'J 'i 'c } -->
+   sequent { <H> >- vdec{'j} = 'i in int } -->
+   sequent { <H> >- invs{'J; knew{'k; 'p; 'j}; 's1} }
+
+(* K2: the tie, with the new entry in front of the world. *)
+interactive ktie_new 's 'si :
+   [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   sequent { <H> >- ktie{'g; 'k; 'si} } --> sequent { <H> >- st_union{'s1; 's; 'si} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- vdec{'j} = 'i in int } -->
+   sequent { <H> >- ktie{(lfresh{fst{'k}}, ('p, ('n, 'i))) :: 'g; knew{'k; 'p; 'j}; 's1} }
+
+interactive post_new :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } -->
+   sequent { <H> >- holdsK{nlpost{'p; 'n; 'i} lockv{'l}; ('l, ('p, ('n, 'i))) :: 'g; st0} }
+
+(* F17's newlock rule. *)
+interactive triple4K_newlock :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   sequent { <H> >- aeval4{'j} ~ inl{'j} } --> sequent { <H> >- vdec{'j} = 'i in int } -->
+   [wf] sequent { <H> >- e_eff{'ty; newlock_op; args_cons{capv{'p}; args_cons{'j; args_nil}}; x. e_ret{'x}} in BTerm{0} } -->
+   sequent { <H> >- triple4K{'J; nlpre{'J; 'p; 'n; 'i}; e_eff{'ty; newlock_op; args_cons{capv{'p}; args_cons{'j; args_nil}}; x. e_ret{'x}};
+      nlpost{'p; 'n; 'i}} }
 
 (* The successor post of safe4K_succ, at each of its three binders, as a type (a witness's wf goal, closed by one lemma). *)
 interactive postK3_wf :

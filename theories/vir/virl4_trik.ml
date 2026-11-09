@@ -184,3 +184,35 @@ interactive holdsK_lift_elim 'g :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- holdsK{liftK{'P}; 'g; 's} } -->
    sequent { <H> >- holds{'P; 's} }
+
+(* The terminal clause under a frame: Q at s gives Q * R at s (+) sR, at the same knowledge. *)
+interactive term_frame_eK :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'sR in Store } -->
+   [wf] sequent { <H> >- 'sp in Store } -->
+   [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'R in AssnK } -->
+   sequent { <H> >- "assert"{is_terminal{'e}} } -->
+   sequent { <H>; a: st_union{'sp; 's; 'sR}; b: holdsK{'R; 'g; 'sR}; d: decide{retv4{'e}; w. holdsK{'Q 'w; 'g; 's}; x. void} >-
+      decide{retv4{'e}; w. holdsK{lambda{v. starK{'Q 'v; 'R}} 'w; 'g; 'sp}; x. void} }
+
+(* THE FRAME RULE with knowledge, by induction on the step index: the frame rides in the environment's frame at every
+   step, and R is carried to the successor's knowledge by up-closure (holdsK_mono). *)
+interactive safe4K_frame_aux :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'R in AssnK } -->
+   sequent { <H> >- all n: nat. all e: BTerm{0}. all s: Store. all sR: Store. all sp: Store. all g: Know.
+      (st_union{'sp; 's; 'sR} => holdsK{'R; 'g; 'sR} => safe4K{'n; 'e; 's; 'g; 'J; 'Q} =>
+         safe4K{'n; 'e; 'sp; 'g; 'J; lambda{v. starK{'Q 'v; 'R}}}) }
+
+interactive triple4K_frame :
+   [wf] sequent { <H> >- 'J in InvT } -->
+   [wf] sequent { <H> >- 'P in AssnK } -->
+   [wf] sequent { <H> >- 'R in AssnK } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e; 'Q} } -->
+   sequent { <H> >- triple4K{'J; starK{'P; 'R}; 'e; lambda{v. starK{'Q 'v; 'R}}} }

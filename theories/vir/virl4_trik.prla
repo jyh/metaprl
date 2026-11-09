@@ -8,12 +8,12 @@ P	p	Number 0
 P	p1	Number 21
 O	o1	location p p1
 NSummary!id	id	id Summary
-P	p2	Number 1427286695
-O	o2	id p2
-T	t	o2
-B	b	t
-T	t2	o1 b
-B	b2	t2
+P	p6	Number 1427286695
+O	o9	id p6
+T	t9	o9
+B	b9	t9
+T	t10	o1 b9
+B	b10	t10
 P	p3	Number 478
 P	p4	Number 497
 O	o4	location p3 p4
@@ -2052,6 +2052,9 @@ T	t764	o750 b7 b626 b763
 B	b764	t764
 T	t765	o749 b764
 B	b765	t765
+P	p13	Number 3579
+P	p16	Number 3654
+O	o17	location p13 p16
 O	o765	location p p
 NSummary!rule	rule	rule Summary
 P	p765	String kent_univ
@@ -2161,8 +2164,11 @@ T	t801	o b800 b7
 B	b801	t801
 T	t802	o766 b7 b771 b794 b801
 B	b802	t802
-T	t803	o765 b802
-B	b803	t803
+T	t23	o17 b802
+B	b23	t23
+P	p35	Number 3655
+P	p36	Number 3720
+O	o36	location p35 p36
 P	p803	String kent_wf
 O	o803	rule p803
 NItt_equal!type	type	type Itt_equal
@@ -2197,8 +2203,11 @@ T	t815	o b814 b7
 B	b815	t815
 T	t816	o803 b7 b805 b810 b815
 B	b816	t816
-T	t817	o765 b816
-B	b817	t817
+T	t41	o36 b816
+B	b41	t41
+P	p46	Number 3721
+P	p47	Number 3796
+O	o47	location p46 p47
 P	p817	String know_univ
 O	o817	rule p817
 T	t818	o485 b769 b435 b435
@@ -2231,8 +2240,11 @@ T	t829	o b828 b7
 B	b829	t829
 T	t830	o817 b7 b819 b824 b829
 B	b830	t830
-T	t831	o765 b830
-B	b831	t831
+T	t49	o47 b830
+B	b49	t49
+P	p58	Number 3797
+P	p59	Number 3862
+O	o59	location p58 p59
 P	p831	String know_wf
 O	o831	rule p831
 T	t832	o804 b435
@@ -2265,8 +2277,11 @@ T	t843	o b842 b7
 B	b843	t843
 T	t844	o831 b7 b833 b838 b843
 B	b844	t844
-T	t845	o765 b844
-B	b845	t845
+T	t61	o59 b844
+B	b61	t61
+P	p66	Number 3863
+P	p67	Number 3940
+O	o67	location p66 p67
 P	p845	String assnk_univ
 O	o845	rule p845
 P	p846	MLevel 2
@@ -2303,8 +2318,11 @@ T	t858	o b857 b7
 B	b858	t858
 T	t859	o845 b7 b848 b853 b858
 B	b859	t859
-T	t860	o765 b859
-B	b860	t860
+T	t70	o67 b859
+B	b70	t70
+P	p72	Number 3941
+P	p79	Number 4008
+O	o79	location p72 p79
 P	p860	String assnk_wf
 O	o860	rule p860
 T	t861	o804 b442
@@ -2337,12 +2355,18 @@ T	t872	o b871 b7
 B	b872	t872
 T	t873	o860 b7 b862 b867 b872
 B	b873	t873
-T	t874	o765 b873
-B	b874	t874
+T	t83	o79 b873
+B	b83	t83
+P	p85	Number 4010
+P	p92	Number 4182
+O	o92	location p85 p92
 P	p874	String ksub_univ
 O	o874	rule p874
 NSummary!meta_implies	meta_implies	meta_implies Summary
 O	o875	meta_implies
+NSummary!meta_labeled	meta_labeled	meta_labeled Summary
+P	p93	String wf
+O	o93	meta_labeled p93
 Vg0	g0875	g0\\ H\\
 B	b875	g0875
 T	t875	o485 b435 b875 b875
@@ -2350,6 +2374,8 @@ S	s875	t768\\ h\\ t875
 B	b876	s875
 T	t876	o767 b876
 B	b877	t876
+T	t98	o93 b877
+B	b98	t98
 Vg	g877	g\\ H\\
 B	b878	g877
 T	t878	o485 b435 b878 b878
@@ -2357,6 +2383,8 @@ S	s878	t768\\ h\\ t878
 B	b879	s878
 T	t879	o767 b879
 B	b880	t879
+T	t99	o93 b880
+B	b99	t99
 T	t880	o451 b875 b878
 B	b881	t880
 T	t881	o485 b769 b881 b881
@@ -2364,10 +2392,10 @@ S	s881	t768\\ h\\ t881
 B	b882	s881
 T	t882	o767 b882
 B	b883	t882
-T	t883	o875 b880 b883
-B	b884	t883
-T	t884	o875 b877 b884
-B	b885	t884
+T	t101	o875 b99 b883
+B	b101	t101
+T	t102	o875 b98 b101
+B	b102	t102
 P	p885	String "(assumT 1 thenT assumT 2 thenT rw (repeatC (sweepDnC (unfold_KEnt orelseC unfold_Know orelseC unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-2) thenT rw (repeatC (sweepDnC (unfold_KEnt orelseC unfold_Know orelseC unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-1) thenT rw (sweepDnC unfold_ksub) 0 thenT rw (repeatC (sweepDnC (unfold_KEnt orelseC unfold_Know orelseC unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (0) thenT repeatT (firstT [completeT autoT; dT 0 thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_ge orelseC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) 0 thenT tryT (completeT autoT)]))"
 O	o885	ext_rule p885
 T	t885	o b879 b7
@@ -2397,10 +2425,13 @@ T	t896	o893 b430 b895
 B	b896	t896
 T	t897	o b896 b7
 B	b897	t897
-T	t898	o874 b7 b885 b892 b897
-B	b898	t898
-T	t899	o765 b898
-B	b899	t899
+T	t103	o874 b7 b102 b892 b897
+B	b103	t103
+T	t108	o92 b103
+B	b108	t108
+P	p116	Number 4184
+P	p117	Number 4404
+O	o117	location p116 p117
 P	p899	String ktie_univ
 O	o899	rule p899
 Vk	k899	k\\ H\\
@@ -2410,6 +2441,8 @@ S	s900	t768\\ h\\ t900
 B	b901	s900
 T	t901	o767 b901
 B	b902	t901
+T	t119	o93 b902
+B	b119	t119
 Vsi	si902	si\\ H\\
 B	b903	si902
 T	t903	o485 b560 b903 b903
@@ -2417,6 +2450,8 @@ S	s903	t768\\ h\\ t903
 B	b904	s903
 T	t904	o767 b904
 B	b905	t904
+T	t120	o93 b905
+B	b120	t120
 T	t905	o470 b878 b900 b903
 B	b906	t905
 T	t906	o485 b769 b906 b906
@@ -2424,12 +2459,12 @@ S	s906	t768\\ h\\ t906
 B	b907	s906
 T	t907	o767 b907
 B	b908	t907
-T	t908	o875 b905 b908
-B	b909	t908
-T	t909	o875 b902 b909
-B	b910	t909
-T	t910	o875 b880 b910
-B	b911	t910
+T	t132	o875 b120 b908
+B	b132	t132
+T	t136	o875 b119 b132
+B	b136	t136
+T	t137	o875 b99 b136
+B	b137	t137
 P	p911	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (repeatC (sweepDnC (unfold_KEnt orelseC unfold_Know orelseC unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-3) thenT rw (repeatC (sweepDnC (unfold_KEnt orelseC unfold_Know orelseC unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-2) thenT rw (repeatC (sweepDnC (unfold_KEnt orelseC unfold_Know orelseC unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-1) thenT rw (sweepDnC (unfold_ktie orelseC unfold_lkfree)) 0 thenT rw (repeatC (sweepDnC (unfold_KEnt orelseC unfold_Know orelseC unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (0) thenT repeatT (firstT [completeT autoT; dT 0 thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_ge orelseC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) 0 thenT tryT (completeT autoT)]))"
 O	o911	ext_rule p911
 T	t911	o b904 b7
@@ -2461,10 +2496,13 @@ T	t923	o920 b430 b922
 B	b923	t923
 T	t924	o b923 b7
 B	b924	t924
-T	t925	o899 b7 b911 b919 b924
-B	b925	t925
-T	t926	o765 b925
-B	b926	t926
+T	t139	o899 b7 b137 b919 b924
+B	b139	t139
+T	t140	o117 b139
+B	b140	t140
+P	p144	Number 4406
+P	p145	Number 4628
+O	o145	location p144 p145
 P	p926	String holdsK_univ
 O	o926	rule p926
 VP	P926	P\\ H\\
@@ -2474,6 +2512,8 @@ S	s927	t768\\ h\\ t927
 B	b928	s927
 T	t928	o767 b928
 B	b929	t928
+T	t149	o93 b929
+B	b149	t149
 Vs	s929	s\\ H\\
 B	b930	s929
 T	t930	o485 b560 b930 b930
@@ -2481,6 +2521,8 @@ S	s930	t768\\ h\\ t930
 B	b931	s930
 T	t931	o767 b931
 B	b932	t931
+T	t153	o93 b932
+B	b153	t153
 T	t932	o515 b927 b878 b930
 B	b933	t932
 T	t933	o485 b769 b933 b933
@@ -2488,12 +2530,12 @@ S	s933	t768\\ h\\ t933
 B	b934	s933
 T	t934	o767 b934
 B	b935	t934
-T	t935	o875 b932 b935
-B	b936	t935
-T	t936	o875 b880 b936
-B	b937	t936
-T	t937	o875 b929 b937
-B	b938	t937
+T	t154	o875 b153 b935
+B	b154	t154
+T	t156	o875 b99 b154
+B	b156	t156
+T	t164	o875 b149 b156
+B	b164	t164
 P	p938	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-3) thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-2) thenT rw (sweepDnC (unfold_holdsK orelseC unfold_holds)) 0 thenT repeatT (firstT [completeT autoT; dT 0 thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_ge orelseC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) 0 thenT tryT (completeT autoT)]))"
 O	o938	ext_rule p938
 T	t938	o b931 b7
@@ -2525,10 +2567,13 @@ T	t950	o947 b430 b949
 B	b950	t950
 T	t951	o b950 b7
 B	b951	t951
-T	t952	o926 b7 b938 b946 b951
-B	b952	t952
-T	t953	o765 b952
-B	b953	t953
+T	t166	o926 b7 b164 b946 b951
+B	b166	t166
+T	t167	o145 b166
+B	b167	t167
+P	p170	Number 4630
+P	p174	Number 5005
+O	o175	location p170 p174
 P	p953	String safe4K_univ
 O	o953	rule p953
 Vn	n953	n\\ H\\
@@ -2538,6 +2583,8 @@ S	s954	t768\\ h\\ t954
 B	b955	s954
 T	t955	o767 b955
 B	b956	t955
+T	t182	o93 b956
+B	b182	t182
 NItt_hoas_bterm	Itt_hoas_bterm	Itt_hoas_bterm NIL
 NItt_hoas_bterm!BTerm	BTerm	BTerm Itt_hoas_bterm
 O	o956	BTerm
@@ -2554,6 +2601,8 @@ S	s959	t768\\ h\\ t959
 B	b960	s959
 T	t960	o767 b960
 B	b961	t960
+T	t183	o93 b961
+B	b183	t183
 NVirl4_tri!InvT	InvT	InvT Virl4_tri
 O	o961	InvT
 T	t961	o961
@@ -2565,6 +2614,8 @@ S	s963	t768\\ h\\ t963
 B	b964	s963
 T	t964	o767 b964
 B	b965	t964
+T	t191	o93 b965
+B	b191	t191
 B	b966	t442 ""
 T	t966	o444 b958 b966
 B	b967	t966
@@ -2575,6 +2626,8 @@ S	s968	t768\\ h\\ t968
 B	b969	s968
 T	t969	o767 b969
 B	b970	t969
+T	t192	o93 b970
+B	b192	t192
 T	t970	o531 b954 b959 b930 b878 b963 b968
 B	b971	t970
 T	t971	o485 b769 b971 b971
@@ -2582,18 +2635,18 @@ S	s971	t768\\ h\\ t971
 B	b972	s971
 T	t972	o767 b972
 B	b973	t972
-T	t973	o875 b970 b973
-B	b974	t973
-T	t974	o875 b965 b974
-B	b975	t974
-T	t975	o875 b880 b975
-B	b976	t975
-T	t976	o875 b932 b976
-B	b977	t976
-T	t977	o875 b961 b977
-B	b978	t977
-T	t978	o875 b956 b978
-B	b979	t978
+T	t200	o875 b192 b973
+B	b200	t200
+T	t201	o875 b191 b200
+B	b201	t201
+T	t209	o875 b99 b201
+B	b209	t209
+T	t210	o875 b153 b209
+B	b210	t210
+T	t218	o875 b183 b210
+B	b218	t218
+T	t220	o875 b182 b218
+B	b220	t220
 P	p979	String "(assumT 4 thenT assumT 5 thenT assumT 6 thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-3) thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-2) thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-1) thenT rw (sweepDnC unfold_safe4K thenC sweepDnC unfold_Cfg4) 0 thenT applyEquality << Know -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Store -> Know -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << BTerm{0} -> Store -> Know -> univ[1:l] >> thenT tryT (completeT autoT) thenT indEquality << Perv!bind{z. BTerm{0} -> Store -> Know -> univ[1:l]} >> thenT repeatT (firstT [completeT autoT; completeT (rw (sweepDnC unfold_Cfg4) 0 thenT autoT); completeT (rw (sweepDnC (foldC << Cfg4 >> unfold_Cfg4)) 0 thenT l4succ0_wfc thenT rw (sweepDnC unfold_Cfg4) 0 thenT autoT); decideEquality << Perv!bind{z. univ[1:l]} >> << BTerm{0} + unit >> thenT tryT (completeT autoT) thenT tryT (completeT (retv4_0_wf thenT autoT thenT nthHypT (-1))); dT 0 thenT tryT (completeT autoT); applyEquality << Know -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Store -> Know -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << BTerm{0} -> Store -> Know -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_holdsK orelseC unfold_holds orelseC unfold_ksub orelseC unfold_ktie orelseC unfold_lkfree)) 0 thenT tryT (completeT autoT); decideEquality << BTerm{0} >> << unit >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn)) 0 thenT tryT (completeT autoT)]))"
 O	o979	ext_rule p979
 T	t979	o b969 b7
@@ -2631,10 +2684,13 @@ T	t994	o991 b430 b993
 B	b994	t994
 T	t995	o b994 b7
 B	b995	t995
-T	t996	o953 b7 b979 b990 b995
-B	b996	t996
-T	t997	o765 b996
-B	b997	t997
+T	t222	o953 b7 b220 b990 b995
+B	b222	t222
+T	t229	o175 b222
+B	b229	t229
+P	p231	Number 5007
+P	p236	Number 5295
+O	o236	location p231 p236
 P	p997	String triple4K_univ
 O	o997	rule p997
 T	t998	o626 b963 b927 b959 b968
@@ -2644,14 +2700,14 @@ S	s999	t768\\ h\\ t999
 B	b999	s999
 T	t1000	o767 b999
 B	b1000	t1000
-T	t1001	o875 b970 b1000
-B	b1001	t1001
-T	t1002	o875 b961 b1001
-B	b1002	t1002
-T	t1003	o875 b929 b1002
-B	b1003	t1003
-T	t1004	o875 b965 b1003
-B	b1004	t1004
+T	t241	o875 b192 b1000
+B	b241	t241
+T	t242	o875 b183 b241
+B	b242	t242
+T	t250	o875 b149 b242
+B	b250	t250
+T	t251	o875 b191 b250
+B	b251	t251
 P	p1004	String "(assumT 2 thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-1) thenT rw (sweepDnC (unfold_triple4K)) 0 thenT repeatT (firstT [completeT autoT; dT 0 thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_ge orelseC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) 0 thenT tryT (completeT autoT)]))"
 O	o1004	ext_rule p1004
 T	t1005	o b960 b980
@@ -2683,10 +2739,13 @@ T	t1016	o1013 b430 b1015
 B	b1016	t1016
 T	t1017	o b1016 b7
 B	b1017	t1017
-T	t1018	o997 b7 b1004 b1012 b1017
-B	b1018	t1018
-T	t1019	o765 b1018
-B	b1019	t1019
+T	t256	o997 b7 b251 b1012 b1017
+B	b256	t256
+T	t257	o236 b256
+B	b257	t257
+P	p262	Number 5355
+P	p268	Number 5425
+O	o268	location p262 p268
 NSummary!rewrite	rewrite	rewrite Summary
 P	p1019	String safe4K_zero
 O	o1019	rewrite p1019
@@ -2714,8 +2773,11 @@ T	t1028	o771 b1027
 B	b1028	t1028
 T	t1029	o1019 b1020 b1021 b1028 b7
 B	b1029	t1029
-T	t1030	o765 b1029
-B	b1030	t1030
+T	t273	o268 b1029
+B	b273	t273
+P	p276	Number 5427
+P	p277	Number 6162
+O	o277	location p276 p277
 NSummary!cond_rewrite	cond_rewrite	cond_rewrite Summary
 P	p1030	String safe4K_succ
 O	o1030	cond_rewrite p1030
@@ -2902,8 +2964,11 @@ T	t1117	o771 b1116
 B	b1117	t1117
 T	t1118	o1030 b7 b1032 b1035 b1070 b1117 b7
 B	b1118	t1118
-T	t1119	o765 b1118
-B	b1119	t1119
+T	t284	o277 b1118
+B	b284	t284
+P	p290	Number 6189
+P	p298	Number 6351
+O	o298	location p290 p298
 P	p1119	String ksub_wf
 O	o1119	rule p1119
 T	t1120	o804 b881
@@ -2911,10 +2976,10 @@ S	s1120	t768\\ h\\ t1120
 B	b1120	s1120
 T	t1121	o767 b1120
 B	b1121	t1121
-T	t1122	o875 b880 b1121
-B	b1122	t1122
-T	t1123	o875 b877 b1122
-B	b1123	t1123
+T	t302	o875 b99 b1121
+B	b302	t302
+T	t307	o875 b98 b302
+B	b307	t307
 P	p1123	String "(univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT ksub_univ thenT tryT (completeT autoT))"
 O	o1123	ext_rule p1123
 T	t1124	o776 b1120 b887
@@ -2940,10 +3005,13 @@ T	t1132	o1129 b430 b1131
 B	b1132	t1132
 T	t1133	o b1132 b7
 B	b1133	t1133
-T	t1134	o1119 b7 b1123 b1128 b1133
-B	b1134	t1134
-T	t1135	o765 b1134
-B	b1135	t1135
+T	t308	o1119 b7 b307 b1128 b1133
+B	b308	t308
+T	t311	o298 b308
+B	b311	t311
+P	p313	Number 6353
+P	p329	Number 6563
+O	o329	location p313 p329
 P	p1135	String ktie_wf
 O	o1135	rule p1135
 T	t1136	o804 b906
@@ -2951,12 +3019,12 @@ S	s1136	t768\\ h\\ t1136
 B	b1136	s1136
 T	t1137	o767 b1136
 B	b1137	t1137
-T	t1138	o875 b905 b1137
-B	b1138	t1138
-T	t1139	o875 b902 b1138
-B	b1139	t1139
-T	t1140	o875 b880 b1139
-B	b1140	t1140
+T	t334	o875 b120 b1137
+B	b334	t334
+T	t336	o875 b119 b334
+B	b336	t336
+T	t342	o875 b99 b336
+B	b342	t342
 P	p1140	String "(univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT ktie_univ thenT tryT (completeT autoT))"
 O	o1140	ext_rule p1140
 T	t1141	o776 b1136 b914
@@ -2982,10 +3050,13 @@ T	t1149	o1146 b430 b1148
 B	b1149	t1149
 T	t1150	o b1149 b7
 B	b1150	t1150
-T	t1151	o1135 b7 b1140 b1145 b1150
-B	b1151	t1151
-T	t1152	o765 b1151
-B	b1152	t1152
+T	t345	o1135 b7 b342 b1145 b1150
+B	b345	t345
+T	t346	o329 b345
+B	b346	t346
+P	p351	Number 6565
+P	p352	Number 6777
+O	o352	location p351 p352
 P	p1152	String holdsK_wf
 O	o1152	rule p1152
 T	t1153	o804 b933
@@ -2993,12 +3064,12 @@ S	s1153	t768\\ h\\ t1153
 B	b1153	s1153
 T	t1154	o767 b1153
 B	b1154	t1154
-T	t1155	o875 b932 b1154
-B	b1155	t1155
-T	t1156	o875 b880 b1155
-B	b1156	t1156
-T	t1157	o875 b929 b1156
-B	b1157	t1157
+T	t354	o875 b153 b1154
+B	b354	t354
+T	t355	o875 b99 b354
+B	b355	t355
+T	t358	o875 b149 b355
+B	b358	t358
 P	p1157	String "(univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT holdsK_univ thenT tryT (completeT autoT))"
 O	o1157	ext_rule p1157
 T	t1158	o776 b1153 b941
@@ -3024,10 +3095,13 @@ T	t1166	o1163 b430 b1165
 B	b1166	t1166
 T	t1167	o b1166 b7
 B	b1167	t1167
-T	t1168	o1152 b7 b1157 b1162 b1167
-B	b1168	t1168
-T	t1169	o765 b1168
-B	b1169	t1169
+T	t362	o1152 b7 b358 b1162 b1167
+B	b362	t362
+T	t363	o352 b362
+B	b363	t363
+P	p368	Number 6779
+P	p369	Number 7144
+O	o369	location p368 p369
 P	p1169	String safe4K_wf
 O	o1169	rule p1169
 T	t1170	o804 b971
@@ -3035,18 +3109,18 @@ S	s1170	t768\\ h\\ t1170
 B	b1170	s1170
 T	t1171	o767 b1170
 B	b1171	t1171
-T	t1172	o875 b970 b1171
-B	b1172	t1172
-T	t1173	o875 b965 b1172
-B	b1173	t1173
-T	t1174	o875 b880 b1173
-B	b1174	t1174
-T	t1175	o875 b932 b1174
-B	b1175	t1175
-T	t1176	o875 b961 b1175
-B	b1176	t1176
-T	t1177	o875 b956 b1176
-B	b1177	t1177
+T	t403	o875 b192 b1171
+B	b403	t403
+T	t404	o875 b191 b403
+B	b404	t404
+T	t405	o875 b99 b404
+B	b405	t405
+T	t411	o875 b153 b405
+B	b411	t411
+T	t412	o875 b183 b411
+B	b412	t412
+T	t418	o875 b182 b412
+B	b418	t418
 P	p1177	String "(univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT safe4K_univ thenT tryT (completeT autoT))"
 O	o1177	ext_rule p1177
 T	t1178	o776 b1170 b985
@@ -3072,10 +3146,13 @@ T	t1186	o1183 b430 b1185
 B	b1186	t1186
 T	t1187	o b1186 b7
 B	b1187	t1187
-T	t1188	o1169 b7 b1177 b1182 b1187
-B	b1188	t1188
-T	t1189	o765 b1188
-B	b1189	t1189
+T	t419	o1169 b7 b418 b1182 b1187
+B	b419	t419
+T	t421	o369 b419
+B	b421	t421
+P	p421	Number 7146
+P	p422	Number 7316
+O	o427	location p421 p422
 P	p1189	String starK_univ
 O	o1189	rule p1189
 VR	R1189	R\\ H\\
@@ -3085,6 +3162,8 @@ S	s1190	t768\\ h\\ t1190
 B	b1191	s1190
 T	t1191	o767 b1191
 B	b1192	t1191
+T	t434	o93 b1192
+B	b434	t434
 T	t1192	o640 b927 b1190
 B	b1193	t1192
 T	t1193	o485 b442 b1193 b1193
@@ -3092,10 +3171,10 @@ S	s1193	t768\\ h\\ t1193
 B	b1194	s1193
 T	t1194	o767 b1194
 B	b1195	t1194
-T	t1195	o875 b1192 b1195
-B	b1196	t1195
-T	t1196	o875 b929 b1196
-B	b1197	t1196
+T	t441	o875 b434 b1195
+B	b441	t441
+T	t444	o875 b149 b441
+B	b444	t444
 P	p1197	String "(assumT 1 thenT assumT 2 thenT rw (sweepDnC unfold_starK) 0 thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-2) thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-1) thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (0) thenT rw (sweepDnC (unfold_holdsK orelseC unfold_holds)) 0 thenT repeatT (firstT [completeT autoT; dT 0 thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_ge orelseC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) 0 thenT tryT (completeT autoT)]))"
 O	o1197	ext_rule p1197
 T	t1197	o b1191 b7
@@ -3125,10 +3204,13 @@ T	t1208	o1205 b430 b1207
 B	b1208	t1208
 T	t1209	o b1208 b7
 B	b1209	t1209
-T	t1210	o1189 b7 b1197 b1204 b1209
-B	b1210	t1210
-T	t1211	o765 b1210
-B	b1211	t1211
+T	t450	o1189 b7 b444 b1204 b1209
+B	b450	t450
+T	t451	o427 b450
+B	b459	t451
+P	p459	Number 7318
+P	p460	Number 7440
+O	o463	location p459 p460
 P	p1211	String liftK_univ
 O	o1211	rule p1211
 B	b1212	t445
@@ -3137,6 +3219,8 @@ S	s1212	t768\\ h\\ t1212
 B	b1213	s1212
 T	t1213	o767 b1213
 B	b1214	t1213
+T	t470	o93 b1214
+B	b476	t470
 T	t1214	o659 b927
 B	b1215	t1214
 T	t1215	o485 b442 b1215 b1215
@@ -3144,8 +3228,8 @@ S	s1215	t768\\ h\\ t1215
 B	b1216	s1215
 T	t1216	o767 b1216
 B	b1217	t1216
-T	t1217	o875 b1214 b1217
-B	b1218	t1217
+T	t476	o875 b476 b1217
+B	b485	t476
 P	p1218	String "(assumT 1 thenT rw (sweepDnC unfold_liftK) 0 thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (-1) thenT rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) (0) thenT repeatT (firstT [completeT autoT; dT 0 thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT); rw (sweepDnC (unfold_ge orelseC (unfold_AssnK orelseC unfold_InvT orelseC unfold_Locks orelseC unfold_Heap orelseC unfold_Store orelseC unfold_Assn))) 0 thenT tryT (completeT autoT)]))"
 O	o1218	ext_rule p1218
 T	t1218	o b1213 b7
@@ -3173,10 +3257,13 @@ T	t1228	o1225 b430 b1227
 B	b1228	t1228
 T	t1229	o b1228 b7
 B	b1229	t1229
-T	t1230	o1211 b7 b1218 b1224 b1229
-B	b1230	t1230
-T	t1231	o765 b1230
-B	b1231	t1231
+T	t485	o1211 b7 b485 b1224 b1229
+B	b486	t485
+T	t486	o463 b486
+B	b514	t486
+P	p515	Number 7469
+P	p516	Number 7584
+O	o516	location p515 p516
 P	p1231	String ksub_refl
 O	o1231	rule p1231
 T	t1232	o451 b878 b878
@@ -3184,8 +3271,8 @@ S	s1232	t768\\ h\\ t1232
 B	b1232	s1232
 T	t1233	o767 b1232
 B	b1233	t1233
-T	t1234	o875 b880 b1233
-B	b1234	t1234
+T	t519	o875 b99 b1233
+B	b520	t519
 P	p1234	String "(assumT 1 thenT rw (sweepDnC unfold_Know) 2 thenT rw (sweepDnC unfold_ksub) 0 thenT dT 0 thenT tryT (completeT autoT) thenT dT 0 thenT tryT (completeT autoT))"
 O	o1234	ext_rule p1234
 T	t1235	o776 b1232 b886
@@ -3211,10 +3298,13 @@ T	t1243	o1240 b430 b1242
 B	b1243	t1243
 T	t1244	o b1243 b7
 B	b1244	t1244
-T	t1245	o1231 b7 b1234 b1239 b1244
-B	b1245	t1245
-T	t1246	o765 b1245
-B	b1246	t1246
+T	t520	o1231 b7 b520 b1239 b1244
+B	b530	t520
+T	t530	o516 b530
+B	b541	t530
+P	p541	Number 7586
+P	p542	Number 7862
+O	o544	location p541 p542
 P	p1246	String ksub_trans
 O	o1246	rule p1246
 NSummary!term_param	term_param	term_param Summary
@@ -3230,6 +3320,8 @@ S	s1249	t768\\ h\\ t1249
 B	b1250	s1249
 T	t1250	o767 b1250
 B	b1251	t1250
+T	t547	o93 b1251
+B	b547	t547
 Vg2	g2	g2\\ H\\
 B	b1252	g2
 T	t1252	o485 b435 b1252 b1252
@@ -3237,6 +3329,8 @@ S	s1252	t768\\ h\\ t1252
 B	b1253	s1252
 T	t1253	o767 b1253
 B	b1254	t1253
+T	t625	o93 b1254
+B	b625	t625
 T	t1254	o451 b875 b1247
 S	s1254	t768\\ h\\ t1254
 B	b1255	s1254
@@ -3256,12 +3350,12 @@ T	t1260	o875 b1258 b1260
 B	b1261	t1260
 T	t1261	o875 b1256 b1261
 B	b1262	t1261
-T	t1262	o875 b1254 b1262
-B	b1263	t1262
-T	t1263	o875 b1251 b1263
-B	b1264	t1263
-T	t1264	o875 b877 b1264
-B	b1265	t1264
+T	t639	o875 b625 b1262
+B	b639	t639
+T	t643	o875 b547 b639
+B	b644	t643
+T	t644	o875 b98 b644
+B	b658	t644
 P	p1265	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT rw (sweepDnC unfold_Know) 2 thenT rw (sweepDnC unfold_Know) 3 thenT rw (sweepDnC unfold_Know) 4 thenT rw (sweepDnC unfold_ksub) 5 thenT rw (sweepDnC unfold_ksub) 6 thenT rw (sweepDnC unfold_ksub) 0 thenT dT 0 thenT tryT (completeT autoT) thenT dT 0 thenT tryT (completeT autoT))"
 O	o1265	ext_rule p1265
 T	t1265	o b1257 b7
@@ -3284,10 +3378,13 @@ T	t1273	o1265 b773 b1273 b7 b7
 B	b1274	t1273
 T	t1274	o771 b1274
 B	b1275	t1274
-T	t1275	o1246 b1249 b1265 b1275 b7
-B	b1276	t1275
-T	t1276	o765 b1276
-B	b1277	t1276
+T	t658	o1246 b1249 b658 b1275 b7
+B	b667	t658
+T	t667	o544 b667
+B	b668	t667
+P	p670	Number 7946
+P	p671	Number 8272
+O	o671	location p670 p671
 P	p1277	String holdsK_mono
 O	o1277	rule p1277
 T	t1277	o1247 b878
@@ -3312,14 +3409,14 @@ T	t1285	o875 b1283 b1285
 B	b1286	t1285
 T	t1286	o875 b1281 b1286
 B	b1287	t1286
-T	t1287	o875 b932 b1287
-B	b1288	t1287
-T	t1288	o875 b1251 b1288
-B	b1289	t1288
-T	t1289	o875 b880 b1289
-B	b1290	t1289
-T	t1290	o875 b929 b1290
-B	b1291	t1290
+T	t675	o875 b153 b1287
+B	b675	t675
+T	t681	o875 b547 b675
+B	b681	t681
+T	t682	o875 b99 b681
+B	b682	t682
+T	t688	o875 b149 b682
+B	b688	t688
 P	p1291	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT rw (sweepDnC unfold_holdsK) 7 thenT rw (sweepDnC unfold_holdsK) 0 thenT dT 7 thenT dT 8 thenT withT << 'g0 >> (dT 0) thenLT [tryT (completeT autoT); dT 0 thenLT [ksub_trans << 'g >> thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))); nthHypT 9]; rw (repeatC (sweepDnC (unfold_AssnK orelseC unfold_Assn))) 2 thenT rw (sweepDnC unfold_holds) 0 thenT repeatT (firstT [completeT autoT; dT 0 thenT tryT (completeT autoT); univTypeT << univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT); applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT)])])"
 O	o1291	ext_rule p1291
 T	t1291	o b1282 b7
@@ -3344,10 +3441,13 @@ T	t1300	o1291 b773 b1300 b7 b7
 B	b1301	t1300
 T	t1301	o771 b1301
 B	b1302	t1301
-T	t1302	o1277 b1279 b1291 b1302 b7
-B	b1303	t1302
-T	t1303	o765 b1303
-B	b1304	t1303
+T	t689	o1277 b1279 b688 b1302 b7
+B	b689	t689
+T	t703	o671 b689
+B	b703	t703
+P	p706	Number 8316
+P	p707	Number 8562
+O	o707	location p706 p707
 P	p1304	String holdsK_lift_intro
 O	o1304	rule p1304
 T	t1304	o522 b927 b930
@@ -3362,12 +3462,12 @@ T	t1307	o767 b1307
 B	b1308	t1307
 T	t1308	o875 b1306 b1308
 B	b1309	t1308
-T	t1309	o875 b932 b1309
-B	b1310	t1309
-T	t1310	o875 b880 b1310
-B	b1311	t1310
-T	t1311	o875 b1214 b1311
-B	b1312	t1311
+T	t717	o875 b153 b1309
+B	b717	t717
+T	t718	o875 b99 b717
+B	b718	t718
+T	t731	o875 b476 b718
+B	b731	t731
 P	p1312	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT rw (sweepDnC (unfold_holdsK orelseC unfold_liftK)) 0 thenT withT << 'g >> (dT 0) thenLT [tryT (completeT autoT); dT 0 thenLT [tryT (completeT autoT); rw reduceC 0 thenT nthHypT 5]; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); dT 0 thenT tryT (completeT autoT)])))])"
 O	o1312	ext_rule p1312
 T	t1312	o b1305 b7
@@ -3388,20 +3488,23 @@ T	t1319	o1312 b773 b1319 b7 b7
 B	b1320	t1319
 T	t1320	o771 b1320
 B	b1321	t1320
-T	t1321	o1304 b7 b1312 b1321 b7
-B	b1322	t1321
-T	t1322	o765 b1322
-B	b1323	t1322
+T	t732	o1304 b7 b731 b1321 b7
+B	b732	t732
+T	t749	o707 b732
+B	b749	t749
+P	p755	Number 8564
+P	p756	Number 8812
+O	o756	location p755 p756
 P	p1323	String holdsK_lift_elim
 O	o1323	rule p1323
 T	t1323	o875 b1308 b1306
 B	b1324	t1323
-T	t1324	o875 b932 b1324
-B	b1325	t1324
-T	t1325	o875 b880 b1325
-B	b1326	t1325
-T	t1326	o875 b1214 b1326
-B	b1327	t1326
+T	t766	o875 b153 b1324
+B	b766	t766
+T	t767	o875 b99 b766
+B	b767	t767
+T	t772	o875 b476 b767
+B	b772	t772
 P	p1327	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT rw (sweepDnC (unfold_holdsK orelseC unfold_liftK)) 5 thenT dT 5 thenT dT 6 thenT rw reduceC (-1) thenT nthHypT (-1))"
 O	o1327	ext_rule p1327
 T	t1327	o b1307 b7
@@ -3422,98 +3525,314 @@ T	t1334	o1327 b773 b1334 b7 b7
 B	b1335	t1334
 T	t1335	o771 b1335
 B	b1336	t1335
-T	t1336	o1323 b1279 b1327 b1336 b7
-B	b1337	t1336
-T	t1337	o765 b1337
-B	b1338	t1337
-T	t1338	o b1338 b7
-B	b1339	t1338
-T	t1339	o b1323 b1339
-B	b1340	t1339
-T	t1340	o b1304 b1340
-B	b1341	t1340
-T	t1341	o b1277 b1341
-B	b1342	t1341
-T	t1342	o b1246 b1342
-B	b1343	t1342
-T	t1343	o b1231 b1343
-B	b1344	t1343
-T	t1344	o b1211 b1344
-B	b1345	t1344
-T	t1345	o b1189 b1345
-B	b1346	t1345
-T	t1346	o b1169 b1346
-B	b1347	t1346
-T	t1347	o b1152 b1347
-B	b1348	t1347
-T	t1348	o b1135 b1348
-B	b1349	t1348
-T	t1349	o b1119 b1349
-B	b1350	t1349
-T	t1350	o b1030 b1350
-B	b1351	t1350
-T	t1351	o b1019 b1351
-B	b1352	t1351
-T	t1352	o b997 b1352
-B	b1353	t1352
-T	t1353	o b953 b1353
-B	b1354	t1353
-T	t1354	o b926 b1354
-B	b1355	t1354
-T	t1355	o b899 b1355
-B	b1356	t1355
-T	t1356	o b874 b1356
-B	b1357	t1356
-T	t1357	o b860 b1357
-B	b1358	t1357
-T	t1358	o b845 b1358
-B	b1359	t1358
-T	t1359	o b831 b1359
-B	b1360	t1359
-T	t1360	o b817 b1360
-B	b1361	t1360
-T	t1361	o b803 b1361
-B	b1362	t1361
-T	t1362	o b765 b1362
-B	b1363	t1362
-T	t1363	o b748 b1363
-B	b1364	t1363
-T	t1364	o b730 b1364
-B	b1365	t1364
-T	t1365	o b716 b1365
-B	b1366	t1365
-T	t1366	o b702 b1366
-B	b1367	t1366
-T	t1367	o b687 b1367
-B	b1368	t1367
-T	t1368	o b680 b1368
-B	b1369	t1368
-T	t1369	o b674 b1369
-B	b1370	t1369
-T	t1370	o b666 b1370
-B	b1371	t1370
-T	t1371	o b657 b1371
-B	b1372	t1371
-T	t1372	o b638 b1372
-B	b1373	t1372
-T	t1373	o b624 b1373
-B	b1374	t1373
-T	t1374	o b529 b1374
-B	b1375	t1374
-T	t1375	o b513 b1375
-B	b1376	t1375
-T	t1376	o b469 b1376
-B	b1377	t1376
-T	t1377	o b449 b1377
-B	b1378	t1377
-T	t1378	o b440 b1378
-B	b1379	t1378
-T	t1379	o b433 b1379
-B	b1380	t1379
-T	t1380	o b417 b1380
-B	b1381	t1380
-T	t1381	o b410 b1381
-B	b1382	t1381
-T	t1382	o b402 b1382
-B	b1383	t1382
-T	t1383	o b2 b1383
+T	t774	o1323 b1279 b772 b1336 b7
+B	b774	t774
+T	t775	o756 b774
+B	b775	t775
+P	p775	String term_frame_eK
+O	o780	rule p775
+VsR	sR	sR\\ H\\
+B	b795	sR
+T	t795	o485 b560 b795 b795
+S	s795	t768\\ h\\ t795
+B	b796	s795
+T	t796	o767 b796
+B	b811	t796
+Vsp	sp	sp\\ H\\
+B	b825	sp
+T	t825	o485 b560 b825 b825
+S	s825	t768\\ h\\ t825
+B	b839	s825
+T	t839	o767 b839
+B	b854	t839
+S	s854	t768\\ h\\ t1074
+B	b868	s854
+T	t868	o767 b868
+B	b893	t868
+T	t893	o644 b825 b930 b795
+H	h893	a t893
+T	t902	o515 b1190 b878 b795
+H	h902	b t902
+H	h903	d t1078
+P	p903	Var v
+O	o903	var p903
+T	t919	o903
+B	b920	t919
+T	t920	o523 b968 b920
+B	b947	t920
+T	t947	o640 b947 b1190
+B	b991	t947 v
+T	t991	o542 b991
+B	b1013	t991
+T	t1013	o523 b1013 b552
+B	b1129	t1013
+T	t1129	o515 b1129 b878 b825
+B	b1146	t1129 w
+T	t1146	o550 b1075 b1146 b557
+S	s1146	t768\\ h h893 h902 h903\\ t1146
+B	b1163	s1146
+T	t1163	o767 b1163
+B	b1183	t1163
+T	t1183	o875 b893 b1183
+B	b1205	t1183
+T	t1205	o875 b1192 b1205
+B	b1225	t1205
+T	t1225	o875 b970 b1225
+B	b1240	t1225
+T	t1240	o875 b880 b1240
+B	b1384	t1240
+T	t1384	o875 b854 b1384
+B	b1385	t1384
+T	t1385	o875 b811 b1385
+B	b1386	t1385
+T	t1386	o875 b932 b1386
+B	b1387	t1386
+T	t1387	o875 b961 b1387
+B	b1388	t1387
+P	p1388	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT assertT << all z: BTerm{0} + unit. (decide{'z; w. holdsK{'Q 'w; 'g; 's}; x. void} => decide{'z; w. holdsK{lambda{v. starK{'Q 'v; 'R}} 'w; 'g; 'sp}; x. void}) >> thenLT [(dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0])))) thenMT dT 13 thenLT [rw reduceC 0 thenT rw reduceC 14 thenT rw (sweepDnC unfold_holdsK) 0 thenT withT << 'g >> (dT 0) thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0]))); dT 0 thenLT [ksub_refl thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0]))); rw (sweepDnC (unfold_holds orelseC unfold_starK) thenC reduceC) 0 thenT withT << 's >> (dT 0) thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0]))); withT << 'sR >> (dT 0) thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0]))); dT 0 thenLT [nthHypT 2; dT 0 thenLT [nthHypT 14; nthHypT 3]]; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0])))]; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0])))]]; tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0])))]; rw reduceC 14 thenT dT 14]; (instHypT [<< retv4{'e} >>] 13 thenAT tryT (completeT (retv4_0_wf thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); dT 0])))))) thenMT (dT (-1) thenLT [nthHypT 4; nthHypT (-1)])])"
+O	o1388	ext_rule p1388
+T	t1388	o b868 b7
+B	b1389	t1388
+T	t1389	o b1191 b1389
+B	b1390	t1389
+T	t1390	o b969 b1390
+B	b1391	t1390
+T	t1391	o b879 b1391
+B	b1392	t1391
+T	t1392	o b839 b1392
+B	b1393	t1392
+T	t1393	o b796 b1393
+B	b1394	t1393
+T	t1394	o b931 b1394
+B	b1395	t1394
+T	t1395	o b960 b1395
+B	b1396	t1395
+T	t1396	o776 b1163 b1396
+B	b1397	t1396
+T	t1397	o775 b1397 b790
+B	b1398	t1397
+T	t1398	o774 b1398 b7
+B	b1399	t1398
+T	t1399	o1388 b773 b1399 b7 b7
+B	b1400	t1399
+T	t1400	o771 b1400
+B	b1401	t1400
+T	t1401	o780 b7 b1388 b1401 b7
+B	b1402	t1401
+T	t1402	o765 b1402
+B	b1403	t1402
+P	p1403	String safe4K_frame_aux
+O	o1403	rule p1403
+P	p1404	Var sp
+O	o1404	var p1404
+T	t1404	o1404
+B	b1404	t1404
+P	p1405	Var sR
+O	o1405	var p1405
+T	t1405	o1405
+B	b1405	t1405
+T	t1406	o644 b1404 b555 b1405
+B	b1406	t1406
+T	t1407	o515 b1190 b554 b1405
+B	b1407	t1407
+T	t1408	o531 b479 b548 b555 b554 b963 b968
+B	b1408	t1408
+T	t1409	o531 b479 b548 b1404 b554 b963 b1013
+B	b1409	t1409
+T	t1410	o460 b1408 b1409
+B	b1410	t1410
+T	t1411	o460 b1407 b1410
+B	b1411	t1411
+T	t1412	o460 b1406 b1411
+B	b1412	t1412 g
+T	t1413	o459 b435 b1412
+B	b1413	t1413 sp
+T	t1414	o459 b560 b1413
+B	b1414	t1414 sR
+T	t1415	o459 b560 b1414
+B	b1415	t1415 s
+T	t1416	o459 b560 b1415
+B	b1416	t1416 e
+T	t1417	o459 b958 b1416
+B	b1417	t1417 n
+T	t1418	o459 b629 b1417
+S	s1418	t768\\ h\\ t1418
+B	b1418	s1418
+T	t1419	o767 b1418
+B	b1419	t1419
+T	t1420	o875 b1192 b1419
+B	b1420	t1420
+T	t1421	o875 b970 b1420
+B	b1421	t1421
+T	t1422	o875 b965 b1421
+B	b1422	t1422
+P	p1422	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 5 thenLT [(dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (rw (higherC safe4K_zero) 0 thenT autoT); (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (rw (higherC safe4K_succ) 14 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (rw (higherC safe4K_succ) 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT dT 14 thenMT (dT 0 thenLT [(dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 14 16 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT copyHypT 12 (-1) thenMT copyHypT 13 (-1) thenMT copyHypT 17 (-1) thenMT (term_frame_eK thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); nthHypT 16]); (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT copyHypT 22 (-1) thenMT copyHypT 12 (-1) thenMT (frame_in_e thenLT [(tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); (instVarT 15 26 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 29 17 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 30 18 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 31 19 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 32 thenLT [nthHypT 20; dT (-1) thenLT [nthHypT 21; dT (-1) thenLT [nthHypT 28; dT (-1) thenLT [nthHypT 23; dT (-1) thenT dT 0 thenLT [nthHypT 32; (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 33 34 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 36 thenLT [nthHypT 35; dT 36 thenT dT 37 thenT dT 38 thenT dT 39 thenT dT 40 thenT dT 41 thenT dT 42 thenT copyHypT 42 (-1) thenT copyHypT 27 (-1) thenT frame_out_e thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0]))); (introVarT 46 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (introVarT 37 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (introVarT 38 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenLT [nthHypT 39; dT 0 thenLT [nthHypT 40; dT 0 thenLT [nthHypT 41; dT 0 thenLT [nthHypT 48; (instFstT 6 34 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 49 36 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 50 9 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 51 46 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 52 38 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 53 thenLT [nthHypT 47; dT (-1) thenLT [holdsK_mono << 'g >> thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (nthHypT 39); completeT (nthHypT 13)]))); dT (-1) thenLT [nthHypT 43; nthHypT (-1)]]])]]]])]])]]]]])])])]))"
+O	o1422	ext_rule p1422
+P	p1423	String ""
+O	o1423	tactic_arg p1423
+T	t1423	o b969 b1198
+B	b1423	t1423
+T	t1424	o b964 b1423
+B	b1424	t1424
+T	t1425	o776 b1418 b1424
+B	b1425	t1425
+T	t1426	o1423 b1425 b790
+B	b1426	t1426
+T	t1427	o774 b1426 b7
+B	b1427	t1427
+T	t1428	o1422 b773 b1427 b7 b7
+B	b1428	t1428
+T	t1429	o771 b1428
+B	b1429	t1429
+T	t1430	o1403 b7 b1422 b1429 b7
+B	b1430	t1430
+T	t1431	o765 b1430
+B	b1431	t1431
+P	p1431	String triple4K_frame
+O	o1431	rule p1431
+S	s1431	t768\\ h\\ t998
+B	b1432	s1431
+T	t1432	o767 b1432
+B	b1433	t1432
+T	t1433	o626 b963 b1193 b959 b1013
+S	s1433	t768\\ h\\ t1433
+B	b1434	s1433
+T	t1434	o767 b1434
+B	b1435	t1434
+T	t1435	o875 b1433 b1435
+B	b1436	t1435
+T	t1436	o875 b970 b1436
+B	b1437	t1436
+T	t1437	o875 b961 b1437
+B	b1438	t1437
+T	t1438	o875 b1192 b1438
+B	b1439	t1438
+T	t1439	o875 b929 b1439
+B	b1440	t1439
+T	t1440	o875 b965 b1440
+B	b1441	t1440
+P	p1441	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT rw (sweepDnC unfold_triple4K) 7 thenT rw (sweepDnC unfold_triple4K) 0 thenT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 0 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT rw (sweepDnC unfold_holdsK) 11 thenMT dT 11 thenMT dT 12 thenMT rw (sweepDnC (unfold_holds orelseC unfold_starK) thenC reduceC) 13 thenMT dT 13 thenMT dT 14 thenMT dT 15 thenMT dT 16 thenMT (assertT << holdsK{'P; 'g; 's2} >> thenAT (holdsK_mono << 'g0 >> thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))))) thenMT (assertT << holdsK{'R; 'g; 's3} >> thenAT (holdsK_mono << 'g0 >> thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))))) thenMT (instVarT 7 8 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 20 13 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 21 10 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 22 thenLT [nthHypT 18; (assertT << all n: nat. all e: BTerm{0}. all s: Store. all sR: Store. all sp: Store. all g: Know. (st_union{'sp; 's; 'sR} => holdsK{'R; 'g; 'sR} => safe4K{'n; 'e; 's; 'g; 'J; 'Q} => safe4K{'n; 'e; 'sp; 'g; 'J; lambda{v. starK{'Q 'v; 'R}}}) >> thenAT (safe4K_frame_aux thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT)]))))) thenMT (instVarT 23 8 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instHypT [<< 'e >>] 24 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 25 13 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 26 14 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 27 9 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (instVarT 28 10 thenAT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC unfold_holds) 0 thenT univTypeT << univ[1:l] >> thenT applyEquality << Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT applyEquality << Know -> Store -> univ[1:l] >> thenT tryT (completeT autoT) thenT rw (sweepDnC (foldC << Assn >> unfold_Assn)) 0 thenT rw (sweepDnC (foldC << AssnK >> unfold_AssnK)) 0 thenT autoT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT)); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 32 thenT autoT); completeT (rw (sweepDnC unfold_Cfg4) 34 thenT autoT); completeT (l4succ0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rw (sweepDnC unfold_Cfg4) (-1) thenT rw (sweepDnC unfold_Cfg4) (-2) thenT autoT); dT 0])))) thenMT (dT 29 thenLT [nthHypT 15; dT (-1) thenLT [nthHypT 19; dT (-1) thenLT [nthHypT 22; nthHypT (-1)]]])]))"
+O	o1441	ext_rule p1441
+T	t1441	o b1432 b7
+B	b1442	t1441
+T	t1442	o b969 b1442
+B	b1443	t1442
+T	t1443	o b960 b1443
+B	b1444	t1443
+T	t1444	o b1191 b1444
+B	b1445	t1444
+T	t1445	o b928 b1445
+B	b1446	t1445
+T	t1446	o b964 b1446
+B	b1447	t1446
+T	t1447	o776 b1434 b1447
+B	b1448	t1447
+T	t1448	o1423 b1448 b790
+B	b1449	t1448
+T	t1449	o774 b1449 b7
+B	b1450	t1449
+T	t1450	o1441 b773 b1450 b7 b7
+B	b1451	t1450
+T	t1451	o771 b1451
+B	b1452	t1451
+T	t1452	o1431 b7 b1441 b1452 b7
+B	b1453	t1452
+T	t1453	o765 b1453
+B	b1454	t1453
+T	t1454	o b1454 b7
+B	b1455	t1454
+T	t1455	o b1431 b1455
+B	b1456	t1455
+T	t1456	o b1403 b1456
+B	b1457	t1456
+T	t1457	o b775 b1457
+B	b1458	t1457
+T	t1458	o b749 b1458
+B	b1459	t1458
+T	t1459	o b703 b1459
+B	b1460	t1459
+T	t1460	o b668 b1460
+B	b1461	t1460
+T	t1461	o b541 b1461
+B	b1462	t1461
+T	t1462	o b514 b1462
+B	b1463	t1462
+T	t1463	o b459 b1463
+B	b1464	t1463
+T	t1464	o b421 b1464
+B	b1465	t1464
+T	t1465	o b363 b1465
+B	b1466	t1465
+T	t1466	o b346 b1466
+B	b1467	t1466
+T	t1467	o b311 b1467
+B	b1468	t1467
+T	t1468	o b284 b1468
+B	b1469	t1468
+T	t1469	o b273 b1469
+B	b1470	t1469
+T	t1470	o b257 b1470
+B	b1471	t1470
+T	t1471	o b229 b1471
+B	b1472	t1471
+T	t1472	o b167 b1472
+B	b1473	t1472
+T	t1473	o b140 b1473
+B	b1474	t1473
+T	t1474	o b108 b1474
+B	b1475	t1474
+T	t1475	o b83 b1475
+B	b1476	t1475
+T	t1476	o b70 b1476
+B	b1477	t1476
+T	t1477	o b61 b1477
+B	b1478	t1477
+T	t1478	o b49 b1478
+B	b1479	t1478
+T	t1479	o b41 b1479
+B	b1480	t1479
+T	t1480	o b23 b1480
+B	b1481	t1480
+T	t1481	o b765 b1481
+B	b1482	t1481
+T	t1482	o b748 b1482
+B	b1483	t1482
+T	t1483	o b730 b1483
+B	b1484	t1483
+T	t1484	o b716 b1484
+B	b1485	t1484
+T	t1485	o b702 b1485
+B	b1486	t1485
+T	t1486	o b687 b1486
+B	b1487	t1486
+T	t1487	o b680 b1487
+B	b1488	t1487
+T	t1488	o b674 b1488
+B	b1489	t1488
+T	t1489	o b666 b1489
+B	b1490	t1489
+T	t1490	o b657 b1490
+B	b1491	t1490
+T	t1491	o b638 b1491
+B	b1492	t1491
+T	t1492	o b624 b1492
+B	b1493	t1492
+T	t1493	o b529 b1493
+B	b1494	t1493
+T	t1494	o b513 b1494
+B	b1495	t1494
+T	t1495	o b469 b1495
+B	b1496	t1495
+T	t1496	o b449 b1496
+B	b1497	t1496
+T	t1497	o b440 b1497
+B	b1498	t1497
+T	t1498	o b433 b1498
+B	b1499	t1498
+T	t1499	o b417 b1499
+B	b1500	t1499
+T	t1500	o b410 b1500
+B	b1501	t1500
+T	t1501	o b402 b1501
+B	b1502	t1501
+T	t1502	o b10 b1502

@@ -678,3 +678,19 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     general frame is not owed by Q8 and is not built here.
   - Proved so far (probe, in one session, then status_all 184/184 before the last nine): effbind and its lemmas, acquire_own (both),
     acqpost_e, pre, vsub, effval_newlock, effval_acquire. A fresh t13 replay (t12 + these 21) is running.
+- **Q8 status (2026-11-09 13:40 PST, by `date`; file hash before 5d50d03c26bd25d2): PROVED on triple4K, on the declared route as amended at 10:46.**
+  - **The theorem:** `q8_deadlock` — for every J ∈ InvT with `J 0 [0]`, `triple4K{J; liftK{emp}; l4t1; λv. liftK{λs. False}}`, l4t1 as
+    `virl4_step` defines it (alloc(1); newlock(c, 0); acquire(l); acquire(l); ret 0). By adeq4K at g = nil this is F8's
+    `{emp} e {_. False}₄`. Its pieces: q8_s3 (the second acquire from acquire's post, acquire_own_ap), q8_s2 (effbind over the first
+    acquire), q8_s1 (vsub out of newlock's ∃l. v = lockv l), q8_s0 (effbind over newlock under triple4K_pre, its pre from
+    `q8_pre0`: lrat{p; 1; [0]} with J 0 [0] gives nlpre, the pure part on st0), then alloc (its content premise by `q8w_rc1`:
+    rcont{zeros{q; 1}; q; 1} = inl [0]). alloc's value premise needed no rule: alloc is the first op and its form takes the bind.
+  - **Closed-term membership** of the programs is 21 lemmas `q8w_*`, each by unfolding to mk_term, `normalizeBTermC` and autoT; the
+    vector binds the normalizer leaves over closed subterms close by three helpers on `reduce_bindn_up` and the library's grounded
+    `bind_trivial_wf`. No statement in q8-stmts-owed.ml changed.
+  - **The count:** vir a0468dc9f, virl4_trik 229/229 FRESH (t15 = t14 + 28, 583/583 steps), census GROUNDED 229, 0 prims; the other 14
+    virl4 modules read as at t14.
+  - **Red controls, both FIRE:** (M2) Q8 without `J 0 [0]` opens at exactly `J 0 [0]`. (M1) acquire_own with relpre_e's lrat conjunct
+    replaced by a vacuous holds opens at exactly `holds{lrat{p; n; c}; s}`, the premise of lrat_base that supplies held_one's
+    `lget{st_r s; p} = inl n`, so ONE STEP BEFORE held = inl 1, not at it as the declaration said. **A mutant of relpre's DEFINITION
+    stays green and is not a control:** acquire_own cites relpre_e by its statement, and a session re-proves nothing it cites.

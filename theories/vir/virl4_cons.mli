@@ -1,1 +1,2 @@
 extends Virl4_rules
+extends Virl4_erase

@@ -4,6 +4,7 @@
  * its fault is L2's fault, and tc4 is tc2.
  *)
 extends Virl4_rules
+extends Virl4_erase
 
 open Basic_tactics
 
@@ -19,6 +20,11 @@ interactive is_l4op_wf {| intro [] |} :
 interactive l2run_not_l4 :
    [wf] sequent { <H> >- 'op in SubOp{l2run_ops} } -->
    sequent { <H> >- is_l4op{'op} = bfalse in bool }
+
+(* Nor is it a lock operation (effstep4's test, read in the eff case of ce_step_aux). *)
+interactive l2run_not_lock :
+   [wf] sequent { <H> >- 'op in SubOp{l2run_ops} } -->
+   sequent { <H> >- is_lockop{'op} = bfalse in bool }
 
 (* aeval4 differs from aeval2 at a lockv head only. *)
 interactive aeval4_l2 :
@@ -58,6 +64,12 @@ interactive argev4_l2 :
 interactive lcompat_itt :
    sequent { <H> >- Virl1_hoas_lang!compatible_shapes{'d; 'sh; 'st} } -->
    sequent { <H> >- Itt_hoas_bterm!compatible_shapes{'d; 'sh; 'st} }
+
+(* A shape fact fixes the length: every case of ce_step_aux reads its subterms by position. *)
+interactive compat_len :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'sh in list{int} } -->
+   sequent { <H> >- all st: list{BTerm}. (compatible_shapes{'d; 'sh; 'st} => length{'st} = length{'sh} in int) }
 
 (* CE, the step half (F16): on a closed L2Run term, L4's successor list is L2's step with the lock table carried. The
  * motive quantifies the store and the table inside, for the let case's recursive call. *)

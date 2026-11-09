@@ -604,3 +604,12 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     ids; the length clause between the new entry and an old one with id ℓ cannot arise (old ids are table keys, ℓ is not).
   - **Red control (to run):** the freshness premise's mutant — with lfresh replaced by a key of the table the old entries' columns
     are overwritten and ktie must open.
+- **F17 status, RELEASE on the third amendment (2026-11-09 07:58 PST, by `date`; file hash before 44b3fd2092f820e6):** `triple4K_release` is **PROVED** as
+  declared at fae411137: virl4_trik 138/138 FRESH, census GROUNDED 138, 0 prims, every other virl4 module unchanged, at 790851a5a.
+  - **The rule, as stated:** `triple4K{J; relpre{J; l; p; n; i}; e_eff{ty; release_op; args_cons{lockv{l}; args_cons{capv{p}; args_nil}};
+    x. e_ret{x}}; lambda{v. islock{l; p; n; i}}}`, relpre as quoted at fae411137; the released table `krel{k; l} = (fst k,
+    (lset{fst (snd k); l; 0}, snd (snd k)))`.
+  - **How it went, as declared:** relpre_e (the pre at s: the entry, lrat of s, J i c); held_one (held 0 contradicts the region
+    table's disjointness, p in s and in si); the step to e_ret{a_unit}; successor thread st0, pool s1 = the st_union3 witness s ⊕ si,
+    knowledge gw; invs_rel (I2), ktie_rel, st_union3_rel, and the post islock_st0 at st0.
+  - **LIMIT:** no red control run yet on release (the held-clause and no-lrat mutants come next).

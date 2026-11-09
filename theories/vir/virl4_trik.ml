@@ -914,6 +914,46 @@ interactive triple4K_newlock :
    sequent { <H> >- triple4K{'J; nlpre{'J; 'p; 'n; 'i}; e_eff{'ty; newlock_op; args_cons{capv{'p}; args_cons{'j; args_nil}}; x. e_ret{'x}};
       nlpost{'p; 'n; 'i}} }
 
+(* ---- ADEQUACY from NO knowledge (F17 condition 4): adeq4K is F14's adeq4 for triple4K at g = nil. *)
+interactive ktie_nil :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'si in Store } --> sequent { <H> >- ktie{nil; 'k; 'si} }
+(* adeq4K_aux's witness types (postK*_wf without the ksub conjunct). *)
+interactive postA3_wf :
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- fst{'c} in BTerm{0} } --> [wf] sequent { <H> >- snd{'c} in Store * Locks } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 'si1 in Store } --> [wf] sequent { <H> >- 'g1 in Know } -->
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- (invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q}) Type }
+interactive postA2_wf :
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- fst{'c} in BTerm{0} } --> [wf] sequent { <H> >- snd{'c} in Store * Locks } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 'si1 in Store } -->
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- (exst g1: Know. (invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q})) Type }
+interactive postA1_wf :
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- fst{'c} in BTerm{0} } --> [wf] sequent { <H> >- snd{'c} in Store * Locks } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- (exst si1: Store. exst g1: Know. (invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'n; fst{'c}; 's1; 'g1; 'J; 'Q})) Type }
+interactive adeq4K_aux 's 'si :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } --> [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } --> [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all m: nat. safe4K{'m; 'e; 's; nil; 'J; 'Q} } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- all n: nat. all c: Cfg4. (mem{'c; l4reach{'n; ('e, ('s0, 'k))}; Cfg4} =>
+      (store_ok{fst{snd{'c}}} & (all m: nat. exst s1: Store. exst si1: Store. exst g1: Know.
+         (invs{'J; snd{snd{'c}}; 'si1} & ktie{'g1; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} & safe4K{'m; fst{'c}; 's1; 'g1; 'J; 'Q})))) }
+interactive adeq4K 'P 's 'si :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'P in AssnK } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e; 'Q} } --> sequent { <H> >- holdsK{'P; nil; 's} } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- store_ok{'s0} } -->
+   sequent { <H> >- all c: Cfg4. (reach4{('e, ('s0, 'k)); 'c} =>
+      ("not"{fault4{'c} = btrue in bool} &
+       (all u: "assert"{is_terminal{fst{'c}}}. exst s1: Store. exst si1: Store. exst g1: Know.
+          (invs{'J; snd{snd{'c}}; 'si1} & st_union3{fst{snd{'c}}; 's1; 'si1; 'sf} &
+           decide{retv4{fst{'c}}; w. holdsK{'Q 'w; 'g1; 's1}; x. void})))) }
+
 (* The successor post of safe4K_succ, at each of its three binders, as a type (a witness's wf goal, closed by one lemma). *)
 interactive postK3_wf :
    [wf] sequent { <H> >- 'n in nat } -->

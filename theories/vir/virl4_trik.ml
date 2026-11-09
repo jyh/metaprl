@@ -85,6 +85,10 @@ define unfold_lrat : lrat{'p; 'n; 'c} <--> lambda{s.
 define unfold_islock : islock{'l; 'p; 'n; 'i} <--> lambda{g. lambda{s. (mem{('l, ('p, ('n, 'i))); 'g; KEnt} & (emp 's))}}
 define unfold_acqpost : acqpost{'J; 'l; 'p; 'n; 'i} <--> lambda{v.
    starK{liftK{pure{('v = capv{'p} in BTerm{0})}}; starK{islock{'l; 'p; 'n; 'i}; liftK{aex{list{int}; c. star{lrat{'p; 'n; 'c}; pure{('J 'i 'c)}}}}}}}
+(* Release (F17): the table after releasing l (held column 0 at l), and release's pre, islock * exists c. RegionAt(p, n, c) * J i c. *)
+define unfold_krel : krel{'k; 'l} <--> (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}}))
+define unfold_relpre : relpre{'J; 'l; 'p; 'n; 'i} <-->
+   starK{islock{'l; 'p; 'n; 'i}; liftK{aex{list{int}; c. star{lrat{'p; 'n; 'c}; pure{('J 'i 'c)}}}}}
 
 dform kent_df : KEnt = `"KEnt"
 dform know_df : Know = `"Know"
@@ -615,6 +619,182 @@ interactive triple4K_acquire :
    [wf] sequent { <H> >- e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}} in BTerm{0} } -->
    sequent { <H> >- triple4K{'J; islock{'l; 'p; 'n; 'i}; e_eff{'ty; acquire_op; args_cons{lockv{'l}; args_nil}; x. e_ret{'x}};
       acqpost{'J; 'l; 'p; 'n; 'i}} }
+
+(* ---- RELEASE (F17; DECLARATIONS 2026-11-09 06:48).  Union lookups: a side's cell is the union's; the union's is a side's. *)
+interactive ljoin_l 'l1 'l2 :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'l1 in Heap } --> [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- ljoin{'m; 'l1; 'l2} } --> sequent { <H> >- lget{'l1; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{'m; 'a} = inl{'v} in int + unit }
+interactive ljoin_r 'l1 'l2 :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'l1 in Heap } --> [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- ljoin{'m; 'l1; 'l2} } --> sequent { <H> >- lget{'l2; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{'m; 'a} = inl{'v} in int + unit }
+interactive ljoin_disj 'm 'l1 'l2 'a 'v 'w :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'l1 in Heap } --> [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } --> [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- ljoin{'m; 'l1; 'l2} } --> sequent { <H> >- lget{'l1; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{'l2; 'a} = inl{'w} in int + unit } -->
+   sequent { <H> >- "false" }
+interactive ljoin_cases 'm 'l1 'l2 :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'l1 in Heap } --> [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- ljoin{'m; 'l1; 'l2} } --> sequent { <H> >- lget{'m; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- lget{'l1; 'a} = inl{'v} in int + unit or lget{'l2; 'a} = inl{'v} in int + unit }
+interactive ljoin_emp_l 'l1 :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'l1 in Heap } --> [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- all a: int. lget{'l1; 'a} = inr{it} in int + unit } --> sequent { <H> >- ljoin{'m; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'m; 'b} = lget{'l2; 'b} in int + unit }
+interactive ljoin_emp_r 'l2 :
+   [wf] sequent { <H> >- 'm in Heap } --> [wf] sequent { <H> >- 'l1 in Heap } --> [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- all a: int. lget{'l2; 'a} = inr{it} in int + unit } --> sequent { <H> >- ljoin{'m; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'m; 'b} = lget{'l1; 'b} in int + unit }
+
+(* rcont is monotone in the heap: a region read in h reads the same in any heap extending h. *)
+interactive rcont_sub_aux :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'h1 in Heap } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- all a: int. all v: int. (lget{'h; 'a} = inl{'v} in int + unit => lget{'h1; 'a} = inl{'v} in int + unit) } -->
+   sequent { <H> >- all m: nat. all c: list{int}. (rcont{'h; 'q; 'm} = inl{'c} in list{int} + unit => rcont{'h1; 'q; 'm} = inl{'c} in list{int} + unit) }
+interactive rcont_sub 'h :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'h1 in Heap } --> [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'm in nat } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- all a: int. all v: int. (lget{'h; 'a} = inl{'v} in int + unit => lget{'h1; 'a} = inl{'v} in int + unit) } -->
+   sequent { <H> >- rcont{'h; 'q; 'm} = inl{'c} in list{int} + unit } -->
+   sequent { <H> >- rcont{'h1; 'q; 'm} = inl{'c} in list{int} + unit }
+
+(* lrat reads a store pointwise, so it holds of a union with an empty side. *)
+interactive lrat_eq 's2 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 's2 in Store } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- all a: int. lget{st_h{'s}; 'a} = lget{st_h{'s2}; 'a} in int + unit } -->
+   sequent { <H> >- all q: int. lget{st_r{'s}; 'q} = lget{st_r{'s2}; 'q} in int + unit } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's2} } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} }
+interactive lrat_union_l 's1 's2 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 's2 in Store } -->
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} } --> sequent { <H> >- holds{emp; 's1} } --> sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's2} } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} }
+interactive lrat_union_r 's1 's2 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 's2 in Store } -->
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- st_union{'s; 's1; 's2} } --> sequent { <H> >- holds{emp; 's2} } --> sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's1} } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} }
+
+(* lrat's projections, and a free lock of k is never at the thread's base. *)
+interactive lrat_base 'c :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit }
+interactive lrat_rcont :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } -->
+   sequent { <H> >- rcont{st_h{'s}; 'p; 'n} = inl{'c} in list{int} + unit }
+interactive lrat_reg 's 'n 'c 'm :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'm in int } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } --> sequent { <H> >- lget{st_r{'s}; 'q} = inl{'m} in int + unit } -->
+   sequent { <H> >- 'q = 'p in int }
+interactive lrat_cell 's 'c 'v :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } --> sequent { <H> >- lget{st_h{'s}; 'a} = inl{'v} in int + unit } -->
+   sequent { <H> >- 'p <= 'a & 'a < 'p +@ 'n }
+interactive free_not_p 'J 'k 'si 's 'r 'p 'n 'l2 'q :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'r in Heap } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 'l2 in int } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- ljoin{'r; st_r{'s}; st_r{'si}} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- lkfree{'k; 'l2} } -->
+   sequent { <H> >- lget{fst{'k}; 'l2} = inl{'q} in int + unit } --> sequent { <H> >- 'p = 'q in int } -->
+   sequent { <H> >- "false" }
+
+(* The pre, eliminated at s: the entry is known and s is exactly the region, with J i c. *)
+interactive relpre_e :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{relpre{'J; 'l; 'p; 'n; 'i}; 'g; 's} } -->
+   sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} & exst c: list{int}. (holds{lrat{'p; 'n; 'c}; 's} & ('J 'i 'c)) }
+interactive relpre_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- relpre{'J; 'l; 'p; 'n; 'i} in AssnK }
+
+(* Held 0 is impossible: the thread holds region p, so the pool cannot, so the lock is not free. *)
+interactive held_one 'g 'si 's 's0 'sf 'p 'n 'i :
+   [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- ktie{'g; 'k; 'si} } --> sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit }
+
+(* The released table. *)
+interactive krel_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> sequent { <H> >- krel{'k; 'l} in Locks }
+interactive_rw fst_krel {| reduce |} : fst{krel{'k; 'l}} <--> fst{'k}
+interactive_rw held_krel {| reduce |} : fst{snd{krel{'k; 'l}}} <--> lset{fst{snd{'k}}; 'l; 0}
+interactive_rw idx_krel {| reduce |} : snd{snd{krel{'k; 'l}}} <--> snd{snd{'k}}
+interactive lkfree_krel :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- lkfree{krel{'k; 'l}; 'l2} } -->
+   sequent { <H> >- 'l = 'l2 in int or lkfree{'k; 'l2} }
+interactive lkfree_krel_intro :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- 'l = 'l2 in int or lkfree{'k; 'l2} } -->
+   sequent { <H> >- lkfree{krel{'k; 'l}; 'l2} }
+interactive held_krel01 :
+   [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'l2 in int } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l2} = inl{0} in int + unit or lget{fst{snd{'k}}; 'l2} = inl{1} in int + unit } -->
+   sequent { <H> >- lget{lset{fst{snd{'k}}; 'l; 0}; 'l2} = inl{0} in int + unit or lget{lset{fst{snd{'k}}; 'l; 0}; 'l2} = inl{1} in int + unit }
+
+(* I2: after the release of l (held 1, base p, index i), the pool s1 = s (+) si with s exactly RegionAt(p, n, c), J i c. *)
+interactive invs_rel 's 'si 'c 'p 'n 'i :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- st_union{'s1; 's; 'si} } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } --> sequent { <H> >- 'J 'i 'c } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit } --> sequent { <H> >- lget{snd{snd{'k}}; 'l} = inl{'i} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- invs{'J; krel{'k; 'l}; 's1} }
+
+(* K for release: the tie survives (held 0 at l; a free entry at l reads its length from s, any other from si). *)
+interactive ktie_rel 's 'si 'p 'n 'i :
+   [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 's1 in Store } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- ktie{'g; 'k; 'si} } --> sequent { <H> >- st_union{'s1; 's; 'si} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- ktie{'g; krel{'k; 'l}; 's1} }
+
+(* The new split (the thread gives everything back) and the post at st0. *)
+interactive st_union3_rel :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 'sf in Store } -->
+   sequent { <H> >- st_union{'s0; 's1; 'sf} } -->
+   sequent { <H> >- st_union3{'s0; st0; 's1; 'sf} }
+interactive islock_st0 :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } -->
+   sequent { <H> >- mem{('l, ('p, ('n, 'i))); 'g; KEnt} } -->
+   sequent { <H> >- holdsK{islock{'l; 'p; 'n; 'i}; 'g; st0} }
+
+(* F17's release rule. *)
+interactive triple4K_release :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- e_eff{'ty; release_op; args_cons{lockv{'l}; args_cons{capv{'p}; args_nil}}; x. e_ret{'x}} in BTerm{0} } -->
+   sequent { <H> >- triple4K{'J; relpre{'J; 'l; 'p; 'n; 'i}; e_eff{'ty; release_op; args_cons{lockv{'l}; args_cons{capv{'p}; args_nil}}; x. e_ret{'x}};
+      lambda{v. islock{'l; 'p; 'n; 'i}}} }
 
 (* The successor post of safe4K_succ, at each of its three binders, as a type (a witness's wf goal, closed by one lemma). *)
 interactive postK3_wf :

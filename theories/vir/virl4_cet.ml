@@ -36,10 +36,22 @@ interactive l2run_not_lockty :
    sequent { <H> >- is_same_op{'op; lock_op} = bfalse in bool }
 
 (* A band over the subterms' lock-freeness is btrue exactly when every subterm is lock-free. *)
+interactive lockfree_list_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- list_ind{map{x. lockfree{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}} in bool }
+
+interactive lockfree_list_all_aux :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- all_list{'st; c. lockfree{'c} = btrue in bool} => list_ind{map{x. lockfree{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool }
+
 interactive lockfree_list_all :
    [wf] sequent { <H> >- 'st in list{BTerm} } -->
    sequent { <H> >- all_list{'st; c. lockfree{'c} = btrue in bool} } -->
    sequent { <H> >- list_ind{map{x. lockfree{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool }
+
+interactive lockfree_list_kids_aux :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- list_ind{map{x. lockfree{'x}; 'st}; btrue; h, tl, r. band{'h; 'r}} = btrue in bool => all_list{'st; c. lockfree{'c} = btrue in bool} }
 
 interactive lockfree_list_kids :
    [wf] sequent { <H> >- 'st in list{BTerm} } -->
@@ -73,6 +85,10 @@ interactive no_cap4_lf :
    sequent { <H> >- no_cap4{'t} ~ no_cap{'t} }
 
 (* On a lock-free function type, L4's application check is L2's. *)
+interactive tc_arrow4_lf_aux :
+   [wf] sequent { <H> >- 'tfun in BTerm } -->
+   sequent { <H> >- all targ: BTerm. (lockfree{'tfun} = btrue in bool => tc_arrow4{'tfun; 'targ} ~ tc_arrow2{'tfun; 'targ}) }
+
 interactive tc_arrow4_lf :
    [wf] sequent { <H> >- 'tfun in BTerm } -->
    [wf] sequent { <H> >- 'targ in BTerm } -->

@@ -470,3 +470,10 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   base clause dropped, under which acquire's postcondition (v = capv p) must become unprovable.
 - **What would show this reading wrong:** a lock rule provable with ktie removed entirely (the knowledge would then be decoration);
   or frame needing a side condition on R.
+- **Amendment to F17, BEFORE the frame rule's re-proof (2026-11-08 22:16 PST, by `date`; file hash before 76070edcf1cda631):** the STAR changes, found while
+  porting the frame rule. F17 said star is pointwise, (P ∗ R) g = P g ∗ R g. That fails the frame rule's terminal clause: Q's and R's
+  witnesses are two different sub-knowledges g1, g2 ⊆ g, and a raw Know → Assn need not be monotone, so no single g0 carries both.
+  **Star is now** `starK{P; R} = λg. λs. ∃s1 s2. s = s1 ⊎ s2 ∧ holdsK{P; g; s1} ∧ holdsK{R; g; s2}` (each side up-closed, then
+  joined at the same g). It is still on the STORE part, still separates no knowledge, and lift commutes with it
+  (holdsK{starK{lift P; lift R}; g; s} ⇔ holds{star{P; R}; s}). No other clause of F17 changes; nothing of F17 is proved yet
+  beyond its definitions' well-formedness (virl4_trik, 17 lemmas, uncommitted).

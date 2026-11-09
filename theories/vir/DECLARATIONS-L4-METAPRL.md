@@ -694,3 +694,31 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     replaced by a vacuous holds opens at exactly `holds{lrat{p; n; c}; s}`, the premise of lrat_base that supplies held_one's
     `lget{st_r s; p} = inl n`, so ONE STEP BEFORE held = inl 1, not at it as the declaration said. **A mutant of relpre's DEFINITION
     stays green and is not a control:** acquire_own cites relpre_e by its statement, and a session re-proves nothing it cites.
+- **N1-S / N4-S route, DECLARED BEFORE ANY OF IT IS BUILT (2026-11-09 13:42 PST, by `date`; file hash before 997be21b76b606e3).** Rows from `inputs/L4-programs.md`
+  §3 at the erratum's terms (F11): N1-S `{emp} N1 {v. v ∈ ℤ}`; N4-S each side's triple keeps ℓb's invariant and its own region's L3
+  postcondition. Both are scored through `adeq4K` at g = nil.
+  - **A CHANGE TO THE 06:43 AND 07:12 ENTRIES, declared here: lrat gets a BRIDGE.** Those entries keep lrat to the lock rules, and N1-V /
+    N4-V still use no triple logic (unchanged). The S rows cannot do without one: acquire hands the thread `lrat{p; n; c}` and release
+    takes it back, while load and store are L2's, over `pto ∗ rpiece`. Two arms. **(A)** load/store rules on triple4K over lrat, AND
+    the same over lifted L2 assertions for N4's own regions w₁, w₂ (two families). **(B, taken)** ONE assertion lemma, `lrat_bridge`:
+    `holds{lrat{p; n; c}; s}` ⇔ `length c = n` and `holds{star{ptos{p; c}; rpiece{p; n}}; s}` (ptos = the cells p+k holding c_k,
+    by induction on c), an L2-level fact with no K in it. Then ONE family of triple4K op rules, in L2's BIND form over lifted L2
+    assertions (liftK of L2's pre, frame R carried as L2's rules carry it), serves N1's cell, N4's bucket and N4's w regions alike.
+    (B) is the smaller build and keeps every load/store premise in L2's words.
+  - **The new rules (B), each general, each proved semantically on safe4K as triple4K_alloc was:** `triple4K_load`, `triple4K_store`,
+    `triple4K_free` (N4's continuation) in L2's form; `triple4K_if` (both branches, the condition a value); `triple4K_ret`
+    ({Q v} ret v {Q}, v a value); `effval_release` (release returns unit_val, for effbind); `islock_dup` (islock ⊢ islock ∗ islock,
+    F5's duplicability, for par's split); alloc gains its frame only if N4 needs one (N1's alloc is first).
+  - **N1-S, how it will go:** J i c := ∃v:int. c = [v] (inv(v) := v ∈ ℤ, F13's index 0). alloc → lrat{q; 1; [0]} → bridge → store(c, 0, 0)
+    → bridge back → newlock (pre with J 0 [0], as q8_pre0) → vsub l → par with Q1 = Q2 = λ_. islock(l, q, 1, 0) from islock_dup, each
+    side `{islock} INC l {_. islock}` (acquire → acqpost → bridge → load → store y+1 → bridge → release, its pre J 0 [y+1]) → acquire →
+    load x → release c2 (the erratum's order) → ret x, post `λv. liftK{pure{∃n:int. v = venc n}}` (the arm's reading of v ∈ ℤ, stated in
+    the status entry). The post is pure on the empty store; islock is dropped by triple4K_pre's dual (a post weakening, `triple4K_post`,
+    owed and named here).
+  - **N4-S, how it will go:** per side, `{lift(L3 layout pre on w) ∗ islock(ℓb, pb, 4, 0)} F₄[w] {v. lift(L3 post on w) ∗ islock}`, J 0 c :=
+    every c_k ≥ 0. The bucket section runs under acquire → bridge → load/store at `sender` → bridge → release with J re-shown (the
+    single critical section of F7 is what makes `lt(0, t)` give t−1 ≥ 0). The w-region steps re-prove L3's F proof on triple4K with
+    the new rules; L3's own proof object is NOT reused (it is on L2's triple), and that cost is the row's.
+  - **Red controls (declared now):** N1-S with inv(v) := v ≥ 1 opens at newlock's J 0 [0]; N4-S with F7's TWO brackets opens at the
+    second release's J (the bucket can be −1). lrat_bridge's own control: drop `length c = n` and the ⇐ direction opens.
+  - **Order:** lrat_bridge, then the op rules, then N1-S, then N4-S. Anything this route did not foresee is declared before it is taken.

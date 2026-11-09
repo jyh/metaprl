@@ -384,3 +384,8 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   (2) **lock-freeness**: a boolean `lf` (no lock_op anywhere in a term), true on L2Run, under which ty_eq4 = ty_eq2,
   no_cap4 = no_cap and tc_arrow4 = tc_arrow2. The motive carries that every inl result of tc2m is lf, and the tvar tokens are
   lf. This changes no reading.
+- **F16 status, the typing half's two owed lemma groups (2026-11-08 18:36 PST, by `date`; file hash before 9d6f71d68db016af):** both PROVED.
+  (1) `virl4_tc2t`: tc2m ∈ BTerm{0} + unit on every closed token instance (tct_tait, tct0_wf), a port of virl2_semt; 32/32
+  FRESH, census GROUNDED 32, 0 prims (vir d80864262). (2) `virl4_cet`: lockfree, lockfree_l2run, ty_eq4_lf, no_cap4_lf,
+  tc_arrow4_lf; 17/17 FRESH, census GROUNDED 17, 0 prims (vir 3508d0d7c). Every other virl4 module unchanged. The main
+  statement (tc4 = tc2) is not started.

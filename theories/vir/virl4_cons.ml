@@ -26,6 +26,11 @@ interactive l2run_not_lock :
    [wf] sequent { <H> >- 'op in SubOp{l2run_ops} } -->
    sequent { <H> >- is_lockop{'op} = bfalse in bool }
 
+(* Nor acquire (fault4's blocks4 test, read in the eff case of ce_fault_aux). *)
+interactive l2run_not_acquire :
+   [wf] sequent { <H> >- 'op in SubOp{l2run_ops} } -->
+   sequent { <H> >- is_same_op{'op; acquire_op} = bfalse in bool }
+
 (* aeval4 differs from aeval2 at a lockv head only. *)
 interactive aeval4_l2 :
    [wf] sequent { <H> >- 't in L2Run } -->
@@ -99,3 +104,15 @@ interactive ce_step :
    [wf] sequent { <H> >- 'k in Locks } -->
    sequent { <H> >- l4succ{('e, ('s, 'k))} = opt2l{decide{l2step{('e, 's)}; c. inl{(fst{'c}, (snd{'c}, 'k))}; x. inr{it}}}
       in list{Cfg4} }
+
+(* CE, the fault half (F16): on a closed L2Run term, L4's fault verdict is L2's. *)
+interactive ce_fault_aux :
+   [wf] sequent { <H> >- 't in L2Run } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all s: Store. all k: Locks. fault4{('t, ('s, 'k))} = is_fault{('t, 's)} in bool }
+
+interactive ce_fault :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in L2Run } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- fault4{('e, ('s, 'k))} = is_fault{('e, 's)} in bool }

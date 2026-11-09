@@ -477,3 +477,17 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   joined at the same g). It is still on the STORE part, still separates no knowledge, and lift commutes with it
   (holdsK{starK{lift P; lift R}; g; s} ⇔ holds{star{P; R}; s}). No other clause of F17 changes; nothing of F17 is proved yet
   beyond its definitions' well-formedness (virl4_trik, 17 lemmas, uncommitted).
+- **Second amendment to F17, BEFORE par and the lock rules (2026-11-08 23:04 PST, by `date`; file hash before 7b7dd8396cb78cc8):** safe4K becomes **Kripke in
+  the knowledge**, and ktie gains a functionality clause. Found while stating par, before any of it is built.
+  - **The defect:** par's induction needs the right side, safe at g, to be safe at the left side's grown knowledge g1 ⊇ g. With F17's
+    safe4K that is not provable: a thread that does not know lock ℓ can free and re-allocate ℓ's base after its holder freed it, then
+    release ℓ with a region of ANOTHER length, so the length tie of a knowledge containing ℓ breaks on a step that is safe at g.
+  - **The change:** at n+1, safe4K{n+1; e; s; g} quantifies, for every sf, si, s0, k, **over every g' with ksub{g; g'} and
+    ktie{g'; k; si}** (instead of ktie{g; k; si} alone), and each successor's knowledge g1 extends **g'** (ksub{g'; g1}). The terminal
+    clause stays holdsK{Q w; g; s}. **So safe4K is monotone in g by construction** (a larger g quantifies over fewer g'), which is what
+    par needs, and an ignorant thread's length-breaking release is unsafe, because it is checked in the worlds where ℓ is known.
+  - **ktie's new clause:** two entries with the same lock id carry the same length (base and index already agree through the table
+    columns). Without it a world holding two lengths for one held lock is tied, and no release could keep it tied.
+  - **Unchanged:** Know, holdsK, starK, liftK, islock, triple4K, the three rule forms, adeq4K from nil, the red controls, and vir's five
+    conditions as mapped at e72d35952. **Superseded on the record, not deleted:** virl4_trik's frame (bd41ef229) and let (this shift)
+    were proved on the first-amendment safe4K; both are re-proved on this one, and the earlier commits stand as history.

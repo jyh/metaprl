@@ -497,3 +497,21 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   restricted to newlock) and are false under the second amendment (g1 extends a universal world g'). **The true statement:** the
   knowledge never shrinks along a step (ksub), and every entry names a lock in ⟶₄'s real table (ktie, in every world the step is
   taken in). Condition 2 is read as that. The module header's "grown only by the thread's own steps" is corrected the same way.
+- **F17 status, frame · let · par on the second amendment (2026-11-09 03:50 PST, by `date`; file hash before 2bd9af471ba0bee9):** `triple4K_frame`,
+  `triple4K_let` and **`triple4K_par` are PROVED** on the Kripke safe4K; virl4_trik 38/38 FRESH, census GROUNDED 38, 0 prims, every other virl4 module unchanged, at a3ba77414.
+  - frame and let: the statements are unchanged from the first-amendment proofs (bd41ef229, 5a5f78123); both aux lemmas are
+    re-proved, the step clause now taken in every tied world gw ⊇ g and each successor's g1 ⊇ gw.
+  - **par, as the second amendment says it needs:** both sides at the SAME knowledge g. A left step of e1 at the world gw yields
+    g1 ⊇ gw; the right side, safe at n+1 and g, is brought to n by `safe4K_mono_aux` and to g1 by `safe4K_kmono` (g ⊆ gw ⊆ g1 by
+    `ksub_trans`), then the IH at n and g1. The right step is the mirror (after `comm_e`). The join is the body at e[v1; v2] at the
+    same s and pool, at the world gw (ksub_refl), its pre-condition built by `starK_intro` from the two terminal clauses, each
+    lifted from g to gw by `holdsK_mono`. `par_nofault` and `par_succ_e` are virl4_rules' and are reused unchanged.
+  - `triple4K_par`'s pre-condition is starK{P1; P2}: unfolded at g to a sub-knowledge g0 ⊆ g and two stores; each side's
+    holdsK at g0 is lifted to g by `holdsK_mono`, and the two triples give the sides at g.
+  - **Kit added (all proved here):** `safe4K_kmono_aux` / `safe4K_kmono` (monotone in g, one level, no induction; the second
+    amendment's "monotone by construction", now a theorem), `safe4K_mono_aux` (down-closed in n), `starK_intro`, and
+    `postK1/2/3_wf` (the successor post as a type at each binder: closes the witness wf goals that cost ~48 s each under the
+    generic closer).
+  - **Red control (MUTANT-kmono, tools 56b48da):** each successor extending g instead of the world gw (`ksub{gw; g1}` -> `ksub{g; g1}`,
+    same binders, the tactic unchanged): `safe4K_kmono_aux` opens exactly at its step goal, successors at g1 needing ksub(g1; g2) where
+    the hypothesis gives only ksub(g; g2). Restored byte-equal, proved again. LIMIT: one clause mutated; par not replayed under it.

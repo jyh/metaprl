@@ -406,3 +406,10 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   tc_arrow4 in tc4m is a child's result or the instance's own annotation, so ty_eq4_lf (first argument) suffices and no
   second-argument lemma is owed. The declared conclusion (tc4m ~ tc2m, and every inl result of tc2m is l2ok) is unchanged,
   stated as two lemmas; this changes no reading.
+- **F16 status, the RESULT fact (2026-11-08 20:32 PST, by `date`; file hash before aa28b352f881519a):** PROVED. `virl4_cer`:
+  46/46 FRESH, census GROUNDED 46, 0 prims (vir 3a4bbdde5); every other virl4 module unchanged. Its closed form `cer0_wf`:
+  on e ∈ BTerm{0} with l2ok{e}, tc2m{m; n; dl; e} ∈ {rr: BTerm{0} | l2ok rr} + unit. **A CORRECTION to the 19:03 amendment's
+  description, not to any statement:** it said the group is an induction "over the same tokS instances". The built induction
+  is virl4_tc2t's, over tc2t's tok2 instances (list{BTerm{0} + (int + int)}). ceP's node case uses only `cer0_wf`, which is
+  stated on closed terms with no token list, so the token kind of the induction does not enter it. This changes no reading.
+  The main statement (tc4 = tc2) is not proved; ceP_mk is next.

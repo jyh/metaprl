@@ -733,3 +733,11 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   (the other rules, N1-S's steps with "bridge" read as "nothing: the rules are over lrat", N4-S's steps, the red controls, the
   order) stands, with lrat_bridge's control replaced by lrat_l3rat's: drop its length conjunct and ⇐ opens. ⚠️ The inputs and F7 say
   w is 83 cells, while l3_rat is at 87; lrat_l3rat is stated at l3_rat's 87, and the 83 is re-read at N4-S's status.
+- **N4's own region, settled before the first op rule (2026-11-09 13:45 PST, by `date`; file hash before b65d388326bebb84; vir's reading 13:44, @99,600,887).** The 83 /
+  87 I flagged is not an inconsistency: L3's world is 87 cells (K = 83, NS = 4), and N4 moves the bucket cells K … K+NS−1 into b, so
+  each w is 83 cells (0 … 82). **`lrat_l3rat` is WITHDRAWN** (at 87 it is L3's whole world, buckets included, a shape no w has). N4-S's
+  own-region assertion is `lrat{w; 83; c}` itself, and L3's predicates are read on f = (i ↦ c_i): `l3_layf` reads indices 0, 3 … 66 and
+  the rd32s at 4 and 8 (bytes 7 … 14), all below 83, so it is a predicate on w's cells as written. L3's post `l3_fpost` also writes the
+  bucket cell K + sender, which in N4 is b's cell `sender`. So N4-S's post is stated in TWO PARTS: w's cells 0 … 82 as l3_fpost leaves
+  them, and b's contents inside ℓb's invariant (every c_k ≥ 0), which is what the row asks ("keeps ℓb's invariant"). The exact term,
+  and a check that l3_fpost restricted to 0 … 82 is a function of w's cells alone, are owed at N4-S's status entry. No op rule is affected.

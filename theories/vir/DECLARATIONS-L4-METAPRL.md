@@ -428,3 +428,45 @@ Module `virl4_cons` (after virl4_rules in MetaprlInfo).
   above ("no red control was run on this module") is now SUPERSEDED: a premise mutant was run — ce_typing with `'e in L2Run`
   deleted reads 24/25, ce_typing incomplete (its open goal is l2ok{e} = btrue); restored, 25/25 again (tools l4/MUTANT-ce.txt).
   It remains a premise mutant, not a semantic one (no mutant of tc4m's or l2ok's clauses was run).
+
+## F17. Amendment: the lock rules' reading, LOCK KNOWLEDGE in safe4 (2026-11-08 22:13 PST, by `date`; file hash before e9fabf7e9119dcb1). DECLARED BEFORE ANY OF IT IS BUILT.
+vir's ruling 11-08 16:22 (@99,260,235): (A), a release premise ∀i. J i c, is a declared departure only; a lock-knowledge reading
+is IN under five conditions, the mechanism the arm's. (vir's text says "F16"; F16 was taken by CE at 16:20, so this is F17.)
+**4e14af95f stands on the record** (frame, let, par on F14's safe4, virl4_rules 34/34); everything below is a NEW module pair and
+its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is edited.
+- **The knowledge** `Know = list{int × (int × (int × int))}`: entries (ℓ, p, n, i) = a lock's IDENTITY — its id, its region's
+  base and length, its invariant index. **Never a contribution, a count or a value** (condition 1); N1-V and N4-V stay
+  configuration invariants on ⟶₄ (H5(a)).
+- **The tie to ⟶₄'s real table** `ktie{g; k; si}` (condition 4): for every entry (ℓ, p, n, i) of g, the table's base column
+  maps ℓ to p and its index column maps ℓ to i, and if ℓ is FREE in k the pool's region table maps p to n. (Length is tied
+  only through the free pool, where invs already puts the region; a held lock's region is its holder's, so an L2 `free`
+  needs no side condition about locks.)
+- **Assertions** `AssnK = Know → Assn` (Assn is L2's, unedited). Satisfaction is **up-closed by construction**:
+  `holdsK{P; g; s} := ∃g0. g0 ⊆ g ∧ holds{P g0; s}` (⊆ = every entry of g0 is an entry of g). So every assertion is persistent
+  in the knowledge, and none needs a side condition for it. Star is pointwise and on the STORE part: (P ∗ R) g = P g ∗ R g
+  (condition 2).
+- **The embedding** (condition 3) `lift{P} = λg. P` for P ∈ Assn, so holdsK{lift P; g; s} ⇔ holds{P; s}; L1–L3 and L2's
+  assertions are unedited and the lifted L2 operation rules read L2's statements through it.
+- **islock** `islock{ℓ; p; n; i} = λg. λs. (ℓ, (p, (n, i))) ∈ g ∧ s is the empty store`: persistent (up-closed), duplicable
+  (islock ⊢ islock ∗ islock) and separating nothing (it owns no cell) — F5's words. It only GROWS: see the step clause.
+- **safe4K{n; e; s; g; J; Q}**, Q : BTerm{0} → AssnK, = F14's safe4 with g carried: at n+1, (e terminal ⇒ holdsK{Q w; g; s}) ∧
+  for every sf, si, s0, k with invs{J; k; si}, **ktie{g; k; si}**, s0 = s ⊎ si ⊎ sf and store_ok{s0}: (e, (s0, k)) is not fault4,
+  and every successor c splits as s1 ⊎ si1 ⊎ sf with invs and **∃g1. g ⊆ g1 ∧ ktie{g1; c's table; si1}** and safe4K{n; e'; s1; g1}.
+  g grows only where the thread's own step makes a lock (newlock); the environment's newlocks are not in g (a thread knows
+  only what it was told), which costs nothing because the re-quantification over k at every step already admits them.
+- **triple4K{J; P; e; Q}** := ∀n s g. holdsK{P; g; s} ⇒ safe4K{n; e; s; g; J; Q}.
+- **Adequacy's closed instance starts from NO knowledge** (condition 4): `adeq4K` is F14's adeq4 for triple4K at g = nil
+  (holdsK{P; nil; s}), the form N1-S and N4-S use.
+- **The three rules, each at its lock's own index, in F6's form:**
+  - `triple4K_newlock`: {RegionAt(p, n, c) ∗ ⌜J i c⌝} newlock(capv p, i) {v. ∃ℓ. ⌜v = lockv ℓ⌝ ∗ islock(ℓ, p, n, i)} — the
+    region goes to the pool (newlock's lock is free), and the new entry is the step's g1.
+  - `triple4K_acquire`: {islock(ℓ, p, n, i)} acquire(lockv ℓ) {v. ⌜v = capv p⌝ ∗ islock(ℓ, p, n, i) ∗ ∃c. RegionAt(p, n, c) ∗ ⌜J i c⌝}.
+  - `triple4K_release`: {islock(ℓ, p, n, i) ∗ ∃c. RegionAt(p, n, c) ∗ ⌜J i c⌝} release(lockv ℓ, capv p) {_. islock(ℓ, p, n, i)}
+    — the region leaves and its contents must satisfy J i (so N3 still has no triple).
+  RegionAt is L2's/L3's, lifted. Exact term forms are stated in the module and quoted in its status entry.
+- **The re-proof**: frame (no side condition on R, for every program), let, par (Q3's no-region side condition, unchanged) on
+  safe4K, a separate ledger line beside 4e14af95f. Q5's six are then these six on triple4K.
+- **Red controls** (condition 4): for each lock rule a premise mutant, and **one mutant that BREAKS THE TIE**: ktie with its
+  base clause dropped, under which acquire's postcondition (v = capv p) must become unprovable.
+- **What would show this reading wrong:** a lock rule provable with ktie removed entirely (the knowledge would then be decoration);
+  or frame needing a side condition on R.

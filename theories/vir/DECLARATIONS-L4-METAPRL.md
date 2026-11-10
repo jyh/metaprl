@@ -974,3 +974,9 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   J: MUTANT `n4_two_m`: [wf] c′ ∈ list{int}, s ∈ nat; s < 4; n4J 0 c′ ⊢ n4J 0 lupd{c′; s; nth{c′; s} -@ 1}. GREEN TWIN `n4_two_g`: the same with
   the one-bracket guard lt_bool{0; nth{c′; s}} = btrue added as the last premise. One script for both (n4J_upd with the value's nat-ness from
   lt_bt). FIRES IF the twin CLOSES and the mutant leaves `nth{c′; s} − 1 ∈ nat` (or its 0 ≤ form) open. Mutated tree, reverted; nothing exported.
+- **Amendment to red control (2), before its decisive run (2026-11-10 07:29 PST, by `date`; file hash before cdc46093a271b394).** First run: green twin CLOSED; the mutant
+  stopped at an incidental wf goal (the stored script's type closer does not type `pure{f K ≥ 0}`), so it did not reach the table and
+  is NOT counted as firing. Narrowed: n4Post_m keeps `pure{0 <= t}` under the ∃ and reads T0 = f (83 + rd32(f, 4)) in the TABLE only,
+  ltab{n4_fpost{n4_fset{f; K; T0}}; 83}. FIRES IF the twin CLOSES and the mutant leaves open the equation of the leaf's table at t with
+  the table at T0. Red control (1) ran as declared: twin n4_two_g CLOSED, mutant n4_two_m OPEN 1 at `nth{c; s} − 1 ≥ 0` — FIRES (the two
+  rules differ in premise count, so the assumption prefix is 5 vs 4 assumT; the body after it is one text).

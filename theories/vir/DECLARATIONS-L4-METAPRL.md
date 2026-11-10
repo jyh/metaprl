@@ -930,3 +930,10 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   conclude `triple4K{J; starK{liftK{lrat{p; n; c}}; islock{l; pb; n2; i}}; e_eff{ty; acquire_op; args_cons{lockv{l}; args_nil}; x. e[x]}; Q}`.
   It states acquire's rule (triple4K_acquire) under a region frame, with acqpost's existential and its v = capv{pb} opened into the
   context; nothing about N4 is assumed. WRONG IF its proof needs a new primitive or changes triple4K_acquire.
+- **The framed release, and two entailments, declared before the release is stated (2026-11-10 04:14 PST, by `date`; file hash before 9dde227a74bb3154).** Derived
+  rules, no new primitive. `starK_comm_h` and `starK_rot_h` (holdsK{A ∗ (B ∗ C)} ⇒ holdsK{C ∗ (A ∗ B)}) are CLOSED on the probe, as is
+  `triple4K_acq_fr` (declared 04:1x). `triple4K_rel_fr`: from [wf] J, p, n, c, l, pb, n2, i, cb, ty, the continuation e[x], the e_eff
+  (release_op, args lockv{l}, capv{pb}) and e_ret forms, Q, the premise `'J 'i 'cb` and `<H>; v: BTerm{0} >- triple4K{J; starK{liftK{lrat{p;
+  n; c}}; islock{l; pb; n2; i}}; e[v]; Q}`, conclude `triple4K{J; starK{liftK{lrat{pb; n2; cb}}; starK{liftK{lrat{p; n; c}}; islock{l; pb;
+  n2; i}}}; e_eff{ty; release_op; …; x. e[x]}; Q}` — triple4K_release under a region frame, the pool's invariant read at cb. WRONG IF its
+  proof needs a new primitive or changes triple4K_release.

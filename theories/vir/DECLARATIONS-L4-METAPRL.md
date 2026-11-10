@@ -908,3 +908,13 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   lupd{ltab{f; 83}; 1; 1} = ltab{n4_fpost{n4_fset{f; K; t}}; 83} for every t), `n4post_intro` 't (lrat{p; 83; c} ∗ islock ⊢ n4Post
   capv{p} when c is that table for some t ≥ 0) and `n4_ret` 't (the leaves' common ret). All CLOSED on the probe; n4_core's false
   branch (n < 24: one store, ret) closes end to end with them. Count at the next replay.
+- **n4_core's proof split into STAGE lemmas, declared before any is stated (2026-11-10 02:44 PST, by `date`; file hash before 32cd60cfd5330d0f).** No statement change to
+  N4-S, n4_core or n4Post. MEASURED: the walk's proof text grows with the program (each step re-states its closers), and the shell's cost
+  is superlinear in it: one block (4 loads + letret) ≈ 0.55 MB ran in 7 s; three blocks ≈ 1.6 MB in 300 s (the shell has no `let`, so the
+  closers cannot be named once). Taken: derived rules `n4_sA`, `n4_sB`, `n4_sC` …, each the triple of the REMAINING program at a block
+  boundary, with the bound values as FIRST-ORDER parameters (venc{'x} for magic, sender, topic) and premises the carried membership of that
+  remaining program and the facts the rest needs ('x = rd32(f, o) in int, the layout, the branch fact). n4_core closes by its first block
+  and the first stage; each stage by one block and the next. The remaining-program texts are generated from n4F by
+  `l4/trik/gen_n4stages.py` and checked by re-substitution against n4F (mutant control). Also added since 02:12, each closed on the probe:
+  the 11 atom wf intros restated from virl4_prog (n4_*op0_wf, n4_prim0_wf, n4_num*0_wf), `aeval4_w32` / `w32_ev` (the 32-bit word's
+  evaluation), `w32_wf`, `w32v_wf`.

@@ -1018,3 +1018,12 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   is free, from the holder's last store when held); preservation by l4succ_par_gen + one side-step lemma per program point and an
   interference lemma (a side's step touches only its own region and, under ℓb, pb). WRONG IF it needs the triple logic or a
   hypothesis on k beyond ℓb's entry.
+- **N4-V's term AMENDED before any of it is built (2026-11-10 09:37 PST, by `date`; file hash before 21e7403669bfc3cf): the entry above counted at
+  TERMINAL configurations, and that is VACUOUS.** l4_N4's continuation is `free(w1p); free(w2p); ret ()`, so at a terminal configuration
+  both regions are gone, st_load of CODE reads inr, n4em reads 0 and the claim holds for every program. Found by reading l4_N4's tail
+  before writing n4prog. **The count moves to the JOIN:** `n4_v` := `all c: Cfg4. (reach4{(N4[l, p1, p2], (s, k)); c} =>
+  "assert"{n4joined{fst{c}}} => all sd: int. (0 <= sd => sd < 4 => n4em{c; p1; f1; sd} +@ n4em{c; p2; f2; sd} <= tk sd))`, where
+  `n4joined{e}` := e is a par whose two sides are terminal (read by dest_bterm on par_op's 3rd and 4th subterms; bfalse otherwise).
+  Every terminating run passes through such a configuration (the join is the par's only exit); n4em is unchanged (CODE is written by
+  every exit of F₄ and nothing after it until the frees). A red control will be declared that would catch the vacuous form: the same
+  claim with a side's bucket guard removed must fail at a join.

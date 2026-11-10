@@ -804,7 +804,7 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   `triple4K{n1J; liftK{emp}; n1prog; n1Q}`, at vir 9950b82c9 (local, push disabled). Reading of the row's words: inv(v) := v ∈ ℤ is
   `n1J 0 c` := ∃v:int. c = [v] (F13's index 0); the post v ∈ ℤ is `n1Q v` := liftK{pure{∃n:int. v = venc n}} (pure, on the empty store:
   every lock region is back in the pool at the end). `n1prog` is l4_N1: n1prog-check.py prints "N1PROG-CHECK EQUAL" (l4_N1 with its one `ty_lock`
-  read as `ty_lock4`, both defined as mk_term{lock_op; nil}). Scored through adeq4K at g = nil as declared (adeq4K's P = liftK{emp}).
+  read as `ty_lock4`, both defined as mk_term{lock_op; nil}). To be scored through adeq4K at g = nil as declared, with adeq4K's P = liftK{emp}; NO closed adequacy instance of n1_s is proved here (as for Q8).
   - **Count:** virl4_trik **299/299 FRESH** (t22 = t21 + 38, 793/793 steps), **census GROUNDED 299, 0 prims**; the other 14 virl4 modules
     read as at t21. The 38: aeval4_vencn · aeval4_venc · aeval4_add1 · acons4_wf · anil4_wf · n1w_btn_aux · n1w_btn · n1w_btnb · n1w_dn ·
     effval_load · effval_store · lratv_wf · lratv_intro · lratv_star_e · triple4K_load_fr · triple4K_store_fr · n1J_wf · n1Q_wf · n1J_at ·

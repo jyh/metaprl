@@ -817,3 +817,33 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   - **Red controls (tools l4/trik/MUTANT-n1.txt), both FIRE:** N1: n1_nl over n1Jm := c = [v] ∧ 1 ≤ v, its continuation taken as a premise —
     green twin at n1J CLOSES, mutant OPENS at exactly `n1Jm 0 [0]`, newlock's J 0 [0]. load_fr: its `length{c} = n` replaced by `n = n`
     (numbering kept) — 14 goals open, each a fact about nth{c; i}, one of them `|c| = n`, the source of ret's value premise.
+- **N4-S's exact term and the owed check, DECLARED BEFORE ANY OF IT IS BUILT (2026-11-09 21:23 PST, by `date`; file hash before f9a7e12f275dab02).**
+  Discharges the 13:45 entry's two owed items.
+  - **The check FAILS, and the post is stated so that it need not hold.** `l3_fpost{f}` restricted to 0 … 82 is NOT a function of
+    w's cells alone. It reads f at 0, at 3 … 14 (the rd32s at 0, 4, 8), at the ACL cell 67 + 4·sender + topic (≤ 82 under layout),
+    AND at the bucket cell 83 + sender, in its `lt_bool{0; f(83 + sender)}` branch. That branch decides EMIT (cells 1, 2 := 0, 24) against
+    EXIT(2) (cell 1 := 2). In N4 that cell is b's cell `sender`, read under ℓb, and its value at the acquire depends on the other
+    thread. Its own write (83 + sender := t − 1) is outside 0 … 82. So w's final cells are a function of w's cells AND the bucket value t
+    the acquire hands over, and they depend on t only through `0 < t`.
+  - **N4-S, per side (`n4_side`), for every p, pb, l : int and f : int → int:**
+    `triple4K{n4J; starK{liftK{star{lrat{p; 83; ltab{f; 83}}; pure{l3_layf{f}}}}; islock{l; pb; 4; 0}}; n4F[capv p, lockv l];`
+    `  λv. starK{liftK{pure{v = capv p}}; starK{islock{l; pb; 4; 0}; liftK{∃t:int. ⌜0 ≤ t⌝ ∗ lrat{p; 83; ltab{l3_fpost{l3_fset{f; 83 + rd32(f, 4); t}}; 83}}}}}}`
+    with `ltab{f; n}` := [f 0; …; f (n−1)] (new), `n4J` := λi. λc. |c| = 4 ∧ ∀k. 0 ≤ k < 4 ⇒ 0 ≤ nth{c; k}, i.e. inv(v₀ … v₃) at index 0 as
+    F₄'s text has it. `n4F` is l4_F4 (bind{w. bind{lb. …}}) restated in virl4_trik and checked EQUAL by script, as for n1prog. L3's own
+    predicates are used unchanged (`l3_layf`, `l3_fpost`, `l3_fset`, `l3_rd32`); f's values at 83 and above are irrelevant to the
+    precondition, and in the post they enter only as t.
+  - **The reading, stated:** "gives its own world L3's postcondition" is read as THIS w is L3's post for SOME bucket value t ≥ 0, the one
+    the lock handed this thread. A post naming t as b's value at the start would be false (the other thread can decrement first);
+    one dropping t would be strictly weaker and lose EMIT vs EXIT(2). "Keeps ℓb's invariant" is islock in pre and post plus n4J
+    re-shown at both releases (t − 1 ≥ 0 from `lt(0, t)`, the single critical section of F7).
+  - **Not built, as BANK-130 said:** `triple4K_free` (the frees are N4's body after the par, outside the two side triples, L4-E2 (4));
+    N4-S's par assembly is not owed by this row's wording and is not claimed.
+  - **New pieces, priced before building (~45–60 rules, likely two to three heads):** ltab, ltab_wf, ltab_len, ltab_nth (nth{ltab{f; n}; i}
+    = f i), ltab_lupd (lupd{ltab{f; n}; i; v} = ltab{l3_fset{f; i; v}; n}); aeval4 on venc args for add · mul · sub · le · lt · eq · and
+    (aeval4_add1 is the pattern); n4J_wf and n4J at the two releases; n4F + its check script; one triple per program point, outside-in, as
+    for N1 (about 30 steps: 16 loads on w, 3 lets, 2 ifs on w, acquire, the bucket load, the inner if, store, two releases, the
+    out-cell stores, rets); and the post equalities on the four leaves (EXIT(1), EXIT(2) by magic, by ACL, by t = 0, EMIT), each by
+    unfolding l3_fpost under the layout facts (sender < 4 so 83 + sender ∉ {1, 2}; ACL index ≤ 82).
+  - **Red controls (declared now):** (1) F7's two-bracket F₄ (release after the load, re-acquire before the store) opens at the
+    second release's n4J (the bucket can be −1), as 13:42 said; (2) the post with t replaced by `nth{c_b; sender}` at the start, i.e. no
+    ∃t, does not close (the triple has no access to b's initial contents). (3) ltab_lupd with its index bound dropped opens at i ≥ n.

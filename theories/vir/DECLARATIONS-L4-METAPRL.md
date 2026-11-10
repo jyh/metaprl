@@ -763,3 +763,40 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   (`aeval4 a ~ inl a`). N1's INC stores `y + 1`, an `a_prim{add_op; …}` whose value is a different term, so the rule could not apply.
   The premises now read `aeval4 a ~ inl av`, `is_num av ~ btrue`, `vdec av ~ i` (and `bv`, `v` for the stored value), with av, bv rule
   arguments. The old forms are the case av = a. Proof scripts unchanged except the call sites' new arguments; nothing else uses them.
+- **N1-S, the pieces the 13:42 route did not name, DECLARED BEFORE ANY IS BUILT (2026-11-09 19:53 PST, by `date`; file hash before 422186534dface39).**
+  Reading N1 against the rules as built (head 130) finds four gaps; each is closed by a new general lemma, none by a change to a built one.
+  - **(1) A FRAME ACROSS LOAD AND STORE.** Inside INC the thread holds `islock` while it loads and stores, and release needs it back, but
+    `triple4K_load` / `triple4K_store` take the pre `liftK{lrat}` exactly, and `triple4K_frame` frames a WHOLE term (the release inside
+    would lose islock). Taken: two DERIVED rules, no new semantic proof: `triple4K_load_fr` / `triple4K_store_fr`, the same statements with
+    pre and continuation pre `starK{liftK{lrat{p; n; c}}; R}` (R any AssnK), plus a premise `length{c} = n` (the loaded value must be an int
+    outside any store, for ret's value premise). Proof of each: `triple4K_effbind` at R′ = λv. starK{(λw. liftK{lratv{w; t; p; n; c′}}) v; R}
+    (t the op's result, c′ the contents after it), its op premise by `triple4K_frame` over the existing rule at continuation `x. e_ret{x}`
+    (closed by `triple4K_pre` + `triple4K_ret`), its continuation by `triple4K_vsub` (v = t). New: `lratv{v; t; p; n; c}` := λs. (v = t in
+    BTerm{0}) ∧ lrat{p; n; c} s, and the effbind value premises `effval_load` (load returns venc of an int) and `effval_store` (capv).
+  - **(2) aeval4 OF AN ENCODED INT.** L4 has `aeval4` rewrites for atoms but none for `venc{y}` with y symbolic (L2's `aeval2_venc` is one
+    level down). New: `aeval4_vencn` (n ∈ nat) and `aeval4_venc` (i ∈ int), proved as L2's twins with lockv_op unfolded.
+  - **(3) INC's y + 1.** New: `aeval4_add1`: y ∈ int ⊢ aeval4{a_prim{add_op; [venc y; num_b1 num_z]}} ~ inl{venc{y +@ 1}}, so store_fr takes
+    bv = venc{y + 1}, v = y + 1 (is_num / vdec of venc are L1's reduce rules).
+  - **(4) N1's own invariant and post, stated now:** `n1J` := λi. λc. ∃v:int. c = v :: nil in list{int} (F13's index 0; the row's inv(v) := v ∈ ℤ
+    read as "the one cell holds an int"), `n1J_wf` (∈ InvT); `n1Q` := λv. liftK{pure{∃n:int. v = venc{n} in BTerm{0}}} (v ∈ ℤ, as 13:42 said).
+    Assertion lemmas, each a store-algebra fact with no step in it: `n1_acq` (acqpost{n1J; l; q; 1; 0} w ⊢ ∃y:int. w = capv q ∧
+    starK{liftK{lrat{q; 1; y :: nil}}; islock}), `n1_rel` (that starK with any c and n1J 0 c ⊢ relpre), `n1_undup` (islock ∗ islock ⊢ islock,
+    for the par continuation), `n1_post` (islock ⊢ n1Q (venc y)), and closed-term wf lemmas for N1's subterms as Q8's q8w_*.
+  - **The proof, outermost first:** `n1_s` = triple4K{n1J; liftK{emp}; l4_N1; n1Q} from alloc (c = [0]) → store (the first store holds NO
+    lock yet, so it is plain `triple4K_store` (lupd{[0]; 0; 0} = [0]) → newlock (pre by q8_pre0's shape at n1J 0 [0]) → vsub (lockv l) → pre
+    (islock_dup) → `triple4K_par` with `n1_inc` on both sides (Q1 = Q2 = λ_. islock) → pre (`n1_undup`) → acquire (effbind) → vsub (`n1_acq`) →
+    load_fr (R = islock) → release (effbind; pre `n1_rel`) → pre (`n1_post`) → `triple4K_ret`. `n1_inc` = {islock} INC {λ_. islock} by acquire →
+    `n1_acq` → load_fr → store_fr → release with `n1_rel`. triple4K_post is not needed after all (the ret's pre is weakened instead).
+  - **Red control (as 13:42):** `n1_s` with n1J replaced by c = [v] ∧ v ≥ 1 opens at newlock's J 0 [0]. load_fr's own: drop `length{c} = n` and
+    the ret value premise opens.
+- **N1-S, two more before n1_s is stated (2026-11-09 20:06 PST, by `date`; file hash before 6833a00a9176112d).** (a) `l4_N1` and virl4_prog's
+  closed-term wf rules (`l4_acons0_wf`, …) live in virl4_prog, which is NOT in virl4_trik's extends chain (trik → rules → tri → tot → step).
+  Extending it would change autoT / reduceC for all 261 proved rules (trap 264), so it is not done. Instead virl4_trik defines
+  `n1prog` whose unfold is l4_N1's right-hand side COPIED BYTE FOR BYTE, and a script check (tools l4/trik/n1prog-check.py) compares the two
+  definitions' right-hand sides as text and fails on any difference; its output is quoted in the status entry. `acons4_wf` / `anil4_wf`
+  (built at 19:5x) are virl4_prog's two arg-list wf rules restated here for the same reason. (b) `nlpre_intro`: q8_pre0 generalized to any
+  contents c and length n (holdsK{liftK{lrat{p; n; c}}} and J i c ⊢ holdsK{nlpre{J; p; n; i}}), for n1_rel; and `st_union_emp2` (a union of two
+  empty stores is empty), for n1_undup. `acqpost_v` (acqpost w ⊢ w = capv p), for n1_acq: acqpost_e gives the region but not the value.
+  (c, 20:1x, before any proof of it) `ty_lock` is virl4_typing's, also outside the chain; n1prog writes a local `ty_lock4` whose definition is the
+  same text, `mk_term{lock_op; nil}`. n1prog-check.py checks both definitions read that text and that n1prog is l4_N1 with `ty_lock;` read as
+  `ty_lock4;` (the one occurrence), and nothing else differs.

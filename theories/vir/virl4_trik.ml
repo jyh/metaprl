@@ -1531,3 +1531,159 @@ interactive triple4K_post 'Q :
    sequent { <H> >- triple4K{'J; 'P; 'e; 'Q} } -->
    sequent { <H> >- all v: BTerm{0}. all g: Know. all s: Store. (holdsK{'Q 'v; 'g; 's} => holdsK{'Q2 'v; 'g; 's}) } -->
    sequent { <H> >- triple4K{'J; 'P; 'e; 'Q2} }
+
+(* ---- N1-S (DECLARATIONS 2026-11-09 19:53): aeval4 of an encoded int (L2's aeval2_vencn / aeval2_venc one level up), and
+   INC's y + 1. *)
+interactive_rw aeval4_vencn : ('n in nat) --> aeval4{vencn{'n}} <--> inl{vencn{'n}}
+interactive_rw aeval4_venc : ('i in int) --> aeval4{venc{'i}} <--> inl{venc{'i}}
+interactive_rw aeval4_add1 : ('y in int) -->
+   aeval4{a_prim{add_op; args_cons{venc{'y}; args_cons{num_b1{num_z}; args_nil}}}} <--> inl{venc{'y +@ 1}}
+
+(* ---- N1-S (1): load and store under a frame (DECLARATIONS 2026-11-09 19:53), DERIVED by effbind + frame + ret + vsub over
+   triple4K_load / triple4K_store.  The effbind value premises: load returns venc of an int, store returns capv. *)
+(* Argument lists in BTerm{0} (virl4_prog's l4_acons0_wf / l4_anil0_wf, which are outside this module's extends chain). *)
+interactive acons4_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'r in BTerm{0} } --> sequent { <H> >- args_cons{'a; 'r} in BTerm{0} }
+interactive anil4_wf {| intro [] |} : sequent { <H> >- args_nil in BTerm{0} }
+(* A closed term under n vacuous binders (the normal form of N1's leaves under its binders): q8w_bt1 / q8w_bt1b / q8w_d1 at every depth. *)
+interactive n1w_btn_aux :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- all n: nat. bind{'n; l. 't} in BTerm{'n} }
+interactive n1w_btn :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'n in nat } --> sequent { <H> >- bind{'n; l. 't} in BTerm{'n} }
+interactive n1w_btnb :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'n in nat } --> sequent { <H> >- bind{'n; l. 't} in BTerm }
+interactive n1w_dn :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'n in nat } --> sequent { <H> >- 'n = bdepth{bind{'n; l. 't}} in int }
+interactive effval_load 'q 'a 'av 'vs 'sk1 :
+   [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'av in BTerm{0} } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } --> [wf] sequent { <H> >- 'sk1 in Store * Locks } -->
+   [wf] sequent { <H> >- 'rs in BTerm{0} * (Store * Locks) } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'av} } --> sequent { <H> >- is_num{'av} ~ btrue } -->
+   sequent { <H> >- argev4{args_cons{capv{'q}; args_cons{'a; args_nil}}} = inl{'vs} in list{BTerm{0}} + unit } -->
+   sequent { <H> >- effstep4{load_op; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit } -->
+   sequent { <H> >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }
+interactive effval_store 'q 'a 'b 'av 'bv 'vs 'sk1 :
+   [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'av in BTerm{0} } --> [wf] sequent { <H> >- 'bv in BTerm{0} } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } --> [wf] sequent { <H> >- 'sk1 in Store * Locks } -->
+   [wf] sequent { <H> >- 'rs in BTerm{0} * (Store * Locks) } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'av} } --> sequent { <H> >- is_num{'av} ~ btrue } -->
+   sequent { <H> >- aeval4{'b} ~ inl{'bv} } --> sequent { <H> >- is_num{'bv} ~ btrue } -->
+   sequent { <H> >- argev4{args_cons{capv{'q}; args_cons{'a; args_cons{'b; args_nil}}}} = inl{'vs} in list{BTerm{0}} + unit } -->
+   sequent { <H> >- effstep4{store_op; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit } -->
+   sequent { <H> >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }
+
+(* lrat with the op's result value pinned: the effbind post of a framed load / store. *)
+define unfold_lratv : lratv{'w; 't; 'p; 'n; 'c} <--> lambda{s. (('w = 't in BTerm{0}) & (lrat{'p; 'n; 'c} 's))}
+interactive lratv_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'w in BTerm{0} } --> [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- lratv{'w; 't; 'p; 'n; 'c} in Assn }
+interactive lratv_intro :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{liftK{lrat{'p; 'n; 'c}}; 'g; 's} } -->
+   sequent { <H> >- holdsK{liftK{lratv{'t; 't; 'p; 'n; 'c}}; 'g; 's} }
+interactive lratv_star_e :
+   [wf] sequent { <H> >- 'w in BTerm{0} } --> [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'R in AssnK } -->
+   [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{starK{liftK{lratv{'w; 't; 'p; 'n; 'c}}; 'R}; 'g; 's} } -->
+   sequent { <H> >- exst u: unit. ('w = 't in BTerm{0} & holdsK{starK{liftK{lrat{'p; 'n; 'c}}; 'R}; 'g; 's}) }
+
+interactive triple4K_load_fr 'n 'c 'i 'av :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'av in BTerm{0} } --> [wf] sequent { <H> >- 'R in AssnK } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. e_ret{'x}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'av} } --> sequent { <H> >- is_num{'av} ~ btrue } --> sequent { <H> >- vdec{'av} ~ 'i } -->
+   sequent { <H> >- 'i < 'n } --> sequent { <H> >- length{'c} = 'n in int } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'R}; 'e[venc{nth{'c; 'i}}]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'R}; e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]}; 'Q} }
+interactive triple4K_store_fr 'n 'c 'i 'v 'av 'bv :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'av in BTerm{0} } --> [wf] sequent { <H> >- 'bv in BTerm{0} } --> [wf] sequent { <H> >- 'R in AssnK } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. e_ret{'x}} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'av} } --> sequent { <H> >- is_num{'av} ~ btrue } --> sequent { <H> >- vdec{'av} ~ 'i } -->
+   sequent { <H> >- aeval4{'b} ~ inl{'bv} } --> sequent { <H> >- is_num{'bv} ~ btrue } --> sequent { <H> >- vdec{'bv} ~ 'v } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; lupd{'c; 'i; 'v}}}; 'R}; 'e[capv{'p}]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'R}; e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. 'e['x]}; 'Q} }
+
+(* ---- N1-S proper (DECLARATIONS 2026-11-09 19:53 / 20:06).  n1prog is virl4_prog's l4_N1, copied byte for byte (l4/trik/
+   n1prog-check.py compares the two definitions).  n1J is the row's inv(v) := v in Z at F13's index 0; n1Q its post v in Z. *)
+define unfold_ty_lock4 : ty_lock4 <--> mk_term{lock_op; nil}
+define unfold_n1prog : n1prog <--> e_eff{ty_cap; alloc_op; args_cons{num_b1{num_z}; args_nil}; c. e_eff{ty_cap; store_op; args_cons{'c; args_cons{num_z; args_cons{num_z; args_nil}}}; c1. e_eff{ty_lock4; newlock_op; args_cons{'c1; args_cons{num_z; args_nil}}; l. e_par{ty_unit; ty_unit; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; q1, q2. e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; c2. e_eff{ty_int; load_op; args_cons{'c2; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'c2; args_nil}}; u. e_ret{'x}}}}}}}}
+define unfold_n1J : n1J <--> lambda{i. lambda{c. exst v: int. ('c = 'v :: nil in list{int})}}
+define unfold_n1Q : n1Q <--> lambda{v. liftK{pure{exst n: int. ('v = venc{'n} in BTerm{0})}}}
+interactive n1J_wf {| intro [] |} :
+   sequent { <H> >- n1J in InvT }
+interactive n1Q_wf {| intro [] |} :
+   sequent { <H> >- n1Q in BTerm{0} -> AssnK }
+interactive n1J_at :
+   [wf] sequent { <H> >- 'x in int } -->
+   sequent { <H> >- n1J 0 ('x :: nil) }
+interactive st_union_emp2 's1 's2 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 's2 in Store } --> sequent { <H> >- st_union{'s; 's1; 's2} } --> sequent { <H> >- holds{emp; 's1} } --> sequent { <H> >- holds{emp; 's2} } -->
+   sequent { <H> >- holds{emp; 's} }
+interactive acqpost_v 'J 'l 'n 'i 'g 's 'w :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'w in BTerm{0} } --> sequent { <H> >- holdsK{acqpost{'J; 'l; 'p; 'n; 'i} 'w; 'g; 's} } -->
+   sequent { <H> >- 'w = capv{'p} in BTerm{0} }
+interactive nlpre_intro 'c :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } --> sequent { <H> >- holdsK{liftK{lrat{'p; 'n; 'c}}; 'g; 's} } --> sequent { <H> >- 'J 'i 'c } -->
+   sequent { <H> >- holdsK{nlpre{'J; 'p; 'n; 'i}; 'g; 's} }
+interactive n1_acq 'w :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'w in BTerm{0} } --> sequent { <H> >- holdsK{acqpost{n1J; 'l; 'q; 1; 0} 'w; 'g; 's} } -->
+   sequent { <H> >- exst y: int. ('w = capv{'q} in BTerm{0} & holdsK{starK{liftK{lrat{'q; 1; 'y :: nil}}; islock{'l; 'q; 1; 0}}; 'g; 's}) }
+interactive n1_rel 'c :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } --> sequent { <H> >- holdsK{starK{liftK{lrat{'q; 1; 'c}}; islock{'l; 'q; 1; 0}}; 'g; 's} } --> sequent { <H> >- n1J 0 'c } -->
+   sequent { <H> >- holdsK{relpre{n1J; 'l; 'q; 1; 0}; 'g; 's} }
+interactive n1_undup :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } --> sequent { <H> >- holdsK{starK{islock{'l; 'q; 1; 0}; islock{'l; 'q; 1; 0}}; 'g; 's} } -->
+   sequent { <H> >- holdsK{islock{'l; 'q; 1; 0}; 'g; 's} }
+interactive n1_post 'l 'q 'y :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'y in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } --> sequent { <H> >- holdsK{islock{'l; 'q; 1; 0}; 'g; 's} } -->
+   sequent { <H> >- holdsK{n1Q venc{'y}; 'g; 's} }
+interactive n1_i3 :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'y in int } -->
+   sequent { <H> >- triple4K{n1J; starK{liftK{lrat{'q; 1; 'y :: nil}}; islock{'l; 'q; 1; 0}}; e_eff{ty_cap; store_op; args_cons{capv{'q}; args_cons{num_z; args_cons{a_prim{add_op; args_cons{venc{'y}; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'d1; args_nil}}; u. e_ret{'u}}}; lambda{v. islock{'l; 'q; 1; 0}}} }
+interactive n1_i2 :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'y in int } -->
+   sequent { <H> >- triple4K{n1J; starK{liftK{lrat{'q; 1; 'y :: nil}}; islock{'l; 'q; 1; 0}}; e_eff{ty_int; load_op; args_cons{capv{'q}; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{capv{'q}; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}; lambda{v. islock{'l; 'q; 1; 0}}} }
+interactive n1_i1 'w :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- triple4K{n1J; acqpost{n1J; 'l; 'q; 1; 0} 'w; e_eff{ty_int; load_op; args_cons{'w; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'w; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}; lambda{v. islock{'l; 'q; 1; 0}}} }
+interactive n1_inc :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- triple4K{n1J; islock{'l; 'q; 1; 0}; e_eff{ty_cap; acquire_op; args_cons{lockv{'l}; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; lambda{v. islock{'l; 'q; 1; 0}}} }
+interactive n1_m3 :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'y in int } -->
+   sequent { <H> >- triple4K{n1J; starK{liftK{lrat{'q; 1; 'y :: nil}}; islock{'l; 'q; 1; 0}}; e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{capv{'q}; args_nil}}; u. e_ret{venc{'y}}}; n1Q} }
+interactive n1_m2 :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'y in int } -->
+   sequent { <H> >- triple4K{n1J; starK{liftK{lrat{'q; 1; 'y :: nil}}; islock{'l; 'q; 1; 0}}; e_eff{ty_int; load_op; args_cons{capv{'q}; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{capv{'q}; args_nil}}; u. e_ret{'x}}}; n1Q} }
+interactive n1_m1 'w :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- triple4K{n1J; acqpost{n1J; 'l; 'q; 1; 0} 'w; e_eff{ty_int; load_op; args_cons{'w; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'w; args_nil}}; u. e_ret{'x}}}; n1Q} }
+interactive n1_mt :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- triple4K{n1J; islock{'l; 'q; 1; 0}; e_eff{ty_cap; acquire_op; args_cons{lockv{'l}; args_nil}; c2. e_eff{ty_int; load_op; args_cons{'c2; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'c2; args_nil}}; u. e_ret{'x}}}}; n1Q} }
+interactive n1_par :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- triple4K{n1J; starK{islock{'l; 'q; 1; 0}; islock{'l; 'q; 1; 0}}; e_par{ty_unit; ty_unit; e_eff{ty_cap; acquire_op; args_cons{lockv{'l}; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; e_eff{ty_cap; acquire_op; args_cons{lockv{'l}; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; q1, q2. e_eff{ty_cap; acquire_op; args_cons{lockv{'l}; args_nil}; c2. e_eff{ty_int; load_op; args_cons{'c2; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{lockv{'l}; args_cons{'c2; args_nil}}; u. e_ret{'x}}}}}; n1Q} }
+interactive n1_nl :
+   [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- triple4K{n1J; liftK{lrat{'q; 1; 0 :: nil}}; e_eff{ty_lock4; newlock_op; args_cons{capv{'q}; args_cons{num_z; args_nil}}; l. e_par{ty_unit; ty_unit; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; q1, q2. e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; c2. e_eff{ty_int; load_op; args_cons{'c2; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'c2; args_nil}}; u. e_ret{'x}}}}}}; n1Q} }
+interactive n1_st :
+   [wf] sequent { <H> >- 'q in int } -->
+   sequent { <H> >- triple4K{n1J; liftK{lrat{'q; 1; 0 :: nil}}; e_eff{ty_cap; store_op; args_cons{capv{'q}; args_cons{num_z; args_cons{num_z; args_nil}}}; c1. e_eff{ty_lock4; newlock_op; args_cons{'c1; args_cons{num_z; args_nil}}; l. e_par{ty_unit; ty_unit; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; q1, q2. e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; c2. e_eff{ty_int; load_op; args_cons{'c2; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'c2; args_nil}}; u. e_ret{'x}}}}}}}; n1Q} }
+interactive n1_s :
+   sequent { <H> >- triple4K{n1J; liftK{emp}; n1prog; n1Q} }

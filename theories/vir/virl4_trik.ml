@@ -2124,3 +2124,2200 @@ define unfold_n4emd : n4emd{'e; 'c; 'p} <-->
    bor{n4pay{'e; 'p}; band{is_terminal{'e}; decide{st_load{'p; 1; fst{snd{'c}}}; r. beq_int{fst{'r}; 0}; x. bfalse}}}
 define unfold_n4em : n4em{'c; 'j; 'p; 'f; 'sd} <-->
    ifthenelse{band{beq_int{n4_rd32{'f; 4}; 'sd}; n4emd{n4side{fst{'c}; 'j}; 'c; 'p}}; 1; 0}
+(* ---- N4-V (heads 135-136): the chain, renamed from the probe's _m rules (tools l4/n4v, t30) *)
+(* N4-V side-step building blocks (head 135): l4succ at a let of a ret, and at an if (as l4succ_eff_gen at eff). *)
+interactive_rw l4succ_letret_gen :
+   l4succ{(e_let{'ty; e_ret{'a}; x. 'e['x]}, 'sk)} <--> opt2l{decide{aeval4{'a}; v. inl{('e['v], 'sk)}; x. inr{it}}}
+interactive_rw l4succ_if_gen :
+   l4succ{(e_if{'a; 'e1; 'e2}, 'sk)} <-->
+   opt2l{decide{aeval4{'a}; v. ifthenelse{is_true{'v}; inl{('e1, 'sk)}; ifthenelse{is_false{'v}; inl{('e2, 'sk)}; inr{it}}}; x. inr{it}}}
+(* F4 as a chain of point definitions (gen_k.py; expansion check EQUAL) *)
+define unfold_n4k27 : n4k27{'w} <--> e_eff{ty_cap; store_op; args_cons{'w; args_cons{num_b1{num_z}; args_cons{num_b1{num_z}; args_nil}}}; w_x2. e_ret{'w_x2}}
+define unfold_n4k26 : n4k26{'w} <--> e_eff{ty_cap; store_op; args_cons{'w; args_cons{num_b1{num_z}; args_cons{num_b0{num_b1{num_z}}; args_nil}}}; w_x1. e_ret{'w_x1}}
+define unfold_n4k25 : n4k25{'w; 'lb; 'b} <--> e_eff{ty_unit; release_op; args_cons{'lb; args_cons{'b; args_nil}}; r. n4k26{'w}}
+define unfold_n4k24 : n4k24{'w_e3} <--> e_eff{ty_cap; store_op; args_cons{'w_e3; args_cons{num_b0{num_b1{num_z}}; args_cons{num_b0{num_b0{num_b0{num_b1{num_b1{num_z}}}}}; args_nil}}}; w_f3. e_ret{'w_f3}}
+define unfold_n4k23 : n4k23{'w} <--> e_eff{ty_cap; store_op; args_cons{'w; args_cons{num_b1{num_z}; args_cons{num_z; args_nil}}}; w_e3. n4k24{'w_e3}}
+define unfold_n4k22 : n4k22{'w; 'lb; 'b1} <--> e_eff{ty_unit; release_op; args_cons{'lb; args_cons{'b1; args_nil}}; r. n4k23{'w}}
+define unfold_n4k21 : n4k21{'w; 'lb; 'sender; 'b; 't} <--> e_eff{ty_cap; store_op; args_cons{'b; args_cons{'sender; args_cons{a_prim{sub_op; args_cons{'t; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; b1. n4k22{'w; 'lb; 'b1}}
+define unfold_n4k20 : n4k20{'w; 'lb; 'magic; 'sender; 'a; 'b; 't} <--> e_if{a_prim{and_op; args_cons{a_prim{eq_op; args_cons{'magic; args_cons{num_b1{num_b0{num_b0{num_b0{num_b1{num_b1{num_b0{num_b0{num_b1{num_b1{num_b1{num_b0{num_b0{num_b0{num_b1{num_b0{num_b1{num_b1{num_b0{num_b0{num_b1{num_b0{num_b1{num_b0{num_b1{num_b0{num_b1{num_b1{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}; args_nil}}}; args_cons{a_prim{and_op; args_cons{a_prim{eq_op; args_cons{'a; args_cons{num_b1{num_z}; args_nil}}}; args_cons{a_prim{lt_op; args_cons{num_z; args_cons{'t; args_nil}}}; args_nil}}}; args_nil}}}; n4k21{'w; 'lb; 'sender; 'b; 't}; n4k25{'w; 'lb; 'b}}
+define unfold_n4k19 : n4k19{'w; 'lb; 'magic; 'sender; 'a; 'b} <--> e_eff{ty_int; load_op; args_cons{'b; args_cons{'sender; args_nil}}; t. n4k20{'w; 'lb; 'magic; 'sender; 'a; 'b; 't}}
+define unfold_n4k18 : n4k18{'w; 'lb; 'magic; 'sender; 'a} <--> e_eff{ty_cap; acquire_op; args_cons{'lb; args_nil}; b. n4k19{'w; 'lb; 'magic; 'sender; 'a; 'b}}
+define unfold_n4k17 : n4k17{'w; 'lb; 'magic; 'sender; 'topic} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{a_prim{add_op; args_cons{num_b1{num_b1{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{'sender; args_cons{num_b0{num_b0{num_b1{num_z}}}; args_nil}}}; args_cons{'topic; args_nil}}}; args_nil}}}; args_nil}}; a. n4k18{'w; 'lb; 'magic; 'sender; 'a}}
+define unfold_n4k16 : n4k16{'w; 'lb; 'magic; 'sender; 'topic0; 'topic1; 'topic2; 'topic3} <--> e_let{ty_int; e_ret{a_prim{add_op; args_cons{'topic0; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{'topic1; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{'topic2; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{'topic3; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}}; topic. n4k17{'w; 'lb; 'magic; 'sender; 'topic}}
+define unfold_n4k15 : n4k15{'w; 'lb; 'magic; 'sender; 'topic0; 'topic1; 'topic2} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b1{num_b1{num_b1{num_z}}}}; args_nil}}; topic3. n4k16{'w; 'lb; 'magic; 'sender; 'topic0; 'topic1; 'topic2; 'topic3}}
+define unfold_n4k14 : n4k14{'w; 'lb; 'magic; 'sender; 'topic0; 'topic1} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b0{num_b1{num_b1{num_z}}}}; args_nil}}; topic2. n4k15{'w; 'lb; 'magic; 'sender; 'topic0; 'topic1; 'topic2}}
+define unfold_n4k13 : n4k13{'w; 'lb; 'magic; 'sender; 'topic0} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b0{num_b1{num_b1{num_z}}}}; args_nil}}; topic1. n4k14{'w; 'lb; 'magic; 'sender; 'topic0; 'topic1}}
+define unfold_n4k12 : n4k12{'w; 'lb; 'magic; 'sender} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b1{num_b0{num_b1{num_z}}}}; args_nil}}; topic0. n4k13{'w; 'lb; 'magic; 'sender; 'topic0}}
+define unfold_n4k11 : n4k11{'w; 'lb; 'magic; 'sender0; 'sender1; 'sender2; 'sender3} <--> e_let{ty_int; e_ret{a_prim{add_op; args_cons{'sender0; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{'sender1; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{'sender2; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{'sender3; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}}; sender. n4k12{'w; 'lb; 'magic; 'sender}}
+define unfold_n4k10 : n4k10{'w; 'lb; 'magic; 'sender0; 'sender1; 'sender2} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b1{num_b0{num_b1{num_z}}}}; args_nil}}; sender3. n4k11{'w; 'lb; 'magic; 'sender0; 'sender1; 'sender2; 'sender3}}
+define unfold_n4k09 : n4k09{'w; 'lb; 'magic; 'sender0; 'sender1} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b0{num_b0{num_b1{num_z}}}}; args_nil}}; sender2. n4k10{'w; 'lb; 'magic; 'sender0; 'sender1; 'sender2}}
+define unfold_n4k08 : n4k08{'w; 'lb; 'magic; 'sender0} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b0{num_b0{num_b1{num_z}}}}; args_nil}}; sender1. n4k09{'w; 'lb; 'magic; 'sender0; 'sender1}}
+define unfold_n4k07 : n4k07{'w; 'lb; 'magic} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b1{num_b1{num_z}}}; args_nil}}; sender0. n4k08{'w; 'lb; 'magic; 'sender0}}
+define unfold_n4k06 : n4k06{'w; 'lb; 'magic0; 'magic1; 'magic2; 'magic3} <--> e_let{ty_int; e_ret{a_prim{add_op; args_cons{'magic0; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{'magic1; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{'magic2; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{'magic3; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}}; magic. n4k07{'w; 'lb; 'magic}}
+define unfold_n4k05 : n4k05{'w; 'lb; 'magic0; 'magic1; 'magic2} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b1{num_b1{num_z}}}; args_nil}}; magic3. n4k06{'w; 'lb; 'magic0; 'magic1; 'magic2; 'magic3}}
+define unfold_n4k04 : n4k04{'w; 'lb; 'magic0; 'magic1} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b0{num_b1{num_z}}}; args_nil}}; magic2. n4k05{'w; 'lb; 'magic0; 'magic1; 'magic2}}
+define unfold_n4k03 : n4k03{'w; 'lb; 'magic0} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b0{num_b1{num_z}}}; args_nil}}; magic1. n4k04{'w; 'lb; 'magic0; 'magic1}}
+define unfold_n4k02 : n4k02{'w; 'lb} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b1{num_z}}; args_nil}}; magic0. n4k03{'w; 'lb; 'magic0}}
+define unfold_n4k01 : n4k01{'w; 'lb; 'n} <--> e_if{a_prim{le_op; args_cons{num_b0{num_b0{num_b0{num_b1{num_b1{num_z}}}}}; args_cons{'n; args_nil}}}; n4k02{'w; 'lb}; n4k27{'w}}
+define unfold_n4k00 : n4k00{'w; 'lb} <--> e_eff{ty_int; load_op; args_cons{'w; args_cons{num_z; args_nil}}; n. n4k01{'w; 'lb; 'n}}
+interactive_rw n4k_eq : n4F <--> bind{w. bind{lb. n4k00{'w; 'lb}}}
+(* N4-V side steps (gen_steps.py) *)
+interactive n4s00 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k00{capv{'p}; lockv{'l}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 0; 's} = inl{('f 0, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k00{capv{'p}; lockv{'l}}, ('s, 'k))} = (n4k01{capv{'p}; lockv{'l}; venc{'f 0}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s01T :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- (n4k01{capv{'p}; lockv{'l}; venc{'n}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lt_bool{24; 'n +@ 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k01{capv{'p}; lockv{'l}; venc{'n}}, ('s, 'k))} = (n4k02{capv{'p}; lockv{'l}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s01E :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- (n4k01{capv{'p}; lockv{'l}; venc{'n}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lt_bool{24; 'n +@ 1} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4k01{capv{'p}; lockv{'l}; venc{'n}}, ('s, 'k))} = (n4k27{capv{'p}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s02 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k02{capv{'p}; lockv{'l}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 3; 's} = inl{('f 3, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k02{capv{'p}; lockv{'l}}, ('s, 'k))} = (n4k03{capv{'p}; lockv{'l}; venc{'f 3}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s03 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'm0 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k03{capv{'p}; lockv{'l}; venc{'m0}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 4; 's} = inl{('f 4, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k03{capv{'p}; lockv{'l}; venc{'m0}}, ('s, 'k))} = (n4k04{capv{'p}; lockv{'l}; venc{'m0}; venc{'f 4}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s04 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'm0 in int } -->
+   [wf] sequent { <H> >- 'm1 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k04{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 5; 's} = inl{('f 5, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k04{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}}, ('s, 'k))} = (n4k05{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}; venc{'f 5}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s05 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'm0 in int } -->
+   [wf] sequent { <H> >- 'm1 in int } -->
+   [wf] sequent { <H> >- 'm2 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k05{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}; venc{'m2}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 6; 's} = inl{('f 6, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k05{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}; venc{'m2}}, ('s, 'k))} = (n4k06{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}; venc{'m2}; venc{'f 6}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s06 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'm0 in int } -->
+   [wf] sequent { <H> >- 'm1 in int } -->
+   [wf] sequent { <H> >- 'm2 in int } -->
+   [wf] sequent { <H> >- 'm3 in int } -->
+   [wf] sequent { <H> >- (n4k06{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}; venc{'m2}; venc{'m3}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- l4succ{(n4k06{capv{'p}; lockv{'l}; venc{'m0}; venc{'m1}; venc{'m2}; venc{'m3}}, ('s, 'k))} = (n4k07{capv{'p}; lockv{'l}; venc{('m0 +@ ((256 *@ 'm1) +@ ((65536 *@ 'm2) +@ (16777216 *@ 'm3))))}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s07 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k07{capv{'p}; lockv{'l}; venc{'mg}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 7; 's} = inl{('f 7, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k07{capv{'p}; lockv{'l}; venc{'mg}}, ('s, 'k))} = (n4k08{capv{'p}; lockv{'l}; venc{'mg}; venc{'f 7}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s08 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 's0 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k08{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 8; 's} = inl{('f 8, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k08{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}}, ('s, 'k))} = (n4k09{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'f 8}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s09 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 's0 in int } -->
+   [wf] sequent { <H> >- 's1 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k09{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 9; 's} = inl{('f 9, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k09{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}}, ('s, 'k))} = (n4k10{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}; venc{'f 9}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s10 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 's0 in int } -->
+   [wf] sequent { <H> >- 's1 in int } -->
+   [wf] sequent { <H> >- 's2 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k10{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}; venc{'s2}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 10; 's} = inl{('f 10, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k10{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}; venc{'s2}}, ('s, 'k))} = (n4k11{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}; venc{'s2}; venc{'f 10}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s11 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 's0 in int } -->
+   [wf] sequent { <H> >- 's1 in int } -->
+   [wf] sequent { <H> >- 's2 in int } -->
+   [wf] sequent { <H> >- 's3 in int } -->
+   [wf] sequent { <H> >- (n4k11{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}; venc{'s2}; venc{'s3}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- l4succ{(n4k11{capv{'p}; lockv{'l}; venc{'mg}; venc{'s0}; venc{'s1}; venc{'s2}; venc{'s3}}, ('s, 'k))} = (n4k12{capv{'p}; lockv{'l}; venc{'mg}; venc{('s0 +@ ((256 *@ 's1) +@ ((65536 *@ 's2) +@ (16777216 *@ 's3))))}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s12 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k12{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 11; 's} = inl{('f 11, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k12{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}}, ('s, 'k))} = (n4k13{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'f 11}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s13 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 't0 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k13{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 12; 's} = inl{('f 12, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k13{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}}, ('s, 'k))} = (n4k14{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'f 12}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s14 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 't0 in int } -->
+   [wf] sequent { <H> >- 't1 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k14{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 13; 's} = inl{('f 13, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k14{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}}, ('s, 'k))} = (n4k15{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}; venc{'f 13}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s15 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 't0 in int } -->
+   [wf] sequent { <H> >- 't1 in int } -->
+   [wf] sequent { <H> >- 't2 in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k15{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}; venc{'t2}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 14; 's} = inl{('f 14, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k15{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}; venc{'t2}}, ('s, 'k))} = (n4k16{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}; venc{'t2}; venc{'f 14}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s16 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 't0 in int } -->
+   [wf] sequent { <H> >- 't1 in int } -->
+   [wf] sequent { <H> >- 't2 in int } -->
+   [wf] sequent { <H> >- 't3 in int } -->
+   [wf] sequent { <H> >- (n4k16{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}; venc{'t2}; venc{'t3}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- l4succ{(n4k16{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'t0}; venc{'t1}; venc{'t2}; venc{'t3}}, ('s, 'k))} = (n4k17{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{('t0 +@ ((256 *@ 't1) +@ ((65536 *@ 't2) +@ (16777216 *@ 't3))))}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s17 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'tp in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4k17{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'tp}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; (67 +@ (('sd *@ 4) +@ 'tp)); 's} = inl{('f (67 +@ (('sd *@ 4) +@ 'tp)), 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k17{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'tp}}, ('s, 'k))} = (n4k18{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'f (67 +@ (('sd *@ 4) +@ 'tp))}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s18 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- (n4k18{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{0} in int + unit } -->
+   sequent { <H> >- l4succ{(n4k18{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}}, ('s, 'k))} = (n4k19{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 1}, snd{snd{'k}})))) :: nil in list{Cfg4} }
+interactive n4s18B 'pb :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- (n4k18{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- l4succ{(n4k18{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}}, ('s, 'k))} = nil in list{Cfg4} }
+interactive n4s19 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k19{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'pb; 'sd; 's} = inl{('beta, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4k19{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}}, ('s, 'k))} = (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20T :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k21{capv{'p}; lockv{'l}; venc{'sd}; capv{'pb}; venc{'beta}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20E1 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20E2 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20E3 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20E4 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20E5 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20E6 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s20E7 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'mg in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{'mg; 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{'a; 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4k20{capv{'p}; lockv{'l}; venc{'mg}; venc{'sd}; venc{'a}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4s21 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- (n4k21{capv{'p}; lockv{'l}; venc{'sd}; capv{'pb}; venc{'beta}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'pb; 'sd} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k21{capv{'p}; lockv{'l}; venc{'sd}; capv{'pb}; venc{'beta}}, ('s, 'k))} = (n4k22{capv{'p}; lockv{'l}; capv{'pb}}, ((lset{st_h{'s}; 'pb +@ 'sd; ('beta -@ 1)}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4s22 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- (n4k22{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- l4succ{(n4k22{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k))} = (n4k23{capv{'p}}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})))) :: nil in list{Cfg4} }
+interactive n4s23 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- (n4k23{capv{'p}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k23{capv{'p}}, ('s, 'k))} = (n4k24{capv{'p}}, ((lset{st_h{'s}; 'p +@ 1; 0}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4s24 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- (n4k24{capv{'p}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 2} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k24{capv{'p}}, ('s, 'k))} = (e_ret{capv{'p}}, ((lset{st_h{'s}; 'p +@ 2; 24}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4s25 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- (n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- l4succ{(n4k25{capv{'p}; lockv{'l}; capv{'pb}}, ('s, 'k))} = (n4k26{capv{'p}}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})))) :: nil in list{Cfg4} }
+interactive n4s26 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- (n4k26{capv{'p}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k26{capv{'p}}, ('s, 'k))} = (e_ret{capv{'p}}, ((lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4s27 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- (n4k27{capv{'p}}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4k27{capv{'p}}, ('s, 'k))} = (e_ret{capv{'p}}, ((lset{st_h{'s}; 'p +@ 1; 1}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+(* N4-V invariant definitions (gen_inv.py) *)
+define unfold_n4st : n4st{'pc; 'f; 'p; 'l; 'pb; 'beta} <-->
+   ifthenelse{beq_int{'pc; 0}; n4k00{capv{'p}; lockv{'l}}; ifthenelse{beq_int{'pc; 1}; n4k01{capv{'p}; lockv{'l}; venc{('f 0)}}; ifthenelse{beq_int{'pc; 2}; n4k02{capv{'p}; lockv{'l}}; ifthenelse{beq_int{'pc; 3}; n4k03{capv{'p}; lockv{'l}; venc{('f 3)}}; ifthenelse{beq_int{'pc; 4}; n4k04{capv{'p}; lockv{'l}; venc{('f 3)}; venc{('f 4)}}; ifthenelse{beq_int{'pc; 5}; n4k05{capv{'p}; lockv{'l}; venc{('f 3)}; venc{('f 4)}; venc{('f 5)}}; ifthenelse{beq_int{'pc; 6}; n4k06{capv{'p}; lockv{'l}; venc{('f 3)}; venc{('f 4)}; venc{('f 5)}; venc{('f 6)}}; ifthenelse{beq_int{'pc; 7}; n4k07{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}}; ifthenelse{beq_int{'pc; 8}; n4k08{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}}; ifthenelse{beq_int{'pc; 9}; n4k09{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}; venc{('f 8)}}; ifthenelse{beq_int{'pc; 10}; n4k10{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}; venc{('f 8)}; venc{('f 9)}}; ifthenelse{beq_int{'pc; 11}; n4k11{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}; venc{('f 8)}; venc{('f 9)}; venc{('f 10)}}; ifthenelse{beq_int{'pc; 12}; n4k12{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}}; ifthenelse{beq_int{'pc; 13}; n4k13{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}}; ifthenelse{beq_int{'pc; 14}; n4k14{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}; venc{('f 12)}}; ifthenelse{beq_int{'pc; 15}; n4k15{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}; venc{('f 12)}; venc{('f 13)}}; ifthenelse{beq_int{'pc; 16}; n4k16{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}; venc{('f 12)}; venc{('f 13)}; venc{('f 14)}}; ifthenelse{beq_int{'pc; 17}; n4k17{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{(('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))}}; ifthenelse{beq_int{'pc; 18}; n4k18{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))))}}; ifthenelse{beq_int{'pc; 19}; n4k19{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))))}; capv{'pb}}; ifthenelse{beq_int{'pc; 20}; n4k20{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))))}; capv{'pb}; venc{'beta}}; ifthenelse{beq_int{'pc; 21}; n4k21{capv{'p}; lockv{'l}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; capv{'pb}; venc{'beta}}; ifthenelse{beq_int{'pc; 22}; n4k22{capv{'p}; lockv{'l}; capv{'pb}}; ifthenelse{beq_int{'pc; 23}; n4k23{capv{'p}}; ifthenelse{beq_int{'pc; 24}; n4k24{capv{'p}}; ifthenelse{beq_int{'pc; 25}; n4k25{capv{'p}; lockv{'l}; capv{'pb}}; ifthenelse{beq_int{'pc; 26}; n4k26{capv{'p}}; ifthenelse{beq_int{'pc; 27}; n4k27{capv{'p}}; e_ret{capv{'p}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+define unfold_n4g : n4g{'pc; 'f} <--> ifthenelse{beq_int{'pc; 24}; n4_fset{'f; 1; 0}; ifthenelse{beq_int{'pc; 124}; n4_fset{n4_fset{'f; 1; 0}; 2; 24}; ifthenelse{beq_int{'pc; 126}; n4_fset{'f; 1; 2}; ifthenelse{beq_int{'pc; 127}; n4_fset{'f; 1; 1}; 'f}}}}
+define unfold_n4cs : n4cs{'pc} <--> ifthenelse{beq_int{'pc; 19}; 1; ifthenelse{beq_int{'pc; 20}; 1; ifthenelse{beq_int{'pc; 21}; 1; ifthenelse{beq_int{'pc; 22}; 1; ifthenelse{beq_int{'pc; 25}; 1; 0}}}}}
+define unfold_n4past : n4past{'pc} <--> ifthenelse{beq_int{'pc; 22}; 1; ifthenelse{beq_int{'pc; 23}; 1; ifthenelse{beq_int{'pc; 24}; 1; ifthenelse{beq_int{'pc; 124}; 1; 0}}}}
+define unfold_n4pcok : n4pcok{'pc} <--> ifthenelse{beq_int{'pc; 0}; btrue; ifthenelse{beq_int{'pc; 1}; btrue; ifthenelse{beq_int{'pc; 2}; btrue; ifthenelse{beq_int{'pc; 3}; btrue; ifthenelse{beq_int{'pc; 4}; btrue; ifthenelse{beq_int{'pc; 5}; btrue; ifthenelse{beq_int{'pc; 6}; btrue; ifthenelse{beq_int{'pc; 7}; btrue; ifthenelse{beq_int{'pc; 8}; btrue; ifthenelse{beq_int{'pc; 9}; btrue; ifthenelse{beq_int{'pc; 10}; btrue; ifthenelse{beq_int{'pc; 11}; btrue; ifthenelse{beq_int{'pc; 12}; btrue; ifthenelse{beq_int{'pc; 13}; btrue; ifthenelse{beq_int{'pc; 14}; btrue; ifthenelse{beq_int{'pc; 15}; btrue; ifthenelse{beq_int{'pc; 16}; btrue; ifthenelse{beq_int{'pc; 17}; btrue; ifthenelse{beq_int{'pc; 18}; btrue; ifthenelse{beq_int{'pc; 19}; btrue; ifthenelse{beq_int{'pc; 20}; btrue; ifthenelse{beq_int{'pc; 21}; btrue; ifthenelse{beq_int{'pc; 22}; btrue; ifthenelse{beq_int{'pc; 23}; btrue; ifthenelse{beq_int{'pc; 24}; btrue; ifthenelse{beq_int{'pc; 25}; btrue; ifthenelse{beq_int{'pc; 26}; btrue; ifthenelse{beq_int{'pc; 27}; btrue; ifthenelse{beq_int{'pc; 124}; btrue; ifthenelse{beq_int{'pc; 126}; btrue; ifthenelse{beq_int{'pc; 127}; btrue; bfalse}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+define unfold_n4bk : n4bk{'tk; 'x1; 'f1; 'x2; 'f2} <--> lambda{i. (('tk 'i) -@ ('x1 *@ ifthenelse{beq_int{n4_rd32{'f1; 4}; 'i}; 1; 0})) -@ ('x2 *@ ifthenelse{beq_int{n4_rd32{'f2; 4}; 'i}; 1; 0})}
+interactive_rw n4g_0 : n4g{0; 'f} <--> 'f
+interactive_rw n4cs_0 : n4cs{0} <--> 0
+interactive_rw n4past_0 : n4past{0} <--> 0
+interactive_rw n4g_1 : n4g{1; 'f} <--> 'f
+interactive_rw n4cs_1 : n4cs{1} <--> 0
+interactive_rw n4past_1 : n4past{1} <--> 0
+interactive_rw n4g_2 : n4g{2; 'f} <--> 'f
+interactive_rw n4cs_2 : n4cs{2} <--> 0
+interactive_rw n4past_2 : n4past{2} <--> 0
+interactive_rw n4g_3 : n4g{3; 'f} <--> 'f
+interactive_rw n4cs_3 : n4cs{3} <--> 0
+interactive_rw n4past_3 : n4past{3} <--> 0
+interactive_rw n4g_4 : n4g{4; 'f} <--> 'f
+interactive_rw n4cs_4 : n4cs{4} <--> 0
+interactive_rw n4past_4 : n4past{4} <--> 0
+interactive_rw n4g_5 : n4g{5; 'f} <--> 'f
+interactive_rw n4cs_5 : n4cs{5} <--> 0
+interactive_rw n4past_5 : n4past{5} <--> 0
+interactive_rw n4g_6 : n4g{6; 'f} <--> 'f
+interactive_rw n4cs_6 : n4cs{6} <--> 0
+interactive_rw n4past_6 : n4past{6} <--> 0
+interactive_rw n4g_7 : n4g{7; 'f} <--> 'f
+interactive_rw n4cs_7 : n4cs{7} <--> 0
+interactive_rw n4past_7 : n4past{7} <--> 0
+interactive_rw n4g_8 : n4g{8; 'f} <--> 'f
+interactive_rw n4cs_8 : n4cs{8} <--> 0
+interactive_rw n4past_8 : n4past{8} <--> 0
+interactive_rw n4g_9 : n4g{9; 'f} <--> 'f
+interactive_rw n4cs_9 : n4cs{9} <--> 0
+interactive_rw n4past_9 : n4past{9} <--> 0
+interactive_rw n4g_10 : n4g{10; 'f} <--> 'f
+interactive_rw n4cs_10 : n4cs{10} <--> 0
+interactive_rw n4past_10 : n4past{10} <--> 0
+interactive_rw n4g_11 : n4g{11; 'f} <--> 'f
+interactive_rw n4cs_11 : n4cs{11} <--> 0
+interactive_rw n4past_11 : n4past{11} <--> 0
+interactive_rw n4g_12 : n4g{12; 'f} <--> 'f
+interactive_rw n4cs_12 : n4cs{12} <--> 0
+interactive_rw n4past_12 : n4past{12} <--> 0
+interactive_rw n4g_13 : n4g{13; 'f} <--> 'f
+interactive_rw n4cs_13 : n4cs{13} <--> 0
+interactive_rw n4past_13 : n4past{13} <--> 0
+interactive_rw n4g_14 : n4g{14; 'f} <--> 'f
+interactive_rw n4cs_14 : n4cs{14} <--> 0
+interactive_rw n4past_14 : n4past{14} <--> 0
+interactive_rw n4g_15 : n4g{15; 'f} <--> 'f
+interactive_rw n4cs_15 : n4cs{15} <--> 0
+interactive_rw n4past_15 : n4past{15} <--> 0
+interactive_rw n4g_16 : n4g{16; 'f} <--> 'f
+interactive_rw n4cs_16 : n4cs{16} <--> 0
+interactive_rw n4past_16 : n4past{16} <--> 0
+interactive_rw n4g_17 : n4g{17; 'f} <--> 'f
+interactive_rw n4cs_17 : n4cs{17} <--> 0
+interactive_rw n4past_17 : n4past{17} <--> 0
+interactive_rw n4g_18 : n4g{18; 'f} <--> 'f
+interactive_rw n4cs_18 : n4cs{18} <--> 0
+interactive_rw n4past_18 : n4past{18} <--> 0
+interactive_rw n4g_19 : n4g{19; 'f} <--> 'f
+interactive_rw n4cs_19 : n4cs{19} <--> 1
+interactive_rw n4past_19 : n4past{19} <--> 0
+interactive_rw n4g_20 : n4g{20; 'f} <--> 'f
+interactive_rw n4cs_20 : n4cs{20} <--> 1
+interactive_rw n4past_20 : n4past{20} <--> 0
+interactive_rw n4g_21 : n4g{21; 'f} <--> 'f
+interactive_rw n4cs_21 : n4cs{21} <--> 1
+interactive_rw n4past_21 : n4past{21} <--> 0
+interactive_rw n4g_22 : n4g{22; 'f} <--> 'f
+interactive_rw n4cs_22 : n4cs{22} <--> 1
+interactive_rw n4past_22 : n4past{22} <--> 1
+interactive_rw n4g_23 : n4g{23; 'f} <--> 'f
+interactive_rw n4cs_23 : n4cs{23} <--> 0
+interactive_rw n4past_23 : n4past{23} <--> 1
+interactive_rw n4g_24 : n4g{24; 'f} <--> n4_fset{'f; 1; 0}
+interactive_rw n4cs_24 : n4cs{24} <--> 0
+interactive_rw n4past_24 : n4past{24} <--> 1
+interactive_rw n4g_25 : n4g{25; 'f} <--> 'f
+interactive_rw n4cs_25 : n4cs{25} <--> 1
+interactive_rw n4past_25 : n4past{25} <--> 0
+interactive_rw n4g_26 : n4g{26; 'f} <--> 'f
+interactive_rw n4cs_26 : n4cs{26} <--> 0
+interactive_rw n4past_26 : n4past{26} <--> 0
+interactive_rw n4g_27 : n4g{27; 'f} <--> 'f
+interactive_rw n4cs_27 : n4cs{27} <--> 0
+interactive_rw n4past_27 : n4past{27} <--> 0
+interactive_rw n4g_124 : n4g{124; 'f} <--> n4_fset{n4_fset{'f; 1; 0}; 2; 24}
+interactive_rw n4cs_124 : n4cs{124} <--> 0
+interactive_rw n4past_124 : n4past{124} <--> 1
+interactive_rw n4g_126 : n4g{126; 'f} <--> n4_fset{'f; 1; 2}
+interactive_rw n4cs_126 : n4cs{126} <--> 0
+interactive_rw n4past_126 : n4past{126} <--> 0
+interactive_rw n4g_127 : n4g{127; 'f} <--> n4_fset{'f; 1; 1}
+interactive_rw n4cs_127 : n4cs{127} <--> 0
+interactive_rw n4past_127 : n4past{127} <--> 0
+interactive n4t00 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{0; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 0; 's} = inl{('f 0, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{0; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{1; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t01T :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{1; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{1; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{2; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t01E :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{1; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4st{1; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{27; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t02 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{2; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 3; 's} = inl{('f 3, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{2; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{3; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t03 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{3; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 4; 's} = inl{('f 4, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{3; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{4; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t04 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{4; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 5; 's} = inl{('f 5, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{4; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{5; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t05 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{5; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 6; 's} = inl{('f 6, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{5; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{6; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t06 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{6; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- l4succ{(n4st{6; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{7; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t07 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{7; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 7; 's} = inl{('f 7, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{7; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{8; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t08 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{8; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 8; 's} = inl{('f 8, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{8; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{9; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t09 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{9; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 9; 's} = inl{('f 9, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{9; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{10; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t10 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{10; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 10; 's} = inl{('f 10, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{10; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{11; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t11 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{11; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- l4succ{(n4st{11; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{12; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t12 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{12; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 11; 's} = inl{('f 11, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{12; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{13; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t13 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{13; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 12; 's} = inl{('f 12, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{13; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{14; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t14 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{14; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 13; 's} = inl{('f 13, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{14; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{15; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t15 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{15; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; 14; 's} = inl{('f 14, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{15; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{16; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t16 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{16; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- l4succ{(n4st{16; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{17; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t17 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{17; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'p; (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))); 's} = inl{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))), 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{17; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{18; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t18 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{18; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{0} in int + unit } -->
+   sequent { <H> >- l4succ{(n4st{18; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{19; 'f; 'p; 'l; 'pb; 'beta}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 1}, snd{snd{'k}})))) :: nil in list{Cfg4} }
+interactive n4t18B :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{18; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- l4succ{(n4st{18; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = nil in list{Cfg4} }
+interactive n4t19 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'bv in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{19; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- st_load{'pb; (('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))); 's} = inl{('bv, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- l4succ{(n4st{19; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{20; 'f; 'p; 'l; 'pb; 'bv}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20T :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{21; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20E1 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20E2 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20E3 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20E4 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20E5 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20E6 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t20E7 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'beta} = bfalse in bool } -->
+   sequent { <H> >- l4succ{(n4st{20; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) :: nil in list{Cfg4} }
+interactive n4t21 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{21; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'pb; (('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{21; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{22; 'f; 'p; 'l; 'pb; 'beta}, ((lset{st_h{'s}; 'pb +@ (('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))); ('beta -@ 1)}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4t22 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{22; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- l4succ{(n4st{22; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{23; 'f; 'p; 'l; 'pb; 'beta}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})))) :: nil in list{Cfg4} }
+interactive n4t23 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{23; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{23; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{24; 'f; 'p; 'l; 'pb; 'beta}, ((lset{st_h{'s}; 'p +@ 1; 0}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4t24 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{24; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 2} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{24; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{124; 'f; 'p; 'l; 'pb; 'beta}, ((lset{st_h{'s}; 'p +@ 2; 24}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4t25 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{1} in int + unit } -->
+   sequent { <H> >- l4succ{(n4st{25; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{26; 'f; 'p; 'l; 'pb; 'beta}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})))) :: nil in list{Cfg4} }
+interactive n4t26 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{26; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{26; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{126; 'f; 'p; 'l; 'pb; 'beta}, ((lset{st_h{'s}; 'p +@ 1; 2}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+interactive n4t27 :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'beta in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- (n4st{27; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- inb{'s; 'p; 1} = btrue in bool } -->
+   sequent { <H> >- l4succ{(n4st{27; 'f; 'p; 'l; 'pb; 'beta}, ('s, 'k))} = (n4st{127; 'f; 'p; 'l; 'pb; 'beta}, ((lset{st_h{'s}; 'p +@ 1; 1}, st_r{'s}), 'k)) :: nil in list{Cfg4} }
+(* N4-V store frame (head 135): a region's read-back across a store, at the heap level (st_r is never written by a store). *)
+interactive n4rb_inb 'n :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- inb{'s; 'p; 'i} = btrue in bool }
+interactive n4rb_load 'n :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in int -> int } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{st_h{'s}; 'p +@ 'j} = inl{'g 'j} in int + unit) } -->
+   sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- st_load{'p; 'i; 's} = inl{('g 'i, 's)} in (int * Store) + unit }
+interactive n4rb_same :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'c in int } --> [wf] sequent { <H> >- 'v in int } --> [wf] sequent { <H> >- 'g in int -> int } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{st_h{'s}; 'p +@ 'j} = inl{'g 'j} in int + unit) } -->
+   sequent { <H> >- 0 <= 'c } --> sequent { <H> >- 'c < 'n } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{lset{st_h{'s}; 'p +@ 'c; 'v}; 'p +@ 'j} = inl{n4_fset{'g; 'c; 'v} 'j} in int + unit) }
+interactive n4rb_other 'm :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'm in int } -->
+   [wf] sequent { <H> >- 'c in int } --> [wf] sequent { <H> >- 'v in int } --> [wf] sequent { <H> >- 'g in int -> int } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- lget{st_r{'s}; 'q} = inl{'m} in int + unit } -->
+   sequent { <H> >- "not"{'p = 'q in int} } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{st_h{'s}; 'p +@ 'j} = inl{'g 'j} in int + unit) } -->
+   sequent { <H> >- 0 <= 'c } --> sequent { <H> >- 'c < 'm } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{lset{st_h{'s}; 'q +@ 'c; 'v}; 'p +@ 'j} = inl{'g 'j} in int + unit) }
+interactive n4stok 'n :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'c in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- 0 <= 'c } --> sequent { <H> >- 'c < 'n } -->
+   sequent { <H> >- store_ok{(lset{st_h{'s}; 'p +@ 'c; 'v}, st_r{'s})} }
+(* N4-V: the invariant's components on (s, k) (head 135) *)
+define unfold_n4comp : n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} <-->
+   store_ok{'s} & (lget{st_r{'s}; 'p1} = inl{83} in int + unit) & (all j: int. (0 <= 'j => 'j < 83 => lget{st_h{'s}; 'p1 +@ 'j} = inl{n4g{'pc1; 'f1} 'j} in int + unit)) & (lget{st_r{'s}; 'p2} = inl{83} in int + unit) & (all j: int. (0 <= 'j => 'j < 83 => lget{st_h{'s}; 'p2 +@ 'j} = inl{n4g{'pc2; 'f2} 'j} in int + unit)) & (lget{st_r{'s}; 'pb} = inl{4} in int + unit) & (all j: int. (0 <= 'j => 'j < 4 => lget{st_h{'s}; 'pb +@ 'j} = inl{n4bk{'tk; n4past{'pc1}; 'f1; n4past{'pc2}; 'f2} 'j} in int + unit)) & (lget{fst{'k}; 'l} = inl{'pb} in int + unit) & (lget{fst{snd{'k}}; 'l} = inl{n4cs{'pc1} +@ n4cs{'pc2}} in int + unit) & (n4cs{'pc1} +@ n4cs{'pc2} <= 1) & ("assert"{bor{beq_int{'pc1; 20}; beq_int{'pc1; 21}}} => 'b1 = n4bk{'tk; n4past{'pc1}; 'f1; n4past{'pc2}; 'f2} n4_rd32{'f1; 4} in int) & ("assert"{beq_int{'pc1; 21}} => 0 < 'b1) & ("assert"{bor{beq_int{'pc2; 20}; beq_int{'pc2; 21}}} => 'b2 = n4bk{'tk; n4past{'pc1}; 'f1; n4past{'pc2}; 'f2} n4_rd32{'f2; 4} in int) & ("assert"{beq_int{'pc2; 21}} => 0 < 'b2) & (all i: int. (0 <= 'i => 'i < 4 => 0 <= n4bk{'tk; n4past{'pc1}; 'f1; n4past{'pc2}; 'f2} 'i))
+(* N4-V (head 136): each point's side term is a closed L4 term (one refine per point) *)
+interactive n4stw0 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   sequent { <H> >- n4k00{capv{'p}; lockv{'l}} in BTerm{0} }
+interactive n4stw1 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k01{capv{'p}; lockv{'l}; venc{('f 0)}} in BTerm{0} }
+interactive n4stw2 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   sequent { <H> >- n4k02{capv{'p}; lockv{'l}} in BTerm{0} }
+interactive n4stw3 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k03{capv{'p}; lockv{'l}; venc{('f 3)}} in BTerm{0} }
+interactive n4stw4 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k04{capv{'p}; lockv{'l}; venc{('f 3)}; venc{('f 4)}} in BTerm{0} }
+interactive n4stw5 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k05{capv{'p}; lockv{'l}; venc{('f 3)}; venc{('f 4)}; venc{('f 5)}} in BTerm{0} }
+interactive n4stw6 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k06{capv{'p}; lockv{'l}; venc{('f 3)}; venc{('f 4)}; venc{('f 5)}; venc{('f 6)}} in BTerm{0} }
+interactive n4stw7 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k07{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}} in BTerm{0} }
+interactive n4stw8 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k08{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}} in BTerm{0} }
+interactive n4stw9 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k09{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}; venc{('f 8)}} in BTerm{0} }
+interactive n4stw10 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k10{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}; venc{('f 8)}; venc{('f 9)}} in BTerm{0} }
+interactive n4stw11 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k11{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{('f 7)}; venc{('f 8)}; venc{('f 9)}; venc{('f 10)}} in BTerm{0} }
+interactive n4stw12 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k12{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}} in BTerm{0} }
+interactive n4stw13 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k13{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}} in BTerm{0} }
+interactive n4stw14 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k14{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}; venc{('f 12)}} in BTerm{0} }
+interactive n4stw15 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k15{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}; venc{('f 12)}; venc{('f 13)}} in BTerm{0} }
+interactive n4stw16 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k16{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f 11)}; venc{('f 12)}; venc{('f 13)}; venc{('f 14)}} in BTerm{0} }
+interactive n4stw17 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k17{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{(('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14)))))}} in BTerm{0} }
+interactive n4stw18 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k18{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))))}} in BTerm{0} }
+interactive n4stw19 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k19{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))))}; capv{'pb}} in BTerm{0} }
+interactive n4stw20 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'beta in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k20{capv{'p}; lockv{'l}; venc{(('f 3) +@ ((256 *@ ('f 4)) +@ ((65536 *@ ('f 5)) +@ (16777216 *@ ('f 6)))))}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; venc{('f (67 +@ (((('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10))))) *@ 4) +@ (('f 11) +@ ((256 *@ ('f 12)) +@ ((65536 *@ ('f 13)) +@ (16777216 *@ ('f 14))))))))}; capv{'pb}; venc{'beta}} in BTerm{0} }
+interactive n4stw21 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'beta in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4k21{capv{'p}; lockv{'l}; venc{(('f 7) +@ ((256 *@ ('f 8)) +@ ((65536 *@ ('f 9)) +@ (16777216 *@ ('f 10)))))}; capv{'pb}; venc{'beta}} in BTerm{0} }
+interactive n4stw22 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   sequent { <H> >- n4k22{capv{'p}; lockv{'l}; capv{'pb}} in BTerm{0} }
+interactive n4stw23 :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- n4k23{capv{'p}} in BTerm{0} }
+interactive n4stw24 :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- n4k24{capv{'p}} in BTerm{0} }
+interactive n4stw25 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   sequent { <H> >- n4k25{capv{'p}; lockv{'l}; capv{'pb}} in BTerm{0} }
+interactive n4stw26 :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- n4k26{capv{'p}} in BTerm{0} }
+interactive n4stw27 :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- n4k27{capv{'p}} in BTerm{0} }
+interactive n4stwret :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_ret{capv{'p}} in BTerm{0} }
+interactive n4st_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'pc in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'beta in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4st{'pc; 'f; 'p; 'l; 'pb; 'beta} in BTerm{0} }
+interactive n4pcok_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'pc in int } -->
+   sequent { <H> >- n4pcok{'pc} in bool }
+interactive n4g_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'pc in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- n4g{'pc; 'f} in int -> int }
+interactive n4cs_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'pc in int } --> sequent { <H> >- n4cs{'pc} in int }
+interactive n4past_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'pc in int } --> sequent { <H> >- n4past{'pc} in int }
+interactive n4bk_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'x1 in int } --> [wf] sequent { <H> >- 'f1 in int -> int } -->
+   [wf] sequent { <H> >- 'x2 in int } --> [wf] sequent { <H> >- 'f2 in int -> int } -->
+   sequent { <H> >- n4bk{'tk; 'x1; 'f1; 'x2; 'f2} in int -> int }
+interactive n4comp_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc1 in int } --> [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} Type }
+interactive n4p00 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{0; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 0; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{0; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p02 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{2; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 2; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{2; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{3; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 3; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p03 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{3; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 3; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{3; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{4; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 4; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p04 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{4; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 4; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{4; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{5; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 5; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p05 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{5; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 5; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{5; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{6; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 6; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p07 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{7; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 7; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{7; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{8; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 8; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p08 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{8; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 8; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{8; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{9; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 9; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p09 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{9; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 9; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{9; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{10; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 10; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p10 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{10; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 10; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{10; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{11; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 11; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p12 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{12; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 12; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{12; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{13; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 13; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p13 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{13; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 13; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{13; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{14; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 14; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p14 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{14; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 14; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{14; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{15; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 15; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p15 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{15; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 15; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{15; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{16; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 16; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p06 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{6; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 6; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{6; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{7; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 7; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p11 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{11; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 11; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{11; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{12; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 12; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p16 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{16; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 16; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{16; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{17; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 17; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p01T :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- lt_bool{24; ('f1 0) +@ 1} = btrue in bool } -->
+   sequent { <H> >- (l4succ{(n4st{1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{2; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 2; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p01E :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- lt_bool{24; ('f1 0) +@ 1} = bfalse in bool } -->
+   sequent { <H> >- (l4succ{(n4st{1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{27; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 27; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p17 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{17; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 17; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- (l4succ{(n4st{17; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{18; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 18; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p23 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{23; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } -->
+   sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 23; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{23; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{24; 'f1; 'p1; 'l; 'pb; 'b1}, ((lset{st_h{'s}; 'p1 +@ 1; 0}, st_r{'s}), 'k)) :: nil in list{Cfg4}) & n4comp{(lset{st_h{'s}; 'p1 +@ 1; 0}, st_r{'s}); 'k; 'tk; 'pb; 'l; 24; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p24 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{24; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } -->
+   sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 24; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{24; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{124; 'f1; 'p1; 'l; 'pb; 'b1}, ((lset{st_h{'s}; 'p1 +@ 2; 24}, st_r{'s}), 'k)) :: nil in list{Cfg4}) & n4comp{(lset{st_h{'s}; 'p1 +@ 2; 24}, st_r{'s}); 'k; 'tk; 'pb; 'l; 124; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p26 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{26; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } -->
+   sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 26; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{26; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{126; 'f1; 'p1; 'l; 'pb; 'b1}, ((lset{st_h{'s}; 'p1 +@ 1; 2}, st_r{'s}), 'k)) :: nil in list{Cfg4}) & n4comp{(lset{st_h{'s}; 'p1 +@ 1; 2}, st_r{'s}); 'k; 'tk; 'pb; 'l; 126; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p27 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{27; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } -->
+   sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 27; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{27; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{127; 'f1; 'p1; 'l; 'pb; 'b1}, ((lset{st_h{'s}; 'p1 +@ 1; 1}, st_r{'s}), 'k)) :: nil in list{Cfg4}) & n4comp{(lset{st_h{'s}; 'p1 +@ 1; 1}, st_r{'s}); 'k; 'tk; 'pb; 'l; 127; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4cs_nn :
+   [wf] sequent { <H> >- 'pc in int } -->
+   sequent { <H> >- 0 <= n4cs{'pc} }
+interactive n4lk_set 'w :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- lget{'h; 'a} = inl{'w} in int + unit } -->
+   sequent { <H> >- lget{lset{'h; 'a; 'v}; 'a} = inl{'v} in int + unit }
+interactive n4p18 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{18; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4cs{'pc2} = 0 in int } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 18; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{18; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{19; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 1}, snd{snd{'k}})))) :: nil in list{Cfg4}) & n4comp{'s; (fst{'k}, (lset{fst{snd{'k}}; 'l; 1}, snd{snd{'k}})); 'tk; 'pb; 'l; 19; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p22 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{22; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 22; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{22; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{23; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})))) :: nil in list{Cfg4}) & n4comp{'s; (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})); 'tk; 'pb; 'l; 23; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p25 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{26; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})))) :: nil in list{Cfg4}) & n4comp{'s; (fst{'k}, (lset{fst{snd{'k}}; 'l; 0}, snd{snd{'k}})); 'tk; 'pb; 'l; 26; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p18B :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{18; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4cs{'pc2} = 1 in int } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 18; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{18; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 18; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p19 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{19; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 19; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{19; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{20; 'f1; 'p1; 'l; 'pb; (n4bk{'tk; n4past{19}; 'f1; n4past{'pc2}; 'f2} (('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))))}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 20; (n4bk{'tk; n4past{19}; 'f1; n4past{'pc2}; 'f2} (('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10)))))); 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20T :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = btrue in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{21; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 21; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20E1 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = btrue in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20E2 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = btrue in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20E3 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = bfalse in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20E4 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = btrue in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20E5 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = btrue in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = bfalse in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20E6 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = btrue in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = bfalse in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+interactive n4p20E7 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- beq_int{(('f1 3) +@ ((256 *@ ('f1 4)) +@ ((65536 *@ ('f1 5)) +@ (16777216 *@ ('f1 6))))); 1297303345} = bfalse in bool } -->
+   sequent { <H> >- beq_int{('f1 (67 +@ (((('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))) *@ 4) +@ (('f1 11) +@ ((256 *@ ('f1 12)) +@ ((65536 *@ ('f1 13)) +@ (16777216 *@ ('f1 14)))))))); 1} = bfalse in bool } -->
+   sequent { <H> >- lt_bool{0; 'b1} = bfalse in bool } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) :: nil in list{Cfg4}) & n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+(* N4-V helpers for the bucket store (head 135) *)
+interactive n4rb_ext 'g :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'g in int -> int } --> [wf] sequent { <H> >- 'g2 in int -> int } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{st_h{'s}; 'p +@ 'j} = inl{'g 'j} in int + unit) } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => 'g 'j = 'g2 'j in int) } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{st_h{'s}; 'p +@ 'j} = inl{'g2 'j} in int + unit) }
+interactive n4cs_2021 :
+   [wf] sequent { <H> >- 'pc in int } -->
+   sequent { <H> >- "assert"{bor{beq_int{'pc; 20}; beq_int{'pc; 21}}} } -->
+   sequent { <H> >- n4cs{'pc} = 1 in int }
+interactive n4bk_dec :
+   [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } -->
+   [wf] sequent { <H> >- 'x2 in int } --> [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'b = n4bk{'tk; 0; 'f1; 'x2; 'f2} n4_rd32{'f1; 4} in int } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 4 => n4_fset{n4bk{'tk; 0; 'f1; 'x2; 'f2}; n4_rd32{'f1; 4}; 'b -@ 1} 'j = n4bk{'tk; 1; 'f1; 'x2; 'f2} 'j in int) }
+interactive n4bk_nn :
+   [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } -->
+   [wf] sequent { <H> >- 'x2 in int } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 4 => 0 <= n4bk{'tk; 0; 'f1; 'x2; 'f2} 'i) } -->
+   sequent { <H> >- 0 < n4bk{'tk; 0; 'f1; 'x2; 'f2} n4_rd32{'f1; 4} } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 4 => 0 <= n4bk{'tk; 1; 'f1; 'x2; 'f2} 'i) }
+interactive n4rb_exth 'g :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'g in int -> int } --> [wf] sequent { <H> >- 'g2 in int -> int } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{'h; 'p +@ 'j} = inl{'g 'j} in int + unit) } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => 'g 'j = 'g2 'j in int) } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{'h; 'p +@ 'j} = inl{'g2 'j} in int + unit) }
+interactive n4rb_sext 'g :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'c in int } --> [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'g in int -> int } --> [wf] sequent { <H> >- 'g2 in int -> int } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{st_h{'s}; 'p +@ 'j} = inl{'g 'j} in int + unit) } -->
+   sequent { <H> >- 0 <= 'c } --> sequent { <H> >- 'c < 'n } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => n4_fset{'g; 'c; 'v} 'j = 'g2 'j in int) } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 'n => lget{lset{st_h{'s}; 'p +@ 'c; 'v}; 'p +@ 'j} = inl{'g2 'j} in int + unit) }
+interactive n4bk_dec2 :
+   [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } -->
+   [wf] sequent { <H> >- 'x2 in int } --> [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'c in int } -->
+   sequent { <H> >- 'c = n4_rd32{'f1; 4} in int } -->
+   sequent { <H> >- 'b = n4bk{'tk; 0; 'f1; 'x2; 'f2} n4_rd32{'f1; 4} in int } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 4 => n4_fset{n4bk{'tk; 0; 'f1; 'x2; 'f2}; 'c; 'b -@ 1} 'j = n4bk{'tk; 1; 'f1; 'x2; 'f2} 'j in int) }
+interactive n4p21 :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- (n4st{21; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } -->
+   sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 21; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- (l4succ{(n4st{21; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))} = (n4st{22; 'f1; 'p1; 'l; 'pb; 'b1}, ((lset{st_h{'s}; 'pb +@ (('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))); ('b1 -@ 1)}, st_r{'s}), 'k)) :: nil in list{Cfg4}) & n4comp{(lset{st_h{'s}; 'pb +@ (('f1 7) +@ ((256 *@ ('f1 8)) +@ ((65536 *@ ('f1 9)) +@ (16777216 *@ ('f1 10))))); ('b1 -@ 1)}, st_r{'s}); 'k; 'tk; 'pb; 'l; 22; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} }
+(* N4-V count (head 135): which points have emitted (n4emd), per literal pc *)
+interactive n4em0 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{0; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em1 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{1; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em2 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{2; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em3 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{3; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em4 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{4; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em5 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{5; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em6 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{6; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em7 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{7; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em8 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{8; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em9 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{9; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em10 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{10; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em11 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{11; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em12 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{12; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em13 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{13; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em14 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{14; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em15 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{15; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em16 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{16; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em17 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{17; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em18 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{18; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em19 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{19; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em20 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{20; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em21 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- "not"{'pb = 'p in int} } -->
+   sequent { <H> >- n4emd{n4st{21; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em22 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{22; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em23 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{23; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em24 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{24; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = btrue in bool }
+interactive n4em25 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{25; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em26 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{26; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em27 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- n4emd{n4st{27; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em124 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'c in Cfg4 } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- st_load{'p; 1; fst{snd{'c}}} = inl{(n4g{124; 'f} 1, fst{snd{'c}})} in (int * Store) + unit } -->
+   sequent { <H> >- n4emd{n4st{124; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = btrue in bool }
+interactive n4em126 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'c in Cfg4 } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- st_load{'p; 1; fst{snd{'c}}} = inl{(n4g{126; 'f} 1, fst{snd{'c}})} in (int * Store) + unit } -->
+   sequent { <H> >- n4emd{n4st{126; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+interactive n4em127 :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'c in Cfg4 } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- st_load{'p; 1; fst{snd{'c}}} = inl{(n4g{127; 'f} 1, fst{snd{'c}})} in (int * Store) + unit } -->
+   sequent { <H> >- n4emd{n4st{127; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} = bfalse in bool }
+(* N4-V count (head 135): one side's emitted indicator is bounded by its past flag at its sender *)
+interactive n4em_le :
+   [wf] sequent { <H> >- 'pc in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'sd in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- "assert"{n4pcok{'pc}} } -->
+   sequent { <H> >- "not"{'pb = 'p in int} } -->
+   sequent { <H> >- lget{st_r{fst{snd{'c}}}; 'p} = inl{83} in int + unit } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 83 => lget{st_h{fst{snd{'c}}}; 'p +@ 'j} = inl{n4g{'pc; 'f} 'j} in int + unit) } -->
+   [wf] sequent { <H> >- fst{snd{'c}} in Store } -->
+   sequent { <H> >- ifthenelse{band{beq_int{n4_rd32{'f; 4}; 'sd}; n4emd{n4st{'pc; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p}}; 1; 0}
+      <= n4past{'pc} *@ ifthenelse{beq_int{n4_rd32{'f; 4}; 'sd}; 1; 0} }
+(* N4-V symmetry (head 135): the components with the two sides exchanged *)
+interactive n4bk_comm :
+   [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } -->
+   [wf] sequent { <H> >- 'x1 in int } --> [wf] sequent { <H> >- 'x2 in int } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 4 => n4bk{'tk; 'x1; 'f1; 'x2; 'f2} 'j = n4bk{'tk; 'x2; 'f2; 'x1; 'f1} 'j in int) }
+interactive n4comp_swap :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc1 in int } --> [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc2; 'b2; 'f2; 'p2; 'pc1; 'b1; 'f1; 'p1} }
+(* N4-V (head 136): the side step at each literal pc (one refine each) *)
+interactive n4cs01 :
+   [wf] sequent { <H> >- 'pc in int } -->
+   sequent { <H> >- n4cs{'pc} = 0 in int or n4cs{'pc} = 1 in int }
+interactive n4sd0 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{0; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 0; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{0; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd1 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd2 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{2; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 2; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{2; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd3 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{3; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 3; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{3; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd4 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{4; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 4; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{4; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd5 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{5; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 5; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{5; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd6 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{6; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 6; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{6; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd7 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{7; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 7; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{7; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd8 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{8; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 8; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{8; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd9 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{9; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 9; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{9; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd10 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{10; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 10; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{10; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd11 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{11; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 11; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{11; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd12 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{12; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 12; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{12; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd13 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{13; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 13; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{13; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd14 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{14; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 14; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{14; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd15 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{15; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 15; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{15; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd16 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{16; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 16; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{16; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd17 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{17; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 17; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{17; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd18 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{18; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 18; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{18; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd19 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{19; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 19; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{19; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd20 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 20; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{20; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd21 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{21; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 21; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{21; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd22 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{22; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 22; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{22; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd23 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{23; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 23; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{23; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd24 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{24; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 24; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{24; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd25 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 25; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{25; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd26 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{26; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 26; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{26; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd27 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{27; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 27; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{27; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd124 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{124; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 124; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{124; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd126 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{126; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 126; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{126; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+interactive n4sd127 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{127; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 127; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{127; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+(* N4-V (head 136): wf of the invariant's components (intro), and ONE side step for every pc (31-way case over n4pXX) *)
+interactive n4sd 'pc1 'b1 's 'k :
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'b2 in int } -->
+   [wf] sequent { <H> >- 'pc1 in int } --> [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 'c1 in Cfg4 } -->
+   [wf] sequent { <H> >- (n4st{'pc1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k)) in Cfg4 } -->
+   sequent { <H> >- "assert"{n4pcok{'pc1}} } -->
+   sequent { <H> >- n4_layf{'f1} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{'pc1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- exst pc: int. exst b: int. exst s1: Store. exst k1: Locks.
+      ("assert"{n4pcok{'pc}} & ('c1 = (n4st{'pc; 'f1; 'p1; 'l; 'pb; 'b}, ('s1, 'k1)) in Cfg4) & n4comp{'s1; 'k1; 'tk; 'pb; 'l; 'pc; 'b; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}) }
+(* N4-V (head 136): the invariant over configurations. The par shape is an EQUALITY in Cfg4 (a squiggle is a type only when it holds) *)
+define unfold_n4j1 : n4j1{'v2} <--> e_eff{ty_unit; free_op; args_cons{'v2; args_nil}; u2. e_ret{a_unit}}
+define unfold_n4cont : n4cont{'v1; 'v2} <--> e_eff{ty_unit; free_op; args_cons{'v1; args_nil}; u1. n4j1{'v2}}
+define unfold_n4par : n4par{'pc1; 'b1; 'pc2; 'b2; 'f1; 'p1; 'f2; 'p2; 'l; 'pb} <-->
+   e_par{ty_cap; ty_cap; n4st{'pc1; 'f1; 'p1; 'l; 'pb; 'b1}; n4st{'pc2; 'f2; 'p2; 'l; 'pb; 'b2}; w1p, w2p. n4cont{'w1p; 'w2p}}
+define unfold_n4inv : n4inv{'c; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} <-->
+   (exst pc1: int. exst b1: int. exst pc2: int. exst b2: int. exst s: Store. exst k: Locks.
+      ("assert"{n4pcok{'pc1}} & "assert"{n4pcok{'pc2}} &
+       ('c = (n4par{'pc1; 'b1; 'pc2; 'b2; 'f1; 'p1; 'f2; 'p2; 'l; 'pb}, ('s, 'k)) in Cfg4) &
+       n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2}))
+   or ((exst v1: BTerm{0}. exst v2: BTerm{0}. exst sk: Store * Locks. 'c = (n4cont{'v1; 'v2}, 'sk) in Cfg4)
+   or ((exst v2: BTerm{0}. exst sk: Store * Locks. 'c = (n4j1{'v2}, 'sk) in Cfg4)
+   or (exst sk: Store * Locks. 'c = (e_ret{a_unit}, 'sk) in Cfg4)))
+interactive n4j1_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'v2 in BTerm{0} } --> sequent { <H> >- n4j1{'v2} in BTerm{0} }
+interactive n4cont_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'v1 in BTerm{0} } --> [wf] sequent { <H> >- 'v2 in BTerm{0} } --> sequent { <H> >- n4cont{'v1; 'v2} in BTerm{0} }
+interactive n4contb_wf : sequent { <H> >- bind{x1. bind{x2. n4cont{'x1; 'x2}}} in BTerm }
+interactive n4contd : sequent { <H> >- bdepth{bind{x1. bind{x2. n4cont{'x1; 'x2}}}} = 2 in nat }
+interactive n4parz_wf :
+   [wf] sequent { <H> >- 'z1 in BTerm{0} } --> [wf] sequent { <H> >- 'z2 in BTerm{0} } -->
+   sequent { <H> >- e_par{ty_cap; ty_cap; 'z1; 'z2; w1p, w2p. n4cont{'w1p; 'w2p}} in BTerm{0} }
+interactive n4par_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'pc1 in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'pc2 in int } -->
+   [wf] sequent { <H> >- 'b2 in int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'p1 in int } -->
+   [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   sequent { <H> >- n4par{'pc1; 'b1; 'pc2; 'b2; 'f1; 'p1; 'f2; 'p2; 'l; 'pb} in BTerm{0} }
+interactive n4inv_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'p1 in int } -->
+   [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'p2 in int } -->
+   sequent { <H> >- n4inv{'c; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} Type }
+(* N4-V (head 136): the successor of an eff whose body ignores the result is that body (post-join steps J0 -> J1 -> J2) *)
+interactive n4effm 'ty 'o 'args 'sk :
+   [wf] sequent { <H> >- 'c1 in Cfg4 } --> [wf] sequent { <H> >- 'T in BTerm{0} } --> [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   [wf] sequent { <H> >- 'o in Operator } --> [wf] sequent { <H> >- 'args in BTerm{0} } -->
+   sequent { <H> >- mem{'c1; l4succ{(e_eff{'ty; 'o; 'args; x. 'T}, 'sk)}; Cfg4} } -->
+   sequent { <H> >- exst sk1: Store * Locks. 'c1 = ('T, 'sk1) in Cfg4 }
+(* N4-V (head 136): INV is kept by every step; the par case by par_succ_e, one lemma per branch *)
+interactive n4istJ 'v1 'v2 'sk :
+   [wf] sequent { <H> >- 'cn in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'v1 in BTerm{0} } --> [wf] sequent { <H> >- 'v2 in BTerm{0} } --> [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- 'cn = (n4cont{'v1; 'v2}, 'sk) in Cfg4 } -->
+   sequent { <H> >- n4inv{'cn; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+interactive n4istL 'c1 'pc1 'b1 'pc2 'b2 's 'k :
+   [wf] sequent { <H> >- 'cn in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'c1 in Cfg4 } --> [wf] sequent { <H> >- 'pc1 in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'pc2 in int } --> [wf] sequent { <H> >- 'b2 in int } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- n4_layf{'f1} } --> sequent { <H> >- n4_layf{'f2} } --> sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } --> sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } --> sequent { <H> >- "not"{'p1 = 'p2 in int} } --> sequent { <H> >- "not"{'pb = 'p2 in int} } --> sequent { <H> >- "assert"{n4pcok{'pc1}} } --> sequent { <H> >- "assert"{n4pcok{'pc2}} } --> sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c1; l4succ{(n4st{'pc1; 'f1; 'p1; 'l; 'pb; 'b1}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- 'cn = (e_par{ty_cap; ty_cap; fst{'c1}; n4st{'pc2; 'f2; 'p2; 'l; 'pb; 'b2}; w1p, w2p. n4cont{'w1p; 'w2p}}, snd{'c1}) in Cfg4 } -->
+   sequent { <H> >- n4inv{'cn; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+interactive n4istR 'c2 'pc1 'b1 'pc2 'b2 's 'k :
+   [wf] sequent { <H> >- 'cn in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'c2 in Cfg4 } --> [wf] sequent { <H> >- 'pc1 in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'pc2 in int } --> [wf] sequent { <H> >- 'b2 in int } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- n4_layf{'f1} } --> sequent { <H> >- n4_layf{'f2} } --> sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } --> sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } --> sequent { <H> >- "not"{'p1 = 'p2 in int} } --> sequent { <H> >- "not"{'pb = 'p2 in int} } --> sequent { <H> >- "assert"{n4pcok{'pc1}} } --> sequent { <H> >- "assert"{n4pcok{'pc2}} } --> sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'c2; l4succ{(n4st{'pc2; 'f2; 'p2; 'l; 'pb; 'b2}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- 'cn = (e_par{ty_cap; ty_cap; n4st{'pc1; 'f1; 'p1; 'l; 'pb; 'b1}; fst{'c2}; w1p, w2p. n4cont{'w1p; 'w2p}}, snd{'c2}) in Cfg4 } -->
+   sequent { <H> >- n4inv{'cn; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+interactive n4istA 'pc1 'b1 'pc2 'b2 's 'k :
+   [wf] sequent { <H> >- 'cn in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pc1 in int } --> [wf] sequent { <H> >- 'b1 in int } --> [wf] sequent { <H> >- 'pc2 in int } --> [wf] sequent { <H> >- 'b2 in int } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- n4_layf{'f1} } --> sequent { <H> >- n4_layf{'f2} } --> sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } --> sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } --> sequent { <H> >- "not"{'p1 = 'p2 in int} } --> sequent { <H> >- "not"{'pb = 'p2 in int} } --> sequent { <H> >- "assert"{n4pcok{'pc1}} } --> sequent { <H> >- "assert"{n4pcok{'pc2}} } --> sequent { <H> >- n4comp{'s; 'k; 'tk; 'pb; 'l; 'pc1; 'b1; 'f1; 'p1; 'pc2; 'b2; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'cn; l4succ{(n4par{'pc1; 'b1; 'pc2; 'b2; 'f1; 'p1; 'f2; 'p2; 'l; 'pb}, ('s, 'k))}; Cfg4} } -->
+   sequent { <H> >- n4inv{'cn; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+interactive n4istB 'v1 'v2 'sk :
+   [wf] sequent { <H> >- 'cn in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'v1 in BTerm{0} } --> [wf] sequent { <H> >- 'v2 in BTerm{0} } --> [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- mem{'cn; l4succ{(n4cont{'v1; 'v2}, 'sk)}; Cfg4} } -->
+   sequent { <H> >- n4inv{'cn; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+interactive n4istC 'v2 'sk :
+   [wf] sequent { <H> >- 'cn in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'v2 in BTerm{0} } --> [wf] sequent { <H> >- 'sk in Store * Locks } -->
+   sequent { <H> >- mem{'cn; l4succ{(n4j1{'v2}, 'sk)}; Cfg4} } -->
+   sequent { <H> >- n4inv{'cn; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+interactive n4istep 'c :
+   [wf] sequent { <H> >- 'c in Cfg4 } --> [wf] sequent { <H> >- 'cn in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } -->
+   sequent { <H> >- n4_layf{'f1} } --> sequent { <H> >- n4_layf{'f2} } -->
+   sequent { <H> >- "not"{'p2 = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p1 in int} } -->
+   sequent { <H> >- "not"{'p1 = 'pb in int} } --> sequent { <H> >- "not"{'p2 = 'pb in int} } -->
+   sequent { <H> >- "not"{'p1 = 'p2 in int} } --> sequent { <H> >- "not"{'pb = 'p2 in int} } -->
+   sequent { <H> >- n4inv{'c; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} } -->
+   sequent { <H> >- mem{'cn; l4succ{'c}; Cfg4} } -->
+   sequent { <H> >- n4inv{'cn; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+(* N4-V (head 136): the start. A successful load reads back the heap cell; INV at N4[l, p1, p2] from the declared hypotheses *)
+interactive n4rbl 'n :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- st_load{'p; 'i; 's} = inl{('v, 's)} in (int * Store) + unit } -->
+   sequent { <H> >- lget{st_h{'s}; 'p +@ 'i} = inl{'v} in int + unit }
+interactive n4bk00 :
+   [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- n4bk{'tk; 0; 'f1; 0; 'f2} 'j = 'tk 'j in int }
+interactive n4start :
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 4 => 0 <= 'tk 'i) } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p1} = inl{83} in int + unit } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 83 => st_load{'p1; 'i; 's} = inl{('f1 'i, 's)} in (int * Store) + unit) } -->
+   sequent { <H> >- lget{st_r{'s}; 'p2} = inl{83} in int + unit } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 83 => st_load{'p2; 'i; 's} = inl{('f2 'i, 's)} in (int * Store) + unit) } -->
+   sequent { <H> >- lget{st_r{'s}; 'pb} = inl{4} in int + unit } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 4 => st_load{'pb; 'i; 's} = inl{('tk 'i, 's)} in (int * Store) + unit) } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{0} in int + unit } -->
+   sequent { <H> >- n4inv{(subst{subst{subst{n4prog; lockv{'l}}; capv{'p1}}; capv{'p2}}, ('s, 'k)); 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} }
+(* N4-V (head 136): the count at INV *)
+interactive n4emdw :
+   [wf] sequent { <H> >- 'pc in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- "assert"{n4pcok{'pc}} } --> sequent { <H> >- "not"{'pb = 'p in int} } -->
+   sequent { <H> >- lget{st_r{fst{snd{'c}}}; 'p} = inl{83} in int + unit } -->
+   sequent { <H> >- all j: int. (0 <= 'j => 'j < 83 => lget{st_h{fst{snd{'c}}}; 'p +@ 'j} = inl{n4g{'pc; 'f} 'j} in int + unit) } -->
+   [wf] sequent { <H> >- fst{snd{'c}} in Store } -->
+   sequent { <H> >- n4emd{n4st{'pc; 'f; 'p; 'l; 'pb; 'b}; 'c; 'p} in bool }
+interactive n4sum_le 'b 'd :
+   [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'b in int } --> [wf] sequent { <H> >- 'c in int } -->
+   [wf] sequent { <H> >- 'd in int } --> [wf] sequent { <H> >- 'e in int } -->
+   sequent { <H> >- 'a <= 'b } --> sequent { <H> >- 'c <= 'd } --> sequent { <H> >- 0 <= ('e -@ 'b) -@ 'd } -->
+   sequent { <H> >- 'a +@ 'c <= 'e }
+interactive n4cnt 'pb 'l :
+   [wf] sequent { <H> >- 'c in Cfg4 } --> [wf] sequent { <H> >- 'tk in int -> int } --> [wf] sequent { <H> >- 'f1 in int -> int } -->
+   [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'sd in int } -->
+   sequent { <H> >- 0 <= 'sd } --> sequent { <H> >- 'sd < 4 } -->
+   sequent { <H> >- "not"{'pb = 'p1 in int} } --> sequent { <H> >- "not"{'pb = 'p2 in int} } -->
+   sequent { <H> >- n4inv{'c; 'tk; 'pb; 'l; 'f1; 'p1; 'f2; 'p2} } -->
+   sequent { <H> >- "assert"{n4inpar{fst{'c}}} } -->
+   sequent { <H> >- n4em{'c; 1; 'p1; 'f1; 'sd} +@ n4em{'c; 2; 'p2; 'f2; 'sd} <= 'tk 'sd }
+(* N4-V (head 136): a generic invariant over l4reach: true at the start and kept by every l4succ step => true at every reachable point *)
+interactive n4rinv :
+   [wf] sequent { <H> >- 'c0 in Cfg4 } -->
+   [wf] sequent { <H>; c: Cfg4 >- 'I['c] Type } -->
+   sequent { <H> >- 'I['c0] } -->
+   sequent { <H> >- all c: Cfg4. ('I['c] => all c1: Cfg4. (mem{'c1; l4succ{'c}; Cfg4} => 'I['c1])) } -->
+   sequent { <H> >- all n: nat. all c: Cfg4. (mem{'c; l4reach{'n; 'c0}; Cfg4} => 'I['c]) }
+(* N4-V (head 136): the claim n4_v at the general start (DECLARATIONS, as amended 09:37 / 09:39 / 10:06 / 10:46) *)
+interactive n4ne 's 'x 'y :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'x in int } --> [wf] sequent { <H> >- 'y in int } -->
+   sequent { <H> >- lget{st_r{'s}; 'a} = inl{'x} in int + unit } -->
+   sequent { <H> >- lget{st_r{'s}; 'b} = inl{'y} in int + unit } -->
+   sequent { <H> >- "not"{'x = 'y in int} } -->
+   sequent { <H> >- "not"{'a = 'b in int} }
+interactive n4inpar_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } --> sequent { <H> >- n4inpar{'e} in bool }
+interactive n4_v 'pb :
+   [wf] sequent { <H> >- 'f1 in int -> int } --> [wf] sequent { <H> >- 'f2 in int -> int } --> [wf] sequent { <H> >- 'tk in int -> int } -->
+   [wf] sequent { <H> >- 'p1 in int } --> [wf] sequent { <H> >- 'p2 in int } --> [wf] sequent { <H> >- 'pb in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- n4_layf{'f1} } --> sequent { <H> >- n4_layf{'f2} } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 4 => 0 <= 'tk 'i) } -->
+   sequent { <H> >- "not"{'p1 = 'p2 in int} } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p1} = inl{83} in int + unit } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 83 => st_load{'p1; 'i; 's} = inl{('f1 'i, 's)} in (int * Store) + unit) } -->
+   sequent { <H> >- lget{st_r{'s}; 'p2} = inl{83} in int + unit } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 83 => st_load{'p2; 'i; 's} = inl{('f2 'i, 's)} in (int * Store) + unit) } -->
+   sequent { <H> >- lget{st_r{'s}; 'pb} = inl{4} in int + unit } -->
+   sequent { <H> >- all i: int. (0 <= 'i => 'i < 4 => st_load{'pb; 'i; 's} = inl{('tk 'i, 's)} in (int * Store) + unit) } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'pb} in int + unit } -->
+   sequent { <H> >- lget{fst{snd{'k}}; 'l} = inl{0} in int + unit } -->
+   sequent { <H> >- all c: Cfg4. (reach4{(subst{subst{subst{n4prog; lockv{'l}}; capv{'p1}}; capv{'p2}}, ('s, 'k)); 'c} =>
+      "assert"{n4inpar{fst{'c}}} => all sd: int. (0 <= 'sd => 'sd < 4 =>
+      n4em{'c; 1; 'p1; 'f1; 'sd} +@ n4em{'c; 2; 'p2; 'f2; 'sd} <= 'tk 'sd)) }

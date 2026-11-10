@@ -1735,3 +1735,41 @@ interactive ltab_lupd :
    [wf] sequent { <H> >- 'v in int } -->
    sequent { <H> >- lupd{ltab{'f; 'n}; 'i; 'v} = ltab{n4_fset{'f; 'i; 'v}; 'n} in list{int} }
 interactive n4J_wf {| intro [] |} : sequent { <H> >- n4J in InvT }
+(* N4-S (2): the bucket lock's invariant, and table extensionality. *)
+interactive n4J_len 'i :
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- n4J 'i 'c } -->
+   sequent { <H> >- length{'c} = 4 in int }
+interactive n4J_nth 'i :
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 's in nat } -->
+   sequent { <H> >- n4J 'i 'c } --> sequent { <H> >- 's < 4 } -->
+   sequent { <H> >- nth{'c; 's} in nat }
+interactive n4J_upd :
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'v in nat } -->
+   sequent { <H> >- n4J 'i 'c } -->
+   sequent { <H> >- n4J 'i lupd{'c; 'j; 'v} }
+interactive fset_ne :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'v in int } --> sequent { <H> >- "not"{'i = 'j in int} } -->
+   sequent { <H> >- n4_fset{'f; 'j; 'v} 'i = 'f 'i in int }
+interactive ltabk_ext_aux :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'g in int -> int } -->
+   sequent { <H> >- all n: nat. all k: int. ((all i: int. ('k <= 'i => 'i < 'k +@ 'n => 'f 'i = 'g 'i in int)) =>
+      ltabk{'f; 'n; 'k} = ltabk{'g; 'n; 'k} in list{int}) }
+interactive ltab_ext :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'g in int -> int } --> [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H>; i: int; 0 <= 'i; 'i < 'n >- 'f 'i = 'g 'i in int } -->
+   sequent { <H> >- ltab{'f; 'n} = ltab{'g; 'n} in list{int} }
+(* N4-S (3): a let-bound ret under a region frame (F4's three `let x <- ret(arith)`), DERIVED by let + ret + pre + vsub, the value
+   carried in lratv as load_fr carries it. *)
+interactive triple4K_letret 'n 'c 'w :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'ty in BTerm{0} } --> [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'w in BTerm{0} } --> [wf] sequent { <H> >- 'R in AssnK } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'w} } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'R}; 'e['w]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'R}; e_let{'ty; e_ret{'a}; x. 'e['x]}; 'Q} }

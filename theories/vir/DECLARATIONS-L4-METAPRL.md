@@ -800,3 +800,20 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   (c, 20:1x, before any proof of it) `ty_lock` is virl4_typing's, also outside the chain; n1prog writes a local `ty_lock4` whose definition is the
   same text, `mk_term{lock_op; nil}`. n1prog-check.py checks both definitions read that text and that n1prog is l4_N1 with `ty_lock;` read as
   `ty_lock4;` (the one occurrence), and nothing else differs.
+- **N1-S STATUS — PROVED (2026-11-09 21:2x PST, by `date`; file hash before dc27315a18b69561).** The row: `n1_s` :=
+  `triple4K{n1J; liftK{emp}; n1prog; n1Q}`, at vir 9950b82c9 (local, push disabled). Reading of the row's words: inv(v) := v ∈ ℤ is
+  `n1J 0 c` := ∃v:int. c = [v] (F13's index 0); the post v ∈ ℤ is `n1Q v` := liftK{pure{∃n:int. v = venc n}} (pure, on the empty store:
+  every lock region is back in the pool at the end). `n1prog` is l4_N1: n1prog-check.py prints "N1PROG-CHECK EQUAL" (l4_N1 with its one `ty_lock`
+  read as `ty_lock4`, both defined as mk_term{lock_op; nil}). Scored through adeq4K at g = nil as declared (adeq4K's P = liftK{emp}).
+  - **Count:** virl4_trik **299/299 FRESH** (t22 = t21 + 38, 793/793 steps), **census GROUNDED 299, 0 prims**; the other 14 virl4 modules
+    read as at t21. The 38: aeval4_vencn · aeval4_venc · aeval4_add1 · acons4_wf · anil4_wf · n1w_btn_aux · n1w_btn · n1w_btnb · n1w_dn ·
+    effval_load · effval_store · lratv_wf · lratv_intro · lratv_star_e · triple4K_load_fr · triple4K_store_fr · n1J_wf · n1Q_wf · n1J_at ·
+    st_union_emp2 · acqpost_v · nlpre_intro · n1_acq · n1_rel · n1_undup · n1_post · n1_i3 · n1_i2 · n1_i1 · n1_inc · n1_m3 · n1_m2 ·
+    n1_m1 · n1_mt · n1_par · n1_nl · n1_st · n1_s. Of these, n1w_* (bind{n; l. t} ∈ BTerm{n} by induction on n, for the program
+    memberships at binder depth ≥ 2) were not named in the 19:53 entry; they are wf helpers of the kind it named ("closed-term wf lemmas").
+  - **Departures from the declared route, each stated:** triple4K_post is not used (19:53 said so). The N1 red control was run
+    LOCALIZED (below), not on n1_s as worded at 13:42: n1_s cites n1_nl, n1_par, … at n1J, so a mutant n1_s would fail at its first
+    citation, not at J 0 [0]; the localized form isolates the one step the control is about and carries a green twin.
+  - **Red controls (tools l4/trik/MUTANT-n1.txt), both FIRE:** N1: n1_nl over n1Jm := c = [v] ∧ 1 ≤ v, its continuation taken as a premise —
+    green twin at n1J CLOSES, mutant OPENS at exactly `n1Jm 0 [0]`, newlock's J 0 [0]. load_fr: its `length{c} = n` replaced by `n = n`
+    (numbering kept) — 14 goals open, each a fact about nth{c; i}, one of them `|c| = n`, the source of ret's value premise.

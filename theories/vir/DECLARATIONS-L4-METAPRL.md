@@ -1001,3 +1001,20 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   `virl4_inv` named in the module list above. store_ok{s} stays a hypothesis of the declared term and is not used. WRONG IF it needs the
   triple logic or a hypothesis on k, or if a computed list is checked by anything but the kernel's rewrites. Red control declared before
   its run: N1 with ONE side's acquire removed (its INC unlocked) must leave a terminal configuration returning 1, so n1_v's proof fails.
+- **N4-V's exact term, declared before any of it is built (2026-11-10 09:36 PST, by `date`; file hash before 6101349930c1cd4c).** H5(a), on ⟶₄, no
+  triple logic; at the GENERAL start, as N1-V. `n4prog` := virl4_prog's l4_N4 copied into virl4_trik byte for byte (checked by script, as
+  n1prog), closed by `subst{subst{subst{n4prog; lockv{l}}; capv{p1}}; capv{p2}}` =: N4[l, p1, p2]. Hypotheses: f1, f2, tk ∈ int → int;
+  n4_layf{f1}, n4_layf{f2}; 0 ≤ tk i for 0 ≤ i < 4; p1, p2, pb, l ∈ int; s ∈ Store with store_ok{s} whose three regions READ BACK
+  (lget{st_r{s}; p1} = inl 83 and st_load{p1; i; s} = inl (f1 i, s) for 0 ≤ i < 83; the same for p2/f2 at 83 and pb/tk at 4);
+  k ∈ Locks with lget{fst{k}; l} = inl pb and lget{fst{snd{k}}; l} = inl 0 (ℓb free, protecting pb). Claim `n4_v`:
+  `all c: Cfg4. (reach4{(N4[l, p1, p2], (s, k)); c} => "assert"{is_terminal{fst{c}}} => all sd: int. (0 <= sd => sd < 4 =>
+  n4em{c; p1; f1; sd} +@ n4em{c; p2; f2; sd} <= tk sd))`, where `n4em{c; p; f; sd}` := 1 if n4_rd32{f; 4} = sd and the final store
+  holds 0 at cell 1 of p (CODE: 0 is written on EMIT only, 1 or 2 at the other exits), else 0. LIMITS, riding with the term: counted at
+  TERMINAL configurations (N4 has no loop; a run that faults or blocks has no terminal configuration and is not counted); f1, f2 are
+  each side's own frame, so each side emits at most once. **Route (priced at the next bank, not built):** the computed-reach route of
+  N1-V does NOT carry over (F₄'s ifs read the symbolic f, and l4reach counts PATHS: two ~30-step sides interleave binomially). Inv on
+  configurations: a side-local shape per F₄ program point (the term at that point with its loaded values as venc of f's cells) × the
+  par × the store/lock facts, with H5(a)'s count `b(sd) + #{sides past their decrement with sender sd} = tk sd` (b read at pb when ℓb
+  is free, from the holder's last store when held); preservation by l4succ_par_gen + one side-step lemma per program point and an
+  interference lemma (a side's step touches only its own region and, under ℓb, pb). WRONG IF it needs the triple logic or a
+  hypothesis on k beyond ℓb's entry.

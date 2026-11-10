@@ -1027,3 +1027,13 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   Every terminating run passes through such a configuration (the join is the par's only exit); n4em is unchanged (CODE is written by
   every exit of F₄ and nothing after it until the frees). A red control will be declared that would catch the vacuous form: the same
   claim with a side's bucket guard removed must fail at a join.
+- **N4-V's term AMENDED a second time, on vir's 09:38 reading (@99,919,011), before any of it is built (2026-11-10 09:39 PST, by `date`;
+  file hash before 13caa6cc8c2fcc41): the count is taken at EVERY reachable configuration that is still the par, emits so far read from the term.**
+  vir: the row reads "on every run", and the join form misses a run that blocks or faults before its join. The par form covers those
+  (a blocked or faulting run stays inside the par). `n4_v` := `all c: Cfg4. (reach4{(N4[l, p1, p2], (s, k)); c} => "assert"{n4inpar{fst{c}}}
+  => all sd: int. (0 <= sd => sd < 4 => n4em{c; 1; p1; f1; sd} +@ n4em{c; 2; p2; f2; sd} <= tk sd))`, where n4inpar{e} := e is a par;
+  `n4em{c; j; p; f; sd}` := 1 if n4_rd32{f; 4} = sd and side j of fst{c} has EMITTED, else 0; side j has emitted iff its term is the
+  pending PAY store (an eff of store_op whose 2nd argument evaluates to 2: the only store to cell 2 in F₄, made only inside EMIT, right
+  after CODE := 0) or it is terminal and cell 1 of p reads 0 in the store (CODE: 0 written by EMIT only, 1 or 2 by the other exits).
+  n4joined is dropped. LIMIT, beside the row: a configuration past the join has no sides (the continuation frees w1, w2 and emits
+  nothing), so it is not counted; its emits are the join's.

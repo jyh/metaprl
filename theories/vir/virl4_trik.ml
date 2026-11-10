@@ -2112,13 +2112,15 @@ define unfold_n4prog : n4prog <--> bind{lb. bind{w1. bind{w2. e_par{ty_cap; ty_c
 define unfold_n4inpar : n4inpar{'e} <--> dest_bterm{'e; l, r. bfalse; d, op, st. is_same_op{'op; par_op}}
 define unfold_n4side : n4side{'e; 'j} <-->
    dest_bterm{'e; l, r. 'e; d, op, st. ifthenelse{beq_int{'j; 1}; hd{tl{tl{'st}}}; hd{tl{tl{tl{'st}}}}}}
-(* the pending PAY store: an eff of store_op whose second argument evaluates to 2 (F4's only store to cell 2, inside EMIT) *)
-define unfold_n4pay : n4pay{'e} <-->
+(* the pending PAY store: an eff of store_op whose FIRST argument is the side's own frame (capbase = p) and whose SECOND
+   evaluates to 2 — F4's PAY store (CODE := 0 came just before it). Amended 11-10 10:46: without the frame test the bucket store
+   at sender 2 (its second argument is the bucket index) matched too. *)
+define unfold_n4pay : n4pay{'e; 'p} <-->
    dest_bterm{'e; l, r. bfalse; d, op, st. ifthenelse{is_same_op{'op; eff_op};
       dest_bterm{hd{tl{'st}}; l2, r2. bfalse; d2, o, st2. ifthenelse{is_same_op{'o; store_op};
          decide{argev4{hd{tl{tl{'st}}}}; vs. list_ind{'vs; bfalse; h, t, r. list_ind{'t; bfalse; h2, t2, r2.
-            band{is_num{'h2}; beq_int{vdec{'h2}; 2}}}}; x. bfalse}; bfalse}}; bfalse}}
+            band{decide{capbase{'h}; q. beq_int{'q; 'p}; x. bfalse}; band{is_num{'h2}; beq_int{vdec{'h2}; 2}}}}}; x. bfalse}; bfalse}}; bfalse}}
 define unfold_n4emd : n4emd{'e; 'c; 'p} <-->
-   bor{n4pay{'e}; band{is_terminal{'e}; decide{st_load{'p; 1; fst{snd{'c}}}; r. beq_int{fst{'r}; 0}; x. bfalse}}}
+   bor{n4pay{'e; 'p}; band{is_terminal{'e}; decide{st_load{'p; 1; fst{snd{'c}}}; r. beq_int{fst{'r}; 0}; x. bfalse}}}
 define unfold_n4em : n4em{'c; 'j; 'p; 'f; 'sd} <-->
    ifthenelse{band{beq_int{n4_rd32{'f; 4}; 'sd}; n4emd{n4side{fst{'c}; 'j}; 'c; 'p}}; 1; 0}

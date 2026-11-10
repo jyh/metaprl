@@ -1046,3 +1046,11 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   each: 2 > tk sd = 1. pb needs no new hypothesis: lget{st_r{s}; pb} = inl 4 and lget{st_r{s}; p1} = inl 83 already force pb ≠ p1, p2.
   Faithful to N4: l4_N4 allocates w1 and w2 by two allocs, so they are distinct keys at every run of the program itself; the general
   start drops the allocs and must keep that one fact. Nothing else in the term changes.
+- **N4-V's emitted-test CORRECTED before any count lemma is built (2026-11-10 10:46 PST, by `date`; file hash before 3b90a18f607f7591):
+  n4pay now also requires that the store's FIRST argument is the side's own frame (`capbase` of it = p).** Found while proving
+  "which points have emitted" per F₄ point: the 09:39 entry describes n4pay as "an eff of store_op whose 2nd argument evaluates to 2:
+  the only store to cell 2 in F₄" — false: the BUCKET store at F₄'s decrement (`store(b, sender, t − 1)`) has the bucket INDEX as its
+  2nd argument, which is 2 when the sender is 2, so n4em counted that side as having emitted one step before its decrement (measured:
+  n4emd at that point normalises to `beq_int{sender; 2} ∨ false`). The old term was still true (that side holds beta = bucket(sd) > 0,
+  one unit of slack) and implied the row, but n4em did not mean "has emitted". Amended: `n4pay{e; p}`, `n4emd` passes p; the claim's
+  statement is otherwise unchanged. Every emitted-at-point lemma is re-run on the corrected definition.

@@ -865,3 +865,5 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   `λi c. |c| = 4 ∧ ∀k. 0 ≤ k < 4 ⇒ 0 ≤ nth{c; k}` is not a type: its `∧` is non-dependent, so `nth{c; k}` must be typed for every c
   (n4J_wf stayed OPEN at `… ∈ int → int List → U₁`). Taken: `n4J` := λi. λc. ∃v₀ v₁ v₂ v₃:int. c = [v₀; v₁; v₂; v₃] ∧ 0 ≤ v₀ ∧ 0 ≤ v₁ ∧
   0 ≤ v₂ ∧ 0 ≤ v₃, which is F₄'s text `inv(v₀ v₁ v₂ v₃) := every vᵢ ≥ 0` verbatim and n1J's shape. Same meaning; nothing else changes.
+- **n4J, one more restatement, same meaning (2026-11-09 21:29 PST; file hash before d5723a517f59692a).** `0 ≤ vᵢ ∈ U₁` does not close by autoT (four wf goals open);
+  taken: `n4J` := λi. λc. ∃v₀ v₁ v₂ v₃:ℕ. c = [v₀; v₁; v₂; v₃] ∈ int List (ℕ ⊆ ℤ, so "every vᵢ ≥ 0" is the quantifier's type).

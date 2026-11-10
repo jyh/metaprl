@@ -854,3 +854,10 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   its 299/299 FRESH stands as counted. `ltab{f; n}` is built as `ltabk{f; n; 0}`, with ltabk{f; n; k} := [f k; …; f (k+n−1)] by
   ind on n, so that the lupd and nth lemmas go by induction with k shifting. `n4F` is l4_F4 copied byte for byte (l4_F4 has no ty_lock),
   checked by `l4/trik/n4prog-check.py`.
+- **The 21:26 home WITHDRAWN at its first build, before any rule was stated in it (2026-11-09 21:27 PST, by `date`; file hash before 448e27480bfd0a21).**
+  `virl4_n4s` failed to compile: `undeclared name: lupd{…}`. virl4_trik.mli is ONE line (`extends Virl4_rules`), so nothing defined
+  in virl4_trik (lupd, lrat, islock, triple4K, starK, liftK, every lemma) is visible from another module, and exporting them is a
+  larger edit than the problem. **Taken instead:** virl4_trik.mli gains `extends Virl3_tri` (its only change), and N4-S is appended to
+  virl4_trik.ml after n1_s, as N1-S was. The count is then t23 = t22 + the new rules, with the 299 re-replayed FRESH (the extends
+  change touches every rule's context, so it is re-counted, not assumed). The rest of 21:26 (ltabk, n4F byte for byte, the check
+  script) stands. The two files were deleted and MetaprlInfo restored; nothing else was touched.

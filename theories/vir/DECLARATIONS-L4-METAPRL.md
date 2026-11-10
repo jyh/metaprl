@@ -958,3 +958,6 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   states it, with the n4_X copies (22:2x): the pre starK{liftK{star{lrat{p; 83; ltab{f; 83}}; pure{n4_layf{f}}}}; islock{l; pb; 4; 0}},
   the program subst{subst{n4F; capv{p}}; lockv{l}}, the post n4Post{f; p; l; pb} — by triple4K_lrat_pure and n4_core. WRONG IF any of
   them needs a new primitive, or n4_side's statement differs from the 21:23 term beyond the declared n4_X renaming.
+- **Amendment to the n4_side entry, before any of it is built (2026-11-10 04:47 PST, by `date`; file hash before 9e9960056c86082c).** `lget_union_emp`,
+  `rcont_ext` and `lrat_union_emp` are WITHDRAWN as unneeded: trik already has `lrat_union_r` (st_union{s; s1; s2}, holds{emp; s2},
+  holds{lrat; s1} ⇒ holds{lrat; s}). n4_side's pieces are `triple4K_lrat_pure` (as stated) and `n4_side`.

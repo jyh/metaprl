@@ -1687,3 +1687,51 @@ interactive n1_st :
    sequent { <H> >- triple4K{n1J; liftK{lrat{'q; 1; 0 :: nil}}; e_eff{ty_cap; store_op; args_cons{capv{'q}; args_cons{num_z; args_cons{num_z; args_nil}}}; c1. e_eff{ty_lock4; newlock_op; args_cons{'c1; args_cons{num_z; args_nil}}; l. e_par{ty_unit; ty_unit; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_int; load_op; args_cons{'d; args_cons{num_z; args_nil}}; y. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}; q1, q2. e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; c2. e_eff{ty_int; load_op; args_cons{'c2; args_cons{num_z; args_nil}}; x. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'c2; args_nil}}; u. e_ret{'x}}}}}}}; n1Q} }
 interactive n1_s :
    sequent { <H> >- triple4K{n1J; liftK{emp}; n1prog; n1Q} }
+
+(* ---- N4-S (DECLARATIONS-L4 2026-11-09 21:23, home 21:27, copies 22:2x): each side's triple.  L3's four definitions the row
+   uses, copied with l3_X renamed n4_X (l4/trik/n4l3-check.py: EQUAL to virl3_eq / virl3_tri byte for byte after the renaming). *)
+define unfold_n4_rd32 : n4_rd32{'f; 'o} <-->
+   ('f (3 +@ 'o)) +@ ((256 *@ ('f (4 +@ 'o))) +@ ((65536 *@ ('f (5 +@ 'o))) +@ (16777216 *@ ('f (6 +@ 'o)))))
+define unfold_n4_layf : n4_layf{'f} <-->
+   ((all i: int. ((3 <= 'i) => ('i < 67) => ((0 <= 'f 'i) & ('f 'i < 256)))) & (n4_rd32{'f; 4} < 4) & (n4_rd32{'f; 8} < 4))
+define unfold_n4_fset : n4_fset{'f; 'i; 'v} <--> lambda{j. ifthenelse{beq_int{'j; 'i}; 'v; 'f 'j}}
+define unfold_n4_fpost : n4_fpost{'f} <-->
+   ifthenelse{lt_bool{24; ('f 0) +@ 1};
+      ifthenelse{beq_int{n4_rd32{'f; 0}; 1297303345};
+         ifthenelse{beq_int{'f (67 +@ ((n4_rd32{'f; 4} *@ 4) +@ n4_rd32{'f; 8})); 1};
+            ifthenelse{lt_bool{0; 'f (83 +@ n4_rd32{'f; 4})};
+               n4_fset{n4_fset{n4_fset{'f; 83 +@ n4_rd32{'f; 4}; ('f (83 +@ n4_rd32{'f; 4})) -@ 1}; 1; 0}; 2; 24};
+               n4_fset{'f; 1; 2}};
+            n4_fset{'f; 1; 2}};
+         n4_fset{'f; 1; 2}};
+      n4_fset{'f; 1; 1}}
+(* ltabk{f; n; k} = [f k; ...; f (k + n - 1)]; ltab{f; n} the table from 0.  N4's world w as L3's contents function f. *)
+define unfold_ltabk : ltabk{'f; 'n; 'k} <--> (ind{'n; lambda{k. nil}; m, r. lambda{k. ('f 'k :: ('r ('k +@ 1)))}} 'k)
+define unfold_ltab : ltab{'f; 'n} <--> ltabk{'f; 'n; 0}
+(* l4_F4 (virl4_prog) byte for byte: bind{w. bind{lb. ...}} (l4/trik/n4prog-check.py). *)
+define unfold_n4F : n4F <--> bind{w. bind{lb. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_z; args_nil}}; n. e_if{a_prim{le_op; args_cons{num_b0{num_b0{num_b0{num_b1{num_b1{num_z}}}}}; args_cons{'n; args_nil}}}; e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b1{num_z}}; args_nil}}; magic0. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b0{num_b1{num_z}}}; args_nil}}; magic1. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b0{num_b1{num_z}}}; args_nil}}; magic2. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b1{num_b1{num_z}}}; args_nil}}; magic3. e_let{ty_int; e_ret{a_prim{add_op; args_cons{'magic0; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{'magic1; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{'magic2; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{'magic3; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}}; magic. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b1{num_b1{num_z}}}; args_nil}}; sender0. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b0{num_b0{num_b1{num_z}}}}; args_nil}}; sender1. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b0{num_b0{num_b1{num_z}}}}; args_nil}}; sender2. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b1{num_b0{num_b1{num_z}}}}; args_nil}}; sender3. e_let{ty_int; e_ret{a_prim{add_op; args_cons{'sender0; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{'sender1; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{'sender2; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{'sender3; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}}; sender. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b1{num_b0{num_b1{num_z}}}}; args_nil}}; topic0. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b0{num_b1{num_b1{num_z}}}}; args_nil}}; topic1. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b1{num_b0{num_b1{num_b1{num_z}}}}; args_nil}}; topic2. e_eff{ty_int; load_op; args_cons{'w; args_cons{num_b0{num_b1{num_b1{num_b1{num_z}}}}; args_nil}}; topic3. e_let{ty_int; e_ret{a_prim{add_op; args_cons{'topic0; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{'topic1; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{'topic2; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{'topic3; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}}; topic. e_eff{ty_int; load_op; args_cons{'w; args_cons{a_prim{add_op; args_cons{num_b1{num_b1{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{'sender; args_cons{num_b0{num_b0{num_b1{num_z}}}; args_nil}}}; args_cons{'topic; args_nil}}}; args_nil}}}; args_nil}}; a. e_eff{ty_cap; acquire_op; args_cons{'lb; args_nil}; b. e_eff{ty_int; load_op; args_cons{'b; args_cons{'sender; args_nil}}; t. e_if{a_prim{and_op; args_cons{a_prim{eq_op; args_cons{'magic; args_cons{num_b1{num_b0{num_b0{num_b0{num_b1{num_b1{num_b0{num_b0{num_b1{num_b1{num_b1{num_b0{num_b0{num_b0{num_b1{num_b0{num_b1{num_b1{num_b0{num_b0{num_b1{num_b0{num_b1{num_b0{num_b1{num_b0{num_b1{num_b1{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}; args_nil}}}; args_cons{a_prim{and_op; args_cons{a_prim{eq_op; args_cons{'a; args_cons{num_b1{num_z}; args_nil}}}; args_cons{a_prim{lt_op; args_cons{num_z; args_cons{'t; args_nil}}}; args_nil}}}; args_nil}}}; e_eff{ty_cap; store_op; args_cons{'b; args_cons{'sender; args_cons{a_prim{sub_op; args_cons{'t; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; b1. e_eff{ty_unit; release_op; args_cons{'lb; args_cons{'b1; args_nil}}; r. e_eff{ty_cap; store_op; args_cons{'w; args_cons{num_b1{num_z}; args_cons{num_z; args_nil}}}; w_e3. e_eff{ty_cap; store_op; args_cons{'w_e3; args_cons{num_b0{num_b1{num_z}}; args_cons{num_b0{num_b0{num_b0{num_b1{num_b1{num_z}}}}}; args_nil}}}; w_f3. e_ret{'w_f3}}}}}; e_eff{ty_unit; release_op; args_cons{'lb; args_cons{'b; args_nil}}; r. e_eff{ty_cap; store_op; args_cons{'w; args_cons{num_b1{num_z}; args_cons{num_b0{num_b1{num_z}}; args_nil}}}; w_x1. e_ret{'w_x1}}}}}}}}}}}}}}}}}}}}}}; e_eff{ty_cap; store_op; args_cons{'w; args_cons{num_b1{num_z}; args_cons{num_b1{num_z}; args_nil}}}; w_x2. e_ret{'w_x2}}}}}}
+(* The bucket lock's invariant at index 0: b holds 4 cells, each >= 0. *)
+define unfold_n4J : n4J <--> lambda{i. lambda{c. exst v0: nat. exst v1: nat. exst v2: nat. exst v3: nat. ('c = 'v0 :: 'v1 :: 'v2 :: 'v3 :: nil in list{int})}}
+interactive ltabk_wf_aux :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- all n: nat. all k: int. (ltabk{'f; 'n; 'k} in list{int}) }
+interactive ltabk_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- ltabk{'f; 'n; 'k} in list{int} }
+interactive ltab_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- ltab{'f; 'n} in list{int} }
+interactive ltabk_len :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- all n: nat. all k: int. (length{ltabk{'f; 'n; 'k}} = 'n in int) }
+interactive ltabk_nth :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- all n: nat. all k: int. all i: nat. ('i < 'n => nth{ltabk{'f; 'n; 'k}; 'i} = 'f ('k +@ 'i) in int) }
+interactive ltabk_lupd_aux :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- all n: nat. all k: int. all a: int. (lupd{ltabk{'f; 'n; 'k}; 'a -@ 'k; 'v} = ltabk{n4_fset{'f; 'a; 'v}; 'n; 'k} in list{int}) }
+interactive ltab_lupd :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- lupd{ltab{'f; 'n}; 'i; 'v} = ltab{n4_fset{'f; 'i; 'v}; 'n} in list{int} }
+interactive n4J_wf {| intro [] |} : sequent { <H> >- n4J in InvT }

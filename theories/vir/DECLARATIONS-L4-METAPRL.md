@@ -741,3 +741,20 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   bucket cell K + sender, which in N4 is b's cell `sender`. So N4-S's post is stated in TWO PARTS: w's cells 0 … 82 as l3_fpost leaves
   them, and b's contents inside ℓb's invariant (every c_k ≥ 0), which is what the row asks ("keeps ℓb's invariant"). The exact term,
   and a check that l3_fpost restricted to 0 … 82 is a function of w's cells alone, are owed at N4-S's status entry. No op rule is affected.
+- **STORE over lrat, and an AMENDMENT taken before it was declared (2026-11-09 16:15 PST, by `date`; file hash before c67bb5041b293ab7).** `triple4K_store`
+  is the store half of (B′): {lrat{p; n; c}} store(capv p, a, b); x. e[x] {Q} from {lrat{p; n; lupd{c; i; v}}} e[capv p] {Q}, with a, b
+  atoms (aeval4 ~ inl, value numerals of value i and v), i < n; the cap is returned (L2's effop). Its pieces: `step4_store`,
+  `fault4_store` (the step at the whole store s0), `st_union3_store` (s0′ = s′ ⊎ si ⊎ sf, from L2's `ljoin_lset`), `lget_lset_ne`,
+  `rcont_upd_aux` (a store into cell q+j reads as the update of the region's list), `lrat_upd`.
+  ⚠️ **AMENDMENT, taken in probe BEFORE this entry (a departure from the order above, recorded as such):** the contents after a store are
+  **`lupd{c; i; v}`, a TOTAL list update defined in virl4_trik** (`lupd{nil; j; v} = nil`, `lupd{u :: t; j; v} = (if j = 0 then v else u) ::
+  lupd{t; j − 1; v}`; identity outside [0, length c)), **not Itt_list2's `replace_nth`**. Why: `replace_nth{c; j; v} ∈ list` needs
+  j ∈ Index{c}, and the induction for `rcont_upd_aux` substitutes a generic list for c, where that obligation cannot be met; the
+  workaround tried first (an existential with `replace_nth{c; j; v} ~ c2`) is ill-formed here, because a squiggle is a Type only when it
+  holds (Itt_squiggle's `squiggleType`), so an ∃-witness's Type goal is unprovable. lupd needs no index obligation, and on the
+  rows' closed contents it computes (`lupd{0 :: nil; 0; 0}` reduces to `0 :: nil`). Its lemmas: `lupd_nil`, `lupd_cons` (rewrites),
+  `lupd_wf` (with `lupd_wf_aux`), `lupd_neg`, `lupd_app_lt`, `lupd_snoc_len`. The stated rule reads the same as the route asked
+  ("store sets c_i"); only the name of the list function differs. Nothing built earlier is affected.
+  - **Red controls (declared now, run after the fresh replay):** M1, the post at the OLD contents (`lrat{p; n; c}` in the continuation)
+    opens where the post is re-packed (lrat_upd's conclusion cannot be c); M2, `i < n` replaced by the vacuous `i < i + 1` (numbering kept)
+    opens where the bound is used (fault4_store / step4_store / lrat_upd / nthc_wf).

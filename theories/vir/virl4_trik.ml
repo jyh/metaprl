@@ -1407,3 +1407,81 @@ interactive triple4K_load 'n 'c 'i :
    sequent { <H> >- 'i < 'n } -->
    sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; 'c}}; 'e[venc{nth{'c; 'i}}]; 'Q} } -->
    sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; 'c}}; e_eff{'ty; load_op; args_cons{capv{'p}; args_cons{'a; args_nil}}; x. 'e['x]}; 'Q} }
+
+(* store at the whole store s0 (route 5c8ec264c): the region p live with length n, 0 <= i < n; the index and the value atoms a, b
+   (value numerals, vdec a = i, vdec b = v); the cap is returned and the cell p+i set to v, the region table unchanged. *)
+interactive step4_store 'n 'i 'v :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } --> [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'a} } --> sequent { <H> >- is_num{'a} ~ btrue } --> sequent { <H> >- vdec{'a} ~ 'i } -->
+   sequent { <H> >- aeval4{'b} ~ inl{'b} } --> sequent { <H> >- is_num{'b} ~ btrue } --> sequent { <H> >- vdec{'b} ~ 'v } -->
+   sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- l4succ{(e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. 'e['x]}, ('s0, 'k))} =
+      ('e[capv{'p}], ((lset{st_h{'s0}; 'p +@ 'i; 'v}, st_r{'s0}), 'k)) :: nil in list{Cfg4} }
+interactive fault4_store 'n 'i 'v :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } --> [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'a} } --> sequent { <H> >- is_num{'a} ~ btrue } --> sequent { <H> >- vdec{'a} ~ 'i } -->
+   sequent { <H> >- aeval4{'b} ~ inl{'b} } --> sequent { <H> >- is_num{'b} ~ btrue } --> sequent { <H> >- vdec{'b} ~ 'v } -->
+   sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit } --> sequent { <H> >- 0 <= 'i } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- fault4{(e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. 'e['x]}, ('s0, 'k))} = bfalse in bool }
+(* A store into the thread's cell a (present in s) updates s0 = s ⊎ si ⊎ sf on the same cell: s0' = s' ⊎ si ⊎ sf. *)
+interactive st_union3_store 'w :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- st_union3{'s0; 's; 'si; 'sf} } --> sequent { <H> >- lget{st_h{'s}; 'a} = inl{'w} in int + unit } -->
+   sequent { <H> >- st_union3{(lset{st_h{'s0}; 'a; 'v}, st_r{'s0}); (lset{st_h{'s}; 'a; 'v}, st_r{'s}); 'si; 'sf} }
+(* A set at a reads the same everywhere else (L2's lget_lset at a <> b). *)
+interactive lget_lset_ne :
+   [wf] sequent { <H> >- 'l in Heap } --> [wf] sequent { <H> >- 'a in int } --> [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'v in int } --> sequent { <H> >- "not"{'a = 'b in int} } -->
+   sequent { <H> >- lget{lset{'l; 'a; 'v}; 'b} = lget{'l; 'b} in int + unit }
+(* A TOTAL list update (route note h129): lupd{c; j; v} sets element j of c to v and is the identity outside [0, length c),
+   so lupd{c; j; v} in list{int} for every c and j (Itt_list2's replace_nth needs j in Index{c}, an obligation no generic
+   substitution can meet). *)
+define unfold_lupd : lupd{'c; 'j; 'v} <--> (list_ind{'c; lambda{k. nil}; h, t, r. lambda{k. (ifthenelse{beq_int{'k; 0}; 'v; 'h} :: ('r ('k -@ 1)))}} 'j)
+interactive_rw lupd_nil {| reduce |} : lupd{nil; 'j; 'v} <--> nil
+interactive_rw lupd_cons {| reduce |} : lupd{'u :: 't; 'j; 'v} <--> (ifthenelse{beq_int{'j; 0}; 'v; 'u} :: lupd{'t; 'j -@ 1; 'v})
+interactive lupd_wf_aux :
+   [wf] sequent { <H> >- 'v in int } --> sequent { <H> >- all l: list{int}. all j: int. (lupd{'l; 'j; 'v} in list{int}) }
+interactive lupd_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'j in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- lupd{'c; 'j; 'v} in list{int} }
+interactive lupd_neg :
+   [wf] sequent { <H> >- 'v in int } --> sequent { <H> >- all l: list{int}. all j: int. ('j < 0 => (lupd{'l; 'j; 'v} ~ 'l)) }
+interactive lupd_app_lt :
+   [wf] sequent { <H> >- 'x in list{int} } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- all l: list{int}. all j: int. ('j < length{'l} => (lupd{append{'l; 'x}; 'j; 'v} ~ append{lupd{'l; 'j; 'v}; 'x})) }
+interactive lupd_snoc_len :
+   [wf] sequent { <H> >- 'w in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- all l: list{int}. all j: int. ('j = length{'l} in int => (lupd{append{'l; 'w :: nil}; 'j; 'v} ~ append{'l; 'v :: nil})) }
+(* A store into cell q+j (0 <= j < m) of a region read as c reads as lupd{c; j; v}. *)
+interactive rcont_upd_aux :
+   [wf] sequent { <H> >- 'h in Heap } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- all m: nat. all c: list{int}. (rcont{'h; 'q; 'm} = inl{'c} in list{int} + unit =>
+      all j: nat. ('j < 'm => rcont{lset{'h; 'q +@ 'j; 'v}; 'q; 'm} = inl{lupd{'c; 'j; 'v}} in list{int} + unit)) }
+(* lrat after a store into cell i of the region: contents lupd{c; i; v}, the table unchanged. *)
+interactive lrat_upd :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'i in nat } --> [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- holds{lrat{'p; 'n; 'c}; 's} } --> sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- holds{lrat{'p; 'n; lupd{'c; 'i; 'v}}; (lset{st_h{'s}; 'p +@ 'i; 'v}, st_r{'s})} }
+(* STORE over lrat (route 5c8ec264c, contents lupd per h129): writing cell i of an owned region; index and value atoms a, b
+   (aeval4 ~ inl, value numerals of value i and v); the cap is returned. *)
+interactive triple4K_store 'n 'c 'i 'v :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'i in nat } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } --> [wf] sequent { <H> >- 'a in BTerm{0} } --> [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'a} } --> sequent { <H> >- is_num{'a} ~ btrue } --> sequent { <H> >- vdec{'a} ~ 'i } -->
+   sequent { <H> >- aeval4{'b} ~ inl{'b} } --> sequent { <H> >- is_num{'b} ~ btrue } --> sequent { <H> >- vdec{'b} ~ 'v } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; lupd{'c; 'i; 'v}}}; 'e[capv{'p}]; 'Q} } -->
+   sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; 'c}}; e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. 'e['x]}; 'Q} }

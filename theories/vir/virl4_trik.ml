@@ -1821,3 +1821,73 @@ interactive ltab_nth_wf :
 interactive n4Post_wf :
    [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
    [wf] sequent { <H> >- 'pb in int } --> sequent { <H> >- n4Post{'f; 'p; 'l; 'pb} in BTerm{0} -> AssnK }
+(* The walk's first test, le(24, n) on a loaded value: interp's le is lt_bool{i; j + 1}. *)
+interactive_rw aeval4_le24 : ('y in int) -->
+   aeval4{a_prim{le_op; args_cons{num_b0{num_b0{num_b0{num_b1{num_b1{num_z}}}}}; args_cons{venc{'y}; args_nil}}}} <--> inl{vbool{lt_bool{24; 'y +@ 1}}}
+interactive if_a0 'H :
+   sequent { <H>; u: e_if{'a; 'e1; 'e2} in BTerm{0}; <J['u]> >- 'a in BTerm{0} }
+interactive_rw n4_istrue_vb : ('b in bool) --> is_true{vbool{'b}} <--> 'b
+interactive vb_disj :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- is_true{vbool{'b}} = btrue in bool or (is_true{vbool{'b}} = bfalse in bool & is_false{vbool{'b}} = btrue in bool) }
+(* The leaves' contents (N4S-PLAN OWED 6).  K = 83 + rd32(f, 4), the bucket cell, is outside 0..82 under the layout. *)
+interactive n4_rd4_nn :
+   [wf] sequent { <H> >- 'f in int -> int } --> sequent { <H> >- n4_layf{'f} } --> sequent { <H> >- 0 <= n4_rd32{'f; 4} }
+interactive n4_leafF :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 't in int } --> sequent { <H> >- n4_layf{'f} } -->
+   sequent { <H> >- lt_bool{24; ('f 0) +@ 1} = bfalse in bool } -->
+   sequent { <H> >- lupd{ltab{'f; 83}; 1; 1} = ltab{n4_fpost{n4_fset{'f; 83 +@ n4_rd32{'f; 4}; 't}}; 83} in list{int} }
+(* A leaf's post: the region holds L3's post contents for some t >= 0, and the lock is kept. *)
+interactive n4post_intro 't :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 't in int } --> [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- 0 <= 't } --> sequent { <H> >- 'c = ltab{n4_fpost{n4_fset{'f; 83 +@ n4_rd32{'f; 4}; 't}}; 83} in list{int} } -->
+   sequent { <H> >- all g: Know. all s: Store. (holdsK{starK{liftK{lrat{'p; 83; 'c}}; islock{'l; 'pb; 4; 0}}; 'g; 's} =>
+      holdsK{n4Post{'f; 'p; 'l; 'pb} capv{'p}; 'g; 's}) }
+interactive n4_ret 't :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'pb in int } --> [wf] sequent { <H> >- 't in int } -->
+   [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- 0 <= 't } --> sequent { <H> >- 'c = ltab{n4_fpost{n4_fset{'f; 83 +@ n4_rd32{'f; 4}; 't}}; 83} in list{int} } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 83; 'c}}; islock{'l; 'pb; 4; 0}}; e_ret{capv{'p}}; n4Post{'f; 'p; 'l; 'pb}} }
+(* virl4_prog's atom wf intros (l4_*0_wf) restated: virl4_prog is outside trik's chain (trap 485). *)
+interactive n4_addop0_wf {| intro [] |} : sequent { <H> >- mk_term{add_op; nil} in BTerm{0} }
+interactive n4_subop0_wf {| intro [] |} : sequent { <H> >- mk_term{sub_op; nil} in BTerm{0} }
+interactive n4_mulop0_wf {| intro [] |} : sequent { <H> >- mk_term{mul_op; nil} in BTerm{0} }
+interactive n4_ltop0_wf {| intro [] |} : sequent { <H> >- mk_term{lt_op; nil} in BTerm{0} }
+interactive n4_leop0_wf {| intro [] |} : sequent { <H> >- mk_term{le_op; nil} in BTerm{0} }
+interactive n4_eqop0_wf {| intro [] |} : sequent { <H> >- mk_term{eq_op; nil} in BTerm{0} }
+interactive n4_andop0_wf {| intro [] |} : sequent { <H> >- mk_term{and_op; nil} in BTerm{0} }
+interactive n4_prim0_wf {| intro [] |} :
+   [wf] sequent { <H> >- mk_term{'p; nil} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   sequent { <H> >- a_prim{'p; 'al} in BTerm{0} }
+interactive n4_numz0_wf {| intro [] |} : sequent { <H> >- num_z in BTerm{0} }
+interactive n4_num00_wf {| intro [] |} : [wf] sequent { <H> >- 'n in BTerm{0} } --> sequent { <H> >- num_b0{'n} in BTerm{0} }
+interactive n4_num10_wf {| intro [] |} : [wf] sequent { <H> >- 'n in BTerm{0} } --> sequent { <H> >- num_b1{'n} in BTerm{0} }
+(* F4's 32-bit little-endian word from four loaded bytes (the three `let x <- ret(arith)`). *)
+interactive_rw aeval4_w32 : ('x0 in int) --> ('x1 in int) --> ('x2 in int) --> ('x3 in int) -->
+   aeval4{a_prim{add_op; args_cons{venc{'x0}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{venc{'x1}; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{venc{'x2}; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{venc{'x3}; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}} <-->
+   inl{venc{'x0 +@ ((256 *@ 'x1) +@ ((65536 *@ 'x2) +@ (16777216 *@ 'x3)))}}
+interactive w32_wf :
+   [wf] sequent { <H> >- 'x0 in int } --> [wf] sequent { <H> >- 'x1 in int } --> [wf] sequent { <H> >- 'x2 in int } --> [wf] sequent { <H> >- 'x3 in int } -->
+   sequent { <H> >- a_prim{add_op; args_cons{venc{'x0}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{venc{'x1}; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{venc{'x2}; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{venc{'x3}; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}} in BTerm{0} }
+interactive w32_ev :
+   [wf] sequent { <H> >- 'x0 in int } --> [wf] sequent { <H> >- 'x1 in int } --> [wf] sequent { <H> >- 'x2 in int } --> [wf] sequent { <H> >- 'x3 in int } -->
+   sequent { <H> >- aeval4{a_prim{add_op; args_cons{venc{'x0}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}; args_cons{venc{'x1}; args_nil}}}; args_cons{a_prim{add_op; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}; args_cons{venc{'x2}; args_nil}}}; args_cons{a_prim{mul_op; args_cons{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b0{num_b1{num_z}}}}}}}}}}}}}}}}}}}}}}}}}; args_cons{venc{'x3}; args_nil}}}; args_nil}}}; args_nil}}}; args_nil}}}} ~ inl{venc{'x0 +@ ((256 *@ 'x1) +@ ((65536 *@ 'x2) +@ (16777216 *@ 'x3)))}} }
+interactive w32v_wf :
+   [wf] sequent { <H> >- 'x0 in int } --> [wf] sequent { <H> >- 'x1 in int } --> [wf] sequent { <H> >- 'x2 in int } --> [wf] sequent { <H> >- 'x3 in int } -->
+   sequent { <H> >- venc{'x0 +@ ((256 *@ 'x1) +@ ((65536 *@ 'x2) +@ (16777216 *@ 'x3)))} in BTerm{0} }
+(* N4-S (4): the walk with L3's layout as a hypothesis (n4Post, ltab_nth_wf, n4Post_wf are in virl4_trik since head 132). *)
+interactive w32i_wf :
+   [wf] sequent { <H> >- 'x0 in int } --> [wf] sequent { <H> >- 'x1 in int } --> [wf] sequent { <H> >- 'x2 in int } --> [wf] sequent { <H> >- 'x3 in int } -->
+   sequent { <H> >- 'x0 +@ ((256 *@ 'x1) +@ ((65536 *@ 'x2) +@ (16777216 *@ 'x3))) in int }
+interactive ltab_nth :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- 'i < 'n } --> sequent { <H> >- nth{ltab{'f; 'n}; 'i} = 'f 'i in int }
+interactive n4_rdq0 :
+   [wf] sequent { <H> >- 'f in int -> int } --> sequent { <H> >- nth{ltab{'f; 83}; 3} +@ ((256 *@ nth{ltab{'f; 83}; 4}) +@ ((65536 *@ nth{ltab{'f; 83}; 5}) +@ (16777216 *@ nth{ltab{'f; 83}; 6}))) = n4_rd32{'f; 0} in int }
+interactive n4_rdq4 :
+   [wf] sequent { <H> >- 'f in int -> int } --> sequent { <H> >- nth{ltab{'f; 83}; 7} +@ ((256 *@ nth{ltab{'f; 83}; 8}) +@ ((65536 *@ nth{ltab{'f; 83}; 9}) +@ (16777216 *@ nth{ltab{'f; 83}; 10}))) = n4_rd32{'f; 4} in int }
+interactive n4_rdq8 :
+   [wf] sequent { <H> >- 'f in int -> int } --> sequent { <H> >- nth{ltab{'f; 83}; 11} +@ ((256 *@ nth{ltab{'f; 83}; 12}) +@ ((65536 *@ nth{ltab{'f; 83}; 13}) +@ (16777216 *@ nth{ltab{'f; 83}; 14}))) = n4_rd32{'f; 8} in int }

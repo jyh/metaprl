@@ -937,3 +937,8 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   n; c}}; islock{l; pb; n2; i}}; e[v]; Q}`, conclude `triple4K{J; starK{liftK{lrat{pb; n2; cb}}; starK{liftK{lrat{p; n; c}}; islock{l; pb;
   n2; i}}}; e_eff{ty; release_op; …; x. e[x]}; Q}` — triple4K_release under a region frame, the pool's invariant read at cb. WRONG IF its
   proof needs a new primitive or changes triple4K_release.
+- **n4_sC's remaining helpers, declared before any replay counts them (2026-11-10 04:32 PST, by `date`; file hash before 5fb394c5354ca548).** No statement change.
+  `n4_isbool_vb`, `bool2_vb`, `tst_ev` / `tst_wf` (the inner test's value and membership), `n4g_lt` / `n4g_rd` (the post's g agrees with f
+  below the bucket cell), `n4_leafT1` / `n4_leafT2` (the two guarded leaves' contents), `vb_false` / `vb_true`, `band_tl` / `band_tr`,
+  `lt_bt`, `sub1_ev`. All CLOSED on the probe. n4_sC's assembly measured at 1.5 MB of proof text (200 s timeout): its two arms become
+  stages n4_sD / n4_sE under the stage-split entry above.

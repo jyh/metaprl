@@ -876,3 +876,17 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   (virl3_eq's l3_rd32, virl3_tri's l3_layf, l3_fset, l3_fpost) byte for byte after the renaming l3_X → n4_X, with a one-byte
   mutant control. N4-S's term is the 21:23 term with those names; its meaning is unchanged. The ltab lemmas re-state ltab_lupd over
   n4_fset.
+- **N4-S proof ROUTE (A), declared before any of its rules is stated (2026-11-10 00:31 PST, by `date`; file hash before 32ffe06f9a8b6885).**
+  No statement of N4-S, n4_core or n4Post changes. The walk's per-step program-membership premises (load_fr, store_fr, letret, if,
+  acquire) are discharged by carrying ONE membership hypothesis down the program instead of re-proving the remaining body at each step
+  (measured: `_PW4` > 10 min on step 1, killed). New rules in virl4_trik after triple4K_letret, each a derived (interactive) rule:
+  (1) `n4F_wf`: n4F ∈ BTerm and `n4F_dp`: bdepth{n4F} = 2, by the template proof of virl4_prog's f4_tmpl_wf/f4_tmpl_dp (n4F is l4_F4
+  byte for byte); (2) `n4P_wf`: p, l ∈ int ⇒ subst{subst{n4F; capv{p}}; lockv{l}} ∈ BTerm{0}, by subst_wf_eq twice; (3) inversion rules,
+  hypothesis-indexed ('H), each from `u: X ∈ BTerm{0}`: `eff_k0` (X = e_eff{ty; o; al; x. e[x]}, t ∈ BTerm{0} ⇒ e[t] ∈ BTerm{0}),
+  `eff_r0` (⇒ e_eff{ty; o; al; x. e_ret{x}} ∈ BTerm{0}), `let_k0` (X = e_let{ty; e1; x. e2[x]} ⇒ e2[t] ∈ BTerm{0}), `let_z0`
+  (⇒ e_let{ty; z; x. e2[x]} ∈ BTerm{0} for z ∈ BTerm{0}), `if_10` / `if_20` (X = e_if{a; e1; e2} ⇒ e1, e2 ∈ BTerm{0}), each by
+  unfold to mk_term + mk_bterm_wf_forward2 + compatible_shapes, then subst_wf_eq on the bind child (substl/subst reduce to e[t]).
+  PRICE: 9 rules, one head to state, probe and replay (t25 = t24 + 9); the template proof is one whole-term normalization (paid once,
+  not per step). WRONG IF: a rule needs an `extends` (trap 497) or a lemma outside trik's chain (trap 485) — then copy it, checked, and
+  say so here; or a walk step's wf premise still costs more than O(1) in the body once the hypothesis is carried (then route (A) has not
+  removed the wall and this entry says so).

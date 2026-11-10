@@ -758,3 +758,8 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   - **Red controls (declared now, run after the fresh replay):** M1, the post at the OLD contents (`lrat{p; n; c}` in the continuation)
     opens where the post is re-packed (lrat_upd's conclusion cannot be c); M2, `i < n` replaced by the vacuous `i < i + 1` (numbering kept)
     opens where the bound is used (fault4_store / step4_store / lrat_upd / nthc_wf).
+- **LOAD / STORE ATOMS GENERALIZED to evaluated values (2026-11-09 18:55 PST, by `date`; file hash before c8bd389b72ab8976; posted to vir before the change).** As
+  built, `triple4K_load` / `triple4K_store` (and `step4_*`, `fault4_*`) took the index and value as atoms evaluating to themselves
+  (`aeval4 a ~ inl a`). N1's INC stores `y + 1`, an `a_prim{add_op; …}` whose value is a different term, so the rule could not apply.
+  The premises now read `aeval4 a ~ inl av`, `is_num av ~ btrue`, `vdec av ~ i` (and `bv`, `v` for the stored value), with av, bv rule
+  arguments. The old forms are the case av = a. Proof scripts unchanged except the call sites' new arguments; nothing else uses them.

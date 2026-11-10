@@ -949,3 +949,12 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   read t): [wf] f, p, l, pb, xb, cb; layf; lt24; n4J 0 cb; the band = bfalse of n4_leafT2; 0 <= xb; the membership. n4_sC's statement
   is unchanged; its if's arms become one call each (xb := nth{cb; xs}). All three CLOSED on the probe. WRONG IF a stage's premise is not
   derivable at n4_sC's call site, or a stage needs a new primitive.
+- **n4_side's pieces, declared before any is built (2026-11-10 04:46 PST, by `date`; file hash before 3b5e50c34dddcc08).** Derived rules, no new primitive, in
+  virl4_trik after the stages. `lget_union_emp`: st_union{s; s1; s2} and emp s2 give lget{st_h{s}; a} = lget{st_h{s1}; a} and the same for
+  st_r, for every a. `rcont_ext`: (all a. lget{h; a} = lget{h1; a}) gives rcont{h; p; n} = rcont{h1; p; n} for n in nat (ind on n).
+  `lrat_union_emp`: st_union{s; s1; s2}, emp s2, lrat{p; n; c} s1 give lrat{p; n; c} s. `triple4K_lrat_pure`: from
+  `<H>; x: phi >- triple4K{J; starK{liftK{lrat{p; n; c}}; B}; e; Q}` conclude `triple4K{J; starK{liftK{star{lrat{p; n; c}; pure{phi}}}; B}; e; Q}`
+  (unfold triple4K and holdsK, take phi from the pure part, the store part by lrat_union_emp). Then `n4_side` exactly as the 21:23 entry
+  states it, with the n4_X copies (22:2x): the pre starK{liftK{star{lrat{p; 83; ltab{f; 83}}; pure{n4_layf{f}}}}; islock{l; pb; 4; 0}},
+  the program subst{subst{n4F; capv{p}}; lockv{l}}, the post n4Post{f; p; l; pb} — by triple4K_lrat_pure and n4_core. WRONG IF any of
+  them needs a new primitive, or n4_side's statement differs from the 21:23 term beyond the declared n4_X renaming.

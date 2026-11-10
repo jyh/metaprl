@@ -942,3 +942,10 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   below the bucket cell), `n4_leafT1` / `n4_leafT2` (the two guarded leaves' contents), `vb_false` / `vb_true`, `band_tl` / `band_tr`,
   `lt_bt`, `sub1_ev`. All CLOSED on the probe. n4_sC's assembly measured at 1.5 MB of proof text (200 s timeout): its two arms become
   stages n4_sD / n4_sE under the stage-split entry above.
+- **Stages n4_sD / n4_sE stated, declared before any replay counts them (2026-11-10 04:43 PST, by `date`; file hash before b79d535e827f56be).** Under the stage-split
+  entry. n4_sD (then arm): premises [wf] f, p, l, pb, xs, xb, cb; layf; xs = rd32(f, 4); lt_bool{24; f 0 + 1} = btrue; n4J 0 cb; the three
+  guards in n4_leafT1's form (beq_int{rd32(f,0); M}, beq_int{f(ACL); 1}, lt_bool{0; xb} = btrue); the carried membership; pre
+  starK{lrat pb 4 cb; starK{lrat p 83 (ltab f 83); islock l pb 4 0}}, post n4Post. n4_sE 'xb (else arm; xb is an argument, the arm does not
+  read t): [wf] f, p, l, pb, xb, cb; layf; lt24; n4J 0 cb; the band = bfalse of n4_leafT2; 0 <= xb; the membership. n4_sC's statement
+  is unchanged; its if's arms become one call each (xb := nth{cb; xs}). All three CLOSED on the probe. WRONG IF a stage's premise is not
+  derivable at n4_sC's call site, or a stage needs a new primitive.

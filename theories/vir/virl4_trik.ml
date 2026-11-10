@@ -1773,3 +1773,51 @@ interactive triple4K_letret 'n 'c 'w :
    sequent { <H> >- aeval4{'a} ~ inl{'w} } -->
    sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'R}; 'e['w]; 'Q} } -->
    sequent { <H> >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'R}; e_let{'ty; e_ret{'a}; x. 'e['x]}; 'Q} }
+
+(* N4-S route (A) (DECLARATIONS-L4-METAPRL 2026-11-10 00:31): the program's membership is carried down the walk as one hypothesis. *)
+(* virl4_prog's l4_hd_nth / l4_nth_tl / l4_bind_nth restated (virl4_prog is outside trik's chain): the normalizer's vector-bind projections. *)
+interactive_rw n4_hd_nth : hd{'l} <--> nth{'l; 0}
+interactive_rw n4_nth_tl : ('i in nat) --> nth{tl{'l}; 'i} <--> nth{'l; 'i +@ 1}
+interactive_rw n4_bind_nth : ('n in nat) --> ('k in nat) --> ('k < 'n) -->
+   bind{'n; l. nth{'l; 'k}} <--> var{'k; ('n -@ 'k) -@ 1}
+interactive n4F_wf : sequent { <H> >- n4F in BTerm }
+interactive n4F_dp : sequent { <H> >- bdepth{n4F} = 2 in int }
+interactive n4P_wf :
+   [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   sequent { <H> >- subst{subst{n4F; capv{'p}}; lockv{'l}} in BTerm{0} }
+interactive eff_k0 'H :
+   sequent { <H>; u: e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm{0}; <J['u]>; z: BTerm{0} >- 'e['z] in BTerm{0} }
+interactive eff_r0 'H :
+   sequent { <H>; u: e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm{0}; <J['u]> >- e_eff{'ty; 'o; 'al; x. e_ret{'x}} in BTerm{0} }
+interactive let_k0 'H :
+   sequent { <H>; u: e_let{'ty; 'e1; x. 'e2['x]} in BTerm{0}; <J['u]>; z: BTerm{0} >- 'e2['z] in BTerm{0} }
+interactive let_z0 'H :
+   sequent { <H>; u: e_let{'ty; 'e1; x. 'e2['x]} in BTerm{0}; <J['u]>; z: BTerm{0} >- e_let{'ty; 'z; x. 'e2['x]} in BTerm{0} }
+interactive if_10 'H :
+   sequent { <H>; u: e_if{'a; 'e1; 'e2} in BTerm{0}; <J['u]> >- 'e1 in BTerm{0} }
+interactive if_20 'H :
+   sequent { <H>; u: e_if{'a; 'e1; 'e2} in BTerm{0}; <J['u]> >- 'e2 in BTerm{0} }
+(* Forward forms: the next program's membership enters the context as a hypothesis (the walk carries it). *)
+interactive eff_kf 'H 't :
+   [wf] sequent { <H>; u: e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm{0}; <J['u]> >- 't in BTerm{0} } -->
+   sequent { <H>; u: e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm{0}; <J['u]>; v: 'e['t] in BTerm{0} >- 'C['u] } -->
+   sequent { <H>; u: e_eff{'ty; 'o; 'al; x. 'e['x]} in BTerm{0}; <J['u]> >- 'C['u] }
+interactive let_kf 'H 't :
+   [wf] sequent { <H>; u: e_let{'ty; 'e1; x. 'e2['x]} in BTerm{0}; <J['u]> >- 't in BTerm{0} } -->
+   sequent { <H>; u: e_let{'ty; 'e1; x. 'e2['x]} in BTerm{0}; <J['u]>; v: 'e2['t] in BTerm{0} >- 'C['u] } -->
+   sequent { <H>; u: e_let{'ty; 'e1; x. 'e2['x]} in BTerm{0}; <J['u]> >- 'C['u] }
+interactive if_1f 'H :
+   sequent { <H>; u: e_if{'a; 'e1; 'e2} in BTerm{0}; <J['u]>; v: 'e1 in BTerm{0} >- 'C['u] } -->
+   sequent { <H>; u: e_if{'a; 'e1; 'e2} in BTerm{0}; <J['u]> >- 'C['u] }
+interactive if_2f 'H :
+   sequent { <H>; u: e_if{'a; 'e1; 'e2} in BTerm{0}; <J['u]>; v: 'e2 in BTerm{0} >- 'C['u] } -->
+   sequent { <H>; u: e_if{'a; 'e1; 'e2} in BTerm{0}; <J['u]> >- 'C['u] }
+(* N4-S (4): the side's post, and the walk with L3's layout as a hypothesis (n4_side rearranges the declared pre into this). *)
+define unfold_n4Post : n4Post{'f; 'p; 'l; 'pb} <--> lambda{v. starK{liftK{pure{('v = capv{'p} in BTerm{0})}}; starK{islock{'l; 'pb; 4; 0};
+   liftK{aex{int; t. star{pure{(0 <= 't)}; lrat{'p; 83; ltab{n4_fpost{n4_fset{'f; 83 +@ n4_rd32{'f; 4}; 't}}; 83}}}}}}}}
+interactive ltab_nth_wf :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- 'i < 'n } --> sequent { <H> >- nth{ltab{'f; 'n}; 'i} in int }
+interactive n4Post_wf :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } --> sequent { <H> >- n4Post{'f; 'p; 'l; 'pb} in BTerm{0} -> AssnK }

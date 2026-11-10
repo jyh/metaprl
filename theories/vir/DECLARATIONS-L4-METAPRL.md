@@ -1037,3 +1037,12 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   after CODE := 0) or it is terminal and cell 1 of p reads 0 in the store (CODE: 0 written by EMIT only, 1 or 2 by the other exits).
   n4joined is dropped. LIMIT, beside the row: a configuration past the join has no sides (the continuation frees w1, w2 and emits
   nothing), so it is not counted; its emits are the join's.
+- **N4-V's term AMENDED a third time, before any of its invariant is built (2026-11-10 10:06 PST, by `date`; file hash before 3c12c05a2cbff930):
+  ONE HYPOTHESIS ADDED, `"not"{p1 = p2 in int}`, because without it the claim is FALSE.** Found while writing the invariant's store
+  half. The start's hypotheses read back w1 at p1 (83) and w2 at p2 (83) but never say p1 ≠ p2, and store_ok's disjointness speaks
+  only of DISTINCT keys. Counterexample at p1 = p2 (so f1 = f2 on 0..82, one sender sd) with tk sd = 1: side 1 acquires, reads t = 1,
+  decrements to 0, releases; side 2 acquires, reads 0, takes the else exit, releases, writes CODE := 2, returns; side 1 then writes
+  CODE := 0 and PAY := 24 and returns. Both sides are terminal inside the par and the shared CODE cell reads 0, so n4em reads 1 for
+  each: 2 > tk sd = 1. pb needs no new hypothesis: lget{st_r{s}; pb} = inl 4 and lget{st_r{s}; p1} = inl 83 already force pb ≠ p1, p2.
+  Faithful to N4: l4_N4 allocates w1 and w2 by two allocs, so they are distinct keys at every run of the program itself; the general
+  start drops the allocs and must keep that one fact. Nothing else in the term changes.

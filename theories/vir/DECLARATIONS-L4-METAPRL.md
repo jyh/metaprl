@@ -968,3 +968,9 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   fset{f; K; f K} = f, so this is L3's own post read straight); `n4post_intro_m` 't = n4post_intro with n4Post_m. GREEN TWIN: n4post_intro,
   same script (its one `unfold_n4Post` renamed), same session. FIRES IF the twin CLOSES and the mutant leaves open a goal equating the leaf's
   table at t with the table at T0 (or `0 <= T0`). Run on a mutated tree, reverted after; nothing exported.
+- **N4-S red control (1), LOCALIZED, declared before it is run (2026-11-10 06:01 PST, by `date`; file hash before 3541c23d871f9348).** F7's two-bracket F₄ re-reads the
+  bucket in its second bracket (t′ ← load(b′, sender); store(b′, sender, t′ − 1); release), so that release must re-show n4J 0 at
+  lupd{c′; s; nth{c′; s} − 1} knowing only n4J 0 c′ (the first bracket's lt(0, t) is about a different read). Localized at that release's
+  J: MUTANT `n4_two_m`: [wf] c′ ∈ list{int}, s ∈ nat; s < 4; n4J 0 c′ ⊢ n4J 0 lupd{c′; s; nth{c′; s} -@ 1}. GREEN TWIN `n4_two_g`: the same with
+  the one-bracket guard lt_bool{0; nth{c′; s}} = btrue added as the last premise. One script for both (n4J_upd with the value's nat-ness from
+  lt_bt). FIRES IF the twin CLOSES and the mutant leaves `nth{c′; s} − 1 ∈ nat` (or its 0 ≤ form) open. Mutated tree, reverted; nothing exported.

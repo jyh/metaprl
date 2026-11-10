@@ -846,4 +846,4 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     unfolding l3_fpost under the layout facts (sender < 4 so 83 + sender ∉ {1, 2}; ACL index ≤ 82).
   - **Red controls (declared now):** (1) F7's two-bracket F₄ (release after the load, re-acquire before the store) opens at the
     second release's n4J (the bucket can be −1), as 13:42 said; (2) the post with t replaced by `nth{c_b; sender}` at the start, i.e. no
-    ∃t, does not close (the triple has no access to b's initial contents). (3) ltab_lupd with its index bound dropped opens at i ≥ n.
+    ∃t, does not close (the triple has no access to b's initial contents). (3) ltab_nth with its bound 0 ≤ i < n dropped opens (nth out of range is not f i). *(Corrected 21:2x before posting: this read "ltab_lupd with its index bound dropped opens at i ≥ n", which is false: lupd and l3_fset both leave the table unchanged outside 0 … n−1, so ltab_lupd holds for every i and that control could not fire.)*

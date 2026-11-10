@@ -918,3 +918,7 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   `l4/trik/gen_n4stages.py` and checked by re-substitution against n4F (mutant control). Also added since 02:12, each closed on the probe:
   the 11 atom wf intros restated from virl4_prog (n4_*op0_wf, n4_prim0_wf, n4_num*0_wf), `aeval4_w32` / `w32_ev` (the 32-bit word's
   evaluation), `w32_wf`, `w32v_wf`.
+- **n4_sC's first pieces, declared before any replay counts them (2026-11-10 04:10 PST, by `date`; file hash before ba3420500f467a55).** No statement change.
+  `n4_rd8_nn` (layout ⇒ 0 ≤ rd32(f, 8)), `acl_ev` / `acl_wf` (the ACL index atom 67 + 4·xs + xt: its evaluation and membership),
+  `acl_rng` (layout ⇒ 0 ≤ 67 + 4·rd32(f, 4) + rd32(f, 8) < 83, so the ACL cell is a w cell). All CLOSED on the probe. Next: a framed
+  acquire rule (statement to be declared here before it is stated).

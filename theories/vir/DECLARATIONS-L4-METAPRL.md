@@ -961,3 +961,10 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
 - **Amendment to the n4_side entry, before any of it is built (2026-11-10 04:47 PST, by `date`; file hash before 9e9960056c86082c).** `lget_union_emp`,
   `rcont_ext` and `lrat_union_emp` are WITHDRAWN as unneeded: trik already has `lrat_union_r` (st_union{s; s1; s2}, holds{emp; s2},
   holds{lrat; s1} ⇒ holds{lrat; s}). n4_side's pieces are `triple4K_lrat_pure` (as stated) and `n4_side`.
+- **N4-S red control (2), LOCALIZED as N1's was (13:4x), declared before it is run (2026-11-10 06:00 PST, by `date`; file hash before 38d09d62236c93cf).** The 21:23 form
+  ("the post with t replaced by b's start value, no ∃t, does not close") cannot be stated against the whole triple: b's start contents are not
+  in the pre, which is the point. Localized at the one step that chooses t, `n4post_intro`: mutant post `n4Post_m` = n4Post with the
+  body under the ∃ reading T0 := f (83 + rd32(f, 4)) instead of t (the binder kept and unused, so the stored script's shape survives;
+  fset{f; K; f K} = f, so this is L3's own post read straight); `n4post_intro_m` 't = n4post_intro with n4Post_m. GREEN TWIN: n4post_intro,
+  same script (its one `unfold_n4Post` renamed), same session. FIRES IF the twin CLOSES and the mutant leaves open a goal equating the leaf's
+  table at t with the table at T0 (or `0 <= T0`). Run on a mutated tree, reverted after; nothing exported.

@@ -1520,3 +1520,14 @@ interactive islock_dup :
    [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- holdsK{islock{'l; 'p; 'n; 'i}; 'g; 's} } -->
    sequent { <H> >- holdsK{starK{islock{'l; 'p; 'n; 'i}; islock{'l; 'p; 'n; 'i}}; 'g; 's} }
+(* POST weakening (route 5c8ec264c's triple4K_post): safety at Q gives safety at Q2 when Q v entails Q2 v, by induction on the index. *)
+interactive safe4K_post_aux :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } --> [wf] sequent { <H> >- 'Q2 in BTerm{0} -> AssnK } -->
+   sequent { <H>; v: BTerm{0}; g: Know; s: Store; holdsK{'Q 'v; 'g; 's} >- holdsK{'Q2 'v; 'g; 's} } -->
+   sequent { <H> >- all n: nat. all e: BTerm{0}. all s: Store. all g: Know. (safe4K{'n; 'e; 's; 'g; 'J; 'Q} => safe4K{'n; 'e; 's; 'g; 'J; 'Q2}) }
+interactive triple4K_post 'Q :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'P in AssnK } --> [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } --> [wf] sequent { <H> >- 'Q2 in BTerm{0} -> AssnK } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e; 'Q} } -->
+   sequent { <H> >- all v: BTerm{0}. all g: Know. all s: Store. (holdsK{'Q 'v; 'g; 's} => holdsK{'Q2 'v; 'g; 's}) } -->
+   sequent { <H> >- triple4K{'J; 'P; 'e; 'Q2} }

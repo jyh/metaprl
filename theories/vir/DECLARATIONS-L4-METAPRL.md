@@ -847,3 +847,10 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   - **Red controls (declared now):** (1) F7's two-bracket F₄ (release after the load, re-acquire before the store) opens at the
     second release's n4J (the bucket can be −1), as 13:42 said; (2) the post with t replaced by `nth{c_b; sender}` at the start, i.e. no
     ∃t, does not close (the triple has no access to b's initial contents). (3) ltab_nth with its bound 0 ≤ i < n dropped opens (nth out of range is not f i). *(Corrected 21:2x before posting: this read "ltab_lupd with its index bound dropped opens at i ≥ n", which is false: lupd and l3_fset both leave the table unchanged outside 0 … n−1, so ltab_lupd holds for every i and that control could not fire.)*
+- **N4-S's home, an AMENDMENT declared before building (2026-11-09 21:26 PST, by `date`; file hash before 0cd816e836ab3f7f).** The 21:23 term
+  uses `l3_fpost`, `l3_fset` (virl3_tri) and `l3_layf`, `l3_rd32` (virl3_eq), and NEITHER is in virl4_trik's extends chain
+  (virl4_trik → virl4_rules → virl4_tri → virl4_tot → virl4_step → virl4_sig → virl2_sig …; trap 485's class). So N4-S goes in a NEW
+  module `virl4_n4s` (extends Virl4_trik, extends Virl3_tri), registered after virl4_trik in MetaprlInfo. virl4_trik is NOT edited, so
+  its 299/299 FRESH stands as counted. `ltab{f; n}` is built as `ltabk{f; n; 0}`, with ltabk{f; n; k} := [f k; …; f (k+n−1)] by
+  ind on n, so that the lupd and nth lemmas go by induction with k shifting. `n4F` is l4_F4 copied byte for byte (l4_F4 has no ty_lock),
+  checked by `l4/trik/n4prog-check.py`.

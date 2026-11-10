@@ -890,3 +890,13 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   not per step). WRONG IF: a rule needs an `extends` (trap 497) or a lemma outside trik's chain (trap 485) — then copy it, checked, and
   say so here; or a walk step's wf premise still costs more than O(1) in the body once the hypothesis is carried (then route (A) has not
   removed the wall and this entry says so).
+- **Route (A) AMENDED, 9 rules → 18, declared before the replay that counts them (2026-11-10 00:51 PST, by `date`; file hash before 2cb58d187b9424fe).** Still no statement
+  change to N4-S, n4_core or n4Post. Added, each for a measured reason: (a) `n4_hd_nth`, `n4_nth_tl`, `n4_bind_nth`: virl4_prog's
+  l4_hd_nth / l4_nth_tl / l4_bind_nth restated in trik (the template proof needs them; virl4_prog is outside trik's chain, trap 485),
+  proved by the same tactics; the template proof also drops unfold_ty_lock (undefined in trik; n4F has no ty_lock). (b) FORWARD forms
+  `eff_kf`, `let_kf` ('H 't) and `if_1f`, `if_2f` ('H): the next program's membership enters the context as a hypothesis, because
+  the goal forms cannot state "e[t] ∈ BTerm{0}" for a t chosen at the step. (c) `ltab_nth_wf` (i < n ⇒ nth{ltab{f; n}; i} ∈ int) and
+  `n4Post_wf` (n4Post{f; p; l; pb} ∈ BTerm{0} → AssnK): wf goals that recur at every step; n4Post's `define` moves from
+  l4/trik/n4core-stmt.ml into virl4_trik with them (the definition unchanged byte for byte). **The wall's measurement after route (A):**
+  n4_core's first load step (triple4K_load_fr, 13 wf premises) closes every premise but the continuation triple in ~1 s on the probe,
+  against > 10 min for one step by `_PW4` (head 131). Count to come: t25 = t24 + 18 = 332, fresh replay.

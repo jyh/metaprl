@@ -1485,3 +1485,38 @@ interactive triple4K_store 'n 'c 'i 'v :
    sequent { <H> >- 'i < 'n } -->
    sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; lupd{'c; 'i; 'v}}}; 'e[capv{'p}]; 'Q} } -->
    sequent { <H> >- triple4K{'J; liftK{lrat{'p; 'n; 'c}}; e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'a; args_cons{'b; args_nil}}}; x. 'e['x]}; 'Q} }
+(* RET (route 5c8ec264c): a return at a value is safe from its post at that value; strengthen with triple4K_pre. *)
+interactive triple4K_ret 'w :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- e_ret{'a} in BTerm{0} } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'w} } -->
+   sequent { <H> >- triple4K{'J; 'Q 'w; e_ret{'a}; 'Q} }
+(* IF (route 5c8ec264c): the condition an atom evaluating to a boolean value w; each branch from P under its case. *)
+interactive triple4K_if 'w :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'P in AssnK } --> [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } --> [wf] sequent { <H> >- 'e2 in BTerm{0} } --> [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   [wf] sequent { <H> >- 'w in BTerm } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   [wf] sequent { <H> >- e_if{'a; 'e1; 'e2} in BTerm{0} } -->
+   sequent { <H> >- aeval4{'a} ~ inl{'w} } -->
+   sequent { <H> >- is_true{'w} = btrue in bool or (is_true{'w} = bfalse in bool & is_false{'w} = btrue in bool) } -->
+   sequent { <H>; is_true{'w} = btrue in bool >- triple4K{'J; 'P; 'e1; 'Q} } -->
+   sequent { <H>; is_true{'w} = bfalse in bool; is_false{'w} = btrue in bool >- triple4K{'J; 'P; 'e2; 'Q} } -->
+   sequent { <H> >- triple4K{'J; 'P; e_if{'a; 'e1; 'e2}; 'Q} }
+(* release's result is a value (a_unit), for safe4K_effbind (route 5c8ec264c). *)
+interactive effval_release 'l 'q 'vs 'sk1 :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'q in int } --> [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'sk1 in Store * Locks } --> [wf] sequent { <H> >- 'rs in BTerm{0} * (Store * Locks) } -->
+   sequent { <H> >- argev4{args_cons{lockv{'l}; args_cons{capv{'q}; args_nil}}} = inl{'vs} in list{BTerm{0}} + unit } -->
+   sequent { <H> >- effstep4{release_op; 'vs; 'sk1} = inl{'rs} in (BTerm{0} * (Store * Locks)) + unit } -->
+   sequent { <H> >- aeval4{fst{'rs}} = inl{fst{'rs}} in BTerm{0} + unit }
+(* islock is duplicable (F5), for par's split: an empty store is its own union. *)
+interactive ljoin_self_emp :
+   [wf] sequent { <H> >- 'l in Heap } --> sequent { <H> >- all a: int. lget{'l; 'a} = inr{it} in int + unit } -->
+   sequent { <H> >- ljoin{'l; 'l; 'l} }
+interactive st_union_emp_self :
+   [wf] sequent { <H> >- 's in Store } --> sequent { <H> >- holds{emp; 's} } --> sequent { <H> >- st_union{'s; 's; 's} }
+interactive islock_dup :
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'i in int } --> [wf] sequent { <H> >- 'g in Know } --> [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holdsK{islock{'l; 'p; 'n; 'i}; 'g; 's} } -->
+   sequent { <H> >- holdsK{starK{islock{'l; 'p; 'n; 'i}; islock{'l; 'p; 'n; 'i}}; 'g; 's} }

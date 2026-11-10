@@ -861,3 +861,7 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   virl4_trik.ml after n1_s, as N1-S was. The count is then t23 = t22 + the new rules, with the 299 re-replayed FRESH (the extends
   change touches every rule's context, so it is re-counted, not assumed). The rest of 21:26 (ltabk, n4F byte for byte, the check
   script) stands. The two files were deleted and MetaprlInfo restored; nothing else was touched.
+- **n4J restated, an AMENDMENT declared before any rule uses it (2026-11-09 21:28 PST, by `date`; file hash before 0678b3e1a3af4704).** The 21:23 form
+  `λi c. |c| = 4 ∧ ∀k. 0 ≤ k < 4 ⇒ 0 ≤ nth{c; k}` is not a type: its `∧` is non-dependent, so `nth{c; k}` must be typed for every c
+  (n4J_wf stayed OPEN at `… ∈ int → int List → U₁`). Taken: `n4J` := λi. λc. ∃v₀ v₁ v₂ v₃:int. c = [v₀; v₁; v₂; v₃] ∧ 0 ≤ v₀ ∧ 0 ≤ v₁ ∧
+  0 ≤ v₂ ∧ 0 ≤ v₃, which is F₄'s text `inv(v₀ v₁ v₂ v₃) := every vᵢ ≥ 0` verbatim and n1J's shape. Same meaning; nothing else changes.

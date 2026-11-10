@@ -867,3 +867,12 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   0 ≤ v₂ ∧ 0 ≤ v₃, which is F₄'s text `inv(v₀ v₁ v₂ v₃) := every vᵢ ≥ 0` verbatim and n1J's shape. Same meaning; nothing else changes.
 - **n4J, one more restatement, same meaning (2026-11-09 21:29 PST; file hash before d5723a517f59692a).** `0 ≤ vᵢ ∈ U₁` does not close by autoT (four wf goals open);
   taken: `n4J` := λi. λc. ∃v₀ v₁ v₂ v₃:ℕ. c = [v₀; v₁; v₂; v₃] ∈ int List (ℕ ⊆ ℤ, so "every vᵢ ≥ 0" is the quantifier's type).
+- **`extends Virl3_tri` WITHDRAWN on a measurement, before any count was published (2026-11-09 22:20 PST, by `date`; file hash before 274fd9ed8527f2a6).** The t23
+  fresh replay (t22 + the 8 ltab/n4J rules) ran `safe4K_frame_aux` (step 56) in **1,751.75 s against 133.90 s at t22, 13×**, the only
+  change being the extends (virl3's reduce and auto resources enter every rule of virl4_trik). t22's two slowest steps (448.76 s,
+  792.03 s) would scale to hours, under the fleet build lock. The run was killed by its owner at step 57 (rc 143; exec-registry row
+  retired); no count from it is claimed. **Taken instead:** no new extends. virl4_trik gets COPIES of the four L3 definitions the
+  row uses, renamed `n4_rd32`, `n4_layf`, `n4_fset`, `n4_fpost`, and `l4/trik/n4l3-check.py` checks each RHS equals L3's
+  (virl3_eq's l3_rd32, virl3_tri's l3_layf, l3_fset, l3_fpost) byte for byte after the renaming l3_X → n4_X, with a one-byte
+  mutant control. N4-S's term is the 21:23 term with those names; its meaning is unchanged. The ltab lemmas re-state ltab_lupd over
+  n4_fset.

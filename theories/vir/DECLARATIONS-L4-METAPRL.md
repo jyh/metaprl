@@ -922,3 +922,11 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   `n4_rd8_nn` (layout ⇒ 0 ≤ rd32(f, 8)), `acl_ev` / `acl_wf` (the ACL index atom 67 + 4·xs + xt: its evaluation and membership),
   `acl_rng` (layout ⇒ 0 ≤ 67 + 4·rd32(f, 4) + rd32(f, 8) < 83, so the ACL cell is a w cell). All CLOSED on the probe. Next: a framed
   acquire rule (statement to be declared here before it is stated).
+- **The framed acquire, declared before it is stated (2026-11-10 04:10 PST, by `date`; file hash before 59022c5feeaa8f67).** A derived rule (no new primitive), by
+  triple4K_effbind + triple4K_frame + triple4K_acquire + effval_acquire + acqpost_v, with a commutation entailment `starK_comm_h`
+  (holdsK{starK{P; R}; g; s} ⇒ holdsK{starK{R; P}; g; s}):
+  `triple4K_acq_fr`: from [wf] J, p, n, c, l, pb, n2, i, ty, the continuation e[x], the e_eff and e_ret forms, Q, and the premise
+  `<H>; cb: list{int}; u: 'J 'i 'cb >- triple4K{J; starK{liftK{lrat{p; n; c}}; starK{islock{l; pb; n2; i}; liftK{lrat{pb; n2; cb}}}}; e[capv{pb}]; Q}`,
+  conclude `triple4K{J; starK{liftK{lrat{p; n; c}}; islock{l; pb; n2; i}}; e_eff{ty; acquire_op; args_cons{lockv{l}; args_nil}; x. e[x]}; Q}`.
+  It states acquire's rule (triple4K_acquire) under a region frame, with acqpost's existential and its v = capv{pb} opened into the
+  context; nothing about N4 is assumed. WRONG IF its proof needs a new primitive or changes triple4K_acquire.

@@ -900,3 +900,11 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   l4/trik/n4core-stmt.ml into virl4_trik with them (the definition unchanged byte for byte). **The wall's measurement after route (A):**
   n4_core's first load step (triple4K_load_fr, 13 wf premises) closes every premise but the continuation triple in ~1 s on the probe,
   against > 10 min for one step by `_PW4` (head 131). Count to come: t25 = t24 + 18 = 332, fresh replay.
+- **n4_core's walk: helper rules for the if step and the leaves, declared before any replay counts them (2026-11-10 02:13 PST, by `date`; file hash before 000e853ab02e569a).**
+  No statement change to N4-S, n4_core or n4Post. In virl4_trik before n4_core: `aeval4_le24` (le(24, venc y) evaluates to
+  vbool{lt_bool{24; y + 1}}, interp's le), `if_a0` (the test atom's membership from the carried e_if hypothesis), `n4_istrue_vb`
+  (virl3_eq's l3_istrue_vb restated, same proof), `vb_disj` (triple4K_if's case premise for a vbool), and the leaves (OWED 6):
+  `n4_rd4_nn` (layout ⇒ 0 ≤ rd32(f, 4), so the bucket cell K = 83 + rd32(f, 4) is outside 0..82), `n4_leafF` (the n < 24 leaf:
+  lupd{ltab{f; 83}; 1; 1} = ltab{n4_fpost{n4_fset{f; K; t}}; 83} for every t), `n4post_intro` 't (lrat{p; 83; c} ∗ islock ⊢ n4Post
+  capv{p} when c is that table for some t ≥ 0) and `n4_ret` 't (the leaves' common ret). All CLOSED on the probe; n4_core's false
+  branch (n < 24: one store, ret) closes end to end with them. Count at the next replay.

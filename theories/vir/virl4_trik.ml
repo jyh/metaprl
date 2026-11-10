@@ -2005,3 +2005,14 @@ interactive n4_core :
    [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
    [wf] sequent { <H> >- 'pb in int } --> sequent { <H> >- n4_layf{'f} } -->
    sequent { <H> >- triple4K{n4J; starK{liftK{lrat{'p; 83; ltab{'f; 83}}}; islock{'l; 'pb; 4; 0}}; subst{subst{n4F; capv{'p}}; lockv{'l}}; n4Post{'f; 'p; 'l; 'pb}} }
+(* n4_side's pieces (DECLARATIONS 2026-11-10 n4_side entry): the pure layout leaves the pre; the side's triple. *)
+interactive triple4K_lrat_pure :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in list{int} } --> [wf] sequent { <H> >- 'phi in univ[1:l] } --> [wf] sequent { <H> >- 'B in AssnK } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } --> [wf] sequent { <H> >- 'Q in BTerm{0} -> AssnK } -->
+   sequent { <H>; x: 'phi >- triple4K{'J; starK{liftK{lrat{'p; 'n; 'c}}; 'B}; 'e; 'Q} } -->
+   sequent { <H> >- triple4K{'J; starK{liftK{star{lrat{'p; 'n; 'c}; pure{'phi}}}; 'B}; 'e; 'Q} }
+interactive n4_side :
+   [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
+   [wf] sequent { <H> >- 'pb in int } -->
+   sequent { <H> >- triple4K{n4J; starK{liftK{star{lrat{'p; 83; ltab{'f; 83}}; pure{n4_layf{'f}}}}; islock{'l; 'pb; 4; 0}}; subst{subst{n4F; capv{'p}}; lockv{'l}}; n4Post{'f; 'p; 'l; 'pb}} }

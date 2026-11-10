@@ -2016,3 +2016,92 @@ interactive n4_side :
    [wf] sequent { <H> >- 'f in int -> int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'l in int } -->
    [wf] sequent { <H> >- 'pb in int } -->
    sequent { <H> >- triple4K{n4J; starK{liftK{star{lrat{'p; 83; ltab{'f; 83}}; pure{n4_layf{'f}}}}; islock{'l; 'pb; 4; 0}}; subst{subst{n4F; capv{'p}}; lockv{'l}}; n4Post{'f; 'p; 'l; 'pb}} }
+
+(* ---- N1-V (DECLARATIONS 40b7a923d; route refined 303ab33e5): l4reach at N1's symbolic start (n1prog, (s, k)), COMPUTED by one
+   conversion; l4reach{16} = nil, and every terminal configuration of l4reach{0..15} returns venc{2}. *)
+(* N1-V's building blocks (DECLARATIONS 40b7a923d route): l4succ one level at eff, par and ret (as l4succ_let_gen at let). *)
+interactive_rw l4succ_eff_gen : ('o in Operator) -->
+   l4succ{(e_eff{'ty; 'o; 'args; x. 'e['x]}, 'sk)} <-->
+   opt2l{decide{argev4{'args}; vs. decide{effstep4{'o; 'vs; 'sk}; rs. inl{('e[fst{'rs}], snd{'rs})}; x. inr{it}}; x. inr{it}}}
+interactive_rw l4succ_par_gen :
+   l4succ{(e_par{'t1; 't2; 'e1; 'e2; x1, x2. 'e['x1; 'x2]}, 'sk)} <-->
+   append{join4{'e1; 'e2; bind{x1. bind{x2. 'e['x1; 'x2]}}; 'sk};
+      append{lmap{l4succ{('e1, 'sk)}; c1. (e_par{'t1; 't2; fst{'c1}; 'e2; x1, x2. 'e['x1; 'x2]}, snd{'c1})};
+             lmap{l4succ{('e2, 'sk)}; c2. (e_par{'t1; 't2; 'e1; fst{'c2}; x1, x2. 'e['x1; 'x2]}, snd{'c2})}}}
+interactive_rw l4succ_ret_gen :
+   l4succ{(e_ret{'a}, 'sk)} <--> nil
+(* every key N1's lookups compare is syntactically one term (rend{st_r{s}} or lfresh{fst{k}}) *)
+interactive_rw beq_int_refl : ('a in int) --> beq_int{'a; 'a} <--> btrue
+interactive n1prog_wf {| intro [] |} : sequent { <H> >- n1prog in BTerm{0} }
+interactive n1v_r16 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- l4reach{16; (n1prog, ('s, 'k))} = nil in list{Cfg4} }
+interactive n1v_past :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all n: nat. ('n >= 16 => l4reach{'n; (n1prog, ('s, 'k))} = nil in list{Cfg4}) }
+(* the value N1 returns, as aeval4 reads it *)
+interactive_rw n1v_aeval2 : aeval4{venc{2}} <--> inl{venc{2}}
+(* the two well-formedness facts every n1v_at<i> branch needs *)
+interactive n1v_goal_wf :
+   [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- ("assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) Type }
+interactive n1v_mem_wf :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- mem{'c; l4reach{'n; (n1prog, ('s, 'k))}; Cfg4} Type }
+interactive n1v_at0 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{0; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at1 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{1; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at2 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{2; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at3 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{3; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at4 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{4; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at5 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{5; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at6 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{6; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at7 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{7; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at8 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{8; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at9 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{9; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at10 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{10; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at11 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{11; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at12 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{12; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at13 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{13; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at14 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{14; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1v_at15 :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all c: Cfg4. (mem{'c; l4reach{15; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+(* every n: n >= 16 by n1v_past, else n = i for one i in 0..15 *)
+interactive n1v_all :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- all n: nat. all c: Cfg4. (mem{'c; l4reach{'n; (n1prog, ('s, 'k))}; Cfg4} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }
+interactive n1_v :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   sequent { <H> >- store_ok{'s} } -->
+   sequent { <H> >- all c: Cfg4. (reach4{(n1prog, ('s, 'k)); 'c} => "assert"{is_terminal{fst{'c}}} => retv4{fst{'c}} = inl{venc{2}} in BTerm{0} + unit) }

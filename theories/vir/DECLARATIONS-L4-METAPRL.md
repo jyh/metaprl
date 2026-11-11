@@ -1073,3 +1073,36 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   the arithmetic goal (no contradiction at [−1]); its green twin at n3J CLOSES with the same tactic. LIMITS beside the row: one start (the
   empty one) suffices for a refutation — one counterexample run — so no general start is claimed; and the refutation is of the TRIPLE through
   adequacy, not a statement that safe4K fails at a named step index.
+- **Q6 and semantic typing: the scope taken, and Q6a's exact term, DECLARED BEFORE ANY OF IT IS BUILT (2026-11-10 16:28 PST, by `date`; file hash before a9fe6549ca3b1630).**
+  Posted to vir and the helm 16:2x with the L2-measured price (both rows rest on a ⊢₄ PRESERVATION; L2's alone was parts 4–148): **(A)** Q6
+  attempted ALONE under a CAP of **2026-11-12 EOD PST**; **semantic typing (OBJECT-L4 §2, Y5 carried to ⟶₄) is reported UNREACHED at L4 CLOSED**,
+  stated here as the row: `{n; dl} ⊢₄ e : T ⇒ {owned(dl)} e {_. ⊤}ᵢ₄` at every closed typed e (F4's carvings), never attempted, because it needs
+  progress and the reach induction — the steps L2 stopped at by his 11-08 word — with no virl2_sem* line usable.
+  **Q6 in two halves.** Q6's words (PREDICTIONS amend-21): "a typed configuration never has two threads with a load/store on one cell outside a
+  held lock … no assumption beyond ⊢₄". **Q6a** is that sentence at ONE configuration; **Q6b** is "every configuration reachable from a typed
+  program is typed" (⊢₄ preservation along ⟶₄), attempted after Q6a inside the cap and reported UNREACHED at it if not closed.
+  **A TRAP, MEASURED BEFORE ANY TERM WAS WRITTEN:** tc4's names come from `cvar_name`, which reads ONLY `cvar` nodes; a running configuration
+  holds `capv{p}` literals (alloc's result), and tc4's load/store clauses read `cvar_name` of the address atom, so NO configuration past its
+  first alloc can be tc4-typed at an access. Q6a stated over raw tc4 would be VACUOUS (no typed configuration performs an access). So the
+  configuration typing is tc4 of `unval4{e}`: every `capv{x}` node read as the `cvar` node with the same child (`a_cvar{p}` and `capv{p}` are
+  both `mk_term{_; venc{p} :: nil}`), the reading L2's runtime checker tc2r took (a name token is a cvar or a capv). On a term with no capv,
+  unval4 is the identity, so a typed PROGRAM's start is typed in this sense.
+  - `unval4{t}` := `fix{f. lambda{t. dest_bterm{'t; l, r. 't; d, op, st. ifthenelse{is_same_op{'op; capv_op}; mk_term{cvar_op; 'st};
+    mk_bterm{'d; 'op; map{x. 'f 'x; 'st}}}}}} 't`.
+  - `nacc4{e; s}`: the addresses of e's NEXT load/store actions that are IN BOUNDS of their region — for an `eff` of `load_op`/`store_op` whose
+    argument list evaluates (argev4) to `vs` with `capbase{hd vs} = inl p`, `hd{tl vs}` a numeral i, `lget{st_r s; p} = inl n`, `0 ≤ i < n`:
+    `[p + i]`, else `nil`; through `let`'s bound term and BOTH sides of `par` (append); `nil` at every other node. An out-of-bounds access is an
+    index fault (L2-E1/E2, "up to index faults"), not an access to a cell.
+  - `race4{c}` (F2's race4, made exact): a term recursion through `let`'s bound term and both sides of `par`; at a `par`, true iff some address is
+    in both sides' `nacc4` (`lcommon`), or either side has a race4. Two loads count, as F2 says. No lock exemption is written in: "outside a held
+    lock" is the CLAIM's qualifier, and a held lock's region is owned by its holder, so the claim is that no two sides ever touch one cell at once.
+  - **Q6a** `q6a` := `∀e: BTerm{0}. ∀s k n dl T. tc4{n; dl; unval4{e}} = inl{T} ⇒ store_ok{s} ⇒ race4{(e, (s, k))} = bfalse`.
+  **Route (Q6a):** a typed term's bound term and par sides are typed (tc4m's let clause checks the bound term at `lfilt{e₁; dl}`, its par clause each
+  side at `lfilt{eᵢ; dl}` and requires `lfilt{e₂; lfilt{e₁; dl}} = nil`); a typed load/store's address atom names k ∈ its dl (`lmem{k; dl}`), and
+  that dl is a sublist of the side's `lfilt{eᵢ; dl}`, so k ∈ dl and k occurs in that side; the atom evaluates to `capv{k}` (unval4 maps that capv
+  to `a_cvar{k}`). Two sides touching one address a: same name k ⇒ k in `lfilt{e₂; lfilt{e₁; dl}}`, refuted; different names p₁ ≠ p₂, both
+  regions live with a in each ⇒ store_ok's disjointness refutes it. WRONG IF: it needs dl distinct, a liveness hypothesis tying dl to the store, or
+  any hypothesis beyond tc4 + store_ok. **Red control, declared now:** a par whose two sides load the same capv cell (N2's shape at run time)
+  must be (i) refused by tc4 after unval4 and (ii) have race4 = btrue at a store holding the cell — so the theorem's hypothesis is what excludes it.
+  **LIMIT beside Q6a:** it is a statement about a configuration; that a RUN's configurations are typed is Q6b. INFORMED, declared: a vir STATUS row
+  (164) describing the Lean arm's Q6 route ("Q6 PRESERVED … pres₄") passed through a grep of mine at 16:0x; I have read no Lean file.

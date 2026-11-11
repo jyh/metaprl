@@ -14,8 +14,10 @@ define unfold_unval4 : unval4{'t} <-->
       ifthenelse{is_same_op{'op; capv_op}; mk_bterm{'d; cvar_op; 'st}; mk_bterm{'d; 'op; map{x. 'f 'x; 'st}}}}}} 't
 
 (* The in-bounds address of a load/store whose evaluated arguments are vs, as a list of at most one address. *)
+(* Total (amendment 2026-11-10 19:3x): fewer than two values give nil, as the 16:28 text reads it; hd{nil} is undefined. *)
 define unfold_nacc_at : nacc_at{'vs; 's} <-->
-   decide{capbase{hd{'vs}}; p. ifthenelse{band{is_num{hd{tl{'vs}}}; inb{'s; 'p; vdec{hd{tl{'vs}}}}}; ('p +@ vdec{hd{tl{'vs}}}) :: nil; nil}; x. nil}
+   list_ind{'vs; nil; c, r, g1. list_ind{'r; nil; j, r2, g2.
+      decide{capbase{'c}; p. ifthenelse{band{is_num{'j}; inb{'s; 'p; vdec{'j}}}; ('p +@ vdec{'j}) :: nil; nil}; x. nil}}}
 
 define unfold_nacc4 : nacc4{'e; 's} <-->
    fix{f. lambda{e. dest_bterm{'e; l, r. nil; d, op, st.

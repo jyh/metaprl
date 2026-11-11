@@ -1118,3 +1118,16 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   - **Red control FIRES (tools l4/n3/red_m.ml, declared 16:04 before its run):** the same tactic with n3J read as n3Jm. ⚠️ Form taken: n3Jm is
     `c = [v] & True` rather than `c = [v]` — the SAME predicate, written so the proof keeps its shape (with the conjunct dropped, the tactic broke
     structurally one step early, which isolates nothing). Twin at n3J CLOSES; mutant OPEN 1 at exactly `⊢ False` with hyps `−1 = v` and `True`.
+- **Q6a amendment: `nacc_at` made TOTAL, as the 16:28 text already reads it (2026-11-10 19:3x PST, by `date`; file hash before 85ac5d330e1da463).
+  DECLARED BEFORE ANY RULE USES IT.** Found by mojave (head 139) while stating the `nacc_at` elimination lemma, before any Q6a-main proof.
+  The module's `nacc_at` (f698b0ef6) reads `hd{vs}` and `hd{tl vs}` UNGUARDED; MetaPRL's `hd{nil}` is `undefined` (itt_list2), so a load/store
+  whose arguments evaluate to fewer than two values (an `inl{nil}` or `inl{[capv{p}]}` from `argev4`, both reachable on a closed BTerm{0})
+  makes `nacc4`, hence `race4`, STUCK. Then `race4{..} = bfalse in bool` is not a type at every e, and Q6a's statement could not be proved
+  well-formed. The SAME defect class as L1's `hd{nil}` in `aeval` (fixed 2026-11-02 19:4x, its comment in virl1_eval).
+  **The 16:28 text is total** ("… `hd{tl vs}` a numeral i … `[p + i]`, else `nil`"): with fewer than two values `hd{tl vs}` is no numeral, so
+  the declared value is `nil`. **The fix makes the module say that and nothing else:** `nacc_at{vs; s}` := `list_ind{vs; nil; c, r, _.
+  list_ind{r; nil; j, r2, _. decide{capbase{c}; p. ifthenelse{band{is_num{j}; inb{s; p; vdec{j}}}; (p +@ vdec{j}) :: nil; nil}; x. nil}}}`.
+  **Pinned against the old reading where the old one was defined:** `q6_nacc_agree` (an interactive_rw, by reduction) — at every `c :: j :: r`
+  the new body IS the old body with `hd vs = c`, `hd{tl vs} = j`. No other definition changes; the red control and the route are unchanged.
+  **Owed, and NOT in the 16:28 route (it listed none):** `nacc4_wf` (∈ list{int}) and `race4_wf` (∈ bool) on BTerm{0}, by bterm induction, so
+  that q6aP and q6nP are types. Counted beside Q6a; a statement whose wf is unproved is not a theorem here.

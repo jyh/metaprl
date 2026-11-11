@@ -4,7 +4,7 @@
  * with the same child) and nothing else; nacc4 = the in-bounds addresses of the next load/store actions; race4 = two sides of
  * one par (at an evaluation position) with a common such address.
  *)
-extends Virl4_typing
+extends Virl4_tc4t
 
 open Basic_tactics
 open Itt_squiggle

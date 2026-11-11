@@ -364,3 +364,65 @@ interactive q6a_aux :
 
 interactive q6a :
    sequent { <H> >- all e: BTerm{0}. q6aP{'e} }
+
+(* Red control (declared 968ccd307): N2's shape at run time — a par whose two sides load the same capv cell. *)
+define unfold_q6r_side : q6r_side <--> e_eff{ty_int; load_op; args_cons{capv{0}; args_cons{num_z; args_nil}}; y.
+   e_eff{ty_cap; store_op; args_cons{capv{0}; args_cons{num_z; args_cons{a_prim{add_op; args_cons{'y; args_cons{num_b1{num_z}; args_nil}}}; args_nil}}}; d. e_ret{'d}}}
+define unfold_q6r_cfg : q6r_cfg <--> e_par{ty_cap; ty_cap; q6r_side; q6r_side; x1, x2.
+   e_eff{ty_unit; free_op; args_cons{'x2; args_nil}; u1. e_eff{ty_unit; free_op; args_cons{'x1; args_nil}; u2. e_ret{num_z}}}}
+define unfold_q6r_st : q6r_st <--> (((0, 0) :: nil), ((0, 1) :: nil))
+
+interactive q6r_race :
+   sequent { <H> >- race4{(q6r_cfg, (q6r_st, it))} = btrue in bool }
+
+(* Closed terms under n vacuous binders: copies of virl4_trik's n1w_btn_aux/n1w_btn/n1w_btnb/n1w_dn (mojave's own, same arm), which virl4_sem does not extend. *)
+interactive q6r_btn_aux :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- all n: nat. bind{'n; l. 't} in BTerm{'n} }
+interactive q6r_btn :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'n in nat } --> sequent { <H> >- bind{'n; l. 't} in BTerm{'n} }
+interactive q6r_btnb :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'n in nat } --> sequent { <H> >- bind{'n; l. 't} in BTerm }
+interactive q6r_dn :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> [wf] sequent { <H> >- 'n in nat } --> sequent { <H> >- 'n = bdepth{bind{'n; l. 't}} in int }
+
+(* unval4 unfolded ONLY under occ (so a stepwise computation never opens a binder body occ does not read). *)
+interactive_rw q6r_uv_occ : occ{'k; unval4{'t}} <-->
+   occ{'k; fix{f. lambda{u. dest_bterm{'u; l, r. 'u; d, op, st.
+      ifthenelse{is_same_op{'op; capv_op}; mk_bterm{'d; cvar_op; 'st}; mk_bterm{'d; 'op; map{x. 'f 'x; 'st}}}}}} 't}
+
+
+interactive q6r_bt1 :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- bind{1; l. 't} in BTerm{1} }
+interactive q6r_bt1b :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- bind{1; l. 't} in BTerm }
+interactive q6r_d1 :
+   [wf] sequent { <H> >- 't in BTerm{0} } --> sequent { <H> >- 1 = bdepth{bind{1; l. 't}} in int }
+interactive q6r_side_wf0 : sequent { <H> >- q6r_side in BTerm{0} }
+interactive q6r_cfg_wf0 : sequent { <H> >- q6r_cfg in BTerm{0} }
+
+interactive q6r_side_wf {| intro [] |} : sequent { <H> >- q6r_side in BTerm }
+interactive q6r_body_wf {| intro [] |} : sequent { <H> >- bind{x1. bind{x2. e_eff{ty_unit; free_op; args_cons{'x2; args_nil}; u1. e_eff{ty_unit; free_op; args_cons{'x1; args_nil}; u2. e_ret{num_z}}}}} in BTerm }
+interactive q6r_cmp_par : sequent { <H> >- compatible_shapes{0; shape{par_op}; ty_cap :: ty_cap :: q6r_side :: q6r_side :: bind{x1. bind{x2. e_eff{ty_unit; free_op; args_cons{'x2; args_nil}; u1. e_eff{ty_unit; free_op; args_cons{'x1; args_nil}; u2. e_ret{num_z}}}}} :: nil} }
+
+interactive q6r_uvl_par : sequent { <H> >- unval4{ty_cap} :: unval4{ty_cap} :: unval4{q6r_side} :: unval4{q6r_side} :: unval4{bind{x1. bind{x2. e_eff{ty_unit; free_op; args_cons{'x2; args_nil}; u1. e_eff{ty_unit; free_op; args_cons{'x1; args_nil}; u2. e_ret{num_z}}}}}} :: nil in list{BTerm} }
+interactive q6r_uvc_par : sequent { <H> >- compatible_shapes{0; shape{par_op}; unval4{ty_cap} :: unval4{ty_cap} :: unval4{q6r_side} :: unval4{q6r_side} :: unval4{bind{x1. bind{x2. e_eff{ty_unit; free_op; args_cons{'x2; args_nil}; u1. e_eff{ty_unit; free_op; args_cons{'x1; args_nil}; u2. e_ret{num_z}}}}}} :: nil} }
+
+(* Stepwise-computation rewrites: lfilt only at an explicit cons/nil; constructors unfolded only under unval4. *)
+interactive_rw q6r_lfilt_cons : lfilt{'e; 'h :: 't} <--> ifthenelse{occ{'h; 'e}; 'h :: lfilt{'e; 't}; lfilt{'e; 't}}
+interactive_rw q6r_lfilt_nil : lfilt{'e; nil} <--> nil
+interactive_rw q6r_uv_eff : unval4{e_eff{'ty; 'o; 'args; x. 'e['x]}} <--> unval4{mk_term{eff_op; 'ty :: mk_term{'o; nil} :: 'args :: bind{x. 'e['x]} :: nil}}
+interactive_rw q6r_uv_args : unval4{args_cons{'a; 'r}} <--> unval4{mk_term{cons_op; 'a :: 'r :: nil}}
+interactive_rw q6r_uv_capv : unval4{capv{'p}} <--> unval4{mk_term{capv_op; venc{'p} :: nil}}
+interactive_rw q6r_uv_tyint : unval4{ty_int} <--> unval4{mk_term{int_op; nil}}
+interactive_rw q6r_uv_anil : unval4{args_nil} <--> unval4{mk_term{nil_op; nil}}
+
+interactive q6r_bd_uv :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 'n = bdepth{'t} in int } -->
+   sequent { <H> >- 'n = bdepth{unval4{'t}} in int }
+
+interactive q6r_args_wf : sequent { <H> >- args_cons{capv{0}; args_cons{mk_term{num_z_op; nil}; args_nil}} in BTerm }
+
+(* Red control (i) (declared 968ccd307): tc4 refuses N2's shape after unval4 — both sides of the par name the cell 0 of Delta. *)
+interactive q6r_tc :
+   sequent { <H> >- tc4m{btrue; 1; 0 :: nil; unval4{q6r_cfg}} ~ inr{it} }

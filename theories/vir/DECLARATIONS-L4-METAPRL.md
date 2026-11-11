@@ -1148,3 +1148,15 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
     store with region 0 of length 1; tools 1fc102d, probe, not yet in the counted module). **(i) NOT RUN** — "refused by tc4 after unval4"
     is owed; blanket unfolding of tc4m explodes, so the next head computes it stepwise. **LIMITS beside the row:** Q6a is a statement about
     ONE configuration; that a run's configurations stay typed is Q6b, UNREACHED (cap 11-12 EOD); semantic typing UNREACHED as declared.
+- **Q6a RED CONTROL — BOTH HALVES CLOSED AND COUNTED (2026-11-10 22:07 PST, by `date`; file hash before d8d121bbf891e1e2).** The control declared
+  16:28 (968ccd307), on N2's shape at run time `q6r_cfg` (a par of two load-then-store sides on `capv{0}`, then frees):
+  - **(i) `q6r_tc`:** `tc4m{btrue; 1; 0 :: nil; unval4{q6r_cfg}} ~ inr{it}` — tc4 REFUSES it after unval4 (both sides name the cell 0, so
+    `lfilt{e₂; lfilt{e₁; [0]}} = [0]` is not nil). Computed step by step: unval4 is unfolded only under tc4m or occ (`q6r_uv_occ`, and
+    constructor rewrites `q6r_uv_*` that fire only under unval4), lfilt only at an explicit cons/nil (`q6r_lfilt_cons`/`_nil`); each
+    dest_bterm wf side goal closed by `q6uv_wf`/`q6uv_compat`/`q6r_bd_uv` and the concrete-term recipe (unfold, normalizeBTermC, autoT).
+    The binder-wf helpers `q6r_btn*`/`q6r_bt1*`/`q6r_d1`/`q6r_dn` are copies of virl4_trik's `n1w_*`/`q8w_*` (same arm, same author;
+    virl4_sem does not extend virl4_trik). **(ii) `q6r_race`:** race4 = btrue at a store holding the cell (closed 21:1x, now counted).
+  - **Count:** module virl4_sem **77/77** (fresh replay 157 steps ok, 0 err, exported), **census GROUNDED 77, INCOMPLETE 0, PRIM 0**
+    (CHECK_TO 7200, one session); the 26 new: q6r_race · 24 helpers · q6r_tc, every one named in the census output.
+  - **What the control shows:** the theorem's hypothesis (tc4 after unval4) is what excludes N2; without it race4 is btrue on that configuration.
+    **LIMITS unchanged:** Q6a is about ONE configuration; Q6b (a run's configurations stay typed) UNREACHED as of this row, cap 11-12 EOD.

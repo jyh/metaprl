@@ -1054,3 +1054,22 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   n4emd at that point normalises to `beq_int{sender; 2} ∨ false`). The old term was still true (that side holds beta = bucket(sd) > 0,
   one unit of slack) and implied the row, but n4em did not mean "has emitted". Amended: `n4pay{e; p}`, `n4emd` passes p; the claim's
   statement is otherwise unchanged. Every emitted-at-point lemma is re-run on the corrected definition.
+- **N3's refutation, its exact term and route, DECLARED BEFORE ANY OF IT IS BUILT (2026-11-10 16:04 PST, by `date`; file hash before ac072fa7bf1fb44f).**
+  F7: "N3 the refutation of `{emp} N3 {_. True}₄` at its release". Not built until now (N3-T only, n3_ty). The row, in virl4_trik:
+  `n3_nt` := `"not"{triple4K{n3J; liftK{emp}; n3prog; n3Q}}`, where
+  `n3J` := `lambda{i. lambda{c. exst v: int. ('c = 'v :: nil in list{int} & 0 <= 'v)}}` (inv(v) := v ≥ 0 at F13's index 0, read as n1J is: every
+  index, one-cell contents) · `n3Q` := `lambda{v. lambda{g. lambda{s. "true"}}}` ({_. True}: holds on EVERY store at every knowledge, so the
+  refutation cannot come from the post) · `n3prog` := virl4_prog's l4_N3 byte for byte with its one `ty_lock` read as `ty_lock4` (n1prog's reason,
+  2026-11-09 20:06 (a)/(c); a script check, as n1prog-check.py, compares the two right-hand sides and its output is quoted in the status).
+  **Route:** assume the triple; `adeq4K` at the EMPTY start (P = liftK{emp}; s = si = sf = s0 = st0; k = lk0; holdsK at g = nil by emp_st0;
+  invs{n3J; lk0; st0} vacuous; st_union3 of four st0; store_ok st0). N3 is one thread with no par: l4reach{6} of the start is computed by
+  conversion (N1-V's `_N1R` route) to the one terminal configuration (ret it, σ_T, k_T), where lock 0 is FREE on region p holding [−1].
+  adequacy gives s1, si1 with invs{n3J; k_T; si1} and st_union3{σ_T; s1; si1; st0}; invs at the free lock gives (p′, n, i, c) with
+  rcont{st_h si1; p′; n} = c and n3J i c; si1 ⊆ σ_T (ljoin_r then ljoin_l, both heaps) with lget_det fixes p′ = p and n = 1, rcont_sub moves the
+  contents to σ_T, so c = [−1] and n3J i [−1] reads 0 ≤ −1. The refutation is AT THE RELEASE: the release returns the region to the pool
+  with contents −1, and the free lock's invariant is what adequacy carries to the terminal.
+  WRONG IF: it needs a hypothesis beyond the empty start, or a step other than the release (alloc, store 0, newlock, acquire, store −1) is
+  where it fails. **Red control, declared now, before its run:** the same proof at n3Jm := c = [v] (no `0 <= v`) must stay OPEN at exactly
+  the arithmetic goal (no contradiction at [−1]); its green twin at n3J CLOSES with the same tactic. LIMITS beside the row: one start (the
+  empty one) suffices for a refutation — one counterexample run — so no general start is claimed; and the refutation is of the TRIPLE through
+  adequacy, not a statement that safe4K fails at a named step index.

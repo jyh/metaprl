@@ -1131,3 +1131,20 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   the new body IS the old body with `hd vs = c`, `hd{tl vs} = j`. No other definition changes; the red control and the route are unchanged.
   **Owed, and NOT in the 16:28 route (it listed none):** `nacc4_wf` (∈ list{int}) and `race4_wf` (∈ bool) on BTerm{0}, by bterm induction, so
   that q6aP and q6nP are types. Counted beside Q6a; a statement whose wf is unproved is not a theorem here.
+- **Q6a STATUS — PROVED AND COUNTED, red control HALF RUN (2026-11-10 21:21 PST, by `date`; file hash before a9e77e3f1cadefb2).** `q6a` as declared (16:28, with
+  the 19:3x `nacc_at` amendment): **∀e: BTerm{0}. ∀s k n dl T. tc4m{btrue; n; dl; unval4{e}} = inl{T} ⇒ store_ok{s} ⇒ race4{(e, (s, k))} = bfalse**,
+  no hypothesis beyond tc4 + store_ok.
+  - **Count:** module virl4_sem **51/51** (fresh replay, 105 steps ok, 0 err, exported), **census GROUNDED 51, INCOMPLETE 0, PRIM 0** (CHECK_TO 7200,
+    one session), vir 227736318. Tools e8b0334 (l4/sem/sem.ml + sem.mp + run-sem.sh).
+  - **Route as built (the declared route, plus what it was missing):** LEMMA A `q6n_aux` (bterm induction): let and par through the inversion rules
+    `q6_tc_let` / `q6_tc_par` (tc4m's clause at an unval4'd node), eff through `q6_eff_case` = `q6n_eff` with F := tc4m's eff chain. F is
+    typed by virl4_tc4t's `t4_eff_body`, and F's load/store property is proved; `q6_args_name` ties tc4's name to the evaluator's address.
+    Par core `q6_par_nc`: lemma A on both sides; `q6_disj` forces the names equal; `q6_lfilt_occ_aux`/`q6_lfilt_in_aux` then put the name in
+    the double filter, which `is_nil` refutes. **Not in the 16:28 route, built because the statement needed them:** `nacc4` ∈ list{int}
+    and `race4` ∈ bool (owed by the amendment), argl of a closed term lists closed terms, `unval4` keeps depth (compat of the mapped kids),
+    and index-4 kid facts for the par body.
+  - **WRONG IF, checked:** it needed no distinctness of dl and no liveness hypothesis; the only hypotheses are tc4 + store_ok.
+  - **Red control:** **(ii) CLOSED** — `q6r_race`: race4 = btrue on N2's shape at run time (a par of two load-then-store sides on `capv{0}`,
+    store with region 0 of length 1; tools 1fc102d, probe, not yet in the counted module). **(i) NOT RUN** — "refused by tc4 after unval4"
+    is owed; blanket unfolding of tc4m explodes, so the next head computes it stepwise. **LIMITS beside the row:** Q6a is a statement about
+    ONE configuration; that a run's configurations stay typed is Q6b, UNREACHED (cap 11-12 EOD); semantic typing UNREACHED as declared.

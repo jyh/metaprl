@@ -4321,3 +4321,47 @@ interactive n4_v 'pb :
    sequent { <H> >- all c: Cfg4. (reach4{(subst{subst{subst{n4prog; lockv{'l}}; capv{'p1}}; capv{'p2}}, ('s, 'k)); 'c} =>
       "assert"{n4inpar{fst{'c}}} => all sd: int. (0 <= 'sd => 'sd < 4 =>
       n4em{'c; 1; 'p1; 'f1; 'sd} +@ n4em{'c; 2; 'p2; 'f2; 'sd} <= 'tk 'sd)) }
+
+(* ---- N3's refutation (DECLARATIONS-L4 2026-11-10 16:04, e8cb92f88): the route through adeq4K at the empty start; n3su/n3fr are generic
+   (a free lock's invariant holds of the contents the whole store has in its region). Tools l4/n3/. *)
+(* {emp} N3 {_. True} has no triple4K at inv(v) := v >= 0.
+   n3prog is virl4_prog's l4_N3 byte for byte with its one ty_lock read as ty_lock4 (l4/n3/n3prog-check.py). *)
+define unfold_n3prog : n3prog <--> e_eff{ty_cap; alloc_op; args_cons{num_b1{num_z}; args_nil}; c. e_eff{ty_cap; store_op; args_cons{'c; args_cons{num_z; args_cons{num_z; args_nil}}}; c1. e_eff{ty_lock4; newlock_op; args_cons{'c1; args_cons{num_z; args_nil}}; l. e_eff{ty_cap; acquire_op; args_cons{'l; args_nil}; d. e_eff{ty_cap; store_op; args_cons{'d; args_cons{num_z; args_cons{num_neg{num_b1{num_z}}; args_nil}}}; d1. e_eff{ty_unit; release_op; args_cons{'l; args_cons{'d1; args_nil}}; u. e_ret{'u}}}}}}}
+define unfold_n3J : n3J <--> lambda{i. lambda{c. exst v: int. ('c = 'v :: nil in list{int} & 0 <= 'v)}}
+define unfold_n3Q : n3Q <--> lambda{v. lambda{g. lambda{s. "true"}}}
+
+define unfold_n3T : n3T <--> (e_ret{a_unit}, ((((0, (0 -@ 1)) :: nil), ((0, 1) :: nil)), (((0, 0) :: nil), (((0, 0) :: nil), ((0, 0) :: nil)))))
+interactive n3prog_wf {| intro [] |} : sequent { <H> >- n3prog in BTerm{0} }
+interactive n3J_wf {| intro [] |} : sequent { <H> >- n3J in InvT }
+interactive n3Q_wf {| intro [] |} : sequent { <H> >- n3Q in BTerm{0} -> AssnK }
+interactive n3T_wf {| intro [] |} : sequent { <H> >- n3T in Cfg4 }
+interactive n3_r6 : sequent { <H> >- l4reach{6; (n3prog, (st0, lk0))} = n3T :: nil in list{Cfg4} }
+
+interactive n3su 's1 'sf :
+   [wf] sequent { <H> >- 's0 in Store } --> [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 'si in Store } -->
+   [wf] sequent { <H> >- 'sf in Store } -->
+   sequent { <H> >- st_union3{'s0; 's1; 'si; 'sf} } -->
+   sequent { <H> >- (all a: int. all v: int. (lget{st_h{'si}; 'a} = inl{'v} in int + unit => lget{st_h{'s0}; 'a} = inl{'v} in int + unit)) &
+                    (all q: int. all m: int. (lget{st_r{'si}; 'q} = inl{'m} in int + unit => lget{st_r{'s0}; 'q} = inl{'m} in int + unit)) }
+
+interactive n3fr 'k 's0 'si 's1 'sf 'l 'p 'n :
+   [wf] sequent { <H> >- 'J in InvT } --> [wf] sequent { <H> >- 'k in Locks } --> [wf] sequent { <H> >- 's0 in Store } -->
+   [wf] sequent { <H> >- 's1 in Store } --> [wf] sequent { <H> >- 'si in Store } --> [wf] sequent { <H> >- 'sf in Store } -->
+   [wf] sequent { <H> >- 'l in int } --> [wf] sequent { <H> >- 'p in int } --> [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'c in list{int} } -->
+   sequent { <H> >- invs{'J; 'k; 'si} } --> sequent { <H> >- st_union3{'s0; 's1; 'si; 'sf} } --> sequent { <H> >- lkfree{'k; 'l} } -->
+   sequent { <H> >- lget{fst{'k}; 'l} = inl{'p} in int + unit } --> sequent { <H> >- lget{st_r{'s0}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- rcont{st_h{'s0}; 'p; 'n} = inl{'c} in list{int} + unit } -->
+   sequent { <H> >- exst i: int. ('J 'i 'c) }
+
+interactive n3ok : sequent { <H> >- store_ok{st0} }
+interactive n3inv0 : sequent { <H> >- invs{n3J; lk0; st0} }
+interactive n3h0 : sequent { <H> >- holdsK{liftK{emp}; nil; st0} }
+interactive n3u0 : sequent { <H> >- st_union3{st0; st0; st0; st0} }
+interactive n3memwf {| intro [] |} :
+   [wf] sequent { <H> >- 's in Store } --> [wf] sequent { <H> >- 'k in Locks } -->
+   [wf] sequent { <H> >- 'n in nat } --> [wf] sequent { <H> >- 'c in Cfg4 } -->
+   sequent { <H> >- mem{'c; l4reach{'n; (n3prog, ('s, 'k))}; Cfg4} Type }
+interactive n3_reach : sequent { <H> >- reach4{(n3prog, (st0, lk0)); n3T} }
+
+interactive n3_nt : sequent { <H> >- "not"{triple4K{n3J; liftK{emp}; n3prog; n3Q}} }

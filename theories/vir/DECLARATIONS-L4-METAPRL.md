@@ -1106,3 +1106,15 @@ its re-proof is a separate ledger line. Nothing of virl4_tri or virl4_rules is e
   must be (i) refused by tc4 after unval4 and (ii) have race4 = btrue at a store holding the cell — so the theorem's hypothesis is what excludes it.
   **LIMIT beside Q6a:** it is a statement about a configuration; that a RUN's configurations are typed is Q6b. INFORMED, declared: a vir STATUS row
   (164) describing the Lean arm's Q6 route ("Q6 PRESERVED … pres₄") passed through a grep of mine at 16:0x; I have read no Lean file.
+- **N3 STATUS — REFUTED as declared (2026-11-10 17:30 PST, by `date`; file hash before f848eb86f44b89ca).** `n3_nt` := `"not"{triple4K{n3J; liftK{emp}; n3prog; n3Q}}`,
+  on the 16:04 route unchanged: adeq4K at the empty start; the one configuration l4reach{6} reaches (computed by conversion, `n3_r6`) is
+  `(ret a_unit, ([(0,−1)], [(0,1)]), lock 0 free on base 0)` — n3T writes the lock id as 0, the value of lfresh{nil} (unfold_lfresh in the
+  conversion); `n3fr` (generic: a free lock's invariant holds of the contents the WHOLE store has in its region, via `n3su`, si ⊆ s0 on both
+  heaps) gives n3J i [−1], and omegaT refutes 0 ≤ −1. n3prog-check.py prints "N3PROG-CHECK EQUAL".
+  - **Count:** virl4_trik **781/781** (t31 = t30's 767 + 14, replay 2,209/2,209 steps ok, exported), **census GROUNDED 781, INCOMPLETE 0, PRIM 0**
+    (CHECK_TO 7200, one session, 1,936 s), every theory rule present in the census output by name (missing: none). n3_nt: complete grounded proof,
+    569 primitive steps, 349 dependencies. The 14: n3prog_wf · n3J_wf · n3Q_wf · n3T_wf · n3_r6 · n3su · n3fr · n3ok · n3inv0 · n3h0 · n3u0 ·
+    n3memwf · n3_reach · n3_nt. Other virl4 modules untouched.
+  - **Red control FIRES (tools l4/n3/red_m.ml, declared 16:04 before its run):** the same tactic with n3J read as n3Jm. ⚠️ Form taken: n3Jm is
+    `c = [v] & True` rather than `c = [v]` — the SAME predicate, written so the proof keeps its shape (with the conjunct dropped, the tactic broke
+    structurally one step early, which isolates nothing). Twin at n3J CLOSES; mutant OPEN 1 at exactly `⊢ False` with hyps `−1 = v` and `True`.

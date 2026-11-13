@@ -118,3 +118,16 @@ before `virl5_router`'s first file**, appended here as an amendment with its rea
 a `virl5_*` file with a commit time before this file's commit · an edit of a `virl1_*`…`virl4_*` definition · a routine triple
 whose precondition gains a content premise without a posted finding · the call encoding (G1) settled without the amendment
 G1 promises · any read of the Lean arm's L5 files.
+
+## AMENDMENT A1 (2026-11-13, before `virl5_sig`'s first commit): G1's binder encoding SETTLED as the FAMILY
+- **Chosen: the family, k ∈ {1, 2}** (k = 0 is L2's `e_app` at a plain arrow, by G1's ty_eq5 clause). The destructing form G1
+  named first is NOT used: its intermediate `r` would be a value carrying capabilities, which is the product L5-E1 forbids, and
+  ⊢₅ would need a clause typing `r` that no L2 rule has. The family binds every capability as its own variable, which is
+  L5-E1 (4) literally.
+- Forms: `e_call1{τ₂; f; a; c₁; x, c₁′. e}` · `e_call2{τ₂; f; a; c₁; c₂; x, c₁′, c₂′. e}` · the abstractions
+  `l5_lam1{τ₁; τ₂; x, d₁. e}` · `l5_lam2{τ₁; τ₂; x, d₁, d₂. e}` · `l5_fix1{τ₁; τ₂; f, x, d₁. e}` · `l5_fix2{τ₁; τ₂; f, x, d₁, d₂. e}`
+  (their type is `ty_arrow5{τ₁; k; τ₂}` with k the family index) · the return `e_retl{a; ds}` keeps its argument list (no binder).
+- **Declared limit:** k ≥ 3 is NOT expressible on this arm at L5. All six routines of G5 need k ≤ 2. A caller wanting k = 3 is a
+  finding, posted, and its remedy (a third family member) is declared here before it is added.
+- What this changes in G3: the λ/fix clause reads the family index as k and enters d₁ … d_k as k fresh names; the call clause
+  reads its family index as k and checks it equals the callee arrow's k.

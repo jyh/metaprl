@@ -141,3 +141,17 @@ G1 promises · any read of the Lean arm's L5 files.
   descends from which lent position. L5-E1 (3)'s "in order" is therefore a fact of each routine's TRIPLE (L5-E1 (5): the i-th
   returned capability names the i-th lent region), never of ⊢₅. A body that returns its capabilities swapped is TYPED and its
   triple is FALSE; this is reported, not routed round.
+
+## AMENDMENT A3 (2026-11-13 13:1x, before `virl5_typing`'s first commit): the lending return has its own TYPE, `ty_lent{τ; k}`
+- **The defect it repairs, measured, not argued:** with G3 + A2 as written, the negative test `l5n1` (a lam1 body that FREES
+  its lent capability and ends `e_retl{(); []}`) was TYPED `arrow5{int; 1; unit}` (replay 13:09 PST: the goal reduced to
+  `inl ty_arrow5{int; venc{1}; ty_unit} ≡ inr`). The body's Δ was empty at the return, so the set check passed, and nothing tied
+  the return's count to the abstraction's k. The same hole admits a body that frees and ends with L2's plain `ret`.
+- **Fix:** `e_retl{a; ds}` is typed `ty_lent{τ; k}` with τ the type of a and k = |ds| (an L1 numeral); `ty_lent` is a new type
+  former in Σ₅ (operator `lent_op`), INTERNAL: it is not in `l5src_ops`, so no annotation can name it. A lam_k / fix_k body
+  must have type `ty_lent{τ₂; k}` (ty_eq5, counts by `vdec`); a plain-`ret` ending has type τ₂ and is rejected.
+  `no_cap5{ty_lent{…}}` is false, so a lent type is never an argument, a result of an arrow, a call result or a retl value.
+  **L2's `let` clause in ⊢₅ gains one condition: the bound expression's type is not `ty_lent`** (else a let would drop the
+  returned capabilities). `if` keeps L2's clause: two branches that both lend back the same count and type agree.
+- CE (G4) is unaffected in statement: an L2 term never produces `ty_lent` (no `retl_op` in L2Src), which the proof's
+  result fact carries (as L4's lock-freeness did).

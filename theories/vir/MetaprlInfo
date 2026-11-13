@@ -89,3 +89,5 @@ MPFILES[] =
     virl5_sig
     virl5_typing
     virl5_cet
+    virl5_tc2t
+    virl5_cem

@@ -1,0 +1,120 @@
+# O95 L5 — DECLARATIONS of the MetaPRL arm (amend-24), before its first L5 file
+
+Written 2026-11-13 by mojave (the MetaPRL arm), on branch `mojave/vir-l5` of a local metaprl clone (push disabled), on parent
+**d257d2f29** = the arm's L4-closed sha (RESULTS-10's MetaPRL column; LV1's base). This file is the branch's first L5 artifact: at
+its commit no `virl5_*` file exists, and `git log --all -S` in this clone reads 0 commits each for `virl5`, `L1prime` and `tc5m`
+(control `virl4` reads 79).
+
+**What the arm had read when it wrote this:** `object-L5/OBJECT-L5.md` at its pin (vir a35589c, blob fd022757),
+`errata/ERRATA-L5.md` (L5-E1) and `predictions/PREDICTIONS-amend-24.md` at vir origin/master; RESULTS-7 and RESULTS-10 (their
+MetaPRL columns, for the price); its own L2 and L4 files and declarations. **NOT read:** any file under vir's `l1/`…`l4/`,
+`lean/`, `deflate/` or `compiler/`, any Lean L5 file or declaration, and the second paragraph of vir's 11-13 11:2x post (vir's
+own V-F5 notice). The arm's price post (bus @101,647,530) was written before this file and is quoted in G7.
+
+## G0. Where L5 lives, and the no-edit rule (LV1)
+- Files: `theories/vir/virl5_*.ml` (+ `.prla`) on `mojave/vir-l5`. Planned, in chain order: `virl5_sig` (Σ₅: the annotated
+  arrow, the call binder, the lending return) · `virl5_step` (⟶₅) · `virl5_typing` (⊢₅) · `virl5_cons` (CE, LV3) ·
+  `virl5_lib` (the five routines as ⊢₅ terms) · `virl5_triple` (the routine triples, LV7) · `virl5_router` (part 3, declared
+  separately before its first file, G6). `virl5_sem` (semantic typing, LV4) only if the pace ruling keeps it (G7).
+- **L1′ is a NEW type former and a NEW judgement with an embedding of ⊢₂, NOT an edit of L2's types** (amend-24's owed choice).
+  No `virl1_*` … `virl4_*` file is edited. Every L5 module is `virl5_*`; a module may be split.
+- LV2: everything DEFINED (`define` + `interactive`); 0 `prim` in any `virl5_*`. No framework file is added; if one is needed
+  it is declared here first, as an amendment, and counted beside.
+
+## G1. Σ₅: the syntax (OBJECT-L5 J1 (a) as read by L5-E1)
+- **The annotated arrow** `ty_arrow5{τ₁; k; τ₂}`, a new type former with three children: τ₁ and τ₂ cap-free (`no_cap`, L2's
+  test, extended to accept `ty_arrow5` with cap-free ends), and **k an L1 numeral, the NUMBER of lent capabilities**. Of the
+  three forms amend-24 names (a list, a multiset, a Δ in the existing form) this is the **count** form, which is L5-E1 (1)'s
+  `→[k]`: the capabilities are positional, so a count is all the type carries. Which REGION each lent capability names is a fact
+  of the logic (L5-E1 (5)), never of a type.
+- `ty_arrow5{τ₁; 0; τ₂}` and L2's `ty_arrow{τ₁; τ₂}` are DIFFERENT terms; ⊢₅'s type equality `ty_eq5` identifies them (and
+  only them). This is how the embedding of ⊢₂ works without editing `ty_eq2` (G4).
+- **The lending return** `e_retl{a; ds}`: a cap-free atom a and an argument list `ds` of capability variables
+  (`args_cons{d₁; … args_nil}`), L5-E1 (3)'s `ret a [d₁ … d_k]`. L2's `e_ret{a}` is kept and means what it meant.
+- **The call binder** `e_call{τ₂; f; a; cs; x, c₁′ … c_k′. e}`: L5-E1 (4)'s `let x:τ₂, c₁′ … c_k′ ⇐ f a [c₁ … c_k] in e`. MetaPRL
+  binds a FIXED number of variables per operator, so the k + 1 binders are encoded as ONE binder `x` over a value that the
+  continuation destructs by k `e_take` steps, each binding one capability: `e_call{τ₂; f; a; cs; r. e_take{r; c₁′. … e_take{r;
+  c_k′. e[x := e_res{r}]}}}`. ⚠️ **Declared as a RISK, not settled:** if the destructing encoding makes ⊢₅ treat `r` as a value
+  that carries capabilities (a product, which L5-E1 forbids), the arm instead declares a family `e_call0 … e_call3` (the five
+  routines need k ≤ 2; 3 is margin) and states that k > 3 is not expressible here. The choice is made in `virl5_sig`'s first
+  commit and amended into this file BEFORE that commit, with its reason.
+- Runtime: a call steps by substituting the argument and the `capv{p}` values of `cs` into the body; a body's `e_retl{v; ds}`
+  with every `ds` a `capv` value steps the call node to its continuation with x := v and each cᵢ′ := the i-th returned `capv`.
+  No new runtime value.
+
+## G2. ⟶₅
+- `l5step` is ONE `fix`, one equation per form, L2's `l2step` for every L2 form (store and region unchanged, D1), plus the call
+  and lending-return equations of G1. `reach5` from `l5iter`, D2's form. No fuel in any statement about the logic.
+- Fault: `fault5` is a term recursion through `let` and `e_call`'s body position (D10's lesson, at birth). A lending return
+  whose `ds` are not all `capv` values is stuck, so a fault.
+
+## G3. ⊢₅ (the judgement, a total function as L2's)
+- `tc5m{m; n; dl; t} : BTerm + unit`, L2's `tc2m` clause for clause, plus:
+  - **λ/fix at an annotated arrow `ty_arrow5{τ₁; k; τ₂}`:** the body is checked with **Δ = k fresh names** `[n, n+1, … n+k−1]`
+    bound to the lambda's capability parameters (L5-E1 (2)); the fix's self variable is cap-free (enters Γ at the annotated
+    arrow). A λ/fix at L2's plain arrow keeps L2's clause (Δ = nil).
+  - **`e_retl{a; ds}`:** a is cap-free and typed τ; `ds` lists capability variables whose names are EXACTLY Δ, in Δ's order
+    (L5-E1 (3)), so none is freed or leaked.
+  - **`e_call`:** f : `ty_arrow5{τ₁; k; τ₂}`, a : τ₁ (atoms at Δ = nil), `cs` = k DISTINCT names of the caller's Δ, removed
+    from it; the continuation gets k fresh names in their place (L5-E1 (4), `store`'s consume-and-rebind shape, k times).
+- Type equality `ty_eq5`: `ty_eq2` plus the arrow5 clause (k equal as numerals) plus `ty_arrow{a; b}` ≡ `ty_arrow5{a; 0; b}`.
+
+## G4. CE over L2 (LV3), both directions
+- **Statement (typing half):** for every L2 term e, `tc2{n; dl; e} = inl{τ}` ⇒ `tc5{n; dl; e} = inl{τ′}` with `ty_eq5{τ; τ′}`.
+  ⊢₂ terms contain no `ty_arrow5`, `e_retl` or `e_call`, so ⊢₅ on them runs L2's clauses; the proof is by induction on the
+  `tc2m` recursion (the arm's L1→L2 CE method, `virl2_cons`).
+- **Statement (step half):** on L2 terms `l5step` = `l2step` (equal as functions on configurations whose term is an L2 term),
+  so reachability, faults and terminals agree.
+- No premise beyond ⊢₂ (LV3's falsifier) is planned; one that is needed is a finding, posted before it is added.
+
+## G5. The five routines and their triples, BEFORE their proofs (LV7)
+Every routine is one ⊢₅ `fix` over int regions (J2 (a), monomorphic). R(p) is region p's size (L2's store). Every precondition
+names ONLY regions, their sizes and index bounds; every postcondition is about contents. "Owns p" is L2's region assertion
+for p with its size. The returned capabilities name the same regions (a fact of the triple, L5-E1 (5)).
+- **`l5_copy`** : `int → int → int →[2] unit` — copy(src, dst; i, j, n), lent [c_src; c_dst]:
+  pre: owns src, owns dst, 0 ≤ n, 0 ≤ i, i + n ≤ R(src), 0 ≤ j, j + n ≤ R(dst), src ≠ dst.
+  post: dst[j + t] = src₀[i + t] for 0 ≤ t < n; every other cell of dst and every cell of src unchanged.
+  ⚠️ L2 HAS NO PRODUCT TYPE (D7), so the int arguments are CURRIED, with the capabilities lent at the LAST arrow only (the
+  earlier arrows are L2's plain, cap-free arrows). Same for every routine below.
+  (DEFLATE's back-reference copy, src = dst with overlap, is NOT this routine: it is `l5_copy_self`, below, so that this
+  triple keeps src ≠ dst.)
+- **`l5_copy_self`** : `int → int → int →[1] unit` — copy within one region, forward, element by element (DEFLATE's
+  back-reference): pre: owns p, 0 ≤ n, 0 ≤ i, 0 ≤ j, i + n ≤ R(p), j + n ≤ R(p). post: the forward-copy recurrence
+  p[j + t] = p_t[i + t] where p_t is the region after t steps (stated as the loop's own invariant, with no content premise).
+  ⚠️ Declared as a SIXTH routine of the five: J3 (a) names "copy (DEFLATE's back-reference copy and stored copy)", and one triple
+  cannot state both without a case split; if the scorer reads copy as ONE routine, the arm reports the pair under "copy".
+- **`l5_fill`** : `int → int → int →[1] unit` — fill(p; i, n, v): pre: owns p, 0 ≤ n, 0 ≤ i, i + n ≤ R(p).
+  post: p[i + t] = v for 0 ≤ t < n; others unchanged.
+- **`l5_compare`** : `int → int → int →[2] int` — compare(a, b; i, j, n), lent [c_a; c_b]: pre: owns a, owns b, 0 ≤ n,
+  i + n ≤ R(a), j + n ≤ R(b), indexes ≥ 0. post: result 0 iff a[i + t] = b[j + t] for all t < n; otherwise the result is
+  1 + the least t with a[i + t] ≠ b[j + t]; both regions unchanged.
+- **`l5_scan`** : `int → int → int →[1] int` — bounded scan(p; i, n, v): pre: owns p, 0 ≤ n, 0 ≤ i, i + n ≤ R(p).
+  post: the result r satisfies 0 ≤ r ≤ n, p[i + t] ≠ v for t < r, and r < n ⇒ p[i + r] = v; region unchanged.
+- **`l5_bits`** : `int → int →[1] int` — the bit reader, bits(p; pos, w): read w bits LSB-first starting at bit position pos,
+  each cell holding 8 bits by the reading bit(q) = (p[q / 8] div 2^(q mod 8)) mod 2 on a NON-NEGATIVE cell (see the risk).
+  pre: owns p, 0 ≤ w ≤ 24, 0 ≤ pos, pos + w ≤ 8 · R(p). post: result = Σ_{t<w} bit(pos + t) · 2^t; region unchanged.
+  ⚠️ **LV7 RISK, declared:** "a non-negative cell" is a premise on contents. The arm states the triple with the reading
+  `bit` defined by `mod` with a non-negative remainder (so no premise is needed for negative cells, whose bits are then those of
+  the remainder); if the proof needs the cells to be bytes (0 ≤ p[q] < 256), that premise is LV7's falsifier for this routine
+  and is posted as one, never routed round. MetaPRL's `itt_int_ext` div/rem is UNPROVED (14/15, the arm's L2 trap): the arm
+  defines its own non-negative halving by `ind` on nat, as at L2, and counts it.
+- Triples are stated with L2's `triple` (D6) applied to the CLOSED call `e_call{…; f; args; [capv{p}…]; r. e_retl{…}}`, since L2's
+  triple is over closed expressions at a store, and the lent capabilities are `capv` values there. A ⊢₅-level triple rule (call
+  rule: a routine's triple used at a call site) is a theorem of `virl5_triple`, owed, and is what LV8 measures.
+
+## G6. Part 3, the router re-expressed (LV8, LV9) — declared separately
+The router's carried theorems on this arm are L4's (run_tokens₄, `n4_v`). Re-expressing it needs ⊢₅'s call inside ⊢₄'s `par`:
+a choice of whether L5 extends L4 (⊢₄ + call) or the router's L4 shell calls an L5 inner. **That choice is a declaration owed
+before `virl5_router`'s first file**, appended here as an amendment with its reason. No part-3 file exists before it.
+
+## G7. What the arm does NOT take at this pin (the price, bus @101,647,530)
+- **Semantic typing for ⊢₅ (LV4) is PRICED OUT, pending the pace ruling.** It rests on L2 Y5's unreached half (progress, the
+  frame lemma, the reach induction), which is STOPPED by his 11-08 word ("Yes (a)", RESULTS-7). If his ruling keeps it, it is
+  declared here, as an amendment, before `virl5_sem`'s first file. Until then LV4 and LV6's semantic half read UNREACHED on
+  this arm, by declaration. LV6 is still read over the ⊢₅ well-formedness rules that ARE written.
+- DEFLATE (Lean-only, OBJECT-DEFLATE X0 (a)): LV8 and LV9 are read on the router only, as amend-24 already says for this arm.
+
+## G8. What would show these declarations wrong
+a `virl5_*` file with a commit time before this file's commit · an edit of a `virl1_*`…`virl4_*` definition · a routine triple
+whose precondition gains a content premise without a posted finding · the call encoding (G1) settled without the amendment
+G1 promises · any read of the Lean arm's L5 files.

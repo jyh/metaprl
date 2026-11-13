@@ -166,3 +166,23 @@ G1 promises · any read of the Lean arm's L5 files.
     work: the arm reports them in their own line, apart from L5's counts, and asks the scorer to read them that way.
 - No `virl1_*` … `virl4_*` file is edited (LV1). L1 and L2 modules are imported as before (`virl1_tot4` for `op_kids`, `virl2_sems`
   for the source tokens).
+
+## AMENDMENT A5 (2026-11-13 15:51, before `virl5_step`'s first commit): ⟶₅'s call is its own FRAME
+- **Why now:** the chain reached G5's triples with no ⟶₅ (G0 orders `virl5_step` second; the arm went sig → typing → CE), and
+  L2's triple is defined from L2's reach, where a closed `e_call` has no step. G2's sentence "the call and lending-return
+  equations of G1" leaves the frame open; this fixes it BEFORE the module.
+- **Values:** `aeval5` is L2's `aeval2` plus the four L5 abstractions (`e_lam1`, `e_lam2`, `e_fix1`, `e_fix2`) as values of
+  themselves. No new runtime value (G1).
+- **The call node is the frame.** For `e_call1{τ; f; a; c; x, y. e}` (and `e_call2` with two capabilities), by the operator in
+  the function slot:
+  - **enter** — the slot is a value of the SAME family (lam1/fix1 for `e_call1`, lam2/fix2 for `e_call2`), `aeval5{a} = inl{v}`
+    and every capability argument evaluates to a `capv`: the slot becomes the instantiated body (`fix` also receives itself), at
+    the same store; the argument slots are kept and never read again;
+  - **return** — the slot is `e_retl{w; ds}` with `aeval5{w} = inl{v}` and `argev{ds}` a list of exactly k `capv` values: the
+    node steps to `e[x := v; y₁ … y_k := the returned capv values IN ORDER]`, same store;
+  - **run** — otherwise the slot steps by ⟶₅ itself (congruence, as `let`'s bound term), carrying the store.
+  A family mismatch (an `e_call1` whose slot is a lam2 value) is stuck, so a fault; so is a top-level `e_retl` (terminal stays
+  L2's: `e_ret` only).
+- **Fault and index fault:** `is_fault5` is L2's form over `l5step`; the index-fault recursion runs through `let`'s bound term
+  AND the call's function slot (G2, D10's lesson at birth).
+- Every L2 form steps by L2's equation (G2); CE's step half (G4) is the statement that `l5step` and `l2step` agree on L2 terms.

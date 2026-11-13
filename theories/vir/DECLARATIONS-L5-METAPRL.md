@@ -131,3 +131,13 @@ G1 promises · any read of the Lean arm's L5 files.
   finding, posted, and its remedy (a third family member) is declared here before it is added.
 - What this changes in G3: the λ/fix clause reads the family index as k and enters d₁ … d_k as k fresh names; the call clause
   reads its family index as k and checks it equals the callee arrow's k.
+
+## AMENDMENT A2 (2026-11-13, before `virl5_typing`'s first commit): two readings in ⊢₅, each a narrowing of G1/G3's text
+- **G1's "ty_eq5 identifies `ty_arrow5{τ₁; 0; τ₂}` with `ty_arrow{τ₁; τ₂}`" is WITHDRAWN.** A1 has no k = 0 former, so no term
+  is ever typed `ty_arrow5{…; 0; …}`; the identification would only add a case to the CE proof. ⊢₅'s `ty_eq5` is `ty_eq2` plus the
+  arrow5 clause (ends recursively, counts equal by `vdec`). L2's plain arrow is the k = 0 arrow, as L5-E1 (1) reads it.
+- **`e_retl{a; ds}` checks the ds against Δ as a SET** (same length, each in Δ, no repeat), not as a sequence. Reason: `store`
+  consumes a name and binds a fresh one (L2's rule, unchanged), so after a store the type system no longer knows which name
+  descends from which lent position. L5-E1 (3)'s "in order" is therefore a fact of each routine's TRIPLE (L5-E1 (5): the i-th
+  returned capability names the i-th lent region), never of ⊢₅. A body that returns its capabilities swapped is TYPED and its
+  triple is FALSE; this is reported, not routed round.

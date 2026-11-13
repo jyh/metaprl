@@ -10,6 +10,7 @@ declare l5_fix2{'t1; 't2; f, x, d1, d2. 'e}
 declare l5_retl{'a; 'ds}
 declare l5_call1{'t2; 'f; 'a; 'c1; x, c1. 'e}
 declare l5_call2{'t2; 'f; 'a; 'c1; 'c2; x, c1, c2. 'e}
+declare l5_lent{'t; 'k}
 declare arrow5_op
 declare lam1_op
 declare lam2_op
@@ -18,7 +19,9 @@ declare fix2_op
 declare retl_op
 declare call1_op
 declare call2_op
+declare lent_op
 declare ty_arrow5{'t1; 'k; 't2}
+declare ty_lent{'t; 'k}
 declare e_lam1{'t1; 't2; x, d1. 'e['x; 'd1]}
 declare e_lam2{'t1; 't2; x, d1, d2. 'e['x; 'd1; 'd2]}
 declare e_fix1{'t1; 't2; f, x, d1. 'e['f; 'x; 'd1]}

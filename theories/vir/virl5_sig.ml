@@ -24,6 +24,8 @@ declare l5_fix2{'t1; 't2; f, x, d1, d2. 'e}
 declare l5_retl{'a; 'ds}
 declare l5_call1{'t2; 'f; 'a; 'c1; x, c1. 'e}
 declare l5_call2{'t2; 'f; 'a; 'c1; 'c2; x, c1, c2. 'e}
+(* The lending return's type (A3): internal, not in l5src_ops. *)
+declare l5_lent{'t; 'k}
 
 define unfold_arrow5_op : arrow5_op <--> operator[(l5_arrow5{it; it; it}):op]
 define unfold_lam1_op : lam1_op <--> operator[(l5_lam1{it; it; x, d1. it}):op]
@@ -33,9 +35,11 @@ define unfold_fix2_op : fix2_op <--> operator[(l5_fix2{it; it; f, x, d1, d2. it}
 define unfold_retl_op : retl_op <--> operator[(l5_retl{it; it}):op]
 define unfold_call1_op : call1_op <--> operator[(l5_call1{it; it; it; it; x, c1. it}):op]
 define unfold_call2_op : call2_op <--> operator[(l5_call2{it; it; it; it; it; x, c1, c2. it}):op]
+define unfold_lent_op : lent_op <--> operator[(l5_lent{it; it}):op]
 
 (* The terms, as BTerms (L1's and L4's mk_term/bind form). *)
 define unfold_ty_arrow5 : ty_arrow5{'t1; 'k; 't2} <--> mk_term{arrow5_op; 't1 :: 'k :: 't2 :: nil}
+define unfold_ty_lent : ty_lent{'t; 'k} <--> mk_term{lent_op; 't :: 'k :: nil}
 define unfold_e_lam1 : e_lam1{'t1; 't2; x, d1. 'e['x; 'd1]} <-->
    mk_term{lam1_op; 't1 :: 't2 :: bind{x. bind{d1. 'e['x; 'd1]}} :: nil}
 define unfold_e_lam2 : e_lam2{'t1; 't2; x, d1, d2. 'e['x; 'd1; 'd2]} <-->
@@ -68,6 +72,7 @@ interactive fix2_op_wf {| intro [] |} : sequent { <H> >- fix2_op in Operator }
 interactive retl_op_wf {| intro [] |} : sequent { <H> >- retl_op in Operator }
 interactive call1_op_wf {| intro [] |} : sequent { <H> >- call1_op in Operator }
 interactive call2_op_wf {| intro [] |} : sequent { <H> >- call2_op in Operator }
+interactive lent_op_wf {| intro [] |} : sequent { <H> >- lent_op in Operator }
 
 interactive l5new_ops_wf {| intro [] |} :
    sequent { <H> >- l5new_ops in list{Operator} }

@@ -155,3 +155,14 @@ G1 promises · any read of the Lean arm's L5 files.
   returned capabilities). `if` keeps L2's clause: two branches that both lend back the same count and type agree.
 - CE (G4) is unaffected in statement: an L2 term never produces `ty_lent` (no `retl_op` in L2Src), which the proof's
   result fact carries (as L4's lock-freeness did).
+
+## AMENDMENT A4 (2026-11-13 13:5x, before `virl5_tc2t`'s first commit): CE reuses L4's L2-only lemmas BY COPY, never by import
+- L4's CE chain (`virl4_cet`, `virl4_tc2t`, `virl4_cem`, `virl4_cer`, `virl4_ceq`) is the method for G4. L5 imports NO `virl4_*`
+  module, because an import would load L4's whole theory into L5. So:
+  - `virl5_cet`, `virl5_cem`, `virl5_cer` and `virl5_ceq` are PORTS: lock_op → {arrow5_op, lent_op}, l2ok → l5ok, tc4m → tc5m,
+    plus the L5 cases (the lam/fix/call families and e_retl refuted by l5ok; A3's `is_lent` condition discharged by l5-freeness).
+  - **`virl5_tc2t` is a VERBATIM copy of `virl4_tc2t`** (tc2m totality on closed token instances, an L2 fact that mentions no L4
+    operator), and **`lcompat5_itt` in `virl5_cet` restates `virl4_cons`'s `lcompat_itt`**. Their rules are proof REUSE, not L5
+    work: the arm reports them in their own line, apart from L5's counts, and asks the scorer to read them that way.
+- No `virl1_*` … `virl4_*` file is edited (LV1). L1 and L2 modules are imported as before (`virl1_tot4` for `op_kids`, `virl2_sems`
+  for the source tokens).

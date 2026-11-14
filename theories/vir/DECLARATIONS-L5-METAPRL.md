@@ -193,3 +193,19 @@ G1 promises · any read of the Lean arm's L5 files.
 `e_ret` only) and `step5_{call1_lam2,call1_fix2,call2_lam1,call2_fix1} <--> inr` (A5: a family mismatch is stuck). They exist
 so that the run tests reduce through FOLDED constructors. **Wrong if:** any of the seven needs a premise or a primitive, or a
 mismatch rule reduces to `inl`.
+
+## AMENDMENT A7 (2026-11-13 16:35, before any `virl5_triple` proof): how G5's triples are written over ⟶₅
+- **Why:** G5 names the closed call "`e_call{…; f; args; [capv{p}…]; r. e_retl{…}}`", but A5 makes a top-level `e_retl` stuck,
+  so that expression would be a FAULT at its last step and no triple could hold. Fixed here BEFORE any proof.
+- **The closed call:** curried ints by `e_app` under `e_let` (each let binds the next abstraction, a value), then
+  `e_call1`/`e_call2` on the resulting lam1/lam2 value with the last int and `capv{p}` for each lent region; the continuation is
+  `e_ret{x}` (the result). L5-E1 (5) ("the returned capabilities name the same regions") is stated as its OWN triple per lent
+  region, the same call with continuation `e_ret{y_k}` and post `rv = capv{p_k}`: 6 routines, 14 triples.
+- **triple5** is L2's `triple` (D6) with `reach5`/`is_fault5`. **Contents:** `regionv{p; n; f}` is L2's `region` with cell
+  p+k holding `f k` (f : int → int, indexed by OFFSET). Pre: the region(s) with ANY contents f; every bound as a hypothesis;
+  no content premise anywhere (LV7). Updates: `updr` (a window replaced), `selfcp` (copy_self's step recurrence, G5).
+- **bits:** stated bitwise, `0 ≤ r < 2^w` and bit t of r = bit pos+t of the region, each bit read RELATIONALLY
+  (`x = h·2^(s+1) + b·2^s + l`, `0 ≤ l < 2^s`; `q = 8a + s`), so no div/rem (itt_int_ext's are unproved) and no byte premise.
+  This is equivalent to the Σ form of G5 for `0 ≤ r < 2^w`. 2^s is the arm's own `pow2s` (ind on nat).
+- **Wrong if:** a triple needs a premise on contents, or a hypothesis beyond G5's bounds, or the closed call faults before its
+  terminal for reasons other than the routine's own behaviour (then the call form is wrong and is re-declared, not patched).

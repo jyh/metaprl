@@ -674,7 +674,7 @@ interactive l5_fill_cap :
    sequent { <H> >- 'i +@ 'n <= 'R } -->
    sequent { <H> >- triple5{regionv{'p; 'R; 'f};
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_fill; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'n}}; f2. e_call1{ty_unit; 'f2; venc{'v}; capv{'p}; x, y1. e_ret{'y1}}}};
-      lambda{rv. star{regionv{'p; 'R; updr{'f; 'i; 'n; k. 'v}}; pure{'rv = capv{'p} in BTerm{0}}}}} }
+      lambda{rv. star{regionv{'p; 'R; updr{'f; 'i; 'n; k. 'v}}; pure{'rv = capv{'p} in BTerm}}}} }
 
 (* scan(p; i, n, v): 0 <= r <= n, p[i+t] <> v for t < r, r < n => p[i+r] = v; region unchanged. *)
 interactive l5_scan_triple :
@@ -704,7 +704,7 @@ interactive l5_scan_cap :
    sequent { <H> >- 'i +@ 'n <= 'R } -->
    sequent { <H> >- triple5{regionv{'p; 'R; 'f};
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_int}}; e_app{l5_scan; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_int}; e_app{'f1; venc{'n}}; f2. e_call1{ty_int; 'f2; venc{'v}; capv{'p}; x, y1. e_ret{'y1}}}};
-      lambda{rv. star{regionv{'p; 'R; 'f}; pure{'rv = capv{'p} in BTerm{0}}}}} }
+      lambda{rv. star{regionv{'p; 'R; 'f}; pure{'rv = capv{'p} in BTerm}}}} }
 
 (* compare(a, b; i, j, n): 0 iff a[i+t] = b[j+t] for all t < n, else 1 + the least mismatch; both unchanged. *)
 interactive l5_compare_triple :
@@ -744,7 +744,7 @@ interactive l5_compare_cap1 :
    sequent { <H> >- 'j +@ 'n <= 'Rb } -->
    sequent { <H> >- triple5{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}};
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{2}; ty_int}}; e_app{l5_compare; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{2}; ty_int}; e_app{'f1; venc{'j}}; f2. e_call2{ty_int; 'f2; venc{'n}; capv{'a}; capv{'b}; x, y1, y2. e_ret{'y1}}}};
-      lambda{rv. star{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}}; pure{'rv = capv{'a} in BTerm{0}}}}} }
+      lambda{rv. star{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}}; pure{'rv = capv{'a} in BTerm}}}} }
 
 (* compare returns b's capability second. *)
 interactive l5_compare_cap2 :
@@ -764,7 +764,7 @@ interactive l5_compare_cap2 :
    sequent { <H> >- 'j +@ 'n <= 'Rb } -->
    sequent { <H> >- triple5{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}};
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{2}; ty_int}}; e_app{l5_compare; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{2}; ty_int}; e_app{'f1; venc{'j}}; f2. e_call2{ty_int; 'f2; venc{'n}; capv{'a}; capv{'b}; x, y1, y2. e_ret{'y2}}}};
-      lambda{rv. star{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}}; pure{'rv = capv{'b} in BTerm{0}}}}} }
+      lambda{rv. star{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}}; pure{'rv = capv{'b} in BTerm}}}} }
 
 (* copy(src, dst; i, j, n): dst[j+t] = src0[i+t] for t < n; all else unchanged. *)
 interactive l5_copy_triple :
@@ -806,7 +806,7 @@ interactive l5_copy_cap1 :
    sequent { <H> >- "not"{'src = 'dst in int} } -->
    sequent { <H> >- triple5{star{regionv{'src; 'Rs; 'fs}; regionv{'dst; 'Rd; 'fd}};
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{2}; ty_unit}}; e_app{l5_copy; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{2}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call2{ty_unit; 'f2; venc{'n}; capv{'src}; capv{'dst}; x, y1, y2. e_ret{'y1}}}};
-      lambda{rv. star{star{regionv{'src; 'Rs; 'fs}; regionv{'dst; 'Rd; updr{'fd; 'j; 'n; k. 'fs ('i +@ ('k -@ 'j))}}}; pure{'rv = capv{'src} in BTerm{0}}}}} }
+      lambda{rv. star{star{regionv{'src; 'Rs; 'fs}; regionv{'dst; 'Rd; updr{'fd; 'j; 'n; k. 'fs ('i +@ ('k -@ 'j))}}}; pure{'rv = capv{'src} in BTerm}}}} }
 
 (* copy returns dst's capability second. *)
 interactive l5_copy_cap2 :
@@ -827,7 +827,7 @@ interactive l5_copy_cap2 :
    sequent { <H> >- "not"{'src = 'dst in int} } -->
    sequent { <H> >- triple5{star{regionv{'src; 'Rs; 'fs}; regionv{'dst; 'Rd; 'fd}};
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{2}; ty_unit}}; e_app{l5_copy; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{2}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call2{ty_unit; 'f2; venc{'n}; capv{'src}; capv{'dst}; x, y1, y2. e_ret{'y2}}}};
-      lambda{rv. star{star{regionv{'src; 'Rs; 'fs}; regionv{'dst; 'Rd; updr{'fd; 'j; 'n; k. 'fs ('i +@ ('k -@ 'j))}}}; pure{'rv = capv{'dst} in BTerm{0}}}}} }
+      lambda{rv. star{star{regionv{'src; 'Rs; 'fs}; regionv{'dst; 'Rd; updr{'fd; 'j; 'n; k. 'fs ('i +@ ('k -@ 'j))}}}; pure{'rv = capv{'dst} in BTerm}}}} }
 
 (* copy_self(p; i, j, n): the forward element-by-element recurrence (selfcp), no content premise. *)
 interactive l5_copy_self_triple :
@@ -861,7 +861,7 @@ interactive l5_copy_self_cap :
    sequent { <H> >- 'j +@ 'n <= 'R } -->
    sequent { <H> >- triple5{regionv{'p; 'R; 'f};
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_copy_self; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}};
-      lambda{rv. star{regionv{'p; 'R; selfcp{'f; 'i; 'j; 'n}}; pure{'rv = capv{'p} in BTerm{0}}}}} }
+      lambda{rv. star{regionv{'p; 'R; selfcp{'f; 'i; 'j; 'n}}; pure{'rv = capv{'p} in BTerm}}}} }
 
 (* bits(p; pos, w): result = sum_{t<w} bit(pos+t) 2^t, stated bitwise (0 <= r < 2^w and bit t of r = bit pos+t of p); unchanged. *)
 interactive l5_bits_triple :
@@ -891,4 +891,4 @@ interactive l5_bits_cap :
    sequent { <H> >- 'pos +@ 'w <= 8 *@ 'R } -->
    sequent { <H> >- triple5{regionv{'p; 'R; 'f};
       e_let{ty_arrow5{ty_int; venc{1}; ty_int}; e_app{l5_bits; venc{'pos}}; f1. e_call1{ty_int; 'f1; venc{'w}; capv{'p}; x, y1. e_ret{'y1}}};
-      lambda{rv. star{regionv{'p; 'R; 'f}; pure{'rv = capv{'p} in BTerm{0}}}}} }
+      lambda{rv. star{regionv{'p; 'R; 'f}; pure{'rv = capv{'p} in BTerm}}}} }

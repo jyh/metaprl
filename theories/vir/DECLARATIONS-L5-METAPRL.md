@@ -209,3 +209,11 @@ mismatch rule reduces to `inl`.
   This is equivalent to the Σ form of G5 for `0 ≤ r < 2^w`. 2^s is the arm's own `pow2s` (ind on nat).
 - **Wrong if:** a triple needs a premise on contents, or a hypothesis beyond G5's bounds, or the closed call faults before its
   terminal for reasons other than the routine's own behaviour (then the call form is wrong and is re-declared, not patched).
+
+## AMENDMENT A8 (2026-11-13 20:3x, before any `_cap` proof): the eight capability posts compare in `BTerm`, not `BTerm{0}`
+- **Why:** each `_cap` post was `lambda{rv. star{…; pure{'rv = capv{p} in BTerm{0}}}}`, but a post is `BTerm → Assn`, and
+  `'rv = capv{p} in BTerm{0}` is a type only when `rv ∈ BTerm{0}`; for `rv : BTerm` it is not, so the post is not in
+  `BTerm → Assn` and the triple cannot even be well formed (found by the l5_fill_cap proof, its Q-wf goal).
+- **The change:** `in BTerm{0}` → `in BTerm` in those eight posts, nothing else. The meaning on returned values is unchanged
+  (a returned value is in `BTerm{0} ⊆ BTerm`, and the two equalities agree there).
+- **Wrong if:** a `_cap` triple needs the `BTerm{0}` reading for its proof (then the post is re-declared, not patched).

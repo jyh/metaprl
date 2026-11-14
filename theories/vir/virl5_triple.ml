@@ -247,6 +247,20 @@ define unfold_fillb : fillb{'i; 'n; 'v; 't; 'd} <-->
          e_call1{ty_unit; l5_fill_loop{'i; 'n; 'v}; a_prim2{add_op; 't; lit1}; 'd2; x, d3. e_retl{'x; args_cons{'d3; args_nil}}}};
       e_retl{a_unit; args_cons{'d; args_nil}}}
 
+(* A closed term under k vacuous binders has binding depth k (normalizeBTermC leaves these for concrete syntax). *)
+interactive bdepth_bindk :
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- 'k = bdepth{bind{'k; l. 'x}} in int }
+
+interactive fillb_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} } -->
+   sequent { <H> >- fillb{'i; 'n; 'v; 't; 'd} in BTerm{0} }
+
 interactive aeval2_add_venc :
    [wf] sequent { <H> >- 'i in int } -->
    [wf] sequent { <H> >- 't in int } -->

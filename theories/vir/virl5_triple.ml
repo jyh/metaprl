@@ -38,6 +38,41 @@ define unfold_cellbit : cellbit{'f; 'q; 'b} <-->
    exst a: int. exst s: int. ('q = (8 *@ 'a) +@ 's in int & 0 <= 's & 's < 8 & isbit{'f 'a; 's; 'b})
 
 (* THE REGION KIT (row 583): a store into a region cell, and the lookups, over cellsv / regionv / updr. *)
+interactive cellsv_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- cellsv{'p; 'n; 'f} in Assn }
+
+interactive regionv_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- regionv{'p; 'n; 'f} in Assn }
+
+interactive updr_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'lo in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H>; k: int >- 'g['k] in int } -->
+   sequent { <H> >- updr{'f; 'lo; 'n; k. 'g['k]} in int -> int }
+
+(* A4 copies of virl4_rules' union_eta and ljoin_comm (L2-only statements; the L4 module is not imported). *)
+interactive union_eta5 :
+   [wf] sequent { <H> >- 'y in int + unit } -->
+   sequent { <H> >- decide{'y; v. inl{'v}; x. inr{it}} = 'y in int + unit }
+
+interactive ljoin_comm5 :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- ljoin{'l; 'l2; 'l1} }
+
+(* cellsv, one equation per form (cells_zero / cells_succ's shape). *)
+interactive_rw cellsv_zero {| reduce |} : cellsv{'p; 0; 'f} <--> emp
+interactive_rw cellsv_succ : ('n in nat) --> cellsv{'p; 'n +@ 1; 'f} <--> star{pto{'p +@ (('n +@ 1) -@ 1); 'f (('n +@ 1) -@ 1)}; cellsv{'p; 'n; 'f}}
+
 interactive ljoin_lset_r 'w :
    [wf] sequent { <H> >- 'l in Heap } -->
    [wf] sequent { <H> >- 'l1 in Heap } -->
@@ -58,6 +93,12 @@ interactive cellsv_ext 'f :
    sequent { <H>; k: int; 0 <= 'k; 'k < 'n >- 'f 'k = 'g 'k in int } -->
    sequent { <H> >- holds{cellsv{'p; 'n; 'f}; 's} } -->
    sequent { <H> >- holds{cellsv{'p; 'n; 'g}; 's} }
+
+interactive cellsv_get_aux :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   sequent { <H> >- all k: nat. all t: Store. all j: int.
+      (0 <= 'j => 'j < 'k => holds{cellsv{'p; 'k; 'f}; 't} => lget{st_h{'t}; 'p +@ 'j} = inl{'f 'j} in int + unit) }
 
 interactive cellsv_get 'n :
    [wf] sequent { <H> >- 'p in int } -->

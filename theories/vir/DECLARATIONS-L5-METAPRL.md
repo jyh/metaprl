@@ -186,3 +186,10 @@ G1 promises · any read of the Lean arm's L5 files.
 - **Fault and index fault:** `is_fault5` is L2's form over `l5step`; the index-fault recursion runs through `let`'s bound term
   AND the call's function slot (G2, D10's lesson at birth).
 - Every L2 form steps by L2's equation (G2); CE's step half (G4) is the statement that `l5step` and `l2step` agree on L2 terms.
+
+## NOTE A6 (2026-11-13 16:30, after `virl5_step` 938a068d0; RECORD ONLY, no change to any semantics)
+`virl5_step` proves seven rewrites beyond A5's text. Each is a consequence of A5 proved from `l5step`/`is_terminal`'s definitions
+(interactive, 0 primitives), and none is a new equation: `is_terminal5_{call1,call2,retl} <--> bfalse` (A5: the terminal stays
+`e_ret` only) and `step5_{call1_lam2,call1_fix2,call2_lam1,call2_fix1} <--> inr` (A5: a family mismatch is stuck). They exist
+so that the run tests reduce through FOLDED constructors. **Wrong if:** any of the seven needs a premise or a primitive, or a
+mismatch rule reduces to `inl`.

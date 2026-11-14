@@ -396,6 +396,29 @@ interactive fill_inv :
    sequent { <H> >- all u: nat. all t: int. (0 <= 't => 't +@ 'u = 'n in int =>
       rtriple5{regionv{'p; 'R; updr{'f; 'i; 't; k. 'w}}; fillb{venc{'i}; venc{'n}; venc{'w}; venc{'t}; capv{'p}}; rfill{'p; 'R; 'f; 'i; 'n; 'w}}) }
 
+(* A bare e_ret: terminal, so it reaches only itself. *)
+interactive iter5_terminal :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- is_terminal{'e} = btrue in bool } -->
+   sequent { <H> >- l5iter{'n; ('e, 's)} = inl{('e, 's)} in (BTerm{0} * Store) + unit }
+
+interactive reach5_terminal :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{'e} = btrue in bool } -->
+   sequent { <H> >- reach5{('e, 's); 'c} } -->
+   sequent { <H> >- 'c = ('e, 's) in BTerm{0} * Store }
+
+interactive triple5_ret5 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H>; s: Store; holds{'P; 's} >- decide{retv{e_ret{'a}}; w. holds{'Q 'w; 's}; x. void} } -->
+   sequent { <H> >- triple5{'P; e_ret{'a}; 'Q} }
+
 interactive l5_fill_triple :
    [wf] sequent { <H> >- 'p in int } -->
    [wf] sequent { <H> >- 'R in int } -->

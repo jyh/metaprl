@@ -345,6 +345,28 @@ interactive updr_snoc :
    sequent { <H> >- 0 <= 't } -->
    sequent { <H> >- all k: int. (updr{updr{'f; 'i; 't; x. 'v}; 'i +@ 't; 1; x. 'v} 'k = updr{'f; 'i; 't +@ 1; x. 'v} 'k in int) }
 
+(* The fill loop's return predicate: the whole window written, and the returned pair is (unit, the capability). *)
+define unfold_rfill : rfill{'p; 'R; 'f; 'i; 'n; 'w} <-->
+   lambda{pr. star{regionv{'p; 'R; updr{'f; 'i; 'n; k. 'w}}; pure{'pr = (a_unit, capv{'p}) in BTerm * BTerm}}}
+
+interactive rfill_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'R in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- rfill{'p; 'R; 'f; 'i; 'n; 'w} in (BTerm * BTerm) -> Assn }
+
+interactive rfill_stable :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'R in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H>; v: BTerm{0}; k: BTerm{0}; s: Store; holds{rfill{'p; 'R; 'f; 'i; 'n; 'w} ('v, 'k); 's} >- rv5{'v; 'k} = inl{('v, 'k)} in (BTerm{0} * BTerm{0}) + unit }
+
 interactive l5_fill_triple :
    [wf] sequent { <H> >- 'p in int } -->
    [wf] sequent { <H> >- 'R in int } -->

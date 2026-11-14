@@ -227,3 +227,13 @@ mismatch rule reduces to `inl`.
   virl5_triple after the change finds no `'rv = … in BTerm{0}` left. The meaning on returned values is unchanged, as in A8.
 - **Wrong if:** one of the three needs the `BTerm{0}` reading for its proof (then that post is re-declared, not patched).
 
+
+## AMENDMENT A10 (2026-11-14 04:0x, row 575): virl5_lib gains copies of two virl5_triple helpers, under lib_ names
+- **What:** `lib_hdtl_1..12` (hd of the j-th tail is nth) and `lib_bdepth_bindk` (k = bdepth{bind{k; l. x}}) are stated in
+  virl5_lib just before `l5_bits_ty`. They are verbatim copies of virl5_triple's `hdtl_j` and `bdepth_bindk`: the statements are
+  identical, the scripts are the same text, and the names differ so the two modules never clash.
+- **Why:** `l5_bits_ty`'s capability filter computes `occ{0; <the bitf λ>}`, and typing that λ as a BTerm needs these
+  normalizer helpers. virl5_lib precedes virl5_triple, so it cannot see the originals.
+- **The change to l5_bits_ty's script only:** `list_indEquality` at `list{int}` (the step body's `beq_int` types an element as
+  int), then `occ_wf` + a BTerm normalization. Its statement is unchanged.
+- **Wrong if:** any lib_ copy differs from its virl5_triple original in statement (diff them), or l5_bits_ty's statement moved.

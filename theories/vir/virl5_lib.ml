@@ -197,4 +197,24 @@ interactive_rw l5_copy_self_ty : tc5m{bfalse; 0; nil; l5_copy_self} <-->
    inl{ty_arrow{ty_int; ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}}}
 interactive_rw l5_divk_ty : tc5m{bfalse; 0; nil; l5_divk} <--> inl{ty_arrow{ty_int; ty_arrow{ty_int; ty_int}}}
 interactive_rw l5_pow2_ty : tc5m{bfalse; 0; nil; l5_pow2} <--> inl{ty_arrow{ty_int; ty_int}}
+(* A bind's depth (virl5_triple's bdepth_bindk, copied here so the bits typing test can type occ's argument; row 575). *)
+(* hd of the j-th tail is nth (virl5_triple's hdtl_j, copied for the same test). *)
+interactive_rw lib_hdtl_1 : hd{tl{'l}} <--> nth{'l; 1}
+interactive_rw lib_hdtl_2 : hd{tl{tl{'l}}} <--> nth{'l; 2}
+interactive_rw lib_hdtl_3 : hd{tl{tl{tl{'l}}}} <--> nth{'l; 3}
+interactive_rw lib_hdtl_4 : hd{tl{tl{tl{tl{'l}}}}} <--> nth{'l; 4}
+interactive_rw lib_hdtl_5 : hd{tl{tl{tl{tl{tl{'l}}}}}} <--> nth{'l; 5}
+interactive_rw lib_hdtl_6 : hd{tl{tl{tl{tl{tl{tl{'l}}}}}}} <--> nth{'l; 6}
+interactive_rw lib_hdtl_7 : hd{tl{tl{tl{tl{tl{tl{tl{'l}}}}}}}} <--> nth{'l; 7}
+interactive_rw lib_hdtl_8 : hd{tl{tl{tl{tl{tl{tl{tl{tl{'l}}}}}}}}} <--> nth{'l; 8}
+interactive_rw lib_hdtl_9 : hd{tl{tl{tl{tl{tl{tl{tl{tl{tl{'l}}}}}}}}}} <--> nth{'l; 9}
+interactive_rw lib_hdtl_10 : hd{tl{tl{tl{tl{tl{tl{tl{tl{tl{tl{'l}}}}}}}}}}} <--> nth{'l; 10}
+interactive_rw lib_hdtl_11 : hd{tl{tl{tl{tl{tl{tl{tl{tl{tl{tl{tl{'l}}}}}}}}}}}} <--> nth{'l; 11}
+interactive_rw lib_hdtl_12 : hd{tl{tl{tl{tl{tl{tl{tl{tl{tl{tl{tl{tl{'l}}}}}}}}}}}}} <--> nth{'l; 12}
+
+interactive lib_bdepth_bindk :
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- 'k = bdepth{bind{'k; l. 'x}} in int }
+
 interactive_rw l5_bits_ty : tc5m{bfalse; 0; nil; l5_bits} <--> inl{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_int}}}

@@ -347,7 +347,7 @@ interactive updr_snoc :
 
 (* The fill loop's return predicate: the whole window written, and the returned pair is (unit, the capability). *)
 define unfold_rfill : rfill{'p; 'R; 'f; 'i; 'n; 'w} <-->
-   lambda{pr. star{regionv{'p; 'R; updr{'f; 'i; 'n; k. 'w}}; pure{'pr = (a_unit, capv{'p}) in BTerm * BTerm}}}
+   lambda{pr. lambda{s. (holds{regionv{'p; 'R; updr{'f; 'i; 'n; k. 'w}}; 's} & ('pr = (a_unit, capv{'p}) in BTerm * BTerm))}}
 
 interactive rfill_wf {| intro [] |} :
    [wf] sequent { <H> >- 'p in int } -->

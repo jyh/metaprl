@@ -6,7 +6,7 @@
  * l5step_mkb_l2 keeps a refuted call1 level where L4's l4succ_mkb had par, and the motive keeps a unit where L4 had its lock
  * table: L4's case tree then applies at L4's hypothesis numbers.
  *)
-extends Virl5_step
+extends Virl5_tot
 extends Virl5_ceq
 extends Virl2_rules
 
@@ -136,20 +136,6 @@ interactive compat_len :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 'sh in list{int} } -->
    sequent { <H> >- all st: list{BTerm}. (compatible_shapes{'d; 'sh; 'st} => length{'st} = length{'sh} in int) }
-
-interactive let0_wf :
-   [wf] sequent { <H> >- 'a in BTerm{0} } -->
-   [wf] sequent { <H> >- 'e in BTerm{0} } -->
-   [wf] sequent { <H> >- 'b in BTerm } -->
-   sequent { <H> >- 0 +@ 1 = bdepth{'b} in int } -->
-   sequent { <H> >- mk_term{let_op; 'a :: 'e :: 'b :: nil} in BTerm{0} }
-
-(* An is_same_op fact as an operator equality (virl4_tri's same_op_e, copied, A4). *)
-interactive same_op_e 'H :
-   [wf] sequent { <H> >- 'o in Operator } -->
-   [wf] sequent { <H> >- 'X in Operator } -->
-   [main] sequent { <H>; q: "assert"{is_same_op{'o; 'X}}; <J['q]>; 'o = 'X in Operator >- 'C['q] } -->
-   sequent { <H>; q: "assert"{is_same_op{'o; 'X}}; <J['q]> >- 'C['q] }
 
 (* ⟶₅ one level at an L2Run constructor (its recursive call left as l5step). *)
 interactive_rw l5step_mkb_l2 :

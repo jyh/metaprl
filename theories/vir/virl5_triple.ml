@@ -1796,6 +1796,52 @@ interactive cmp_pre_z :
    sequent { <H> >- triple5{'P; e_call2{ty_int; cmp_b0{venc{'i}; venc{'j}; venc{'n}; capv{'a}; capv{'b}}; venc{'n}; capv{'a}; capv{'b}; x, y1, y2. e_ret{'y2}}; 'Q} } -->
    sequent { <H> >- triple5{'P; e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{2}; ty_int}}; e_app{l5_compare; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{2}; ty_int}; e_app{'f1; venc{'j}}; f2. e_call2{ty_int; 'f2; venc{'n}; capv{'a}; capv{'b}; x, y1, y2. e_ret{'y2}}}}; 'Q} }
 
+(* COMPARE'S RETURN PREDICATE AND LOOP INVARIANT (row 587 part 3): both regions unchanged, and the returned triple is
+   (venc r, (capv a, capv b)) with r compare's answer; the invariant by induction on u = n - t, no mismatch below t. *)
+define unfold_rcmp : rcmp{'a; 'Ra; 'fa; 'b; 'Rb; 'fb; 'i; 'j; 'n} <-->
+   lambda{pr. lambda{s. (holds{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}}; 's} & exst r: int. ('pr = (venc{'r}, (capv{'a}, capv{'b})) in BTerm * (BTerm * BTerm) & (('r = 0 in int & (all t: int. (0 <= 't => 't < 'n => ('fa ('i +@ 't)) = ('fb ('j +@ 't)) in int))) or (1 <= 'r & 'r <= 'n & (all t: int. (0 <= 't => 't < 'r -@ 1 => ('fa ('i +@ 't)) = ('fb ('j +@ 't)) in int)) & "not"{('fa ('i +@ ('r -@ 1))) = ('fb ('j +@ ('r -@ 1))) in int}))))}}
+
+interactive rcmp_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'Ra in nat } -->
+   [wf] sequent { <H> >- 'fa in int -> int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'Rb in nat } -->
+   [wf] sequent { <H> >- 'fb in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- rcmp{'a; 'Ra; 'fa; 'b; 'Rb; 'fb; 'i; 'j; 'n} in (BTerm * (BTerm * BTerm)) -> Assn }
+
+interactive rcmp_stable :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'Ra in nat } -->
+   [wf] sequent { <H> >- 'fa in int -> int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'Rb in nat } -->
+   [wf] sequent { <H> >- 'fb in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H>; v: BTerm{0}; k1: BTerm{0}; k2: BTerm{0}; s: Store; holds{rcmp{'a; 'Ra; 'fa; 'b; 'Rb; 'fb; 'i; 'j; 'n} ('v, ('k1, 'k2)); 's} >- rv52{'v; 'k1; 'k2} = inl{('v, ('k1, 'k2))} in (BTerm{0} * (BTerm{0} * BTerm{0})) + unit }
+
+interactive cmp_inv :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'Ra in nat } -->
+   [wf] sequent { <H> >- 'fa in int -> int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'Rb in nat } -->
+   [wf] sequent { <H> >- 'fb in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 0 <= 'j } -->
+   sequent { <H> >- 0 <= 'n } -->
+   sequent { <H> >- 'i +@ 'n <= 'Ra } -->
+   sequent { <H> >- 'j +@ 'n <= 'Rb } -->
+   sequent { <H> >- all u: nat. all t: int. (0 <= 't => 't +@ 'u = 'n in int => (all k: int. (0 <= 'k => 'k < 't => ('fa ('i +@ 'k)) = ('fb ('j +@ 'k)) in int)) => rtriple52{star{regionv{'a; 'Ra; 'fa}; regionv{'b; 'Rb; 'fb}}; cmpb{venc{'i}; venc{'j}; venc{'n}; venc{'t}; capv{'a}; capv{'b}}; rcmp{'a; 'Ra; 'fa; 'b; 'Rb; 'fb; 'i; 'j; 'n}}) }
+
 (* compare(a, b; i, j, n): 0 iff a[i+t] = b[j+t] for all t < n, else 1 + the least mismatch; both unchanged. *)
 interactive l5_compare_triple :
    [wf] sequent { <H> >- 'a in int } -->

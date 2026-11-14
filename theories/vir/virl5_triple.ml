@@ -9,6 +9,7 @@
  * returned-capability triples, e_ret{y_k} (the k-th returned capability, which must be capv{p_k}).
  *)
 extends Virl5_rules
+extends Virl5_ret
 
 open Basic_tactics
 
@@ -35,6 +36,79 @@ define unfold_isbit : isbit{'x; 's; 'b} <-->
 (* bit q of the region: bit (q mod 8) of cell q div 8, both read relationally. *)
 define unfold_cellbit : cellbit{'f; 'q; 'b} <-->
    exst a: int. exst s: int. ('q = (8 *@ 'a) +@ 's in int & 0 <= 's & 's < 8 & isbit{'f 'a; 's; 'b})
+
+(* THE REGION KIT (row 583): a store into a region cell, and the lookups, over cellsv / regionv / updr. *)
+interactive ljoin_lset_r 'w :
+   [wf] sequent { <H> >- 'l in Heap } -->
+   [wf] sequent { <H> >- 'l1 in Heap } -->
+   [wf] sequent { <H> >- 'l2 in Heap } -->
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- ljoin{'l; 'l1; 'l2} } -->
+   sequent { <H> >- lget{'l2; 'a} = inl{'w} in int + unit } -->
+   sequent { <H> >- ljoin{lset{'l; 'a; 'v}; 'l1; lset{'l2; 'a; 'v}} }
+
+interactive cellsv_ext 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'g in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H>; k: int; 0 <= 'k; 'k < 'n >- 'f 'k = 'g 'k in int } -->
+   sequent { <H> >- holds{cellsv{'p; 'n; 'f}; 's} } -->
+   sequent { <H> >- holds{cellsv{'p; 'n; 'g}; 's} }
+
+interactive cellsv_get 'n :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- 0 <= 'j } -->
+   sequent { <H> >- 'j < 'n } -->
+   sequent { <H> >- holds{cellsv{'p; 'n; 'f}; 's} } -->
+   sequent { <H> >- lget{st_h{'s}; 'p +@ 'j} = inl{'f 'j} in int + unit }
+
+interactive cellsv_lset :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- 0 <= 'j } -->
+   sequent { <H> >- 'j < 'n } -->
+   sequent { <H> >- holds{cellsv{'p; 'n; 'f}; 's} } -->
+   sequent { <H> >- holds{cellsv{'p; 'n; updr{'f; 'j; 1; k. 'v}}; (lset{st_h{'s}; 'p +@ 'j; 'v}, st_r{'s})} }
+
+interactive regionv_rget 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- holds{regionv{'p; 'n; 'f}; 's} } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit }
+
+(* A store into cell j of a region, the index and the value computed atoms (argev reads them by aeval2). *)
+interactive rtriple5_rstore 'j 'v :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'aj in BTerm{0} } -->
+   [wf] sequent { <H> >- 'aw in BTerm{0} } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- 'RR in (BTerm * BTerm) -> Assn } -->
+   sequent { <H> >- aeval2{'aj} = inl{venc{'j}} in BTerm{0} + unit } -->
+   sequent { <H> >- aeval2{'aw} = inl{venc{'v}} in BTerm{0} + unit } -->
+   sequent { <H> >- 0 <= 'j } -->
+   sequent { <H> >- 'j < 'n } -->
+   sequent { <H> >- rtriple5{regionv{'p; 'n; updr{'f; 'j; 1; k. 'v}}; 'e[capv{'p}]; 'RR} } -->
+   sequent { <H> >- rtriple5{regionv{'p; 'n; 'f};
+      e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'aj; args_cons{'aw; args_nil}}}; x. 'e['x]}; 'RR} }
 
 (* fill(p; i, n, v): p[i+t] = v for t < n, others unchanged. *)
 interactive l5_fill_triple :

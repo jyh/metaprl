@@ -97,5 +97,6 @@ MPFILES[] =
     virl5_step
     virl5_tot
     virl5_rules
+    virl5_frame
     virl5_triple
     virl5_ces

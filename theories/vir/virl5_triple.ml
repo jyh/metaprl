@@ -1179,6 +1179,319 @@ interactive l5_copy_cap2 :
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{2}; ty_unit}}; e_app{l5_copy; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{2}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call2{ty_unit; 'f2; venc{'n}; capv{'src}; capv{'dst}; x, y1, y2. e_ret{'y2}}}};
       lambda{rv. star{star{regionv{'src; 'Rs; 'fs}; regionv{'dst; 'Rd; updr{'fd; 'j; 'n; k. 'fs ('i +@ ('k -@ 'j))}}}; pure{'rv = capv{'dst} in BTerm}}}} }
 
+(* THE COPY_SELF LOOP (row 585): selfcp's wf and its one step, the loop body, its return predicate and invariant. *)
+interactive selfcp_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 't in nat } -->
+   sequent { <H> >- selfcp{'f; 'i; 'j; 't} in int -> int }
+
+interactive_rw selfcp_zero {| reduce |} : selfcp{'f; 'i; 'j; 0} <--> 'f
+
+interactive_rw selfcp_succ : ('t in nat) --> selfcp{'f; 'i; 'j; 't +@ 1} <-->
+   lambda{q. ifthenelse{beq_int{'q; 'j +@ (('t +@ 1) -@ 1)}; selfcp{'f; 'i; 'j; 't} ('i +@ (('t +@ 1) -@ 1)); selfcp{'f; 'i; 'j; 't} 'q}}
+
+interactive selfcp_zero_ext :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- all k: int. ('f 'k = selfcp{'f; 'i; 'j; 0} 'k in int) }
+
+(* One forward step: storing cell i+t at j+t is selfcp's next step. *)
+interactive selfcp_snoc :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 't in nat } -->
+   sequent { <H> >- all k: int. (updr{selfcp{'f; 'i; 'j; 't}; 'j +@ 't; 1; x. selfcp{'f; 'i; 'j; 't} ('i +@ 't)} 'k = selfcp{'f; 'i; 'j; 't +@ 1} 'k in int) }
+
+define unfold_csb : csb{'i; 'j; 'n; 't; 'd} <-->
+   e_if{a_prim2{lt_op; 't; 'n};
+      e_eff{ty_int; load_op; args_cons{'d; args_cons{l5ix{'i; 't}; args_nil}}; x. e_eff{ty_cap; store_op; args_cons{'d; args_cons{l5ix{'j; 't}; args_cons{'x; args_nil}}}; d2. e_call1{ty_unit; l5_copy_self_loop{'i; 'j; 'n}; a_prim2{add_op; 't; lit1}; 'd2; r, y1. e_retl{'r; args_cons{'y1; args_nil}}}}};
+      e_retl{a_unit; args_cons{'d; args_nil}}}
+
+interactive csb_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in BTerm{0} } -->
+   [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} } -->
+   sequent { <H> >- csb{'i; 'j; 'n; 't; 'd} in BTerm{0} }
+
+interactive cs_loop0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in BTerm{0} } -->
+   [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   sequent { <H> >- l5_copy_self_loop{'i; 'j; 'n} in BTerm{0} }
+
+interactive csthen0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in BTerm{0} } -->
+   [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} } -->
+   sequent { <H> >- e_eff{ty_int; load_op; args_cons{'d; args_cons{l5ix{'i; 't}; args_nil}}; x. e_eff{ty_cap; store_op; args_cons{'d; args_cons{l5ix{'j; 't}; args_cons{'x; args_nil}}}; d2. e_call1{ty_unit; l5_copy_self_loop{'i; 'j; 'n}; a_prim2{add_op; 't; lit1}; 'd2; r, y1. e_retl{'r; args_cons{'y1; args_nil}}}}} in BTerm{0} }
+
+interactive csst0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in BTerm{0} } -->
+   [wf] sequent { <H> >- 'j in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} } -->
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   sequent { <H> >- e_eff{ty_cap; store_op; args_cons{'d; args_cons{l5ix{'j; 't}; args_cons{'x; args_nil}}}; d2. e_call1{ty_unit; l5_copy_self_loop{'i; 'j; 'n}; a_prim2{add_op; 't; lit1}; 'd2; r, y1. e_retl{'r; args_cons{'y1; args_nil}}}} in BTerm{0} }
+
+interactive step5_cs_enter :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 't in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_call1{ty_unit; l5_copy_self_loop{venc{'i}; venc{'j}; venc{'n}}; a_prim2{add_op; venc{'t}; lit1}; capv{'p}; r, y1. e_retl{'r; args_cons{'y1; args_nil}}}, 's)} =
+      inl{(e_call1{ty_unit; csb{venc{'i}; venc{'j}; venc{'n}; venc{'t +@ 1}; capv{'p}}; a_prim2{add_op; venc{'t}; lit1}; capv{'p}; r, y1. e_retl{'r; args_cons{'y1; args_nil}}}, 's)}
+      in (BTerm{0} * Store) + unit }
+
+(* The copy_self loop's return predicate: the whole recurrence done, and the returned pair is (unit, the capability). *)
+define unfold_rcs : rcs{'p; 'R; 'f; 'i; 'j; 'n} <-->
+   lambda{pr. lambda{s. (holds{regionv{'p; 'R; selfcp{'f; 'i; 'j; 'n}}; 's} & ('pr = (a_unit, capv{'p}) in BTerm * BTerm))}}
+
+interactive rcs_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'R in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- rcs{'p; 'R; 'f; 'i; 'j; 'n} in (BTerm * BTerm) -> Assn }
+
+interactive rcs_stable :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'R in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H>; v: BTerm{0}; k: BTerm{0}; s: Store; holds{rcs{'p; 'R; 'f; 'i; 'j; 'n} ('v, 'k); 's} >- rv5{'v; 'k} = inl{('v, 'k)} in (BTerm{0} * BTerm{0}) + unit }
+
+(* THE LOOP INVARIANT, by induction on u = n - t: at index t the region holds selfcp's t-th step, and the loop returns rcs. *)
+interactive cs_inv :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'R in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 0 <= 'j } -->
+   sequent { <H> >- 'i +@ 'n <= 'R } -->
+   sequent { <H> >- 'j +@ 'n <= 'R } -->
+   sequent { <H> >- all u: nat. all t: int. (0 <= 't => 't +@ 'u = 'n in int =>
+      rtriple5{regionv{'p; 'R; selfcp{'f; 'i; 'j; 't}}; csb{venc{'i}; venc{'j}; venc{'n}; venc{'t}; capv{'p}}; rcs{'p; 'R; 'f; 'i; 'j; 'n}}) }
+
+(* copy_self's program prefix: l5_copy_self applied to i, then to j, then entered with (n, capv p). *)
+define unfold_cs_b0 : cs_b0{'i; 'j; 'n; 'd} <--> e_call1{ty_unit; l5_copy_self_loop{'i; 'j; 'n}; lit0; 'd; x, d1. e_retl{'x; args_cons{'d1; args_nil}}}
+define unfold_cs_v : cs_v{'i; 'j} <--> e_lam1{ty_int; ty_unit; n, d. cs_b0{'i; 'j; 'n; 'd}}
+define unfold_cs_n : cs_n{'i} <--> a_lam{ty_int; j. e_ret{cs_v{'i; 'j}}}
+
+interactive_rw l5_cs_eq : l5_copy_self <--> a_lam{ty_int; i. e_ret{cs_n{'i}}}
+
+interactive step5_cs_enter0 :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(cs_b0{venc{'i}; venc{'j}; venc{'n}; capv{'p}}, 's)} =
+      inl{(e_call1{ty_unit; csb{venc{'i}; venc{'j}; venc{'n}; venc{0}; capv{'p}}; lit0; capv{'p}; x, d1. e_retl{'x; args_cons{'d1; args_nil}}}, 's)}
+      in (BTerm{0} * Store) + unit }
+
+interactive cstep1_x :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_copy_self; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}}, 's)} = inl{(e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_ret{cs_n{venc{'i}}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep2_x :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_ret{cs_n{venc{'i}}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}}, 's)} = inl{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{cs_n{venc{'i}}; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep3_x :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{cs_n{venc{'i}}; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}, 's)} = inl{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_ret{cs_v{venc{'i}; venc{'j}}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep4_x :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_ret{cs_v{venc{'i}; venc{'j}}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}, 's)} = inl{(e_call1{ty_unit; cs_v{venc{'i}; venc{'j}}; venc{'n}; capv{'p}; x, y1. e_ret{'x}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep5_x :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_call1{ty_unit; cs_v{venc{'i}; venc{'j}}; venc{'n}; capv{'p}; x, y1. e_ret{'x}}, 's)} = inl{(e_call1{ty_unit; cs_b0{venc{'i}; venc{'j}; venc{'n}; capv{'p}}; venc{'n}; capv{'p}; x, y1. e_ret{'x}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive ce0_x_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_copy_self; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}} in BTerm{0} }
+
+interactive ce1_x_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_ret{cs_n{venc{'i}}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}} in BTerm{0} }
+
+interactive ce2_x_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{cs_n{venc{'i}}; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}} in BTerm{0} }
+
+interactive ce3_x_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_ret{cs_v{venc{'i}; venc{'j}}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}} in BTerm{0} }
+
+interactive ce4_x_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_call1{ty_unit; cs_v{venc{'i}; venc{'j}}; venc{'n}; capv{'p}; x, y1. e_ret{'x}} in BTerm{0} }
+
+interactive ce5_x_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_call1{ty_unit; cs_b0{venc{'i}; venc{'j}; venc{'n}; capv{'p}}; venc{'n}; capv{'p}; x, y1. e_ret{'x}} in BTerm{0} }
+
+interactive cs_pre_x :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- triple5{'P; e_call1{ty_unit; cs_b0{venc{'i}; venc{'j}; venc{'n}; capv{'p}}; venc{'n}; capv{'p}; x, y1. e_ret{'x}}; 'Q} } -->
+   sequent { <H> >- triple5{'P; e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_copy_self; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'x}}}}; 'Q} }
+
+interactive cstep1_y :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_copy_self; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}}, 's)} = inl{(e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_ret{cs_n{venc{'i}}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep2_y :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_ret{cs_n{venc{'i}}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}}, 's)} = inl{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{cs_n{venc{'i}}; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep3_y :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{cs_n{venc{'i}}; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}, 's)} = inl{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_ret{cs_v{venc{'i}; venc{'j}}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep4_y :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_ret{cs_v{venc{'i}; venc{'j}}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}, 's)} = inl{(e_call1{ty_unit; cs_v{venc{'i}; venc{'j}}; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive cstep5_y :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_call1{ty_unit; cs_v{venc{'i}; venc{'j}}; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}, 's)} = inl{(e_call1{ty_unit; cs_b0{venc{'i}; venc{'j}; venc{'n}; capv{'p}}; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}, 's)} in (BTerm{0} * Store) + unit }
+
+interactive ce0_y_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_copy_self; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}} in BTerm{0} }
+
+interactive ce1_y_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_ret{cs_n{venc{'i}}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}} in BTerm{0} }
+
+interactive ce2_y_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{cs_n{venc{'i}}; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}} in BTerm{0} }
+
+interactive ce3_y_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_ret{cs_v{venc{'i}; venc{'j}}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}} in BTerm{0} }
+
+interactive ce4_y_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_call1{ty_unit; cs_v{venc{'i}; venc{'j}}; venc{'n}; capv{'p}; x, y1. e_ret{'y1}} in BTerm{0} }
+
+interactive ce5_y_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- e_call1{ty_unit; cs_b0{venc{'i}; venc{'j}; venc{'n}; capv{'p}}; venc{'n}; capv{'p}; x, y1. e_ret{'y1}} in BTerm{0} }
+
+interactive cs_pre_y :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- triple5{'P; e_call1{ty_unit; cs_b0{venc{'i}; venc{'j}; venc{'n}; capv{'p}}; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}; 'Q} } -->
+   sequent { <H> >- triple5{'P; e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_unit}}; e_app{l5_copy_self; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_unit}; e_app{'f1; venc{'j}}; f2. e_call1{ty_unit; 'f2; venc{'n}; capv{'p}; x, y1. e_ret{'y1}}}}; 'Q} }
+
+
 (* copy_self(p; i, j, n): the forward element-by-element recurrence (selfcp), no content premise. *)
 interactive l5_copy_self_triple :
    [wf] sequent { <H> >- 'p in int } -->

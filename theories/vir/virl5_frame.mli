@@ -4,3 +4,5 @@ extends Virl5_rules
 declare isretl5{'e}
 declare islf1{'e}
 declare stop5{'e}
+declare retlk{'e; w, k. 'G['w; 'k]}
+declare retlv5{'e}

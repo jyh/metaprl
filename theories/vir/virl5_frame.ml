@@ -72,3 +72,16 @@ interactive call5_iter :
          'c = (e_call1{'ty; fst{'c1}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'c1}) in BTerm{0} * Store)) or
       (exst c1: BTerm{0} * Store. exst c2: BTerm{0} * Store. (reach5{('e1, 's); 'c1} & stop5{fst{'c1}} = btrue in bool &
          l5step{(e_call1{'ty; fst{'c1}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit & reach5{'c2; 'c})) }
+
+(* What a returned e_retl{w; [c]} gives its call1 frame, read as l5step's retl clause reads it: G at the value w and the
+ * capability k (aeval5 w, argev of the list, exactly one, capval).  retlv5 is the pair itself. *)
+define unfold_retlk : retlk{'e; w, k. 'G['w; 'k]} <-->
+   dest_bterm{'e; l, r. inr{it}; d, op, st.
+      decide{aeval5{hd{'st}}; w. decide{argev{hd{tl{'st}}}; vs. l1of{'vs; c. decide{capval{'c}; k. 'G['w; 'k]; x. inr{it}}}; x. inr{it}}; x. inr{it}}}
+define unfold_retlv5 : retlv5{'e} <--> retlk{'e; w, k. inl{('w, 'k)}}
+
+(* The frame at a returned term: the continuation at its value and capability, the store unchanged. *)
+interactive_rw step5_call1_ret :
+   ('e1 in BTerm) --> (isretl5{'e1} = btrue in bool) -->
+   l5step{(e_call1{'ty; 'e1; 'av; 'kv; x, y. 'e2['x; 'y]}, 's)} <-->
+   retlk{'e1; w, k. inl{(subst{subst{bind{x. bind{y. 'e2['x; 'y]}}; 'w}; 'k}, 's)}}

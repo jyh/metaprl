@@ -172,6 +172,14 @@ interactive cellsv_get 'n :
    sequent { <H> >- holds{cellsv{'p; 'n; 'f}; 's} } -->
    sequent { <H> >- lget{st_h{'s}; 'p +@ 'j} = inl{'f 'j} in int + unit }
 
+interactive cellsv_lset_aux :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- all k: nat. all t: Store. (0 <= 'j => 'j < 'k => holds{cellsv{'p; 'k; 'f}; 't} =>
+      holds{cellsv{'p; 'k; updr{'f; 'j; 1; x. 'v}}; (lset{st_h{'t}; 'p +@ 'j; 'v}, st_r{'t})}) }
+
 interactive cellsv_lset :
    [wf] sequent { <H> >- 'p in int } -->
    [wf] sequent { <H> >- 'n in nat } -->

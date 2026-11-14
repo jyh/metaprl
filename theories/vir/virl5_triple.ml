@@ -248,6 +248,10 @@ define unfold_fillb : fillb{'i; 'n; 'v; 't; 'd} <-->
       e_retl{a_unit; args_cons{'d; args_nil}}}
 
 (* A closed term under k vacuous binders has binding depth k (normalizeBTermC leaves these for concrete syntax). *)
+interactive depth0_5 :
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   sequent { <H> >- 0 = bdepth{'x} in int }
+
 interactive bdepth_bindk :
    [wf] sequent { <H> >- 'x in BTerm{0} } -->
    [wf] sequent { <H> >- 'k in nat } -->
@@ -260,6 +264,19 @@ interactive fillb_wf {| intro [] |} :
    [wf] sequent { <H> >- 't in BTerm{0} } -->
    [wf] sequent { <H> >- 'd in BTerm{0} } -->
    sequent { <H> >- fillb{'i; 'n; 'v; 't; 'd} in BTerm{0} }
+
+interactive add1_0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in int } -->
+   sequent { <H> >- a_prim2{add_op; venc{'t}; lit1} in BTerm{0} }
+
+interactive frame1_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H> >- 'z in BTerm{0} } -->
+   [wf] sequent { <H> >- 'av in BTerm{0} } -->
+   [wf] sequent { <H> >- 'kv in BTerm{0} } -->
+   sequent { <H> >- e_call1{'ty; 'z; 'av; 'kv; x, d1. e_retl{'x; args_cons{'d1; args_nil}}} in BTerm{0} }
+
+interactive_rw venc_zero : venc{0} <--> num_z
 
 interactive aeval2_add_venc :
    [wf] sequent { <H> >- 'i in int } -->
@@ -287,6 +304,17 @@ interactive step5_iflt_f :
    [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
    sequent { <H> >- 't >= 'n } -->
    sequent { <H> >- l5step{(e_if{a_prim2{lt_op; venc{'t}; venc{'n}}; 'e1; 'e2}, 's)} = inl{('e2, 's)} in (BTerm{0} * Store) + unit }
+
+interactive step5_fill_enter :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 't in int } -->
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l5step{(e_call1{ty_unit; l5_fill_loop{venc{'i}; venc{'n}; venc{'v}}; a_prim2{add_op; venc{'t}; lit1}; capv{'p}; x, d3. e_retl{'x; args_cons{'d3; args_nil}}}, 's)} =
+      inl{(e_call1{ty_unit; fillb{venc{'i}; venc{'n}; venc{'v}; venc{'t +@ 1}; capv{'p}}; a_prim2{add_op; venc{'t}; lit1}; capv{'p}; x, d3. e_retl{'x; args_cons{'d3; args_nil}}}, 's)}
+      in (BTerm{0} * Store) + unit }
 
 (* fill(p; i, n, v): p[i+t] = v for t < n, others unchanged. *)
 interactive l5_fill_triple :

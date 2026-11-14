@@ -237,3 +237,22 @@ mismatch rule reduces to `inl`.
 - **The change to l5_bits_ty's script only:** `list_indEquality` at `list{int}` (the step body's `beq_int` types an element as
   int), then `occ_wf` + a BTerm normalization. Its statement is unchanged.
 - **Wrong if:** any lib_ copy differs from its virl5_triple original in statement (diff them), or l5_bits_ty's statement moved.
+
+## AMENDMENT A11 (2026-11-14 05:2x, before any bits value-post proof): `pow2s` is total on int (1 below 0)
+- **Why:** `pow2s{'s}` was `ind{'s; 1; k, r. 2 *@ 'r}`, which is Itt_nat's ind. Below 0 that ind is `it` (its down case), so
+  `pow2s{s}` is an int only for `s ≥ 0`. `isbit{x; s; b}` contains `x = h·pow2s{s+1} + b·pow2s{s} + l in int`, so it is a type
+  only when `pow2s` is an int at its argument. `l5_bits_triple` uses it under `all t: int. (0 <= t => …)`, and `cellbit` uses
+  it under `exst s: int. (… 0 <= s & …)`. Both connectives are independent, so the body's well-formedness cannot use the
+  guard. The post was therefore not in `BTerm → Assn`: A8's defect, for a third reason. Found by `pow2s_wf`'s probe: at `s in
+  int` it leaves `s ≥ 0`.
+- **The change:** `pow2s{'s} <--> ind{'s; i, j. 1; 1; k, r. 2 *@ 'r}` (the int-indexed ind: 1 below 0, 2^s from 0). This is
+  L5's own `pow2` contract ("1 for t <= 0", virl5_lib). Nothing else changes. At `s ≥ 0` the value is unchanged, so every
+  statement means what it meant on the arguments its guards admit.
+- **Wrong if:** a bits proof needs `pow2s` at a negative argument to be anything but 1, or some statement other than bits
+  reads `pow2s` (census at this edit: its definition, `isbit`,
+  `l5_bits_triple` (not `_cap`) and the row-588 kit, all in virl5_triple; no other virl5 module names it).
+
+## AMENDMENT A12 (2026-11-14 05:2x, row 588): three literal rewrites, `l5_venc1`, `l5_venc2`, `l5_venc8`
+- **What:** `venc{n} <--> <numeral n>` for n = 1, 2, 8. `l5_venc1` is virl4_prog's `l4_venc1` copied, in statement and
+  script, because the arm imports no L4 module (A4's rule). 2 and 8 use the same script with its fix/shalf2 round repeated.
+- **Wrong if:** `l5_venc1` differs from `l4_venc1` in statement (diff them).

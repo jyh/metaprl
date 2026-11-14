@@ -84,6 +84,67 @@ interactive ljoin_lset_r 'w :
    sequent { <H> >- lget{'l2; 'a} = inl{'w} in int + unit } -->
    sequent { <H> >- ljoin{lset{'l; 'a; 'v}; 'l1; lset{'l2; 'a; 'v}} }
 
+(* The comparison tests at known order, and updr at a point inside / below / above its window. *)
+interactive ge_bool_t5 :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'a >= 'b } -->
+   sequent { <H> >- ge_bool{'a; 'b} = btrue in bool }
+
+interactive lt_bool_t5 :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'a < 'b } -->
+   sequent { <H> >- lt_bool{'a; 'b} = btrue in bool }
+
+interactive lt_bool_f5 :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'a >= 'b } -->
+   sequent { <H> >- lt_bool{'a; 'b} = bfalse in bool }
+
+interactive ge_bool_f5 :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'a < 'b } -->
+   sequent { <H> >- ge_bool{'a; 'b} = bfalse in bool }
+
+interactive updr_in :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'lo in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H>; x: int >- 'g['x] in int } -->
+   sequent { <H> >- 'lo <= 'k } -->
+   sequent { <H> >- 'k < 'lo +@ 'n } -->
+   sequent { <H> >- updr{'f; 'lo; 'n; x. 'g['x]} 'k = 'g['k] in int }
+
+interactive updr_lt :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'lo in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H>; x: int >- 'g['x] in int } -->
+   sequent { <H> >- 'k < 'lo } -->
+   sequent { <H> >- updr{'f; 'lo; 'n; x. 'g['x]} 'k = 'f 'k in int }
+
+interactive updr_ge :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'lo in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H>; x: int >- 'g['x] in int } -->
+   sequent { <H> >- 'lo <= 'k } -->
+   sequent { <H> >- 'lo +@ 'n <= 'k } -->
+   sequent { <H> >- updr{'f; 'lo; 'n; x. 'g['x]} 'k = 'f 'k in int }
+
+interactive cellsv_ext_aux :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'g in int -> int } -->
+   sequent { <H> >- all k: nat. all t: Store. ((all i: int. (0 <= 'i => 'i < 'k => 'f 'i = 'g 'i in int)) =>
+      holds{cellsv{'p; 'k; 'f}; 't} => holds{cellsv{'p; 'k; 'g}; 't}) }
+
 interactive cellsv_ext 'f :
    [wf] sequent { <H> >- 'p in int } -->
    [wf] sequent { <H> >- 'n in nat } -->

@@ -240,6 +240,40 @@ interactive rtriple5_rstore 'j 'v :
    sequent { <H> >- rtriple5{regionv{'p; 'n; 'f};
       e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'aj; args_cons{'aw; args_nil}}}; x. 'e['x]}; 'RR} }
 
+(* THE FILL LOOP (row 583): the loop body at index t with capability d, and its computation steps. *)
+define unfold_fillb : fillb{'i; 'n; 'v; 't; 'd} <-->
+   e_if{a_prim2{lt_op; 't; 'n};
+      e_eff{ty_cap; store_op; args_cons{'d; args_cons{l5ix{'i; 't}; args_cons{'v; args_nil}}}; d2.
+         e_call1{ty_unit; l5_fill_loop{'i; 'n; 'v}; a_prim2{add_op; 't; lit1}; 'd2; x, d3. e_retl{'x; args_cons{'d3; args_nil}}}};
+      e_retl{a_unit; args_cons{'d; args_nil}}}
+
+interactive aeval2_add_venc :
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 't in int } -->
+   sequent { <H> >- aeval2{a_prim2{add_op; venc{'i}; venc{'t}}} = inl{venc{'i +@ 't}} in BTerm{0} + unit }
+
+interactive aeval5_add1 :
+   [wf] sequent { <H> >- 't in int } -->
+   sequent { <H> >- aeval5{a_prim2{add_op; venc{'t}; lit1}} = inl{venc{'t +@ 1}} in BTerm{0} + unit }
+
+interactive step5_iflt_t :
+   [wf] sequent { <H> >- 't in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- 't < 'n } -->
+   sequent { <H> >- l5step{(e_if{a_prim2{lt_op; venc{'t}; venc{'n}}; 'e1; 'e2}, 's)} = inl{('e1, 's)} in (BTerm{0} * Store) + unit }
+
+interactive step5_iflt_f :
+   [wf] sequent { <H> >- 't in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e2 in BTerm{0} } -->
+   sequent { <H> >- 't >= 'n } -->
+   sequent { <H> >- l5step{(e_if{a_prim2{lt_op; venc{'t}; venc{'n}}; 'e1; 'e2}, 's)} = inl{('e2, 's)} in (BTerm{0} * Store) + unit }
+
 (* fill(p; i, n, v): p[i+t] = v for t < n, others unchanged. *)
 interactive l5_fill_triple :
    [wf] sequent { <H> >- 'p in int } -->

@@ -1056,6 +1056,62 @@ interactive l5_scan_cap :
       e_let{ty_arrow{ty_int; ty_arrow5{ty_int; venc{1}; ty_int}}; e_app{l5_scan; venc{'i}}; f1. e_let{ty_arrow5{ty_int; venc{1}; ty_int}; e_app{'f1; venc{'n}}; f2. e_call1{ty_int; 'f2; venc{'v}; capv{'p}; x, y1. e_ret{'y1}}}};
       lambda{rv. star{regionv{'p; 'R; 'f}; pure{'rv = capv{'p} in BTerm}}}} }
 
+(* THE CALL2 FRAME LAYER (row 586 part 1): virl5_frame's call1 frame, at a call2 frame (lam2/fix2 enter, retl of two capabilities). *)
+define unfold_islf2 : islf2{'e} <--> dest_bterm{'e; l, r. bfalse; d, op, st. bor{is_same_op{'op; lam2_op}; is_same_op{'op; fix2_op}}}
+
+interactive_rw step5_call2_cong :
+   ('e1 in BTerm) --> (isretl5{'e1} = bfalse in bool) --> (islf2{'e1} = bfalse in bool) -->
+   l5step{(e_call2{'ty; 'e1; 'a; 'k; 'k2; x, y1, y2. 'e2['x; 'y1; 'y2]}, 's)} <-->
+   decide{l5step{('e1, 's)}; c1. inl{(e_call2{'ty; fst{'c1}; 'a; 'k; 'k2; x, y1, y2. 'e2['x; 'y1; 'y2]}, snd{'c1})}; x. inr{it}}
+
+define unfold_stop52 : stop52{'e} <--> bor{is_terminal{'e}; bor{isretl5{'e}; islf2{'e}}}
+
+interactive islf2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- islf2{'e} in bool }
+
+interactive stop52_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- stop52{'e} in bool }
+
+interactive stop52_term :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- stop52{'e} = bfalse in bool } -->
+   sequent { <H> >- is_terminal{'e} = bfalse in bool }
+
+interactive stop52_retl :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- stop52{'e} = bfalse in bool } -->
+   sequent { <H> >- isretl5{'e} = bfalse in bool }
+
+interactive stop52_lf2 :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- stop52{'e} = bfalse in bool } -->
+   sequent { <H> >- islf2{'e} = bfalse in bool }
+
+interactive call52_iter :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H>; z: BTerm{0} >- e_call2{'ty; 'z; 'av; 'kv; 'kv2; x, y1, y2. 'e2['x; 'y1; 'y2]} in BTerm{0} } -->
+   sequent { <H> >- l5iter{'n; (e_call2{'ty; 'e1; 'av; 'kv; 'kv2; x, y1, y2. 'e2['x; 'y1; 'y2]}, 's)} = inl{'c} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >-
+      (exst c1: BTerm{0} * Store. (l5iter{'n; ('e1, 's)} = inl{'c1} in (BTerm{0} * Store) + unit &
+         'c = (e_call2{'ty; fst{'c1}; 'av; 'kv; 'kv2; x, y1, y2. 'e2['x; 'y1; 'y2]}, snd{'c1}) in BTerm{0} * Store)) or
+      (exst c1: BTerm{0} * Store. exst c2: BTerm{0} * Store. (reach5{('e1, 's); 'c1} & stop52{fst{'c1}} = btrue in bool &
+         l5step{(e_call2{'ty; fst{'c1}; 'av; 'kv; 'kv2; x, y1, y2. 'e2['x; 'y1; 'y2]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit & reach5{'c2; 'c})) }
+
+define unfold_retlk2 : retlk2{'e; w, k1, k2. 'G['w; 'k1; 'k2]} <-->
+   dest_bterm{'e; l, r. inr{it}; d, op, st.
+      decide{aeval5{hd{'st}}; w. decide{argev{hd{tl{'st}}}; vs. l2of{'vs; c1, c2. decide{capval{'c1}; k1. decide{capval{'c2}; k2. 'G['w; 'k1; 'k2]; x. inr{it}}; x. inr{it}}}; x. inr{it}}; x. inr{it}}}
+define unfold_retlv52 : retlv52{'e} <--> retlk2{'e; w, k1, k2. inl{('w, ('k1, 'k2))}}
+
+interactive_rw step5_call2_ret :
+   ('e1 in BTerm) --> (isretl5{'e1} = btrue in bool) -->
+   l5step{(e_call2{'ty; 'e1; 'av; 'kv; 'kv2; x, y1, y2. 'e2['x; 'y1; 'y2]}, 's)} <-->
+   retlk2{'e1; w, k1, k2. inl{(subst{subst{subst{bind{x. bind{y1. bind{y2. 'e2['x; 'y1; 'y2]}}}; 'w}; 'k1}; 'k2}, 's)}}
+
 (* compare(a, b; i, j, n): 0 iff a[i+t] = b[j+t] for all t < n, else 1 + the least mismatch; both unchanged. *)
 interactive l5_compare_triple :
    [wf] sequent { <H> >- 'a in int } -->

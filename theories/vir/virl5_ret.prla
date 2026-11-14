@@ -1,0 +1,2930 @@
+#PRL version 1.0.28 ASCII term
+NPerv	Perv	Perv NIL
+NPerv!xcons	xcons	xcons Perv
+O	o	xcons
+NSummary	Summary	Summary NIL
+NSummary!location	location	location Summary
+P	p	Number 110
+P	p1	Number 210
+O	o1	location p p1
+NSummary!id	id	id Summary
+P	p2	Number 640925729
+O	o2	id p2
+T	t	o2
+B	b	t
+T	t2	o1 b
+B	b2	t2
+P	p3	Number 764
+P	p4	Number 783
+O	o4	location p3 p4
+NSummary!parent	parent	parent Summary
+O	o5	parent
+P	p5	String virl5_frame
+O	o6	parent p5
+T	t6	o6
+B	b6	t6
+NPerv!xnil	xnil	xnil Perv
+O	o7	xnil
+T	t7	o7
+B	b7	t7
+T	t8	o b6 b7
+B	b8	t8
+NSummary!resource	resource	resource Summary
+P	p8	String arith_unfold
+O	o8	resource p8
+NOcaml	Ocaml	Ocaml NIL
+NOcaml!type_prod	type_prod	type_prod Ocaml
+P	p9	Number 12526
+P	p10	Number 12537
+O	o10	type_prod p9 p10
+NOcaml!ocons	ocons	ocons Ocaml
+O	o11	ocons
+NOcaml!type_lid	type_lid	type_lid Ocaml
+P	p11	Number 12530
+O	o12	type_lid p9 p11
+P	p12	String term
+O	o13	type_lid p12
+T	t13	o13
+B	b13	t13
+T	t14	o12 b13
+B	b14	t14
+P	p14	Number 12533
+O	o14	type_lid p14 p10
+P	p15	String conv
+O	o15	type_lid p15
+T	t15	o15
+B	b15	t15
+T	t16	o14 b15
+B	b16	t16
+NOcaml!onil	onil	onil Ocaml
+O	o16	onil
+T	t17	o16
+B	b17	t17
+T	t18	o11 b16 b17
+B	b18	t18
+T	t19	o11 b14 b18
+B	b19	t19
+T	t20	o10 b19
+B	b20	t20
+P	p20	Number 12539
+P	p21	Number 12543
+O	o21	type_lid p20 p21
+T	t21	o21 b15
+B	b21	t21
+T	t22	o8 b20 b21
+B	b22	t22
+P	p22	String auto
+O	o22	resource p22
+P	p23	Number 3247
+P	p24	Number 3256
+O	o24	type_lid p23 p24
+P	p25	String auto_info
+O	o25	type_lid p25
+T	t25	o25
+B	b25	t25
+T	t26	o24 b25
+B	b26	t26
+P	p26	Number 3258
+P	p27	Number 3291
+O	o27	type_prod p26 p27
+P	p28	Number 3264
+O	o28	type_lid p26 p28
+P	p29	String tactic
+O	o29	type_lid p29
+T	t29	o29
+B	b29	t29
+T	t30	o28 b29
+B	b30	t30
+P	p30	Number 3267
+P	p31	Number 3273
+O	o31	type_lid p30 p31
+T	t31	o31 b29
+B	b31	t31
+P	p32	Number 3276
+P	p33	Number 3282
+O	o33	type_lid p32 p33
+T	t33	o33 b29
+B	b33	t33
+P	p34	Number 3285
+O	o34	type_lid p34 p27
+T	t34	o34 b29
+B	b34	t34
+T	t35	o11 b34 b17
+B	b35	t35
+T	t36	o11 b33 b35
+B	b36	t36
+T	t37	o11 b31 b36
+B	b37	t37
+T	t38	o11 b30 b37
+B	b38	t38
+T	t39	o27 b38
+B	b39	t39
+T	t40	o22 b26 b39
+B	b40	t40
+P	p40	String cache
+O	o40	resource p40
+P	p41	Number 1387
+P	p42	Number 1397
+O	o42	type_lid p41 p42
+P	p43	String cache_rule
+O	o43	type_lid p43
+T	t43	o43
+B	b43	t43
+T	t44	o42 b43
+B	b44	t44
+P	p44	Number 1399
+P	p45	Number 1404
+O	o45	type_lid p44 p45
+O	o46	type_lid p40
+T	t46	o46
+B	b46	t46
+T	t47	o45 b46
+B	b47	t47
+T	t48	o40 b44 b47
+B	b48	t48
+P	p48	String commandbar
+O	o48	resource p48
+P	p49	Number 2497
+P	p50	Number 2506
+O	o50	type_lid p49 p50
+P	p51	String menu_item
+O	o51	type_lid p51
+T	t51	o51
+B	b51	t51
+T	t52	o50 b51
+B	b52	t52
+NOcaml!type_fun	type_fun	type_fun Ocaml
+P	p52	Number 2508
+P	p53	Number 2537
+O	o53	type_fun p52 p53
+P	p54	Number 2521
+O	o54	type_lid p52 p54
+P	p55	String browser_state
+O	o55	type_lid p55
+T	t55	o55
+B	b55	t55
+T	t56	o54 b55
+B	b56	t56
+P	p56	Number 2525
+O	o56	type_lid p56 p53
+P	p57	String browser_info
+O	o57	type_lid p57
+T	t57	o57
+B	b57	t57
+T	t58	o56 b57
+B	b58	t58
+T	t59	o53 b56 b58
+B	b59	t59
+T	t60	o48 b52 b59
+B	b60	t60
+P	p60	String elim
+O	o60	resource p60
+P	p61	Number 2065
+P	p62	Number 2081
+O	o62	type_prod p61 p62
+P	p63	Number 2069
+O	o63	type_lid p61 p63
+T	t63	o63 b13
+B	b63	t63
+P	p64	Number 2072
+O	o64	type_lid p64 p62
+P	p65	String elim_item
+O	o65	type_lid p65
+T	t65	o65
+B	b65	t65
+T	t66	o64 b65
+B	b66	t66
+T	t67	o11 b66 b17
+B	b67	t67
+T	t68	o11 b63 b67
+B	b68	t68
+T	t69	o62 b68
+B	b69	t69
+P	p69	Number 2083
+P	p70	Number 2094
+O	o70	type_lid p69 p70
+P	p71	String elim_result
+O	o71	type_lid p71
+T	t71	o71
+B	b71	t71
+T	t72	o70 b71
+B	b72	t72
+T	t73	o60 b69 b72
+B	b73	t73
+P	p73	String forward
+O	o73	resource p73
+P	p74	Number 2027
+P	p75	Number 2046
+O	o75	type_prod p74 p75
+P	p76	Number 2031
+O	o76	type_lid p74 p76
+T	t76	o76 b13
+B	b76	t76
+P	p77	Number 2034
+O	o77	type_lid p77 p75
+P	p78	String forward_info
+O	o78	type_lid p78
+T	t78	o78
+B	b78	t78
+T	t79	o77 b78
+B	b79	t79
+T	t80	o11 b79 b17
+B	b80	t80
+T	t81	o11 b76 b80
+B	b81	t81
+T	t82	o75 b81
+B	b82	t82
+P	p82	Number 2048
+P	p83	Number 2062
+O	o83	type_lid p82 p83
+P	p84	String forward_result
+O	o84	type_lid p84
+T	t84	o84
+B	b84	t84
+T	t85	o83 b84
+B	b85	t85
+T	t86	o73 b82 b85
+B	b86	t86
+P	p86	String forward_subst
+O	o86	resource p86
+P	p87	Number 1219
+P	p88	Number 1230
+O	o88	type_prod p87 p88
+P	p89	Number 1223
+O	o89	type_lid p87 p89
+T	t89	o89 b13
+B	b89	t89
+P	p90	Number 1226
+O	o90	type_lid p90 p88
+P	p91	String unit
+O	o91	type_lid p91
+T	t91	o91
+B	b91	t91
+T	t92	o90 b91
+B	b92	t92
+T	t93	o11 b92 b17
+B	b93	t93
+T	t94	o11 b89 b93
+B	b94	t94
+T	t95	o88 b94
+B	b95	t95
+P	p95	Number 1232
+P	p96	Number 1238
+O	o96	type_lid p95 p96
+T	t96	o96 b29
+B	b96	t96
+T	t97	o86 b95 b96
+B	b97	t97
+P	p97	String ge_elim
+O	o97	resource p97
+P	p98	Number 1460
+P	p99	Number 1520
+O	o99	type_prod p98 p99
+P	p100	Number 1464
+O	o100	type_lid p98 p100
+T	t100	o100 b13
+B	b100	t100
+NOcaml!type_apply	type_apply	type_apply Ocaml
+P	p101	Number 1468
+P	p102	Number 1477
+O	o102	type_apply p101 p102
+P	p103	Number 1473
+O	o103	type_lid p103 p102
+P	p104	String list
+O	o104	type_lid p104
+T	t104	o104
+B	b104	t104
+T	t105	o103 b104
+B	b105	t105
+P	p105	Number 1472
+O	o105	type_lid p101 p105
+T	t106	o105 b13
+B	b106	t106
+T	t107	o102 b105 b106
+B	b107	t107
+P	p107	Number 1482
+P	p108	Number 1519
+O	o108	type_prod p107 p108
+P	p109	Number 1501
+O	o109	type_apply p107 p109
+P	p110	Number 1497
+O	o110	type_lid p110 p109
+T	t110	o110 b104
+B	b110	t110
+P	p111	Number 1483
+P	p112	Number 1495
+O	o112	type_fun p111 p112
+P	p113	Number 1487
+O	o113	type_lid p111 p113
+T	t113	o113 b13
+B	b113	t113
+P	p114	Number 1491
+O	o114	type_lid p114 p112
+P	p115	String bool
+O	o115	type_lid p115
+T	t115	o115
+B	b115	t115
+T	t116	o114 b115
+B	b116	t116
+T	t117	o112 b113 b116
+B	b117	t117
+T	t118	o109 b110 b117
+B	b118	t118
+P	p118	Number 1505
+P	p119	Number 1518
+O	o119	type_fun p118 p119
+P	p120	Number 1508
+O	o120	type_lid p118 p120
+P	p121	String int
+O	o121	type_lid p121
+T	t121	o121
+B	b121	t121
+T	t122	o120 b121
+B	b122	t122
+P	p122	Number 1512
+O	o122	type_lid p122 p119
+T	t123	o122 b29
+B	b123	t123
+T	t124	o119 b122 b123
+B	b124	t124
+T	t125	o11 b124 b17
+B	b125	t125
+T	t126	o11 b118 b125
+B	b126	t126
+T	t127	o108 b126
+B	b127	t127
+T	t128	o11 b127 b17
+B	b128	t128
+T	t129	o11 b107 b128
+B	b129	t129
+T	t130	o11 b100 b129
+B	b130	t130
+T	t131	o99 b130
+B	b131	t131
+P	p131	Number 1522
+P	p132	Number 1534
+O	o132	type_lid p131 p132
+P	p133	String ge_elim_type
+O	o133	type_lid p133
+T	t133	o133
+B	b133	t133
+T	t134	o132 b133
+B	b134	t134
+T	t135	o97 b131 b134
+B	b135	t135
+P	p135	String ge_intro
+O	o135	resource p135
+P	p136	Number 1554
+P	p137	Number 1581
+O	o137	type_prod p136 p137
+P	p138	Number 1558
+O	o138	type_lid p136 p138
+T	t138	o138 b13
+B	b138	t138
+P	p139	Number 1562
+P	p140	Number 1571
+O	o140	type_apply p139 p140
+P	p141	Number 1567
+O	o141	type_lid p141 p140
+T	t141	o141 b104
+B	b141	t141
+P	p142	Number 1566
+O	o142	type_lid p139 p142
+T	t142	o142 b13
+B	b142	t142
+T	t143	o140 b141 b142
+B	b143	t143
+P	p143	Number 1575
+O	o143	type_lid p143 p137
+T	t144	o143 b29
+B	b144	t144
+T	t145	o11 b144 b17
+B	b145	t145
+T	t146	o11 b143 b145
+B	b146	t146
+T	t147	o11 b138 b146
+B	b147	t147
+T	t148	o137 b147
+B	b148	t148
+P	p148	Number 1583
+P	p149	Number 1596
+O	o149	type_lid p148 p149
+P	p150	String ge_intro_type
+O	o150	type_lid p150
+T	t150	o150
+B	b150	t150
+T	t151	o149 b150
+B	b151	t151
+T	t152	o135 b148 b151
+B	b152	t152
+P	p152	String intro
+O	o152	resource p152
+P	p153	Number 2111
+P	p154	Number 2128
+O	o154	type_prod p153 p154
+P	p155	Number 2115
+O	o155	type_lid p153 p155
+T	t155	o155 b13
+B	b155	t155
+P	p156	Number 2118
+O	o156	type_lid p156 p154
+P	p157	String intro_item
+O	o157	type_lid p157
+T	t157	o157
+B	b157	t157
+T	t158	o156 b157
+B	b158	t158
+T	t159	o11 b158 b17
+B	b159	t159
+T	t160	o11 b155 b159
+B	b160	t160
+T	t161	o154 b160
+B	b161	t161
+P	p161	Number 2130
+P	p162	Number 2136
+O	o162	type_lid p161 p162
+T	t162	o162 b29
+B	b162	t162
+T	t163	o152 b161 b162
+B	b163	t163
+P	p163	String menubar
+O	o163	resource p163
+P	p164	Number 2437
+P	p165	Number 2446
+O	o165	type_lid p164 p165
+T	t165	o165 b51
+B	b165	t165
+P	p166	Number 2448
+P	p167	Number 2477
+O	o167	type_fun p166 p167
+P	p168	Number 2461
+O	o168	type_lid p166 p168
+T	t168	o168 b55
+B	b168	t168
+P	p169	Number 2465
+O	o169	type_lid p169 p167
+T	t169	o169 b57
+B	b169	t169
+T	t170	o167 b168 b169
+B	b170	t170
+T	t171	o163 b165 b170
+B	b171	t171
+P	p171	String meta_elim
+O	o171	resource p171
+P	p172	Number 1456
+O	o172	type_prod p172 p105
+O	o173	type_lid p172 p98
+T	t173	o173 b13
+B	b173	t173
+P	p173	Number 1463
+O	o174	type_lid p173 p105
+T	t174	o174 b65
+B	b174	t174
+T	t175	o11 b174 b17
+B	b175	t175
+T	t176	o11 b173 b175
+B	b176	t176
+T	t177	o172 b176
+B	b177	t177
+P	p177	Number 1474
+O	o177	type_fun p177 p113
+O	o178	type_lid p177 p102
+T	t178	o178 b121
+B	b178	t178
+P	p178	Number 1481
+O	o179	type_lid p178 p113
+T	t179	o179 b29
+B	b179	t179
+T	t180	o177 b178 b179
+B	b180	t180
+T	t181	o171 b177 b180
+B	b181	t181
+P	p181	String meta_intro
+O	o181	resource p181
+P	p182	Number 1509
+P	p183	Number 1526
+O	o183	type_prod p182 p183
+P	p184	Number 1513
+O	o184	type_lid p182 p184
+T	t184	o184 b13
+B	b184	t184
+P	p185	Number 1516
+O	o185	type_lid p185 p183
+T	t185	o185 b157
+B	b185	t185
+T	t186	o11 b185 b17
+B	b186	t186
+T	t187	o11 b184 b186
+B	b187	t187
+T	t188	o183 b187
+B	b188	t188
+P	p188	Number 1528
+O	o188	type_lid p188 p132
+T	t189	o188 b29
+B	b189	t189
+T	t190	o181 b188 b189
+B	b190	t190
+P	p190	String normalize_list_of_fun
+O	o190	resource p190
+P	p191	Number 1185
+P	p192	Number 1196
+O	o192	type_prod p191 p192
+P	p193	Number 1189
+O	o193	type_lid p191 p193
+T	t193	o193 b13
+B	b193	t193
+P	p194	Number 1192
+O	o194	type_lid p194 p192
+T	t194	o194 b15
+B	b194	t194
+T	t195	o11 b194 b17
+B	b195	t195
+T	t196	o11 b193 b195
+B	b196	t196
+T	t197	o192 b196
+B	b197	t197
+P	p197	Number 1198
+P	p198	Number 1202
+O	o198	type_lid p197 p198
+T	t198	o198 b15
+B	b198	t198
+T	t199	o190 b197 b198
+B	b199	t199
+P	p199	String normalize_lof
+O	o199	resource p199
+P	p200	Number 1816
+P	p201	Number 1827
+O	o201	type_prod p200 p201
+P	p202	Number 1820
+O	o202	type_lid p200 p202
+T	t202	o202 b13
+B	b202	t202
+P	p203	Number 1823
+O	o203	type_lid p203 p201
+T	t203	o203 b15
+B	b203	t203
+T	t204	o11 b203 b17
+B	b204	t204
+T	t205	o11 b202 b204
+B	b205	t205
+T	t206	o201 b205
+B	b206	t206
+P	p206	Number 1829
+P	p207	Number 1833
+O	o207	type_lid p206 p207
+T	t207	o207 b15
+B	b207	t207
+T	t208	o199 b206 b207
+B	b208	t208
+P	p208	String normalize_simple
+O	o208	resource p208
+P	p209	Number 1126
+P	p210	Number 1137
+O	o210	type_prod p209 p210
+P	p211	Number 1130
+O	o211	type_lid p209 p211
+T	t211	o211 b13
+B	b211	t211
+P	p212	Number 1133
+O	o212	type_lid p212 p210
+T	t212	o212 b15
+B	b212	t212
+T	t213	o11 b212 b17
+B	b213	t213
+T	t214	o11 b211 b213
+B	b214	t214
+T	t215	o210 b214
+B	b215	t215
+P	p215	Number 1139
+P	p216	Number 1143
+O	o216	type_lid p215 p216
+T	t216	o216 b15
+B	b216	t216
+T	t217	o208 b215 b216
+B	b217	t217
+P	p217	String nth_hyp
+O	o217	resource p217
+P	p218	Number 2498
+O	o218	type_prod p218 p56
+P	p219	Number 2502
+O	o219	type_lid p218 p219
+T	t219	o219 b13
+B	b219	t219
+P	p220	Number 2505
+P	p221	Number 2509
+O	o221	type_lid p220 p221
+T	t221	o221 b13
+B	b221	t221
+P	p222	Number 2512
+O	o222	type_lid p222 p56
+P	p223	String nth_hyp_entry
+O	o223	type_lid p223
+T	t223	o223
+B	b223	t223
+T	t224	o222 b223
+B	b224	t224
+T	t225	o11 b224 b17
+B	b225	t225
+T	t226	o11 b221 b225
+B	b226	t226
+T	t227	o11 b219 b226
+B	b227	t227
+T	t228	o218 b227
+B	b228	t228
+P	p228	Number 2527
+P	p229	Number 2541
+O	o229	type_lid p228 p229
+P	p230	String nth_hyp_result
+O	o230	type_lid p230
+T	t230	o230
+B	b230	t230
+T	t231	o229 b230
+B	b231	t231
+T	t232	o217 b228 b231
+B	b232	t232
+P	p232	String pre_normalize_lof
+O	o232	resource p232
+P	p233	Number 1586
+O	o233	type_prod p143 p233
+P	p234	Number 1579
+O	o234	type_lid p143 p234
+T	t234	o234 b13
+B	b234	t234
+P	p235	Number 1582
+O	o235	type_lid p235 p233
+T	t235	o235 b15
+B	b235	t235
+T	t236	o11 b235 b17
+B	b236	t236
+T	t237	o11 b234 b236
+B	b237	t237
+T	t238	o233 b237
+B	b238	t238
+P	p238	Number 1588
+P	p239	Number 1592
+O	o239	type_lid p238 p239
+T	t239	o239 b15
+B	b239	t239
+T	t240	o232 b238 b239
+B	b240	t240
+P	p240	String pre_normalize_simple
+O	o240	resource p240
+P	p241	Number 1076
+P	p242	Number 1087
+O	o242	type_prod p241 p242
+P	p243	Number 1080
+O	o243	type_lid p241 p243
+T	t243	o243 b13
+B	b243	t243
+P	p244	Number 1083
+O	o244	type_lid p244 p242
+T	t244	o244 b15
+B	b244	t244
+T	t245	o11 b244 b17
+B	b245	t245
+T	t246	o11 b243 b245
+B	b246	t246
+T	t247	o242 b246
+B	b247	t247
+P	p247	Number 1089
+P	p248	Number 1093
+O	o248	type_lid p247 p248
+T	t248	o248 b15
+B	b248	t248
+T	t249	o240 b247 b248
+B	b249	t249
+P	p249	String proof_initialize
+O	o249	resource p249
+P	p250	Number 1124
+P	p251	Number 1140
+O	o251	type_lid p250 p251
+P	p252	String initialize_entry
+O	o252	type_lid p252
+T	t252	o252
+B	b252	t252
+T	t253	o251 b252
+B	b253	t253
+P	p253	Number 1142
+P	p254	Number 1158
+O	o254	type_lid p253 p254
+T	t254	o254 b252
+B	b254	t254
+T	t255	o249 b253 b254
+B	b255	t255
+P	p255	String reduce
+O	o255	resource p255
+P	p256	Number 3426
+P	p257	Number 3438
+O	o257	type_lid p256 p257
+P	p258	String reduce_entry
+O	o258	type_lid p258
+T	t258	o258
+B	b258	t258
+T	t259	o257 b258
+B	b259	t259
+P	p259	Number 3440
+P	p260	Number 3451
+O	o260	type_lid p259 p260
+P	p261	String reduce_conv
+O	o261	type_lid p261
+T	t261	o261
+B	b261	t261
+T	t262	o260 b261
+B	b262	t262
+T	t263	o255 b259 b262
+B	b263	t263
+P	p263	String reduce_lof
+O	o263	resource p263
+P	p264	Number 2040
+P	p265	Number 2051
+O	o265	type_prod p264 p265
+P	p266	Number 2044
+O	o266	type_lid p264 p266
+T	t266	o266 b13
+B	b266	t266
+P	p267	Number 2047
+O	o267	type_lid p267 p265
+T	t267	o267 b15
+B	b267	t267
+T	t268	o11 b267 b17
+B	b268	t268
+T	t269	o11 b266 b268
+B	b269	t269
+T	t270	o265 b269
+B	b270	t270
+P	p270	Number 2053
+P	p271	Number 2057
+O	o271	type_lid p270 p271
+T	t271	o271 b15
+B	b271	t271
+T	t272	o263 b270 b271
+B	b272	t272
+P	p272	String select
+O	o272	resource p272
+P	p273	Number 1119
+O	o273	type_prod p273 p210
+P	p274	Number 1123
+O	o274	type_lid p273 p274
+T	t274	o274 b13
+B	b274	t274
+O	o275	type_lid p209 p210
+P	p275	String option_info
+O	o276	type_lid p275
+T	t276	o276
+B	b276	t276
+T	t277	o275 b276
+B	b277	t277
+T	t278	o11 b277 b17
+B	b278	t278
+T	t279	o11 b274 b278
+B	b279	t279
+T	t280	o273 b279
+B	b280	t280
+P	p280	Number 1151
+O	o280	type_lid p215 p280
+P	p281	String option_table
+O	o281	type_lid p281
+T	t281	o281
+B	b281	t281
+T	t282	o280 b281
+B	b282	t282
+T	t283	o272 b280 b282
+B	b283	t283
+P	p283	String simp_typeinf
+O	o283	resource p283
+P	p284	Number 2863
+P	p285	Number 2889
+O	o285	type_lid p284 p285
+P	p286	String simp_typeinf_resource_info
+O	o286	type_lid p286
+T	t286	o286
+B	b286	t286
+T	t287	o285 b286
+B	b287	t287
+P	p287	Number 2891
+P	p288	Number 2908
+O	o288	type_lid p287 p288
+P	p289	String simp_typeinf_func
+O	o289	type_lid p289
+T	t289	o289
+B	b289	t289
+T	t290	o288 b289
+B	b290	t290
+T	t291	o283 b287 b290
+B	b291	t291
+P	p291	String sqsimple
+O	o291	resource p291
+P	p292	Number 1364
+P	p293	Number 1380
+O	o293	type_prod p292 p293
+P	p294	Number 1368
+O	o294	type_lid p292 p294
+T	t294	o294 b13
+B	b294	t294
+P	p295	Number 1371
+O	o295	type_apply p295 p293
+P	p296	Number 1376
+O	o296	type_lid p296 p293
+T	t296	o296 b104
+B	b296	t296
+P	p297	Number 1375
+O	o297	type_lid p295 p297
+T	t297	o297 b13
+B	b297	t297
+T	t298	o295 b296 b297
+B	b298	t298
+T	t299	o11 b298 b17
+B	b299	t299
+T	t300	o11 b294 b299
+B	b300	t300
+T	t301	o293 b300
+B	b301	t301
+P	p301	Number 1382
+P	p302	Number 1394
+O	o302	type_fun p301 p302
+P	p303	Number 1386
+O	o303	type_lid p301 p303
+T	t303	o303 b13
+B	b303	t303
+P	p304	Number 1390
+O	o304	type_lid p304 p302
+T	t304	o304 b115
+B	b304	t304
+T	t305	o302 b303 b304
+B	b305	t305
+T	t306	o291 b301 b305
+B	b306	t306
+P	p306	String squash
+O	o306	resource p306
+P	p307	Number 3737
+P	p308	Number 3748
+O	o308	type_lid p307 p308
+P	p309	String squash_info
+O	o309	type_lid p309
+T	t309	o309
+B	b309	t309
+T	t310	o308 b309
+B	b310	t310
+P	p310	Number 3750
+P	p311	Number 3760
+O	o311	type_lid p310 p311
+P	p312	String squash_out
+O	o312	type_lid p312
+T	t312	o312
+B	b312	t312
+T	t313	o311 b312
+B	b313	t313
+T	t314	o306 b310 b313
+B	b314	t314
+P	p314	String sub
+O	o314	resource p314
+P	p315	Number 2524
+O	o315	type_lid p315 p229
+P	p316	String sub_resource_info
+O	o316	type_lid p316
+T	t316	o316
+B	b316	t316
+T	t317	o315 b316
+B	b317	t317
+P	p317	Number 2543
+P	p318	Number 2549
+O	o318	type_lid p317 p318
+T	t318	o318 b29
+B	b318	t318
+T	t319	o314 b317 b318
+B	b319	t319
+P	p319	String subst
+O	o319	resource p319
+P	p320	Number 4305
+P	p321	Number 4335
+O	o321	type_prod p320 p321
+P	p322	Number 4309
+O	o322	type_lid p320 p322
+T	t322	o322 b13
+B	b322	t322
+P	p323	Number 4313
+P	p324	Number 4334
+O	o324	type_fun p323 p324
+P	p325	Number 4317
+O	o325	type_lid p323 p325
+T	t325	o325 b13
+B	b325	t325
+P	p326	Number 4321
+O	o326	type_fun p326 p324
+P	p327	Number 4324
+O	o327	type_lid p326 p327
+T	t327	o327 b121
+B	b327	t327
+P	p328	Number 4328
+O	o328	type_lid p328 p324
+T	t328	o328 b29
+B	b328	t328
+T	t329	o326 b327 b328
+B	b329	t329
+T	t330	o324 b325 b329
+B	b330	t330
+T	t331	o11 b330 b17
+B	b331	t331
+T	t332	o11 b322 b331
+B	b332	t332
+T	t333	o321 b332
+B	b333	t333
+P	p333	Number 4337
+P	p334	Number 4358
+O	o334	type_fun p333 p334
+P	p335	Number 4341
+O	o335	type_lid p333 p335
+T	t335	o335 b13
+B	b335	t335
+P	p336	Number 4345
+O	o336	type_fun p336 p334
+P	p337	Number 4348
+O	o337	type_lid p336 p337
+T	t337	o337 b121
+B	b337	t337
+P	p338	Number 4352
+O	o338	type_lid p338 p334
+T	t338	o338 b29
+B	b338	t338
+T	t339	o336 b337 b338
+B	b339	t339
+T	t340	o334 b335 b339
+B	b340	t340
+T	t341	o319 b333 b340
+B	b341	t341
+P	p341	String toploop
+O	o341	resource p341
+P	p342	Number 1478
+O	o342	type_lid p177 p342
+P	p343	String item
+O	o343	type_lid p343
+T	t343	o343
+B	b343	t343
+T	t344	o342 b343
+B	b344	t344
+P	p344	Number 1480
+P	p345	Number 1502
+O	o345	type_fun p344 p345
+P	p346	Number 1489
+O	o346	type_apply p344 p346
+P	p347	Number 1485
+O	o347	type_lid p347 p346
+T	t347	o347 b104
+B	b347	t347
+P	p348	Number 1484
+O	o348	type_lid p344 p348
+T	t348	o348 b343
+B	b348	t348
+T	t349	o346 b347 b348
+B	b349	t349
+P	p349	Number 1493
+O	o349	type_lid p349 p345
+P	p350	String top_table
+O	o350	type_lid p350
+T	t350	o350
+B	b350	t350
+T	t351	o349 b350
+B	b351	t351
+T	t352	o345 b349 b351
+B	b352	t352
+T	t353	o341 b344 b352
+B	b353	t353
+P	p353	String typeinf
+O	o353	resource p353
+P	p354	Number 3323
+P	p355	Number 3344
+O	o355	type_lid p354 p355
+P	p356	String typeinf_resource_info
+O	o356	type_lid p356
+T	t356	o356
+B	b356	t356
+T	t357	o355 b356
+B	b357	t357
+P	p357	Number 3346
+P	p358	Number 3358
+O	o358	type_lid p357 p358
+P	p359	String typeinf_func
+O	o359	type_lid p359
+T	t359	o359
+B	b359	t359
+T	t360	o358 b359
+B	b360	t360
+T	t361	o353 b357 b360
+B	b361	t361
+P	p361	String typeinf_subst
+O	o361	resource p361
+P	p362	Number 2997
+P	p363	Number 3015
+O	o363	type_lid p362 p363
+P	p364	String typeinf_subst_info
+O	o364	type_lid p364
+T	t364	o364
+B	b364	t364
+T	t365	o363 b364
+B	b365	t365
+P	p365	Number 3017
+P	p366	Number 3034
+O	o366	type_lid p365 p366
+P	p367	String typeinf_subst_fun
+O	o367	type_lid p367
+T	t367	o367
+B	b367	t367
+T	t368	o366 b367
+B	b368	t368
+T	t369	o361 b365 b368
+B	b369	t369
+T	t370	o b369 b7
+B	b370	t370
+T	t371	o b361 b370
+B	b371	t371
+T	t372	o b353 b371
+B	b372	t372
+T	t373	o b341 b372
+B	b373	t373
+T	t374	o b319 b373
+B	b374	t374
+T	t375	o b314 b374
+B	b375	t375
+T	t376	o b306 b375
+B	b376	t376
+T	t377	o b291 b376
+B	b377	t377
+T	t378	o b283 b377
+B	b378	t378
+T	t379	o b272 b378
+B	b379	t379
+T	t380	o b263 b379
+B	b380	t380
+T	t381	o b255 b380
+B	b381	t381
+T	t382	o b249 b381
+B	b382	t382
+T	t383	o b240 b382
+B	b383	t383
+T	t384	o b232 b383
+B	b384	t384
+T	t385	o b217 b384
+B	b385	t385
+T	t386	o b208 b385
+B	b386	t386
+T	t387	o b199 b386
+B	b387	t387
+T	t388	o b190 b387
+B	b388	t388
+T	t389	o b181 b388
+B	b389	t389
+T	t390	o b171 b389
+B	b390	t390
+T	t391	o b163 b390
+B	b391	t391
+T	t392	o b152 b391
+B	b392	t392
+T	t393	o b135 b392
+B	b393	t393
+T	t394	o b97 b393
+B	b394	t394
+T	t395	o b86 b394
+B	b395	t395
+T	t396	o b73 b395
+B	b396	t396
+T	t397	o b60 b396
+B	b397	t397
+T	t398	o b48 b397
+B	b398	t398
+T	t399	o b40 b398
+B	b399	t399
+T	t400	o b22 b399
+B	b400	t400
+T	t401	o5 b8 b400
+B	b401	t401
+T	t402	o4 b401
+B	b402	t402
+P	p402	Number 785
+P	p403	Number 803
+O	o403	location p402 p403
+NSummary!summary_item	summary_item	summary_item Summary
+O	o404	summary_item
+NOcaml!str_open	str_open	str_open Ocaml
+P	p404	Number 790
+O	o405	str_open p404 p403
+NOcaml!string	string	string Ocaml
+P	p405	String Basic_tactics
+O	o406	string p405
+T	t406	o406
+B	b406	t406
+T	t407	o11 b406 b17
+B	b407	t407
+T	t408	o405 b407
+B	b408	t408
+T	t409	o404 b408
+B	b409	t409
+T	t410	o403 b409
+B	b410	t410
+P	p410	Number 921
+O	o410	location p410 p244
+NSummary!define_term	define_term	define_term Summary
+O	o411	define_term
+NSummary!shape_class	shape_class	shape_class Summary
+P	p411	Number 0
+O	o412	shape_class p411
+T	t412	o412
+B	b412	t412
+NSummary!ty_term	ty_term	ty_term Summary
+O	o413	ty_term
+NVirl5_ret	Virl5_ret	Virl5_ret NIL
+NVirl5_ret!rv5	rv5	rv5 Virl5_ret
+O	o414	rv5
+Vw	w	w\\ \\
+B	b414	w
+Vk	k	k\\ \\
+B	b415	k
+T	t415	o414 b414 b415
+B	b416	t415
+T	t416	o414
+B	b417	t416
+NSummary!ty_bterm	ty_bterm	ty_bterm Summary
+O	o417	ty_bterm
+NPerv!Term	Term	Term Perv
+O	o418	Term
+T	t418	o418
+B	b418	t418
+T	t419	o417 b7 b418
+B	b419	t419
+T	t420	o b419 b7
+B	b420	t420
+T	t421	o b419 b420
+B	b421	t421
+T	t422	o413 b416 b417 b7 b421 b418
+B	b422	t422
+NSummary!term_def	term_def	term_def Summary
+P	p422	String unfold_rv5
+O	o422	term_def p422
+NItt_union	Itt_union	Itt_union NIL
+NItt_union!decide	decide	decide Itt_union
+O	o423	decide
+NVirl5_step	Virl5_step	Virl5_step NIL
+NVirl5_step!aeval5	aeval5	aeval5 Virl5_step
+O	o424	aeval5
+T	t424	o424 b414
+B	b424	t424
+NVirl2_step	Virl2_step	Virl2_step NIL
+NVirl2_step!aeval2	aeval2	aeval2 Virl2_step
+O	o425	aeval2
+T	t425	o425 b415
+B	b425	t425
+NVirl5_step!capval	capval	capval Virl5_step
+O	o426	capval
+Nvar	var	var NIL
+P	p426	Var kv
+O	o427	var p426
+T	t427	o427
+B	b427	t427
+T	t428	o426 b427
+B	b428	t428
+NItt_union!inl	inl	inl Itt_union
+O	o428	inl
+NItt_dprod	Itt_dprod	Itt_dprod NIL
+NItt_dprod!pair	pair	pair Itt_dprod
+O	o429	pair
+P	p429	Var v
+O	o430	var p429
+T	t430	o430
+B	b430	t430
+P	p430	Var k1
+O	o431	var p430
+T	t431	o431
+B	b431	t431
+T	t432	o429 b430 b431
+B	b432	t432
+T	t433	o428 b432
+B	b433	t433 k1
+NItt_union!inr	inr	inr Itt_union
+O	o433	inr
+NBase_trivial	Base_trivial	Base_trivial NIL
+NBase_trivial!it	it	it Base_trivial
+O	o434	it
+T	t434	o434
+B	b434	t434
+T	t435	o433 b434
+B	b435	t435 x
+T	t436	o423 b428 b433 b435
+B	b436	t436 kv
+T	t437	o423 b425 b436 b435
+B	b437	t437 v
+T	t438	o423 b424 b437 b435
+B	b438	t438
+NSummary!public	public	public Summary
+O	o438	public
+T	t439	o438
+B	b439	t439
+T	t440	o422 b438 b7 b439
+B	b440	t440
+T	t441	o411 b412 b422 b440
+B	b441	t441
+T	t442	o410 b441
+B	b442	t442
+O	o442	location p411 p411
+NSummary!rule	rule	rule Summary
+P	p442	String rv5_0_wf
+O	o443	rule p442
+NSummary!meta_implies	meta_implies	meta_implies Summary
+O	o444	meta_implies
+NSummary!meta_theorem	meta_theorem	meta_theorem Summary
+O	o445	meta_theorem
+NBase_rewrite	Base_rewrite	Base_rewrite NIL
+NBase_rewrite!sequent_arg	sequent_arg	sequent_arg Base_rewrite
+O	o446	sequent_arg
+T	t446	o446
+C	h	H\\ \\
+NItt_equal	Itt_equal	Itt_equal NIL
+NItt_equal!equal	equal	equal Itt_equal
+O	o447	equal
+NItt_hoas_bterm	Itt_hoas_bterm	Itt_hoas_bterm NIL
+NItt_hoas_bterm!BTerm	BTerm	BTerm Itt_hoas_bterm
+O	o448	BTerm
+NItt_int_base	Itt_int_base	Itt_int_base NIL
+NItt_int_base!number	number	number Itt_int_base
+O	o449	number p411
+T	t449	o449
+B	b449	t449
+T	t450	o448 b449
+B	b450	t450
+Vw	w450	w\\ H\\
+B	b451	w450
+T	t451	o447 b450 b451 b451
+S	s	t446\\ h\\ t451
+B	b452	s
+T	t452	o445 b452
+B	b453	t452
+Vk	k453	k\\ H\\
+B	b454	k453
+T	t454	o447 b450 b454 b454
+S	s454	t446\\ h\\ t454
+B	b455	s454
+T	t455	o445 b455
+B	b456	t455
+NItt_union!union	union	union Itt_union
+O	o456	union
+NItt_dprod!prod	prod	prod Itt_dprod
+O	o457	prod
+T	t457	o457 b450 b450
+B	b457	t457
+NItt_unit	Itt_unit	Itt_unit NIL
+NItt_unit!unit	unit	unit Itt_unit
+O	o458	unit
+T	t458	o458
+B	b458	t458
+T	t459	o456 b457 b458
+B	b459	t459
+T	t460	o414 b451 b454
+B	b460	t460
+T	t461	o447 b459 b460 b460
+S	s461	t446\\ h\\ t461
+B	b461	s461
+T	t462	o445 b461
+B	b462	t462
+T	t463	o444 b456 b462
+B	b463	t463
+T	t464	o444 b453 b463
+B	b464	t464
+NSummary!interactive	interactive	interactive Summary
+O	o464	interactive
+NSummary!ext_rule	ext_rule	ext_rule Summary
+P	p464	String "(assumT 1 thenT assumT 2 thenT rw (higherC unfold_rv5) 0 thenT repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); decideEquality << Perv!bind{z. (BTerm{0} * BTerm{0}) + unit} >> << BTerm{0} + unit >> thenLT [completeT (aeval5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); idT; idT] thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); decideEquality << Perv!bind{z. (BTerm{0} * BTerm{0}) + unit} >> << BTerm{0} + unit >> thenLT [completeT (aeval2_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); idT; idT] thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); decideEquality << Perv!bind{z. (BTerm{0} * BTerm{0}) + unit} >> << BTerm{0} + unit >> thenLT [completeT (capval0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); idT; idT] thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); dT 0]))"
+O	o465	ext_rule p464
+NSummary!status_incomplete	status_incomplete	status_incomplete Summary
+O	o466	status_incomplete
+T	t466	o466
+B	b466	t466
+NSummary!ext_unjustified	ext_unjustified	ext_unjustified Summary
+O	o467	ext_unjustified
+NSummary!tactic_arg	tactic_arg	tactic_arg Summary
+P	p467	String main
+O	o468	tactic_arg p467
+NSummary!msequent	msequent	msequent Summary
+O	o469	msequent
+T	t469	o b455 b7
+B	b469	t469
+T	t470	o b452 b469
+B	b470	t470
+T	t471	o469 b461 b470
+B	b471	t471
+NSummary!arg_named	arg_named	arg_named Summary
+P	p471	String ййexclude
+O	o471	arg_named p471
+NSummary!arg_term	arg_term	arg_term Summary
+O	o472	arg_term
+NPerv!select	select	select Perv
+NItt_list2	Itt_list2	Itt_list2 NIL
+NItt_list2!intensional_wf	intensional_wf	intensional_wf Itt_list2
+P	p472	Token intensional_wf
+O	o473	select p472
+T	t473	o473
+B	b473	t473
+T	t474	o472 b473
+B	b474	t474
+T	t475	o471 b474
+B	b475	t475
+NItt_hoas_vector	Itt_hoas_vector	Itt_hoas_vector NIL
+NItt_hoas_vector!denormalize	denormalize	denormalize Itt_hoas_vector
+P	p475	Token denormalize
+O	o475	select p475
+T	t476	o475
+B	b476	t476
+T	t477	o472 b476
+B	b477	t477
+T	t478	o471 b477
+B	b478	t478
+NItt_hoas_relax	Itt_hoas_relax	Itt_hoas_relax NIL
+NItt_hoas_relax!relax	relax	relax Itt_hoas_relax
+P	p478	Token relax
+O	o478	select p478
+T	t479	o478
+B	b479	t479
+T	t480	o472 b479
+B	b480	t480
+T	t481	o471 b480
+B	b481	t481
+T	t482	o b481 b7
+B	b482	t482
+T	t483	o b478 b482
+B	b483	t483
+T	t484	o b475 b483
+B	b484	t484
+T	t485	o468 b471 b484
+B	b485	t485
+T	t486	o467 b485 b7
+B	b486	t486
+T	t487	o465 b466 b486 b7 b7
+B	b487	t487
+T	t488	o464 b487
+B	b488	t488
+NSummary!resource_defs	resource_defs	resource_defs Summary
+P	p488	Number 1109
+P	p489	Number 1117
+O	o489	resource_defs p488 p489 p152
+NOcaml!uid	uid	uid Ocaml
+P	p490	Number 1115
+O	o490	uid p490 p489
+P	p491	String []
+O	o491	uid p491
+T	t491	o491
+B	b491	t491
+T	t492	o490 b491
+B	b492	t492
+T	t493	o b492 b7
+B	b493	t493
+T	t494	o489 b439 b493
+B	b494	t494
+T	t495	o b494 b7
+B	b495	t495
+T	t496	o443 b7 b464 b488 b495
+B	b496	t496
+T	t497	o442 b496
+B	b497	t497
+P	p497	String retl1_0_wf
+O	o497	rule p497
+NVirl5_sig	Virl5_sig	Virl5_sig NIL
+NVirl5_sig!e_retl	e_retl	e_retl Virl5_sig
+O	o498	e_retl
+NVirl1_syntax	Virl1_syntax	Virl1_syntax NIL
+NVirl1_syntax!args_cons	args_cons	args_cons Virl1_syntax
+O	o499	args_cons
+NVirl1_syntax!args_nil	args_nil	args_nil Virl1_syntax
+O	o500	args_nil
+T	t500	o500
+B	b500	t500
+T	t501	o499 b454 b500
+B	b501	t501
+T	t502	o498 b451 b501
+B	b502	t502
+T	t503	o447 b450 b502 b502
+S	s503	t446\\ h\\ t503
+B	b503	s503
+T	t504	o445 b503
+B	b504	t504
+T	t505	o444 b456 b504
+B	b505	t505
+T	t506	o444 b453 b505
+B	b506	t506
+P	p506	String "(assumT 1 thenT assumT 2 thenT rw (sweepDnC (unfold_e_retl orelseC unfold_args_cons orelseC unfold_args_nil)) 0 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT); dT 0]))))"
+O	o506	ext_rule p506
+T	t507	o469 b503 b470
+B	b507	t507
+T	t508	o468 b507 b484
+B	b508	t508
+T	t509	o467 b508 b7
+B	b509	t509
+T	t510	o506 b466 b509 b7 b7
+B	b510	t510
+T	t511	o464 b510
+B	b511	t511
+P	p511	Number 1308
+P	p512	Number 1316
+O	o512	resource_defs p511 p512 p152
+P	p513	Number 1314
+O	o513	uid p513 p512
+T	t513	o513 b491
+B	b513	t513
+T	t514	o b513 b7
+B	b514	t514
+T	t515	o512 b439 b514
+B	b515	t515
+T	t516	o b515 b7
+B	b516	t516
+T	t517	o497 b7 b506 b511 b516
+B	b517	t517
+T	t518	o442 b517
+B	b518	t518
+P	p518	Number 1621
+P	p519	Number 2096
+O	o519	location p518 p519
+NVirl5_ret!rtrun5	rtrun5	rtrun5 Virl5_ret
+O	o520	rtrun5
+Vc0	c0	c0\\ \\
+B	b520	c0
+Vsf	sf	sf\\ \\
+B	b521	sf
+VR	R	R\\ \\
+B	b522	R
+T	t522	o520 b520 b521 b522
+B	b523	t522
+T	t523	o520
+B	b524	t523
+T	t524	o b419 b421
+B	b525	t524
+T	t525	o413 b523 b524 b7 b525 b418
+B	b526	t525
+P	p526	String unfold_rtrun5
+O	o526	term_def p526
+NItt_logic	Itt_logic	Itt_logic NIL
+NItt_logic!and	and	and Itt_logic
+O	o527	and
+NItt_logic!all	all	all Itt_logic
+O	o528	all
+NVirl2_store	Virl2_store	Virl2_store NIL
+NVirl2_store!Store	Store	Store Virl2_store
+O	o529	Store
+T	t529	o529
+B	b529	t529
+T	t530	o457 b450 b529
+B	b530	t530
+NItt_logic!implies	implies	implies Itt_logic
+O	o530	implies
+NVirl5_step!reach5	reach5	reach5 Virl5_step
+O	o531	reach5
+P	p531	Var c
+O	o532	var p531
+T	t532	o532
+B	b532	t532
+T	t533	o531 b520 b532
+B	b533	t533
+NItt_bool	Itt_bool	Itt_bool NIL
+NItt_bool!bool	bool	bool Itt_bool
+O	o533	bool
+T	t534	o533
+B	b534	t534
+NVirl5_frame	Virl5_frame	Virl5_frame NIL
+NVirl5_frame!stop5	stop5	stop5 Virl5_frame
+O	o534	stop5
+NItt_dprod!fst	fst	fst Itt_dprod
+O	o535	fst
+T	t535	o535 b532
+B	b535	t535
+T	t536	o534 b535
+B	b536	t536
+NItt_bool!bfalse	bfalse	bfalse Itt_bool
+O	o536	bfalse
+T	t537	o536
+B	b537	t537
+T	t538	o447 b534 b536 b537
+B	b538	t538
+NItt_logic!not	not	not Itt_logic
+O	o538	not
+NVirl5_step!is_fault5	is_fault5	is_fault5 Virl5_step
+O	o539	is_fault5
+T	t539	o539 b532
+B	b539	t539
+NItt_bool!btrue	btrue	btrue Itt_bool
+O	o540	btrue
+T	t540	o540
+B	b540	t540
+T	t541	o447 b534 b539 b540
+B	b541	t541
+T	t542	o538 b541
+B	b542	t542
+T	t543	o530 b538 b542
+B	b543	t543
+T	t544	o530 b533 b543
+B	b544	t544 c
+T	t545	o528 b530 b544
+B	b545	t545
+T	t546	o447 b534 b536 b540
+B	b546	t546
+NItt_logic!exists	exists	exists Itt_logic
+O	o546	exists
+P	p546	Var w
+O	o547	var p546
+T	t547	o547
+B	b547	t547
+P	p547	Var k
+O	o548	var p547
+T	t548	o548
+B	b548	t548
+T	t549	o499 b548 b500
+B	b549	t549
+T	t550	o498 b547 b549
+B	b550	t550
+T	t551	o447 b450 b535 b550
+B	b551	t551
+NVirl2_store!st_union	st_union	st_union Virl2_store
+O	o551	st_union
+NItt_dprod!snd	snd	snd Itt_dprod
+O	o552	snd
+T	t552	o552 b532
+B	b552	t552
+P	p552	Var s1
+O	o553	var p552
+T	t553	o553
+B	b553	t553
+T	t554	o551 b552 b553 b521
+B	b554	t554
+T	t555	o414 b547 b548
+B	b555	t555
+NVirl2_assert	Virl2_assert	Virl2_assert NIL
+NVirl2_assert!holds	holds	holds Virl2_assert
+O	o555	holds
+NItt_dfun	Itt_dfun	Itt_dfun NIL
+NItt_dfun!apply	apply	apply Itt_dfun
+O	o556	apply
+P	p556	Var p
+O	o557	var p556
+T	t557	o557
+B	b557	t557
+T	t558	o556 b522 b557
+B	b558	t558
+T	t559	o555 b558 b553
+B	b559	t559 p
+NItt_void	Itt_void	Itt_void NIL
+NItt_void!void	void	void Itt_void
+O	o559	void
+T	t560	o559
+B	b560	t560 x
+T	t561	o423 b555 b559 b560
+B	b561	t561
+T	t562	o527 b554 b561
+B	b562	t562 s1
+T	t563	o546 b529 b562
+B	b563	t563
+T	t564	o527 b551 b563
+B	b564	t564 k
+T	t565	o546 b450 b564
+B	b565	t565 w
+T	t566	o546 b450 b565
+B	b566	t566
+T	t567	o530 b546 b566
+B	b567	t567
+T	t568	o530 b533 b567
+B	b568	t568 c
+T	t569	o528 b530 b568
+B	b569	t569
+T	t570	o527 b545 b569
+B	b570	t570
+T	t571	o526 b570 b7 b439
+B	b571	t571
+T	t572	o411 b412 b526 b571
+B	b572	t572
+T	t573	o519 b572
+B	b573	t573
+P	p573	Number 2098
+P	p574	Number 2292
+O	o574	location p573 p574
+NVirl5_ret!rtriple5	rtriple5	rtriple5 Virl5_ret
+O	o575	rtriple5
+VP	P	P\\ \\
+B	b575	P
+Ve	e	e\\ \\
+B	b576	e
+T	t576	o575 b575 b576 b522
+B	b577	t576
+T	t577	o575
+B	b578	t577
+T	t578	o413 b577 b578 b7 b525 b418
+B	b579	t578
+P	p579	String unfold_rtriple5
+O	o579	term_def p579
+P	p580	Var s
+O	o580	var p580
+T	t580	o580
+B	b580	t580
+T	t581	o555 b575 b580
+B	b581	t581
+P	p581	Var s0
+O	o581	var p581
+T	t582	o581
+B	b582	t582
+P	p582	Var sf
+O	o582	var p582
+T	t583	o582
+B	b583	t583
+T	t584	o551 b582 b580 b583
+B	b584	t584
+NVirl2_store!store_ok	store_ok	store_ok Virl2_store
+O	o584	store_ok
+T	t585	o584 b582
+B	b585	t585
+T	t586	o429 b576 b582
+B	b586	t586
+T	t587	o520 b586 b583 b522
+B	b587	t587
+T	t588	o530 b585 b587
+B	b588	t588
+T	t589	o530 b584 b588
+B	b589	t589
+T	t590	o530 b581 b589
+B	b590	t590 s0
+T	t591	o528 b529 b590
+B	b591	t591 s
+T	t592	o528 b529 b591
+B	b592	t592 sf
+T	t593	o528 b529 b592
+B	b593	t593
+T	t594	o579 b593 b7 b439
+B	b594	t594
+T	t595	o411 b412 b579 b594
+B	b595	t595
+T	t596	o574 b595
+B	b596	t596
+P	p596	String rtrun5_wf
+O	o596	rule p596
+Vc0	c0596	c0\\ H\\
+B	b597	c0596
+T	t597	o447 b530 b597 b597
+S	s597	t446\\ h\\ t597
+B	b598	s597
+T	t598	o445 b598
+B	b599	t598
+Vsf	sf599	sf\\ H\\
+B	b600	sf599
+T	t600	o447 b529 b600 b600
+S	s600	t446\\ h\\ t600
+B	b601	s600
+T	t601	o445 b601
+B	b602	t601
+NItt_dfun!fun	fun	fun Itt_dfun
+O	o602	fun
+T	t602	o448
+B	b603	t602
+T	t603	o457 b603 b603
+B	b604	t603
+NVirl2_assert!Assn	Assn	Assn Virl2_assert
+O	o604	Assn
+T	t604	o604
+B	b605	t604 ""
+T	t605	o602 b604 b605
+B	b606	t605
+VR	R606	R\\ H\\
+B	b607	R606
+T	t607	o447 b606 b607 b607
+S	s607	t446\\ h\\ t607
+B	b608	s607
+T	t608	o445 b608
+B	b609	t608
+NItt_equal!type	type	type Itt_equal
+O	o609	type
+T	t609	o520 b597 b600 b607
+B	b610	t609
+T	t610	o609 b610
+S	s610	t446\\ h\\ t610
+B	b611	s610
+T	t611	o445 b611
+B	b612	t611
+T	t612	o444 b609 b612
+B	b613	t612
+T	t613	o444 b602 b613
+B	b614	t613
+T	t614	o444 b599 b614
+B	b615	t614
+P	p615	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (sweepDnC unfold_rtrun5) 0 thenT repeatT (firstT [completeT autoT; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); list_indEquality << Perv!bind{z. BTerm + unit} >> << list{BTerm} >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)); list_indEquality << Perv!bind{z. bool} >> << list{BTerm} >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenLT [completeT (capbase_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); idT; idT] thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)); decideEquality << Perv!bind{z. bool} >> << int + unit >> thenLT [completeT (lget_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); idT; idT] thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)); decideEquality << Perv!bind{z. bool} >> << list{BTerm} + unit >> thenLT [completeT (argev_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); idT; idT] thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)); decideEquality << Perv!bind{z. univ[1:l]} >> << (BTerm{0} * BTerm{0}) + unit >> thenLT [completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); idT; idT] thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)); completeT (aeval5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); completeT (is_fault5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); completeT (is_ifault0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); completeT (univTypeT << univ[1:l] >> thenT decideEquality << Perv!bind{z. univ[1:l]} >> << (BTerm{0} * BTerm{0}) + unit >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)) thenT tryT (rw (sweepDnC unfold_Assn) 4) thenT tryT (rw (sweepDnC unfold_holds) 0) thenT tryT (applyEquality << Store -> univ[1:l] >>) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT)) thenT tryT (applyEquality << (BTerm * BTerm) -> (Store -> univ[1:l]) >>) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))); dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_arrow5_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_lent_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op)) 0 thenT autoT))]))"
+O	o615	ext_rule p615
+T	t615	o b608 b7
+B	b616	t615
+T	t616	o b601 b616
+B	b617	t616
+T	t617	o b598 b617
+B	b618	t617
+T	t618	o469 b611 b618
+B	b619	t618
+T	t619	o468 b619 b484
+B	b620	t619
+T	t620	o467 b620 b7
+B	b621	t620
+T	t621	o615 b466 b621 b7 b7
+B	b622	t621
+T	t622	o464 b622
+B	b623	t622
+P	p623	Number 2319
+P	p624	Number 2327
+O	o624	resource_defs p623 p624 p152
+P	p625	Number 2325
+O	o625	uid p625 p624
+T	t625	o625 b491
+B	b625	t625
+T	t626	o b625 b7
+B	b626	t626
+T	t627	o624 b439 b626
+B	b627	t627
+T	t628	o b627 b7
+B	b628	t628
+T	t629	o596 b7 b615 b623 b628
+B	b629	t629
+T	t630	o442 b629
+B	b630	t630
+P	p630	String rtriple5_wf
+O	o630	rule p630
+B	b631	t604
+VP	P631	P\\ H\\
+B	b632	P631
+T	t632	o447 b631 b632 b632
+S	s632	t446\\ h\\ t632
+B	b633	s632
+T	t633	o445 b633
+B	b634	t633
+Ve	e634	e\\ H\\
+B	b635	e634
+T	t635	o447 b450 b635 b635
+S	s635	t446\\ h\\ t635
+B	b636	s635
+T	t636	o445 b636
+B	b637	t636
+T	t637	o575 b632 b635 b607
+B	b638	t637
+T	t638	o609 b638
+S	s638	t446\\ h\\ t638
+B	b639	s638
+T	t639	o445 b639
+B	b640	t639
+T	t640	o444 b609 b640
+B	b641	t640
+T	t641	o444 b637 b641
+B	b642	t641
+T	t642	o444 b634 b642
+B	b643	t642
+P	p643	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (sweepDnC unfold_rtriple5) 0 thenT repeatT (firstT [completeT autoT; completeT (rtrun5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))]))"
+O	o643	ext_rule p643
+T	t643	o b636 b616
+B	b644	t643
+T	t644	o b633 b644
+B	b645	t644
+T	t645	o469 b639 b645
+B	b646	t645
+T	t646	o468 b646 b484
+B	b647	t646
+T	t647	o467 b647 b7
+B	b648	t647
+T	t648	o643 b466 b648 b7 b7
+B	b649	t648
+T	t649	o464 b649
+B	b650	t649
+P	p650	Number 2569
+P	p651	Number 2577
+O	o651	resource_defs p650 p651 p152
+P	p652	Number 2575
+O	o652	uid p652 p651
+T	t652	o652 b491
+B	b652	t652
+T	t653	o b652 b7
+B	b653	t653
+T	t654	o651 b439 b653
+B	b654	t654
+T	t655	o b654 b7
+B	b655	t655
+T	t656	o630 b7 b643 b650 b655
+B	b656	t656
+T	t657	o442 b656
+B	b657	t657
+P	p657	String rtriple5_elim
+O	o657	rule p657
+NSummary!term_param	term_param	term_param Summary
+O	o658	term_param
+T	t658	o658 b632
+B	b658	t658
+Vs	s658	s\\ H\\
+B	b659	s658
+T	t659	o658 b659
+B	b660	t659
+T	t660	o b660 b7
+B	b661	t660
+T	t661	o b658 b661
+B	b662	t661
+T	t662	o447 b529 b659 b659
+S	s662	t446\\ h\\ t662
+B	b663	s662
+T	t663	o445 b663
+B	b664	t663
+Vs0	s0	s0\\ H\\
+B	b665	s0
+T	t665	o447 b529 b665 b665
+S	s665	t446\\ h\\ t665
+B	b666	s665
+T	t666	o445 b666
+B	b667	t666
+S	s667	t446\\ h\\ t637
+B	b668	s667
+T	t668	o445 b668
+B	b669	t668
+T	t669	o555 b632 b659
+S	s669	t446\\ h\\ t669
+B	b670	s669
+T	t670	o445 b670
+B	b671	t670
+T	t671	o551 b665 b659 b600
+S	s671	t446\\ h\\ t671
+B	b672	s671
+T	t672	o445 b672
+B	b673	t672
+T	t673	o584 b665
+S	s673	t446\\ h\\ t673
+B	b674	s673
+T	t674	o445 b674
+B	b675	t674
+T	t675	o429 b635 b665
+B	b676	t675
+T	t676	o520 b676 b600 b607
+S	s676	t446\\ h\\ t676
+B	b677	s676
+T	t677	o445 b677
+B	b678	t677
+T	t678	o444 b675 b678
+B	b679	t678
+T	t679	o444 b673 b679
+B	b680	t679
+T	t680	o444 b671 b680
+B	b681	t680
+T	t681	o444 b669 b681
+B	b682	t681
+T	t682	o444 b602 b682
+B	b683	t682
+T	t683	o444 b667 b683
+B	b684	t683
+T	t684	o444 b664 b684
+B	b685	t684
+T	t685	o444 b637 b685
+B	b686	t685
+P	p686	String "(assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT rw (higherC unfold_rtriple5) 2 thenT instHypT [<< 'sf >>; << 's >>; << 's0 >>] 2 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))"
+O	o686	ext_rule p686
+T	t686	o b674 b7
+B	b687	t686
+T	t687	o b672 b687
+B	b688	t687
+T	t688	o b670 b688
+B	b689	t688
+T	t689	o b668 b689
+B	b690	t689
+T	t690	o b601 b690
+B	b691	t690
+T	t691	o b666 b691
+B	b692	t691
+T	t692	o b663 b692
+B	b693	t692
+T	t693	o b636 b693
+B	b694	t693
+T	t694	o469 b677 b694
+B	b695	t694
+T	t695	o468 b695 b484
+B	b696	t695
+T	t696	o467 b696 b7
+B	b697	t696
+T	t697	o686 b466 b697 b7 b7
+B	b698	t697
+T	t698	o464 b698
+B	b699	t698
+T	t699	o657 b662 b686 b699 b7
+B	b700	t699
+T	t700	o442 b700
+B	b701	t700
+P	p701	String rtriple5_intro
+O	o701	rule p701
+H	h701	sf t529
+H	h702	s t529
+H	h703	s0 t529
+T	t703	o555 b632 b580
+H	h704	"" t703
+H	h705	_1 t584
+H	h706	_2 t585
+T	t706	o429 b635 b582
+B	b706	t706
+T	t707	o520 b706 b583 b607
+S	s707	t446\\ h h701 h702 h703 h704 h705 h706\\ t707
+B	b707	s707
+T	t708	o445 b707
+B	b708	t708
+T	t709	o444 b708 b669
+B	b709	t709
+T	t710	o444 b609 b709
+B	b710	t710
+T	t711	o444 b637 b710
+B	b711	t711
+T	t712	o444 b634 b711
+B	b712	t712
+P	p712	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT rw (higherC unfold_rtriple5) 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenMT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenMT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenMT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenMT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenMT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))"
+O	o712	ext_rule p712
+P	p713	String ""
+O	o713	tactic_arg p713
+T	t713	o b707 b7
+B	b713	t713
+T	t714	o b608 b713
+B	b714	t714
+T	t715	o b636 b714
+B	b715	t715
+T	t716	o b633 b715
+B	b716	t716
+T	t717	o469 b668 b716
+B	b717	t717
+T	t718	o713 b717 b484
+B	b718	t718
+T	t719	o467 b718 b7
+B	b719	t719
+T	t720	o712 b466 b719 b7 b7
+B	b720	t720
+T	t721	o464 b720
+B	b721	t721
+T	t722	o701 b7 b712 b721 b7
+B	b722	t722
+T	t723	o442 b722
+B	b723	t723
+P	p723	String sum0_sq
+O	o723	rule p723
+T	t724	o456 b450 b458
+B	b724	t724
+Vx	x	x\\ H\\
+B	b725	x
+T	t725	o447 b724 b725 b725
+S	s725	t446\\ h\\ t725
+B	b726	s725
+T	t726	o445 b726
+B	b727	t726
+Vy	y	y\\ H\\
+B	b728	y
+T	t728	o447 b724 b725 b728
+S	s728	t446\\ h\\ t728
+B	b729	s728
+T	t729	o445 b729
+B	b730	t729
+NPerv!rewrite	rewrite	rewrite Perv
+O	o730	rewrite
+T	t730	o730 b725 b728
+S	s730	t446\\ h\\ t730
+B	b731	s730
+T	t731	o445 b731
+B	b732	t731
+T	t732	o444 b730 b732
+B	b733	t732
+T	t733	o444 b727 b733
+B	b734	t733
+P	p734	String "(sqsimple_sq << BTerm{0} + unit >> thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))])"
+O	o734	ext_rule p734
+T	t734	o b729 b7
+B	b735	t734
+T	t735	o b726 b735
+B	b736	t735
+T	t736	o469 b731 b736
+B	b737	t736
+T	t737	o468 b737 b484
+B	b738	t737
+T	t738	o467 b738 b7
+B	b739	t738
+T	t739	o734 b466 b739 b7 b7
+B	b740	t739
+T	t740	o464 b740
+B	b741	t740
+T	t741	o723 b7 b734 b741 b7
+B	b742	t741
+T	t742	o442 b742
+B	b743	t742
+P	p743	String sum2_sq
+O	o743	rule p743
+T	t743	o447 b459 b725 b725
+S	s743	t446\\ h\\ t743
+B	b744	s743
+T	t744	o445 b744
+B	b745	t744
+T	t745	o447 b459 b725 b728
+S	s745	t446\\ h\\ t745
+B	b746	s745
+T	t746	o445 b746
+B	b747	t746
+T	t747	o444 b747 b732
+B	b748	t747
+T	t748	o444 b745 b748
+B	b749	t748
+P	p749	String "(sqsimple_sq << (BTerm{0} * BTerm{0}) + unit >> thenLT [tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)])); tryT (completeT (firstT [completeT autoT; completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op) thenC sweepDnC unfold_tvar_op) 0 thenT autoT); completeT (onSomeHypT nthHypT)]))])"
+O	o749	ext_rule p749
+T	t749	o b746 b7
+B	b750	t749
+T	t750	o b744 b750
+B	b751	t750
+T	t751	o469 b731 b751
+B	b752	t751
+T	t752	o468 b752 b484
+B	b753	t752
+T	t753	o467 b753 b7
+B	b754	t753
+T	t754	o749 b466 b754 b7 b7
+B	b755	t754
+T	t755	o464 b755
+B	b756	t755
+T	t756	o743 b7 b749 b756 b7
+B	b757	t756
+T	t757	o442 b757
+B	b758	t757
+P	p758	String call1_rv_step
+O	o758	rule p758
+H	h758	v1 t450
+H	h759	k2 t450
+P	p759	Var v1
+O	o759	var p759
+T	t759	o759
+P	p760	Var k2
+O	o760	var p760
+T	t760	o760
+Ve2	e2	e2\\ H\\ t759 t760
+B	b760	e2
+T	t761	o447 b450 b760 b760
+S	s761	t446\\ h h758 h759\\ t761
+B	b761	s761
+T	t762	o445 b761
+B	b762	t762
+T	t763	o456 b530 b458
+B	b763	t763
+NVirl5_step!l5step	l5step	l5step Virl5_step
+O	o763	l5step
+NVirl5_sig!e_call1	e_call1	e_call1 Virl5_sig
+O	o764	e_call1
+Vty	ty	ty\\ H\\
+B	b764	ty
+Vav	av	av\\ H\\
+B	b765	av
+Vkv	kv	kv\\ H\\
+B	b766	kv
+P	p766	Var x
+O	o766	var p766
+T	t766	o766
+P	p767	Var y
+O	o767	var p767
+T	t767	o767
+Ve2	e2767	e2\\ H\\ t766 t767
+B	b767	e2767 x y
+T	t768	o764 b764 b502 b765 b766 b767
+B	b768	t768
+T	t769	o429 b768 b659
+B	b769	t769
+T	t770	o763 b769
+B	b770	t770
+NItt_hoas_base	Itt_hoas_base	Itt_hoas_base NIL
+NItt_hoas_base!subst	subst	subst Itt_hoas_base
+O	o770	subst
+NItt_hoas_base!bind	bind	bind Itt_hoas_base
+O	o771	bind
+B	b771	e2767 y
+T	t771	o771 b771
+B	b772	t771 x
+T	t772	o771 b772
+B	b773	t772
+T	t773	o535 b557
+B	b774	t773
+T	t774	o770 b773 b774
+B	b775	t774
+T	t775	o552 b557
+B	b776	t775
+T	t776	o770 b775 b776
+B	b777	t776
+T	t777	o429 b777 b659
+B	b778	t777
+T	t778	o428 b778
+B	b779	t778 p
+T	t779	o423 b460 b779 b435
+B	b780	t779
+T	t780	o447 b763 b770 b780
+S	s780	t446\\ h\\ t780
+B	b781	s780
+T	t781	o445 b781
+B	b782	t781
+T	t782	o444 b762 b782
+B	b783	t782
+T	t783	o444 b664 b783
+B	b784	t783
+T	t784	o444 b456 b784
+B	b785	t784
+T	t785	o444 b453 b785
+B	b786	t785
+P	p786	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT rw (higherC step5_call1_retl thenC reduceC) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT rw (higherC unfold_rv5 thenC reduceC) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT sum_cases << aeval5{'w} >> << BTerm{0} >> thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); aeval5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); (assertT << aeval5{'w} ~ inl{'a} >> thenAT (sum0_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 7])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT sum_cases << aeval2{'k} >> << BTerm{0} >> thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); aeval2_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); (assertT << aeval2{'k} ~ inl{'a1} >> thenAT (sum0_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 10])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT rw (higherC unfold_l1of thenC reduceC) 0 thenT sum_cases << capval{'a1} >> << BTerm{0} >> thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); capval0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); (assertT << capval{'a1} ~ inl{'a2} >> thenAT (sum0_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 13])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT instHypT [<< 'a >>; << 'a2 >>] 5 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); (assertT << capval{'a1} ~ inr{it} >> thenAT (sum0_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 12])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))]; (assertT << aeval2{'k} ~ inr{it} >> thenAT (sum0_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 9])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))]; (assertT << aeval5{'w} ~ inr{it} >> thenAT (sum0_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 6])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))])"
+O	o786	ext_rule p786
+T	t786	o b761 b7
+B	b787	t786
+T	t787	o b663 b787
+B	b788	t787
+T	t788	o b455 b788
+B	b789	t788
+T	t789	o b452 b789
+B	b790	t789
+T	t790	o469 b781 b790
+B	b791	t790
+T	t791	o713 b791 b484
+B	b792	t791
+T	t792	o467 b792 b7
+B	b793	t792
+T	t793	o786 b466 b793 b7 b7
+B	b794	t793
+T	t794	o464 b794
+B	b795	t794
+T	t795	o758 b7 b786 b795 b7
+B	b796	t795
+T	t796	o442 b796
+B	b797	t796
+NSummary!rewrite	rewrite797	rewrite Summary
+P	p797	String stop5_call1
+O	o797	rewrite797 p797
+Vty	ty797	ty\\ \\
+B	b798	ty797
+Ve1	e1	e1\\ \\
+B	b799	e1
+Vav	av799	av\\ \\
+B	b800	av799
+Vkv	kv800	kv\\ \\
+B	b801	kv800
+Ve2	e2801	e2\\ \\ t766 t767
+B	b802	e2801 x y
+T	t802	o764 b798 b799 b800 b801 b802
+B	b803	t802
+T	t803	o534 b803
+B	b804	t803
+P	p804	String "(rw (sweepDnC (unfold_stop5 orelseC unfold_isretl5 orelseC unfold_islf1 orelseC unfold_is_terminal)) 0 thenT rw (repeatC (sweepDnC (unfold_ty_int orelseC unfold_ty_bool orelseC unfold_ty_arrow orelseC unfold_num_z orelseC unfold_num_b0 orelseC unfold_num_b1 orelseC unfold_num_neg orelseC unfold_a_true orelseC unfold_a_false orelseC unfold_args_nil orelseC unfold_args_cons orelseC unfold_a_prim orelseC unfold_a_lam orelseC unfold_a_fix orelseC unfold_e_ret orelseC unfold_e_let orelseC unfold_e_eff orelseC unfold_e_app orelseC unfold_e_if orelseC unfold_a_prim2 orelseC unfold_a_prim1 orelseC unfold_lit0 orelseC unfold_lit1 orelseC unfold_lit2 orelseC unfold_lit3 orelseC unfold_lit4 orelseC unfold_lit5 orelseC unfold_lit7 orelseC unfold_lit8 orelseC unfold_lit10 orelseC unfold_lit40 orelseC unfold_k1 orelseC unfold_k2 orelseC unfold_k3 orelseC unfold_k4 orelseC unfold_k5 orelseC unfold_capv orelseC unfold_a_unit orelseC unfold_aeval2 orelseC unfold_aeval5 orelseC unfold_e_call1 orelseC unfold_e_call2 orelseC unfold_e_lam1 orelseC unfold_e_lam2 orelseC unfold_e_fix1 orelseC unfold_e_fix2 orelseC unfold_e_retl orelseC unfold_enter1 orelseC unfold_enter2 orelseC unfold_capval)) thenC reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op) thenC reduceC) 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op)) 0 thenT autoT)))"
+O	o804	ext_rule p804
+Ve1	e1804	e1\\ H\\
+B	b805	e1804
+T	t805	o764 b764 b805 b765 b766 b767
+B	b806	t805
+T	t806	o534 b806
+B	b807	t806
+T	t807	o730 b807 b537
+S	s807	t446\\ h\\ t807
+B	b808	s807
+T	t808	o469 b808 b7
+B	b809	t808
+T	t809	o468 b809 b484
+B	b810	t809
+T	t810	o467 b810 b7
+B	b811	t810
+T	t811	o804 b466 b811 b7 b7
+B	b812	t811
+T	t812	o464 b812
+B	b813	t812
+T	t813	o797 b804 b537 b813 b7
+B	b814	t813
+T	t814	o442 b814
+B	b815	t814
+P	p815	String stop5_retl_t
+O	o815	rewrite797 p815
+Vds	ds	ds\\ \\
+B	b816	ds
+T	t816	o498 b414 b816
+B	b817	t816
+T	t817	o534 b817
+B	b818	t817
+Vds	ds818	ds\\ H\\
+B	b819	ds818
+T	t819	o498 b451 b819
+B	b820	t819
+T	t820	o534 b820
+B	b821	t820
+T	t821	o730 b821 b540
+S	s821	t446\\ h\\ t821
+B	b822	s821
+T	t822	o469 b822 b7
+B	b823	t822
+T	t823	o468 b823 b484
+B	b824	t823
+T	t824	o467 b824 b7
+B	b825	t824
+T	t825	o804 b466 b825 b7 b7
+B	b826	t825
+T	t826	o464 b826
+B	b827	t826
+T	t827	o815 b818 b540 b827 b7
+B	b828	t827
+T	t828	o442 b828
+B	b829	t828
+P	p829	String step5_retl
+O	o829	rewrite797 p829
+Vs	s829	s\\ \\
+B	b830	s829
+T	t830	o429 b817 b830
+B	b831	t830
+T	t831	o763 b831
+B	b832	t831
+B	b833	t435
+P	p833	String "(rw (addrC [1] (unfold_l5step thenC addrC [1] reduce_fix thenC reduceC thenC repeatC (sweepDnC (unfold_ty_int orelseC unfold_ty_bool orelseC unfold_ty_arrow orelseC unfold_num_z orelseC unfold_num_b0 orelseC unfold_num_b1 orelseC unfold_num_neg orelseC unfold_a_true orelseC unfold_a_false orelseC unfold_args_nil orelseC unfold_args_cons orelseC unfold_a_prim orelseC unfold_a_lam orelseC unfold_a_fix orelseC unfold_e_ret orelseC unfold_e_let orelseC unfold_e_eff orelseC unfold_e_app orelseC unfold_e_if orelseC unfold_a_prim2 orelseC unfold_a_prim1 orelseC unfold_lit0 orelseC unfold_lit1 orelseC unfold_lit2 orelseC unfold_lit3 orelseC unfold_lit4 orelseC unfold_lit5 orelseC unfold_lit7 orelseC unfold_lit8 orelseC unfold_lit10 orelseC unfold_lit40 orelseC unfold_k1 orelseC unfold_k2 orelseC unfold_k3 orelseC unfold_k4 orelseC unfold_k5 orelseC unfold_capv orelseC unfold_a_unit orelseC unfold_aeval2 orelseC unfold_aeval5 orelseC unfold_e_call1 orelseC unfold_e_call2 orelseC unfold_e_lam1 orelseC unfold_e_lam2 orelseC unfold_e_fix1 orelseC unfold_e_fix2 orelseC unfold_e_retl orelseC unfold_enter1 orelseC unfold_enter2 orelseC unfold_capval)) thenC reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op) thenC reduceC)) 0 thenT rw (sweepDnC unfold_l5step) 0 thenT rw (repeatC (sweepDnC (unfold_ty_int orelseC unfold_ty_bool orelseC unfold_ty_arrow orelseC unfold_num_z orelseC unfold_num_b0 orelseC unfold_num_b1 orelseC unfold_num_neg orelseC unfold_a_true orelseC unfold_a_false orelseC unfold_args_nil orelseC unfold_args_cons orelseC unfold_a_prim orelseC unfold_a_lam orelseC unfold_a_fix orelseC unfold_e_ret orelseC unfold_e_let orelseC unfold_e_eff orelseC unfold_e_app orelseC unfold_e_if orelseC unfold_a_prim2 orelseC unfold_a_prim1 orelseC unfold_lit0 orelseC unfold_lit1 orelseC unfold_lit2 orelseC unfold_lit3 orelseC unfold_lit4 orelseC unfold_lit5 orelseC unfold_lit7 orelseC unfold_lit8 orelseC unfold_lit10 orelseC unfold_lit40 orelseC unfold_k1 orelseC unfold_k2 orelseC unfold_k3 orelseC unfold_k4 orelseC unfold_k5 orelseC unfold_capv orelseC unfold_a_unit orelseC unfold_aeval2 orelseC unfold_aeval5 orelseC unfold_e_call1 orelseC unfold_e_call2 orelseC unfold_e_lam1 orelseC unfold_e_lam2 orelseC unfold_e_fix1 orelseC unfold_e_fix2 orelseC unfold_e_retl orelseC unfold_enter1 orelseC unfold_enter2 orelseC unfold_capval)) thenC reduceC thenC sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op) thenC reduceC) 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (sweepDnC (unfold_is_num_op orelseC unfold_arrow_op orelseC unfold_int_op orelseC unfold_bool_op orelseC unfold_num_z_op orelseC unfold_num_b0_op orelseC unfold_num_b1_op orelseC unfold_num_neg_op orelseC unfold_true_op orelseC unfold_false_op orelseC unfold_prim_op orelseC unfold_lam_op orelseC unfold_fix_op orelseC unfold_nil_op orelseC unfold_cons_op orelseC unfold_ret_op orelseC unfold_let_op orelseC unfold_eff_op orelseC unfold_app_op orelseC unfold_if_op orelseC unfold_add_op orelseC unfold_sub_op orelseC unfold_mul_op orelseC unfold_lt_op orelseC unfold_le_op orelseC unfold_eq_op orelseC unfold_and_op orelseC unfold_or_op orelseC unfold_not_op orelseC unfold_unit_op orelseC unfold_cap_op orelseC unfold_alloc_op orelseC unfold_load_op orelseC unfold_store_op orelseC unfold_free_op orelseC unfold_unit_val_op orelseC unfold_capv_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op orelseC unfold_lam1_op orelseC unfold_lam2_op orelseC unfold_fix1_op orelseC unfold_fix2_op orelseC unfold_retl_op orelseC unfold_call1_op orelseC unfold_call2_op orelseC unfold_arrow5_op orelseC unfold_lent_op)) 0 thenT autoT)))"
+O	o833	ext_rule p833
+T	t833	o429 b820 b659
+B	b834	t833
+T	t834	o763 b834
+B	b835	t834
+T	t835	o730 b835 b833
+S	s835	t446\\ h\\ t835
+B	b836	s835
+T	t836	o469 b836 b7
+B	b837	t836
+T	t837	o468 b837 b484
+B	b838	t837
+T	t838	o467 b838 b7
+B	b839	t838
+T	t839	o833 b466 b839 b7 b7
+B	b840	t839
+T	t840	o464 b840
+B	b841	t840
+T	t841	o829 b832 b833 b841 b7
+B	b842	t841
+T	t842	o442 b842
+B	b843	t842
+P	p843	String reach5_stuck
+O	o843	rule p843
+Vc	c	c\\ H\\
+B	b844	c
+T	t844	o447 b530 b844 b844
+S	s844	t446\\ h\\ t844
+B	b845	s844
+T	t845	o445 b845
+B	b846	t845
+Vd	d	d\\ H\\
+B	b847	d
+T	t847	o447 b530 b847 b847
+S	s847	t446\\ h\\ t847
+B	b848	s847
+T	t848	o445 b848
+B	b849	t848
+NVirl1_step	Virl1_step	Virl1_step NIL
+NVirl1_step!is_terminal	is_terminal	is_terminal Virl1_step
+O	o849	is_terminal
+T	t849	o535 b844
+B	b850	t849
+T	t850	o849 b850
+B	b851	t850
+T	t851	o447 b534 b851 b537
+S	s851	t446\\ h\\ t851
+B	b852	s851
+T	t852	o445 b852
+B	b853	t852
+T	t853	o763 b844
+B	b854	t853
+T	t854	o447 b763 b854 b833
+S	s854	t446\\ h\\ t854
+B	b855	s854
+T	t855	o445 b855
+B	b856	t855
+T	t856	o531 b844 b847
+S	s856	t446\\ h\\ t856
+B	b857	s856
+T	t857	o445 b857
+B	b858	t857
+T	t858	o447 b530 b847 b844
+S	s858	t446\\ h\\ t858
+B	b859	s858
+T	t859	o445 b859
+B	b860	t859
+T	t860	o444 b858 b860
+B	b861	t860
+T	t861	o444 b856 b861
+B	b862	t861
+T	t862	o444 b853 b862
+B	b863	t862
+T	t863	o444 b849 b863
+B	b864	t863
+T	t864	o444 b846 b864
+B	b865	t864
+P	p865	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT rw (higherC unfold_reach5) 6 thenT dT 6 thenT assertT << all m: nat. (l5iter{'m; 'c} = inl{'c} in (BTerm{0} * Store) + unit or l5iter{'m; 'c} = inr{it} in (BTerm{0} * Store) + unit) >> thenLT [dT 0 thenWT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT dT (-1) thenLT [rw (sweepDnC unfold_l5iter thenC reduceC) 0 thenT selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); rw (higherC iter5_succ) 0 thenAT (tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))) thenMT dT 9 thenLT [(assertT << l5iter{'m1; 'c} ~ inl{'c} >> thenAT (cfg_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 9])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT (assertT << is_terminal{fst{'c}} ~ bfalse >> thenAT (boolSqequal thenT nthHypT 4)) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT (assertT << l5step{'c} ~ inr{it} >> thenAT (cfg_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 5])) thenMT rw (higherC (hypC (-1))) 0 thenT selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); (assertT << l5iter{'m1; 'c} ~ inr{it} >> thenAT (cfg_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 9])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))]]; instHypT [<< 'n >>] 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)) thenMT dT (-1) thenLT [(assertT << l5iter{'n; 'c} ~ inl{'c} >> thenAT (cfg_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 9])) thenMT rw (higherC (hypC (-1))) 7 thenT inl_inj thenT firstT [completeT (equalitySym thenT nthHypT 7); completeT (nthHypT 7)]; (assertT << l5iter{'n; 'c} ~ inr{it} >> thenAT (cfg_sq thenLT [tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 9])) thenMT rw (higherC (hypC (-1))) 7 thenT dT 7]])"
+O	o865	ext_rule p865
+T	t865	o b857 b7
+B	b866	t865
+T	t866	o b855 b866
+B	b867	t866
+T	t867	o b852 b867
+B	b868	t867
+T	t868	o b848 b868
+B	b869	t868
+T	t869	o b845 b869
+B	b870	t869
+T	t870	o469 b859 b870
+B	b871	t870
+T	t871	o468 b871 b484
+B	b872	t871
+T	t872	o467 b872 b7
+B	b873	t872
+T	t873	o865 b466 b873 b7 b7
+B	b874	t873
+T	t874	o464 b874
+B	b875	t874
+T	t875	o843 b7 b865 b875 b7
+B	b876	t875
+T	t876	o442 b876
+B	b877	t876
+P	p877	String call5_nofault1
+O	o877	rule p877
+T	t877	o658 b607
+B	b878	t877
+T	t878	o658 b805
+B	b879	t878
+T	t879	o658 b665
+B	b880	t879
+T	t880	o658 b600
+B	b881	t880
+T	t881	o b881 b7
+B	b882	t881
+T	t882	o b880 b882
+B	b883	t882
+T	t883	o b879 b883
+B	b884	t883
+T	t884	o b878 b884
+B	b885	t884
+T	t885	o447 b450 b805 b805
+S	s885	t446\\ h\\ t885
+B	b886	s885
+T	t886	o445 b886
+B	b887	t886
+Vc1	c1	c1\\ H\\
+B	b888	c1
+T	t888	o447 b530 b888 b888
+S	s888	t446\\ h\\ t888
+B	b889	s888
+T	t889	o445 b889
+B	b890	t889
+H	h890	z t450
+P	p890	Var z
+O	o890	var p890
+T	t890	o890
+B	b891	t890
+T	t891	o764 b764 b891 b765 b766 b767
+B	b892	t891
+T	t892	o447 b450 b892 b892
+S	s892	t446\\ h h890\\ t892
+B	b893	s892
+T	t893	o445 b893
+B	b894	t893
+H	h894	v t450
+H	h895	k t450
+Ve2	e2895	e2\\ H\\ t430 t548
+B	b895	e2895
+T	t895	o447 b450 b895 b895
+S	s895	t446\\ h h894 h895\\ t895
+B	b896	s895
+T	t896	o445 b896
+B	b897	t896
+T	t897	o429 b805 b665
+B	b898	t897
+T	t898	o520 b898 b600 b607
+S	s898	t446\\ h\\ t898
+B	b899	s898
+T	t899	o445 b899
+B	b900	t899
+T	t900	o531 b898 b888
+S	s900	t446\\ h\\ t900
+B	b901	s900
+T	t901	o445 b901
+B	b902	t901
+T	t902	o535 b888
+B	b903	t902
+T	t903	o764 b764 b903 b765 b766 b767
+B	b904	t903
+T	t904	o552 b888
+B	b905	t904
+T	t905	o429 b904 b905
+B	b906	t905
+T	t906	o539 b906
+B	b907	t906
+T	t907	o447 b534 b907 b540
+B	b908	t907
+T	t908	o538 b908
+S	s908	t446\\ h\\ t908
+B	b909	s908
+T	t909	o445 b909
+B	b910	t909
+T	t910	o444 b902 b910
+B	b911	t910
+T	t911	o444 b900 b911
+B	b912	t911
+T	t912	o444 b897 b912
+B	b913	t912
+T	t913	o444 b894 b913
+B	b914	t913
+T	t914	o444 b609 b914
+B	b915	t914
+T	t915	o444 b890 b915
+B	b916	t915
+T	t916	o444 b602 b916
+B	b917	t916
+T	t917	o444 b667 b917
+B	b918	t917
+T	t918	o444 b887 b918
+B	b919	t918
+P	p919	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 8 thenT assumT 9 thenT rw (higherC unfold_rtrun5) 7 thenT dT 7 thenT assertT << all p: BTerm{0} * Store. (reach5{('e1, 's0); 'p} => \"not\"{is_fault5{(e_call1{'ty; fst{'p}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'p})} = btrue in bool}) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 10 thenT rw (sweepDnC unfold_is_fault5 thenC reduceC) 0 thenAT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (assertT << stop5{'u} = btrue in bool or stop5{'u} = bfalse in bool >> thenLT [assertT << all z: bool. ('z = btrue in bool or 'z = bfalse in bool) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (dT (-1) thenLT [selT 1 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); selT 2 (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))]); instHypT [<< stop5{'u} >>] (-1) thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))) thenMT nthHypT (-1)]; dT (-1) thenLT [instHypT [<< ('u, 'v) >>] 8 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT (-1) thenLT [nthHypT 12; dT (-1) thenLT [rw reduceC 0 thenT nthHypT 13; rw reduceC 14 thenT dT 14 thenT dT 15 thenT dT 16 thenT dT 17 thenT dT 18 thenT hypSubstT 16 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (assertT << l5step{(e_call1{'ty; e_retl{'w; args_cons{'k; args_nil}}; 'av; 'kv; x, y. 'e2['x; 'y]}, 'v)} ~ decide{rv5{'w; 'k}; p. inl{(subst{subst{bind{x. bind{y. 'e2['x; 'y]}}; fst{'p}}; snd{'p}}, 'v)}; x. inr{it}} >> thenAT (cfg_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); call1_rv_step thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT sum_cases << rv5{'w; 'k} >> << BTerm{0} * BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); (assertT << rv5{'w; 'k} ~ inl{'a} >> thenAT (sum2_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 22])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT dT (-1) thenT autoT)); (assertT << rv5{'w; 'k} ~ inr{it} >> thenAT (sum2_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 21])) thenMT rw (higherC (hypC (-1))) 19 thenT rw reduceC 19 thenT dT 19]]]; instHypT [<< ('u, 'v) >>] 7 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT (-1) thenLT [nthHypT 12; dT (-1) thenLT [rw reduceC 0 thenT nthHypT 13; rw (higherC step5_call1_cong) 0 thenAT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))) thenT tryT (completeT (stop5_retl thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))) thenT nthHypT 13)) thenT tryT (completeT (stop5_lf1 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))) thenT nthHypT 13))) thenMT sum_cases << l5step{('u, 'v)} >> << BTerm{0} * Store >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); (assertT << l5step{('u, 'v)} ~ inl{'a} >> thenAT (cfg_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 16])) thenMT rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT dT (-1) thenT autoT)); (assertT << l5step{('u, 'v)} ~ inr{it} >> thenAT (cfg_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 15])) thenMT rw (higherC (hypC (-1))) 14 thenT rw reduceC 14 thenT (assertT << is_terminal{'u} ~ bfalse >> thenAT (boolSqequal thenT stop5_term thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))) thenT nthHypT 13)) thenMT rw (higherC (hypC (-1))) 14 thenT rw reduceC 14 thenT dT 14 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))) thenT tryT (rw (sweepDnC unfold_is_fault5 thenC reduceC) 0 thenT rw (higherC (hypC 15)) 0 thenT rw (higherC (hypC 16)) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)))]]]]]); instHypT [<< 'c1 >>] (-1) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 6 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT (-1) thenLT [nthHypT 9; nthHypT (-1)]])"
+O	o919	ext_rule p919
+T	t919	o b901 b7
+B	b920	t919
+T	t920	o b899 b920
+B	b921	t920
+T	t921	o b896 b921
+B	b922	t921
+T	t922	o b893 b922
+B	b923	t922
+T	t923	o b608 b923
+B	b924	t923
+T	t924	o b889 b924
+B	b925	t924
+T	t925	o b601 b925
+B	b926	t925
+T	t926	o b666 b926
+B	b927	t926
+T	t927	o b886 b927
+B	b928	t927
+T	t928	o469 b909 b928
+B	b929	t928
+T	t929	o468 b929 b484
+B	b930	t929
+T	t930	o467 b930 b7
+B	b931	t930
+T	t931	o919 b466 b931 b7 b7
+B	b932	t931
+T	t932	o464 b932
+B	b933	t932
+T	t933	o877 b885 b919 b933 b7
+B	b934	t933
+T	t934	o442 b934
+B	b935	t934
+P	p935	String call5_phase2
+O	o935	rule p935
+T	t935	o658 b888
+B	b936	t935
+T	t936	o658 b764
+B	b937	t936
+T	t937	o658 b765
+B	b938	t937
+T	t938	o658 b766
+B	b939	t938
+NPerv!bind	bind939	bind Perv
+O	o939	bind939
+T	t939	o939 b767
+B	b940	t939
+T	t940	o658 b940
+B	b941	t940
+T	t941	o b941 b7
+B	b942	t941
+T	t942	o b939 b942
+B	b943	t942
+T	t943	o b938 b943
+B	b944	t943
+T	t944	o b937 b944
+B	b945	t944
+T	t945	o b936 b945
+B	b946	t945
+T	t946	o b880 b946
+B	b947	t946
+T	t947	o b879 b947
+B	b948	t947
+T	t948	o b878 b948
+B	b949	t948
+Vc2	c2	c2\\ H\\
+B	b950	c2
+T	t950	o447 b530 b950 b950
+S	s950	t446\\ h\\ t950
+B	b951	s950
+T	t951	o445 b951
+B	b952	t951
+T	t952	o602 b603 b605
+B	b953	t952
+VQ	Q	Q\\ H\\
+B	b954	Q
+T	t954	o447 b953 b954 b954
+S	s954	t446\\ h\\ t954
+B	b955	s954
+T	t955	o445 b955
+B	b956	t955
+NVirl5_rules	Virl5_rules	Virl5_rules NIL
+NVirl5_rules!triple5	triple5	triple5 Virl5_rules
+O	o956	triple5
+T	t956	o429 b430 b548
+B	b957	t956
+T	t957	o556 b607 b957
+B	b958	t957
+T	t958	o956 b958 b895 b954
+S	s958	t446\\ h h894 h895\\ t958
+B	b959	s958
+T	t959	o445 b959
+B	b960	t959
+T	t960	o534 b903
+B	b961	t960
+T	t961	o447 b534 b961 b540
+S	s961	t446\\ h\\ t961
+B	b962	s961
+T	t962	o445 b962
+B	b963	t962
+T	t963	o763 b906
+B	b964	t963
+T	t964	o428 b950
+B	b965	t964
+T	t965	o447 b763 b964 b965
+S	s965	t446\\ h\\ t965
+B	b966	s965
+T	t966	o445 b966
+B	b967	t966
+NVirl5_rules!trun5	trun5	trun5 Virl5_rules
+O	o967	trun5
+T	t967	o967 b950 b600 b954
+S	s967	t446\\ h\\ t967
+B	b968	s967
+T	t968	o445 b968
+B	b969	t968
+T	t969	o444 b967 b969
+B	b970	t969
+T	t970	o444 b963 b970
+B	b971	t970
+T	t971	o444 b902 b971
+B	b972	t971
+T	t972	o444 b675 b972
+B	b973	t972
+T	t973	o444 b960 b973
+B	b974	t973
+T	t974	o444 b900 b974
+B	b975	t974
+T	t975	o444 b897 b975
+B	b976	t975
+T	t976	o444 b894 b976
+B	b977	t976
+T	t977	o444 b609 b977
+B	b978	t977
+T	t978	o444 b956 b978
+B	b979	t978
+T	t979	o444 b952 b979
+B	b980	t979
+T	t980	o444 b890 b980
+B	b981	t980
+T	t981	o444 b602 b981
+B	b982	t981
+T	t982	o444 b667 b982
+B	b983	t982
+T	t983	o444 b887 b983
+B	b984	t983
+P	p984	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 10 thenT assumT 12 thenT assumT 13 thenT assumT 14 thenT assumT 15 thenT rw (higherC unfold_rtrun5) 9 thenT dT 9 thenT assertT << all p: BTerm{0} * Store. all q: BTerm{0} * Store. (reach5{('e1, 's0); 'p} => stop5{fst{'p}} = btrue in bool => l5step{(e_call1{'ty; fst{'p}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'p})} = inl{'q} in (BTerm{0} * Store) + unit => trun5{'q; 'sf; 'Q}) >> thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 15 thenT rw reduceC 19 thenT rw reduceC 20 thenT instHypT [<< ('u, 'v) >>] 10 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT (-1) thenLT [nthHypT 18; dT (-1) thenLT [rw reduceC 0 thenT nthHypT 19; rw reduceC 21 thenT dT 21 thenT dT 22 thenT dT 23 thenT dT 24 thenT dT 25 thenT hypSubstT 23 20 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (assertT << l5step{(e_call1{'ty; e_retl{'w; args_cons{'k; args_nil}}; 'av; 'kv; x, y. 'e2['x; 'y]}, 'v)} ~ decide{rv5{'w; 'k}; p. inl{(subst{subst{bind{x. bind{y. 'e2['x; 'y]}}; fst{'p}}; snd{'p}}, 'v)}; x. inr{it}} >> thenAT (cfg_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); call1_rv_step thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))])) thenMT rw (higherC (hypC (-1))) 22 thenT rw reduceC 22 thenT sum_cases << rv5{'w; 'k} >> << BTerm{0} * BTerm{0} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); (assertT << rv5{'w; 'k} ~ inl{'a} >> thenAT (sum2_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 29])) thenMT copyHypT 22 (-1) thenT rw (higherC (hypC 30)) 31 thenT rw reduceC 31 thenT copyHypT 26 (-1) thenT rw (higherC (hypC 30)) 32 thenT rw reduceC 32 thenT dT 28 thenT rw reduceC 32 thenT rw reduceC 33 thenT (assertT << ('e2['u1; 'v1], 'v) = 'q in BTerm{0} * Store >> thenAT (inl_inj thenT nthHypT 32)) thenMT revHypSubstT (-1) 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT triple5_elim << 'R ('u1, 'v1) >> << 's1 >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); assumT 11 thenT tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 33; nthHypT 25; assertT << store_ok{snd{('u, 'v)}} >> thenLT [reach5_store_ok << ('e1, 's0) >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 18; rw reduceC 0 thenT nthHypT 11]; rw reduceC (-1) thenT nthHypT (-1)]]; (assertT << rv5{'w; 'k} ~ inr{it} >> thenAT (sum2_sq thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 28])) thenMT rw (higherC (hypC (-1))) 26 thenT rw reduceC 26 thenT dT 26]]]; instHypT [<< 'c1 >>; << 'c2 >>] (-1) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 9 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT (-1) thenLT [nthHypT 12; dT (-1) thenLT [nthHypT 13; dT (-1) thenLT [nthHypT 14; nthHypT (-1)]]]])"
+O	o984	ext_rule p984
+T	t984	o b966 b7
+B	b985	t984
+T	t985	o b962 b985
+B	b986	t985
+T	t986	o b901 b986
+B	b987	t986
+T	t987	o b674 b987
+B	b988	t987
+T	t988	o b959 b988
+B	b989	t988
+T	t989	o b899 b989
+B	b990	t989
+T	t990	o b896 b990
+B	b991	t990
+T	t991	o b893 b991
+B	b992	t991
+T	t992	o b608 b992
+B	b993	t992
+T	t993	o b955 b993
+B	b994	t993
+T	t994	o b951 b994
+B	b995	t994
+T	t995	o b889 b995
+B	b996	t995
+T	t996	o b601 b996
+B	b997	t996
+T	t997	o b666 b997
+B	b998	t997
+T	t998	o b886 b998
+B	b999	t998
+T	t999	o469 b968 b999
+B	b1000	t999
+T	t1000	o468 b1000 b484
+B	b1001	t1000
+T	t1001	o467 b1001 b7
+B	b1002	t1001
+T	t1002	o984 b466 b1002 b7 b7
+B	b1003	t1002
+T	t1003	o464 b1003
+B	b1004	t1003
+T	t1004	o935 b949 b984 b1004 b7
+B	b1005	t1004
+T	t1005	o442 b1005
+B	b1006	t1005
+P	p1006	String triple5_call1
+O	o1006	rule p1006
+T	t1006	o b878 b7
+B	b1007	t1006
+T	t1007	o575 b632 b805 b607
+S	s1007	t446\\ h\\ t1007
+B	b1008	s1007
+T	t1008	o445 b1008
+B	b1009	t1008
+T	t1009	o956 b632 b806 b954
+S	s1009	t446\\ h\\ t1009
+B	b1010	s1009
+T	t1010	o445 b1010
+B	b1011	t1010
+T	t1011	o444 b960 b1011
+B	b1012	t1011
+T	t1012	o444 b1009 b1012
+B	b1013	t1012
+T	t1013	o444 b609 b1013
+B	b1014	t1013
+T	t1014	o444 b956 b1014
+B	b1015	t1014
+T	t1015	o444 b897 b1015
+B	b1016	t1015
+T	t1016	o444 b894 b1016
+B	b1017	t1016
+T	t1017	o444 b887 b1017
+B	b1018	t1017
+T	t1018	o444 b634 b1018
+B	b1019	t1018
+P	p1019	String "(assumT 1 thenT assumT 2 thenT assumT 5 thenT assumT 6 thenT triple5_intro thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); assertT << rtrun5{('e1, 's0); 'sf; 'R} >> thenLT [rtriple5_elim << 'P >> << 's >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); assumT 7 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 9; nthHypT 10; nthHypT 11]; rw (higherC unfold_trun5) 0 thenT dT 0 thenLT [dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw (higherC unfold_reach5) 14 thenT dT 14 thenT assertT << (exst c1: BTerm{0} * Store. (l5iter{'n; ('e1, 's0)} = inl{'c1} in (BTerm{0} * Store) + unit & 'c = (e_call1{'ty; fst{'c1}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'c1}) in BTerm{0} * Store)) or (exst c1: BTerm{0} * Store. exst c2: BTerm{0} * Store. (reach5{('e1, 's0); 'c1} & stop5{fst{'c1}} = btrue in bool & l5step{(e_call1{'ty; fst{'c1}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit & reach5{'c2; 'c})) >> thenLT [call5_iter thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 15]; dT (-1) thenLT [dT 16 thenT dT 17 thenT hypSubstT 18 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT (call5_nofault1 << 'R >> << 'e1 >> << 's0 >> << 'sf >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 12; rw (higherC unfold_reach5) 0 thenT withT << 'n >> (dT 0) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT nthHypT 17]); dT 16 thenT dT 17 thenT dT 18 thenT dT 19 thenT dT 20 thenT assertT << trun5{'c2; 'sf; 'Q} >> thenLT [call5_phase2 << 'R >> << 'e1 >> << 's0 >> << 'c1 >> << 'ty >> << 'av >> << 'kv >> << bind{x, y. 'e2['x; 'y]} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 12; assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 11; nthHypT 18; nthHypT 19; nthHypT 20]; rw (higherC unfold_trun5) (-1) thenT dT (-1) thenT instHypT [<< 'c >>] (-2) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT (-1) thenLT [nthHypT 21; nthHypT (-1)]]]]; dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT 0 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw (higherC unfold_reach5) 14 thenT dT 14 thenT assertT << (exst c1: BTerm{0} * Store. (l5iter{'n; ('e1, 's0)} = inl{'c1} in (BTerm{0} * Store) + unit & 'c = (e_call1{'ty; fst{'c1}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'c1}) in BTerm{0} * Store)) or (exst c1: BTerm{0} * Store. exst c2: BTerm{0} * Store. (reach5{('e1, 's0); 'c1} & stop5{fst{'c1}} = btrue in bool & l5step{(e_call1{'ty; fst{'c1}; 'av; 'kv; x, y. 'e2['x; 'y]}, snd{'c1})} = inl{'c2} in (BTerm{0} * Store) + unit & reach5{'c2; 'c})) >> thenLT [call5_iter thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 15]; dT (-1) thenLT [dT 17 thenT dT 18 thenT copyHypT 16 (-1) thenT hypSubstT 19 20 thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT rw reduceC 20 thenT dT 20; dT 17 thenT dT 18 thenT dT 19 thenT dT 20 thenT dT 21 thenT assertT << trun5{'c2; 'sf; 'Q} >> thenLT [call5_phase2 << 'R >> << 'e1 >> << 's0 >> << 'c1 >> << 'ty >> << 'av >> << 'kv >> << bind{x, y. 'e2['x; 'y]} >> thenLT [tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0]))); nthHypT 12; assumT 8 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT)); nthHypT 11; nthHypT 19; nthHypT 20; nthHypT 21]; rw (higherC unfold_trun5) (-1) thenT dT (-1) thenT instHypT [<< 'c >>] (-1) thenWT (tryT (completeT (repeatT (firstT [completeT autoT; completeT (onSomeHypT nthHypT); completeT (univTypeT << univ[1:l] >> thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 3 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (assumT 4 thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); l5iter0_wf; l5step0_wfc; is_fault5_0_wf; completeT (stop5_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (rv5_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (retl1_0_wf thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); completeT (bterm0_bterm thenT tryT (completeT autoT) thenT tryT (completeT (onSomeHypT nthHypT))); decideEquality << Perv!bind{z. (BTerm{0} * Store) + unit} >> << (BTerm{0} * Store) + unit >>; dT 0])))) thenMT dT (-1) thenLT [nthHypT 22; dT (-1) thenLT [nthHypT 16; nthHypT (-1)]]]]]]]])"
+O	o1019	ext_rule p1019
+T	t1019	o b959 b7
+B	b1020	t1019
+T	t1020	o b1008 b1020
+B	b1021	t1020
+T	t1021	o b608 b1021
+B	b1022	t1021
+T	t1022	o b955 b1022
+B	b1023	t1022
+T	t1023	o b896 b1023
+B	b1024	t1023
+T	t1024	o b893 b1024
+B	b1025	t1024
+T	t1025	o b886 b1025
+B	b1026	t1025
+T	t1026	o b633 b1026
+B	b1027	t1026
+T	t1027	o469 b1010 b1027
+B	b1028	t1027
+T	t1028	o468 b1028 b484
+B	b1029	t1028
+T	t1029	o467 b1029 b7
+B	b1030	t1029
+T	t1030	o1019 b466 b1030 b7 b7
+B	b1031	t1030
+T	t1031	o464 b1031
+B	b1032	t1031
+T	t1032	o1006 b1007 b1019 b1032 b7
+B	b1033	t1032
+T	t1033	o442 b1033
+B	b1034	t1033
+P	p1034	String tail_ret
+O	o1034	rule p1034
+T	t1034	o658 b950
+B	b1035	t1034
+T	t1035	o b939 b7
+B	b1036	t1035
+T	t1036	o b938 b1036
+B	b1037	t1036
+T	t1037	o b937 b1037
+B	b1038	t1037
+T	t1038	o b1035 b1038
+B	b1039	t1038
+T	t1039	o b880 b1039
+B	b1040	t1039
+T	t1040	o b879 b1040
+B	b1041	t1040
+B	b1042	t766
+P	p1042	Var d1
+O	o1042	var p1042
+T	t1042	o1042
+B	b1043	t1042
+T	t1043	o499 b1043 b500
+B	b1044	t1043
+T	t1044	o498 b1042 b1044
+B	b1045	t1044 x d1
+T	t1045	o764 b764 b891 b765 b766 b1045
+B	b1046	t1045
+T	t1046	o447 b450 b1046 b1046
+S	s1046	t446\\ h h890\\ t1046
+B	b1047	s1046
+T	t1047	o445 b1047
+B	b1048	t1047
+T	t1048	o764 b764 b903 b765 b766 b1045
+B	b1049	t1048
+T	t1049	o429 b1049 b905
+B	b1050	t1049
+T	t1050	o763 b1050
+B	b1051	t1050
+T	t1051	o447 b763 b1051 b965
+S	s1051	t446\\ h\\ t1051
+B	b1052	s1051
+T	t1052	o445 b1052
+B	b1053	t1052
+T	t1053	o531 b950 b847
+S	s1053	t446\\ h\\ t1053
+B	b1054	s1053
+T	t1054	o445 b1054
+B	b1055	t1054
+B	b1056	t759
+T	t1056	o499 b431 b500
+B	b1057	t1056
+T	t1057	o498 b1056 b1057
+B	b1058	t1057
+T	t1058	o429 b1058 b905
+B	b1059	t1058
+T	t1059	o447 b530 b847 b1059
+B	b1060	t1059
+T	t1060	o551 b905 b553 b600
+B	b1061	t1060
+T	t1061	o429 b1056 b431
+B	b1062	t1061
+T	t1062	o556 b607 b1062
+B	b1063	t1062
+T	t1063	o555 b1063 b553
+B	b1064	t1063
+T	t1064	o527 b1061 b1064
+B	b1065	t1064
+T	t1065	o527 b1060 b1065
+B	b1066	t1065 s1
+T	t1066	o546 b529 b1066
+B	b1067	t1066 k1
+T	t1067	o546 b450 b1067
+B	b1068	t1067 v1
+T	t1068	o546 b450 b1068
+S	s1068	t446\\ h\\ t1068
+B	b1069	s1068
+T	t1069	o445 b1069
+B	b1070	t1069
+T	t1070	o444 b1055 b1070
+B	b1071	t1070
+T	t1071	o444 b1053 b1071
+B	b1072	t1071
+T	t1072	o444 b963 b1072
+B	b1073	t1072
+T	t1073	o444 b902 b1073
+B	b1074	t1073
+T	t1074	o444 b900 b1074
+B	b1075	t1074
+T	t1075	o444 b1048 b1075
+B	b1076	t1075
+T	t1076	o444 b609 b1076
+B	b1077	t1076
+T	t1077	o444 b849 b1077
+B	b1078	t1077
+T	t1078	o444 b952 b1078
+B	b1079	t1078
+T	t1079	o444 b890 b1079
+B	b1080	t1079
+T	t1080	o444 b602 b1080
+B	b1081	t1080
+T	t1081	o444 b667 b1081
+B	b1082	t1081
+T	t1082	o444 b887 b1082
+B	b1083	t1082
+NSummary!ext_goal	ext_goal	ext_goal Summary
+O	o1083	ext_goal
+T	t1083	o b1054 b7
+B	b1084	t1083
+T	t1084	o b1052 b1084
+B	b1085	t1084
+T	t1085	o b962 b1085
+B	b1086	t1085
+T	t1086	o b901 b1086
+B	b1087	t1086
+T	t1087	o b899 b1087
+B	b1088	t1087
+T	t1088	o b1047 b1088
+B	b1089	t1088
+T	t1089	o b608 b1089
+B	b1090	t1089
+T	t1090	o b848 b1090
+B	b1091	t1090
+T	t1091	o b951 b1091
+B	b1092	t1091
+T	t1092	o b889 b1092
+B	b1093	t1092
+T	t1093	o b601 b1093
+B	b1094	t1093
+T	t1094	o b666 b1094
+B	b1095	t1094
+T	t1095	o b886 b1095
+B	b1096	t1095
+T	t1096	o469 b1069 b1096
+B	b1097	t1096
+T	t1097	o468 b1097 b484
+B	b1098	t1097
+T	t1098	o1083 b1098
+B	b1099	t1098
+T	t1099	o464 b1099
+B	b1100	t1099
+T	t1100	o1034 b1041 b1083 b1100 b7
+B	b1101	t1100
+T	t1101	o442 b1101
+B	b1102	t1101
+P	p1102	String rtriple5_tail
+O	o1102	rule p1102
+T	t1102	o555 b958 b580
+H	h1102	"" t1102
+T	t1103	o414 b430 b548
+B	b1103	t1103
+T	t1104	o428 b957
+B	b1104	t1104
+T	t1105	o447 b459 b1103 b1104
+S	s1105	t446\\ h h894 h895 h702 h1102\\ t1105
+B	b1105	s1105
+T	t1106	o445 b1105
+B	b1106	t1106
+T	t1107	o764 b764 b805 b765 b766 b1045
+B	b1107	t1107
+T	t1108	o575 b632 b1107 b607
+S	s1108	t446\\ h\\ t1108
+B	b1108	s1108
+T	t1109	o445 b1108
+B	b1109	t1109
+T	t1110	o444 b1009 b1109
+B	b1110	t1110
+T	t1111	o444 b1106 b1110
+B	b1111	t1111
+T	t1112	o444 b1048 b1111
+B	b1112	t1112
+T	t1113	o444 b609 b1112
+B	b1113	t1113
+T	t1114	o444 b887 b1113
+B	b1114	t1114
+T	t1115	o444 b634 b1114
+B	b1115	t1115
+T	t1116	o b1008 b7
+B	b1116	t1116
+T	t1117	o b1105 b1116
+B	b1117	t1117
+T	t1118	o b1047 b1117
+B	b1118	t1118
+T	t1119	o b608 b1118
+B	b1119	t1119
+T	t1120	o b886 b1119
+B	b1120	t1120
+T	t1121	o b633 b1120
+B	b1121	t1121
+T	t1122	o469 b1108 b1121
+B	b1122	t1122
+T	t1123	o468 b1122 b484
+B	b1123	t1123
+T	t1124	o1083 b1123
+B	b1124	t1124
+T	t1125	o464 b1124
+B	b1125	t1125
+T	t1126	o1102 b7 b1115 b1125 b7
+B	b1126	t1126
+T	t1127	o442 b1126
+B	b1127	t1127
+T	t1128	o b1127 b7
+B	b1128	t1128
+T	t1129	o b1102 b1128
+B	b1129	t1129
+T	t1130	o b1034 b1129
+B	b1130	t1130
+T	t1131	o b1006 b1130
+B	b1131	t1131
+T	t1132	o b935 b1131
+B	b1132	t1132
+T	t1133	o b877 b1132
+B	b1133	t1133
+T	t1134	o b843 b1133
+B	b1134	t1134
+T	t1135	o b829 b1134
+B	b1135	t1135
+T	t1136	o b815 b1135
+B	b1136	t1136
+T	t1137	o b797 b1136
+B	b1137	t1137
+T	t1138	o b758 b1137
+B	b1138	t1138
+T	t1139	o b743 b1138
+B	b1139	t1139
+T	t1140	o b723 b1139
+B	b1140	t1140
+T	t1141	o b701 b1140
+B	b1141	t1141
+T	t1142	o b657 b1141
+B	b1142	t1142
+T	t1143	o b630 b1142
+B	b1143	t1143
+T	t1144	o b596 b1143
+B	b1144	t1144
+T	t1145	o b573 b1144
+B	b1145	t1145
+T	t1146	o b518 b1145
+B	b1146	t1146
+T	t1147	o b497 b1146
+B	b1147	t1147
+T	t1148	o b442 b1147
+B	b1148	t1148
+T	t1149	o b410 b1148
+B	b1149	t1149
+T	t1150	o b402 b1149
+B	b1150	t1150
+T	t1151	o b2 b1150

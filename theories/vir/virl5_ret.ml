@@ -181,3 +181,57 @@ interactive rtriple5_tail :
    sequent { <H>; v: BTerm{0}; k: BTerm{0}; s: Store; holds{'R ('v, 'k); 's} >- rv5{'v; 'k} = inl{('v, 'k)} in (BTerm{0} * BTerm{0}) + unit } -->
    sequent { <H> >- rtriple5{'P; 'e1; 'R} } -->
    sequent { <H> >- rtriple5{'P; e_call1{'ty; 'e1; 'av; 'kv; x, d1. e_retl{'x; args_cons{'d1; args_nil}}}; 'R} }
+
+(* THE RETURN-TRIPLE STEP KIT (row 582): one step of a callee-position term, and a bare returned e_retl. *)
+interactive_rw stop5_if :
+   stop5{e_if{'a; 'e1; 'e2}} <--> bfalse
+
+interactive_rw stop5_eff :
+   ('o in Operator) --> stop5{e_eff{'ty; 'o; 'al; x. 'e['x]}} <--> bfalse
+
+interactive rtriple5_gstep :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in (BTerm * BTerm) -> Assn } -->
+   sequent { <H> >- stop5{'e} = bfalse in bool } -->
+   sequent { <H>; sf: Store; s: Store; s0: Store; holds{'P; 's}; st_union{'s0; 's; 'sf}; store_ok{'s0} >-
+      exst c1: BTerm{0} * Store. (l5step{('e, 's0)} = inl{'c1} in (BTerm{0} * Store) + unit & rtrun5{'c1; 'sf; 'R}) } -->
+   sequent { <H> >- rtriple5{'P; 'e; 'R} }
+
+interactive rtriple5_step 'e1 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in (BTerm * BTerm) -> Assn } -->
+   sequent { <H> >- stop5{'e} = bfalse in bool } -->
+   sequent { <H>; s: Store >- l5step{('e, 's)} = inl{('e1, 's)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- rtriple5{'P; 'e1; 'R} } -->
+   sequent { <H> >- rtriple5{'P; 'e; 'R} }
+
+(* A bare returned e_retl{w; [k]} is stuck: its one stop is itself, so its triple is R at the read in the pre's store. *)
+interactive rtriple5_ret :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in (BTerm * BTerm) -> Assn } -->
+   sequent { <H>; s: Store; holds{'P; 's} >- decide{rv5{'w; 'k}; p. holds{'R 'p; 's}; x. void} } -->
+   sequent { <H> >- rtriple5{'P; e_retl{'w; args_cons{'k; args_nil}}; 'R} }
+
+
+(* triple5_store over return triples (its proof is triple5_store's, through rtriple5_gstep). *)
+interactive rtriple5_store 'n 'w :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{venc{'i}; args_cons{venc{'v}; args_nil}}}; x. 'e['x]} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in Assn } -->
+   [wf] sequent { <H> >- 'RR in (BTerm * BTerm) -> Assn } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 'i < 'n } -->
+   sequent { <H> >- rtriple5{star{pto{'p +@ 'i; 'v}; star{rpiece{'p; 'n}; 'R}}; 'e[capv{'p}]; 'RR} } -->
+   sequent { <H> >- rtriple5{star{pto{'p +@ 'i; 'w}; star{rpiece{'p; 'n}; 'R}};
+      e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{venc{'i}; args_cons{venc{'v}; args_nil}}}; x. 'e['x]}; 'RR} }

@@ -252,6 +252,21 @@ interactive_rw aeval5_fix {| reduce |} : aeval5{a_fix{'ty1; 'ty2; f, x. 'e['f; '
 
 interactive_rw aeval5_prim {| reduce |} : aeval5{a_prim{'p; 'al}} <--> aeval2{a_prim{'p; 'al}}
 
+(* A call node and a retl are not terminal (L2's is_terminal2_eff shape), so a run's l5iter keeps stepping through them. *)
+interactive_rw is_terminal5_call1 {| reduce |} : is_terminal{e_call1{'t2; 'f; 'a; 'c; x, y. 'e['x; 'y]}} <--> bfalse
+interactive_rw is_terminal5_call2 {| reduce |} : is_terminal{e_call2{'t2; 'f; 'a; 'c; 'c2; x, y1, y2. 'e['x; 'y1; 'y2]}} <--> bfalse
+interactive_rw is_terminal5_retl {| reduce |} : is_terminal{e_retl{'w; 'ds}} <--> bfalse
+
+(* A family mismatch is stuck (A5): the callee is a value of the other family, so neither enter nor run applies. *)
+interactive_rw step5_call1_lam2 {| reduce |} :
+   l5step{(e_call1{'t2; e_lam2{'t1; 't3; x1, d1, d2. 'b['x1; 'd1; 'd2]}; 'a; 'c; x, y. 'e['x; 'y]}, 's)} <--> inr{it}
+interactive_rw step5_call1_fix2 {| reduce |} :
+   l5step{(e_call1{'t2; e_fix2{'t1; 't3; g, x1, d1, d2. 'b['g; 'x1; 'd1; 'd2]}; 'a; 'c; x, y. 'e['x; 'y]}, 's)} <--> inr{it}
+interactive_rw step5_call2_lam1 {| reduce |} :
+   l5step{(e_call2{'t2; e_lam1{'t1; 't3; x1, d1. 'b['x1; 'd1]}; 'a; 'c; 'c2; x, y1, y2. 'e['x; 'y1; 'y2]}, 's)} <--> inr{it}
+interactive_rw step5_call2_fix1 {| reduce |} :
+   l5step{(e_call2{'t2; e_fix1{'t1; 't3; g, x1, d1. 'b['g; 'x1; 'd1]}; 'a; 'c; 'c2; x, y1, y2. 'e['x; 'y1; 'y2]}, 's)} <--> inr{it}
+
 (* n steps from c, stopping at a terminal; reachability; a fault; the value an n-step run returns (virl2_step's forms). *)
 define unfold_l5iter : l5iter{'n; 'c} <-->
    ind{'n; inl{'c}; k, r. decide{'r; c1. ifthenelse{is_terminal{fst{'c1}}; inl{'c1}; l5step{'c1}}; x. inr{it}}}

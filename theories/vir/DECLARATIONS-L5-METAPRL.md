@@ -217,3 +217,13 @@ mismatch rule reduces to `inl`.
 - **The change:** `in BTerm{0}` → `in BTerm` in those eight posts, nothing else. The meaning on returned values is unchanged
   (a returned value is in `BTerm{0} ⊆ BTerm`, and the two equalities agree there).
 - **Wrong if:** a `_cap` triple needs the `BTerm{0}` reading for its proof (then the post is re-declared, not patched).
+
+## AMENDMENT A9 (2026-11-13 21:0x, before any value-post proof of these three): scan, compare and bits compare `rv` in `BTerm`
+- **Why:** A8's defect, in the three VALUE posts that A8's census did not reach (it counted the `_cap` posts only). l5_scan_triple,
+  l5_compare_triple and l5_bits_triple each read `pure{exst r: int. ('rv = venc{'r} in BTerm{0} & …)}`; for `rv : BTerm` that
+  equality is not a type, so the post is not in `BTerm → Assn` (found by the l5_scan_triple proof, its Q-wf goal, the only goal
+  it left open).
+- **The change:** `'rv = venc{'r} in BTerm{0}` → `'rv = venc{'r} in BTerm` in those three posts, nothing else. A census of
+  virl5_triple after the change finds no `'rv = … in BTerm{0}` left. The meaning on returned values is unchanged, as in A8.
+- **Wrong if:** one of the three needs the `BTerm{0}` reading for its proof (then that post is re-declared, not patched).
+

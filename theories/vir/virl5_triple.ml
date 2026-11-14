@@ -200,6 +200,25 @@ interactive regionv_rget 'f :
    sequent { <H> >- holds{regionv{'p; 'n; 'f}; 's} } -->
    sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit }
 
+(* step5_store with the index and value as computed atoms. *)
+interactive step5_store_at 'n 'j 'v :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'ty in BTerm{0} } -->
+   [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- 'aj in BTerm{0} } -->
+   [wf] sequent { <H> >- 'aw in BTerm{0} } -->
+   sequent { <H> >- aeval2{'aj} = inl{venc{'j}} in BTerm{0} + unit } -->
+   sequent { <H> >- aeval2{'aw} = inl{venc{'v}} in BTerm{0} + unit } -->
+   sequent { <H> >- lget{st_r{'s}; 'p} = inl{'n} in int + unit } -->
+   sequent { <H> >- 0 <= 'j } -->
+   sequent { <H> >- 'j < 'n } -->
+   sequent { <H> >- l5step{(e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'aj; args_cons{'aw; args_nil}}}; x. 'e['x]}, 's)} =
+      inl{('e[capv{'p}], (lset{st_h{'s}; 'p +@ 'j; 'v}, st_r{'s}))} in (BTerm{0} * Store) + unit }
+
 (* A store into cell j of a region, the index and the value computed atoms (argev reads them by aeval2). *)
 interactive rtriple5_rstore 'j 'v :
    [wf] sequent { <H> >- 'p in int } -->
@@ -211,6 +230,7 @@ interactive rtriple5_rstore 'j 'v :
    [wf] sequent { <H> >- 'aw in BTerm{0} } -->
    [wf] sequent { <H> >- 'ty in BTerm{0} } -->
    [wf] sequent { <H>; x: BTerm{0} >- 'e['x] in BTerm{0} } -->
+   [wf] sequent { <H> >- e_eff{'ty; store_op; args_cons{capv{'p}; args_cons{'aj; args_cons{'aw; args_nil}}}; x. 'e['x]} in BTerm{0} } -->
    [wf] sequent { <H> >- 'RR in (BTerm * BTerm) -> Assn } -->
    sequent { <H> >- aeval2{'aj} = inl{venc{'j}} in BTerm{0} + unit } -->
    sequent { <H> >- aeval2{'aw} = inl{venc{'v}} in BTerm{0} + unit } -->

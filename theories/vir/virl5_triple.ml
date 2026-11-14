@@ -8,7 +8,7 @@
  * on the resulting lam1/lam2 value with the regions' capv{p} lent, continuation e_ret{x} (the result) or, for the
  * returned-capability triples, e_ret{y_k} (the k-th returned capability, which must be capv{p_k}).
  *)
-extends Virl5_step
+extends Virl5_tot
 extends Virl2_triple
 
 open Basic_tactics
@@ -19,6 +19,13 @@ define unfold_triple5 : triple5{'P; 'e; 'Q} <-->
          ((all c: BTerm{0} * Store. (reach5{('e, 's0); 'c} => "not"{is_fault5{'c} = btrue in bool})) &
           (all c: BTerm{0} * Store. (reach5{('e, 's0); 'c} => is_terminal{fst{'c}} = btrue in bool =>
              exst s1: Store. (st_union{snd{'c}; 's1; 'sf} & decide{retv{fst{'c}}; w. holds{'Q 'w; 's1}; x. void}))))))
+
+(* triple5 is a type on an assertion, a closed expression and a post-condition (virl2_triple's triple_wf). *)
+interactive triple5_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Q in BTerm -> Assn } -->
+   sequent { <H> >- triple5{'P; 'e; 'Q} Type }
 
 (* Regions with contents. *)
 define unfold_cellsv : cellsv{'p; 'n; 'f} <--> ind{'n; emp; k, r. star{pto{'p +@ ('k -@ 1); 'f ('k -@ 1)}; 'r}}

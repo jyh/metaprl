@@ -174,3 +174,22 @@ interactive l5step0_wf :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- l5step{('e, 's)} in (BTerm{0} * Store) + unit }
+
+(* n steps, a fault, reachability: well formed on closed configurations (virl2_tot's). *)
+interactive l5step0_wfc :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- l5step{'c} in (BTerm{0} * Store) + unit }
+
+interactive l5iter0_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- l5iter{'n; 'c} in (BTerm{0} * Store) + unit }
+
+interactive is_fault5_0_wf :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- is_fault5{'c} in bool }
+
+interactive reach5_0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- reach5{'c; 'c1} in univ[1:l] }

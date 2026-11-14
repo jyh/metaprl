@@ -1,8 +1,6 @@
 (* O95 VIR L5, the MetaPRL arm: G5's triples over ⟶₅ (A7), statements before proofs. *)
-extends Virl5_tot
-extends Virl2_triple
+extends Virl5_rules
 
-declare triple5{'P; 'e; 'Q}
 declare cellsv{'p; 'n; 'f}
 declare regionv{'p; 'n; 'f}
 declare updr{'f; 'lo; 'n; k. 'g['k]}

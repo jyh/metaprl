@@ -317,6 +317,34 @@ interactive step5_fill_enter :
       in (BTerm{0} * Store) + unit }
 
 (* fill(p; i, n, v): p[i+t] = v for t < n, others unchanged. *)
+(* Loop-invariant plumbing: precondition strengthening for return triples, regionv extensionality, and one more cell. *)
+interactive rtriple5_conseq 'P2 :
+   [wf] sequent { <H> >- 'P in Assn } -->
+   [wf] sequent { <H> >- 'P2 in Assn } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in (BTerm * BTerm) -> Assn } -->
+   sequent { <H>; s: Store; holds{'P; 's} >- holds{'P2; 's} } -->
+   sequent { <H> >- rtriple5{'P2; 'e; 'R} } -->
+   sequent { <H> >- rtriple5{'P; 'e; 'R} }
+
+interactive regionv_ext 'f :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'g in int -> int } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- all k: int. (0 <= 'k => 'k < 'n => 'f 'k = 'g 'k in int) } -->
+   sequent { <H> >- holds{regionv{'p; 'n; 'f}; 's} } -->
+   sequent { <H> >- holds{regionv{'p; 'n; 'g}; 's} }
+
+interactive updr_snoc :
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 't in int } -->
+   [wf] sequent { <H> >- 'v in int } -->
+   sequent { <H> >- 0 <= 't } -->
+   sequent { <H> >- all k: int. (updr{updr{'f; 'i; 't; x. 'v}; 'i +@ 't; 1; x. 'v} 'k = updr{'f; 'i; 't +@ 1; x. 'v} 'k in int) }
+
 interactive l5_fill_triple :
    [wf] sequent { <H> >- 'p in int } -->
    [wf] sequent { <H> >- 'R in int } -->

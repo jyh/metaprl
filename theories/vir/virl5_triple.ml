@@ -367,6 +367,35 @@ interactive rfill_stable :
    [wf] sequent { <H> >- 'w in int } -->
    sequent { <H>; v: BTerm{0}; k: BTerm{0}; s: Store; holds{rfill{'p; 'R; 'f; 'i; 'n; 'w} ('v, 'k); 's} >- rv5{'v; 'k} = inl{('v, 'k)} in (BTerm{0} * BTerm{0}) + unit }
 
+interactive fill_loop0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- l5_fill_loop{'i; 'n; 'v} in BTerm{0} }
+
+interactive fillthen0_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in BTerm{0} } -->
+   [wf] sequent { <H> >- 'n in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} } -->
+   sequent { <H> >- e_eff{ty_cap; store_op; args_cons{'d; args_cons{l5ix{'i; 't}; args_cons{'v; args_nil}}}; d2.
+         e_call1{ty_unit; l5_fill_loop{'i; 'n; 'v}; a_prim2{add_op; 't; lit1}; 'd2; x, d3. e_retl{'x; args_cons{'d3; args_nil}}}} in BTerm{0} }
+
+(* THE LOOP INVARIANT, by induction on u = n - t: at index t the window [i, i+t) is written, and the loop returns rfill. *)
+interactive fill_inv :
+   [wf] sequent { <H> >- 'p in int } -->
+   [wf] sequent { <H> >- 'R in nat } -->
+   [wf] sequent { <H> >- 'f in int -> int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'w in int } -->
+   sequent { <H> >- 0 <= 'i } -->
+   sequent { <H> >- 0 <= 'n } -->
+   sequent { <H> >- 'i +@ 'n <= 'R } -->
+   sequent { <H> >- all u: nat. all t: int. (0 <= 't => 't +@ 'u = 'n in int =>
+      rtriple5{regionv{'p; 'R; updr{'f; 'i; 't; k. 'w}}; fillb{venc{'i}; venc{'n}; venc{'w}; venc{'t}; capv{'p}}; rfill{'p; 'R; 'f; 'i; 'n; 'w}}) }
+
 interactive l5_fill_triple :
    [wf] sequent { <H> >- 'p in int } -->
    [wf] sequent { <H> >- 'R in int } -->

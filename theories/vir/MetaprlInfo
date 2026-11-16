@@ -103,3 +103,4 @@ MPFILES[] =
     virl5_ces
     virs1_subst
     virs1_induct
+    virs3_probe

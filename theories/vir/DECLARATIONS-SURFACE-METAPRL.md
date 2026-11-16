@@ -31,6 +31,17 @@ Modules: `virs1_subst` (sorted substitution), `virs1_induct` (§1). No L1–L5 m
   `s1_bind_mem`, `s1_snoc`, `s1_body1`, `s1_body2`, `s1_fun2`: a child's closed substitution, its IH at the closing
   substitution, eta for binder children (`bind_eta`, `bind_vec_eta`, `substl_append_right`), and the snoc of `all_list`.
 
-## Status (11-16 12:21, by `date`)
+- **D-SU6** (§3, form (a) of SURFACE-E3, the Captain's choice) `s3_let_atom` (virs3_probe): for `ty in L1Ty`, `a in L1Atom`,
+  `e2 in L1Atom -> L1Exp` and the value premise `aeval{a} = inl{a} in BTerm + unit`,
+  `den{e_let{ty; e_ret{a}; x. e2 x}} = den{e2 a} in bar{BTerm{0}}`; no mk_bterm or bdepth in the statement. "Well-typed" is
+  read as the surface SORTS (L1Ty, L1Atom, L1Atom -> L1Exp); no typing judgement is a premise, because the proof uses none
+  (the theorem is the stronger for it; §2's typing judgement does not exist yet). The value premise is an equality in
+  `BTerm + unit` (aeval's type, Virl1_tot `aeval_wf`), turned into a squiggle by sqsimple (lemma `s3_aeval_sq`). The proof
+  is computation: den_let, den_ret, reduceDecideInl, unfold_den_seq, Virl1_dent `wdt_val` (forcing a closed term), reduce_subst,
+  den_wf. Control: with the value step removed the proof stops at the force (`weak_dest_terms` over an unevaluated
+  `aeval{a}`), which is where SURFACE-E3 separates form (a) from form (b).
+
+## Status (11-16 12:31, by `date`)
+§3: `virs3_probe` 2/2 complete in session, both grounded (check_all); export queued on the fleet lock.
 `virs1_subst` 24/24 and `virs1_induct` 32/32 exported; a fresh replay of both from the `.prla` reads complete.
 `s1_strong` is one refine of 289,543 primitive steps; `l1_surface_induction` follows from it at s = nil (2,448 steps).

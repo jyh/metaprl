@@ -1,0 +1,2903 @@
+#PRL version 1.0.28 ASCII term
+NPerv	Perv	Perv NIL
+NPerv!xcons	xcons	xcons Perv
+O	o	xcons
+NSummary	Summary	Summary NIL
+NSummary!location	location	location Summary
+P	p	Number 77
+P	p1	Number 169
+O	o1	location p p1
+NSummary!id	id	id Summary
+P	p2	Number 1754275101
+O	o2	id p2
+T	t	o2
+B	b	t
+T	t2	o1 b
+B	b2	t2
+P	p3	Number 659
+P	p4	Number 678
+O	o4	location p3 p4
+NSummary!parent	parent	parent Summary
+O	o5	parent
+P	p5	String vir_l1slang
+O	o6	parent p5
+T	t6	o6
+B	b6	t6
+NPerv!xnil	xnil	xnil Perv
+O	o7	xnil
+T	t7	o7
+B	b7	t7
+T	t8	o b6 b7
+B	b8	t8
+NSummary!resource	resource	resource Summary
+P	p8	String arith_unfold
+O	o8	resource p8
+NOcaml	Ocaml	Ocaml NIL
+NOcaml!type_prod	type_prod	type_prod Ocaml
+P	p9	Number 12526
+P	p10	Number 12537
+O	o10	type_prod p9 p10
+NOcaml!ocons	ocons	ocons Ocaml
+O	o11	ocons
+NOcaml!type_lid	type_lid	type_lid Ocaml
+P	p11	Number 12530
+O	o12	type_lid p9 p11
+P	p12	String term
+O	o13	type_lid p12
+T	t13	o13
+B	b13	t13
+T	t14	o12 b13
+B	b14	t14
+P	p14	Number 12533
+O	o14	type_lid p14 p10
+P	p15	String conv
+O	o15	type_lid p15
+T	t15	o15
+B	b15	t15
+T	t16	o14 b15
+B	b16	t16
+NOcaml!onil	onil	onil Ocaml
+O	o16	onil
+T	t17	o16
+B	b17	t17
+T	t18	o11 b16 b17
+B	b18	t18
+T	t19	o11 b14 b18
+B	b19	t19
+T	t20	o10 b19
+B	b20	t20
+P	p20	Number 12539
+P	p21	Number 12543
+O	o21	type_lid p20 p21
+T	t21	o21 b15
+B	b21	t21
+T	t22	o8 b20 b21
+B	b22	t22
+P	p22	String auto
+O	o22	resource p22
+P	p23	Number 3247
+P	p24	Number 3256
+O	o24	type_lid p23 p24
+P	p25	String auto_info
+O	o25	type_lid p25
+T	t25	o25
+B	b25	t25
+T	t26	o24 b25
+B	b26	t26
+P	p26	Number 3258
+P	p27	Number 3291
+O	o27	type_prod p26 p27
+P	p28	Number 3264
+O	o28	type_lid p26 p28
+P	p29	String tactic
+O	o29	type_lid p29
+T	t29	o29
+B	b29	t29
+T	t30	o28 b29
+B	b30	t30
+P	p30	Number 3267
+P	p31	Number 3273
+O	o31	type_lid p30 p31
+T	t31	o31 b29
+B	b31	t31
+P	p32	Number 3276
+P	p33	Number 3282
+O	o33	type_lid p32 p33
+T	t33	o33 b29
+B	b33	t33
+P	p34	Number 3285
+O	o34	type_lid p34 p27
+T	t34	o34 b29
+B	b34	t34
+T	t35	o11 b34 b17
+B	b35	t35
+T	t36	o11 b33 b35
+B	b36	t36
+T	t37	o11 b31 b36
+B	b37	t37
+T	t38	o11 b30 b37
+B	b38	t38
+T	t39	o27 b38
+B	b39	t39
+T	t40	o22 b26 b39
+B	b40	t40
+P	p40	String cache
+O	o40	resource p40
+P	p41	Number 1387
+P	p42	Number 1397
+O	o42	type_lid p41 p42
+P	p43	String cache_rule
+O	o43	type_lid p43
+T	t43	o43
+B	b43	t43
+T	t44	o42 b43
+B	b44	t44
+P	p44	Number 1399
+P	p45	Number 1404
+O	o45	type_lid p44 p45
+O	o46	type_lid p40
+T	t46	o46
+B	b46	t46
+T	t47	o45 b46
+B	b47	t47
+T	t48	o40 b44 b47
+B	b48	t48
+P	p48	String commandbar
+O	o48	resource p48
+P	p49	Number 2497
+P	p50	Number 2506
+O	o50	type_lid p49 p50
+P	p51	String menu_item
+O	o51	type_lid p51
+T	t51	o51
+B	b51	t51
+T	t52	o50 b51
+B	b52	t52
+NOcaml!type_fun	type_fun	type_fun Ocaml
+P	p52	Number 2508
+P	p53	Number 2537
+O	o53	type_fun p52 p53
+P	p54	Number 2521
+O	o54	type_lid p52 p54
+P	p55	String browser_state
+O	o55	type_lid p55
+T	t55	o55
+B	b55	t55
+T	t56	o54 b55
+B	b56	t56
+P	p56	Number 2525
+O	o56	type_lid p56 p53
+P	p57	String browser_info
+O	o57	type_lid p57
+T	t57	o57
+B	b57	t57
+T	t58	o56 b57
+B	b58	t58
+T	t59	o53 b56 b58
+B	b59	t59
+T	t60	o48 b52 b59
+B	b60	t60
+P	p60	String elim
+O	o60	resource p60
+P	p61	Number 2065
+P	p62	Number 2081
+O	o62	type_prod p61 p62
+P	p63	Number 2069
+O	o63	type_lid p61 p63
+T	t63	o63 b13
+B	b63	t63
+P	p64	Number 2072
+O	o64	type_lid p64 p62
+P	p65	String elim_item
+O	o65	type_lid p65
+T	t65	o65
+B	b65	t65
+T	t66	o64 b65
+B	b66	t66
+T	t67	o11 b66 b17
+B	b67	t67
+T	t68	o11 b63 b67
+B	b68	t68
+T	t69	o62 b68
+B	b69	t69
+P	p69	Number 2083
+P	p70	Number 2094
+O	o70	type_lid p69 p70
+P	p71	String elim_result
+O	o71	type_lid p71
+T	t71	o71
+B	b71	t71
+T	t72	o70 b71
+B	b72	t72
+T	t73	o60 b69 b72
+B	b73	t73
+P	p73	String forward
+O	o73	resource p73
+P	p74	Number 2027
+P	p75	Number 2046
+O	o75	type_prod p74 p75
+P	p76	Number 2031
+O	o76	type_lid p74 p76
+T	t76	o76 b13
+B	b76	t76
+P	p77	Number 2034
+O	o77	type_lid p77 p75
+P	p78	String forward_info
+O	o78	type_lid p78
+T	t78	o78
+B	b78	t78
+T	t79	o77 b78
+B	b79	t79
+T	t80	o11 b79 b17
+B	b80	t80
+T	t81	o11 b76 b80
+B	b81	t81
+T	t82	o75 b81
+B	b82	t82
+P	p82	Number 2048
+P	p83	Number 2062
+O	o83	type_lid p82 p83
+P	p84	String forward_result
+O	o84	type_lid p84
+T	t84	o84
+B	b84	t84
+T	t85	o83 b84
+B	b85	t85
+T	t86	o73 b82 b85
+B	b86	t86
+P	p86	String forward_subst
+O	o86	resource p86
+P	p87	Number 1219
+P	p88	Number 1230
+O	o88	type_prod p87 p88
+P	p89	Number 1223
+O	o89	type_lid p87 p89
+T	t89	o89 b13
+B	b89	t89
+P	p90	Number 1226
+O	o90	type_lid p90 p88
+P	p91	String unit
+O	o91	type_lid p91
+T	t91	o91
+B	b91	t91
+T	t92	o90 b91
+B	b92	t92
+T	t93	o11 b92 b17
+B	b93	t93
+T	t94	o11 b89 b93
+B	b94	t94
+T	t95	o88 b94
+B	b95	t95
+P	p95	Number 1232
+P	p96	Number 1238
+O	o96	type_lid p95 p96
+T	t96	o96 b29
+B	b96	t96
+T	t97	o86 b95 b96
+B	b97	t97
+P	p97	String ge_elim
+O	o97	resource p97
+P	p98	Number 1460
+P	p99	Number 1520
+O	o99	type_prod p98 p99
+P	p100	Number 1464
+O	o100	type_lid p98 p100
+T	t100	o100 b13
+B	b100	t100
+NOcaml!type_apply	type_apply	type_apply Ocaml
+P	p101	Number 1468
+P	p102	Number 1477
+O	o102	type_apply p101 p102
+P	p103	Number 1473
+O	o103	type_lid p103 p102
+P	p104	String list
+O	o104	type_lid p104
+T	t104	o104
+B	b104	t104
+T	t105	o103 b104
+B	b105	t105
+P	p105	Number 1472
+O	o105	type_lid p101 p105
+T	t106	o105 b13
+B	b106	t106
+T	t107	o102 b105 b106
+B	b107	t107
+P	p107	Number 1482
+P	p108	Number 1519
+O	o108	type_prod p107 p108
+P	p109	Number 1501
+O	o109	type_apply p107 p109
+P	p110	Number 1497
+O	o110	type_lid p110 p109
+T	t110	o110 b104
+B	b110	t110
+P	p111	Number 1483
+P	p112	Number 1495
+O	o112	type_fun p111 p112
+P	p113	Number 1487
+O	o113	type_lid p111 p113
+T	t113	o113 b13
+B	b113	t113
+P	p114	Number 1491
+O	o114	type_lid p114 p112
+P	p115	String bool
+O	o115	type_lid p115
+T	t115	o115
+B	b115	t115
+T	t116	o114 b115
+B	b116	t116
+T	t117	o112 b113 b116
+B	b117	t117
+T	t118	o109 b110 b117
+B	b118	t118
+P	p118	Number 1505
+P	p119	Number 1518
+O	o119	type_fun p118 p119
+P	p120	Number 1508
+O	o120	type_lid p118 p120
+P	p121	String int
+O	o121	type_lid p121
+T	t121	o121
+B	b121	t121
+T	t122	o120 b121
+B	b122	t122
+P	p122	Number 1512
+O	o122	type_lid p122 p119
+T	t123	o122 b29
+B	b123	t123
+T	t124	o119 b122 b123
+B	b124	t124
+T	t125	o11 b124 b17
+B	b125	t125
+T	t126	o11 b118 b125
+B	b126	t126
+T	t127	o108 b126
+B	b127	t127
+T	t128	o11 b127 b17
+B	b128	t128
+T	t129	o11 b107 b128
+B	b129	t129
+T	t130	o11 b100 b129
+B	b130	t130
+T	t131	o99 b130
+B	b131	t131
+P	p131	Number 1522
+P	p132	Number 1534
+O	o132	type_lid p131 p132
+P	p133	String ge_elim_type
+O	o133	type_lid p133
+T	t133	o133
+B	b133	t133
+T	t134	o132 b133
+B	b134	t134
+T	t135	o97 b131 b134
+B	b135	t135
+P	p135	String ge_intro
+O	o135	resource p135
+P	p136	Number 1554
+P	p137	Number 1581
+O	o137	type_prod p136 p137
+P	p138	Number 1558
+O	o138	type_lid p136 p138
+T	t138	o138 b13
+B	b138	t138
+P	p139	Number 1562
+P	p140	Number 1571
+O	o140	type_apply p139 p140
+P	p141	Number 1567
+O	o141	type_lid p141 p140
+T	t141	o141 b104
+B	b141	t141
+P	p142	Number 1566
+O	o142	type_lid p139 p142
+T	t142	o142 b13
+B	b142	t142
+T	t143	o140 b141 b142
+B	b143	t143
+P	p143	Number 1575
+O	o143	type_lid p143 p137
+T	t144	o143 b29
+B	b144	t144
+T	t145	o11 b144 b17
+B	b145	t145
+T	t146	o11 b143 b145
+B	b146	t146
+T	t147	o11 b138 b146
+B	b147	t147
+T	t148	o137 b147
+B	b148	t148
+P	p148	Number 1583
+P	p149	Number 1596
+O	o149	type_lid p148 p149
+P	p150	String ge_intro_type
+O	o150	type_lid p150
+T	t150	o150
+B	b150	t150
+T	t151	o149 b150
+B	b151	t151
+T	t152	o135 b148 b151
+B	b152	t152
+P	p152	String intro
+O	o152	resource p152
+P	p153	Number 2111
+P	p154	Number 2128
+O	o154	type_prod p153 p154
+P	p155	Number 2115
+O	o155	type_lid p153 p155
+T	t155	o155 b13
+B	b155	t155
+P	p156	Number 2118
+O	o156	type_lid p156 p154
+P	p157	String intro_item
+O	o157	type_lid p157
+T	t157	o157
+B	b157	t157
+T	t158	o156 b157
+B	b158	t158
+T	t159	o11 b158 b17
+B	b159	t159
+T	t160	o11 b155 b159
+B	b160	t160
+T	t161	o154 b160
+B	b161	t161
+P	p161	Number 2130
+P	p162	Number 2136
+O	o162	type_lid p161 p162
+T	t162	o162 b29
+B	b162	t162
+T	t163	o152 b161 b162
+B	b163	t163
+P	p163	String menubar
+O	o163	resource p163
+P	p164	Number 2437
+P	p165	Number 2446
+O	o165	type_lid p164 p165
+T	t165	o165 b51
+B	b165	t165
+P	p166	Number 2448
+P	p167	Number 2477
+O	o167	type_fun p166 p167
+P	p168	Number 2461
+O	o168	type_lid p166 p168
+T	t168	o168 b55
+B	b168	t168
+P	p169	Number 2465
+O	o169	type_lid p169 p167
+T	t169	o169 b57
+B	b169	t169
+T	t170	o167 b168 b169
+B	b170	t170
+T	t171	o163 b165 b170
+B	b171	t171
+P	p171	String meta_elim
+O	o171	resource p171
+P	p172	Number 1456
+O	o172	type_prod p172 p105
+O	o173	type_lid p172 p98
+T	t173	o173 b13
+B	b173	t173
+P	p173	Number 1463
+O	o174	type_lid p173 p105
+T	t174	o174 b65
+B	b174	t174
+T	t175	o11 b174 b17
+B	b175	t175
+T	t176	o11 b173 b175
+B	b176	t176
+T	t177	o172 b176
+B	b177	t177
+P	p177	Number 1474
+O	o177	type_fun p177 p113
+O	o178	type_lid p177 p102
+T	t178	o178 b121
+B	b178	t178
+P	p178	Number 1481
+O	o179	type_lid p178 p113
+T	t179	o179 b29
+B	b179	t179
+T	t180	o177 b178 b179
+B	b180	t180
+T	t181	o171 b177 b180
+B	b181	t181
+P	p181	String meta_intro
+O	o181	resource p181
+P	p182	Number 1509
+P	p183	Number 1526
+O	o183	type_prod p182 p183
+P	p184	Number 1513
+O	o184	type_lid p182 p184
+T	t184	o184 b13
+B	b184	t184
+P	p185	Number 1516
+O	o185	type_lid p185 p183
+T	t185	o185 b157
+B	b185	t185
+T	t186	o11 b185 b17
+B	b186	t186
+T	t187	o11 b184 b186
+B	b187	t187
+T	t188	o183 b187
+B	b188	t188
+P	p188	Number 1528
+O	o188	type_lid p188 p132
+T	t189	o188 b29
+B	b189	t189
+T	t190	o181 b188 b189
+B	b190	t190
+P	p190	String normalize_list_of_fun
+O	o190	resource p190
+P	p191	Number 1185
+P	p192	Number 1196
+O	o192	type_prod p191 p192
+P	p193	Number 1189
+O	o193	type_lid p191 p193
+T	t193	o193 b13
+B	b193	t193
+P	p194	Number 1192
+O	o194	type_lid p194 p192
+T	t194	o194 b15
+B	b194	t194
+T	t195	o11 b194 b17
+B	b195	t195
+T	t196	o11 b193 b195
+B	b196	t196
+T	t197	o192 b196
+B	b197	t197
+P	p197	Number 1198
+P	p198	Number 1202
+O	o198	type_lid p197 p198
+T	t198	o198 b15
+B	b198	t198
+T	t199	o190 b197 b198
+B	b199	t199
+P	p199	String normalize_lof
+O	o199	resource p199
+P	p200	Number 1816
+P	p201	Number 1827
+O	o201	type_prod p200 p201
+P	p202	Number 1820
+O	o202	type_lid p200 p202
+T	t202	o202 b13
+B	b202	t202
+P	p203	Number 1823
+O	o203	type_lid p203 p201
+T	t203	o203 b15
+B	b203	t203
+T	t204	o11 b203 b17
+B	b204	t204
+T	t205	o11 b202 b204
+B	b205	t205
+T	t206	o201 b205
+B	b206	t206
+P	p206	Number 1829
+P	p207	Number 1833
+O	o207	type_lid p206 p207
+T	t207	o207 b15
+B	b207	t207
+T	t208	o199 b206 b207
+B	b208	t208
+P	p208	String normalize_simple
+O	o208	resource p208
+P	p209	Number 1126
+P	p210	Number 1137
+O	o210	type_prod p209 p210
+P	p211	Number 1130
+O	o211	type_lid p209 p211
+T	t211	o211 b13
+B	b211	t211
+P	p212	Number 1133
+O	o212	type_lid p212 p210
+T	t212	o212 b15
+B	b212	t212
+T	t213	o11 b212 b17
+B	b213	t213
+T	t214	o11 b211 b213
+B	b214	t214
+T	t215	o210 b214
+B	b215	t215
+P	p215	Number 1139
+P	p216	Number 1143
+O	o216	type_lid p215 p216
+T	t216	o216 b15
+B	b216	t216
+T	t217	o208 b215 b216
+B	b217	t217
+P	p217	String nth_hyp
+O	o217	resource p217
+P	p218	Number 2498
+O	o218	type_prod p218 p56
+P	p219	Number 2502
+O	o219	type_lid p218 p219
+T	t219	o219 b13
+B	b219	t219
+P	p220	Number 2505
+P	p221	Number 2509
+O	o221	type_lid p220 p221
+T	t221	o221 b13
+B	b221	t221
+P	p222	Number 2512
+O	o222	type_lid p222 p56
+P	p223	String nth_hyp_entry
+O	o223	type_lid p223
+T	t223	o223
+B	b223	t223
+T	t224	o222 b223
+B	b224	t224
+T	t225	o11 b224 b17
+B	b225	t225
+T	t226	o11 b221 b225
+B	b226	t226
+T	t227	o11 b219 b226
+B	b227	t227
+T	t228	o218 b227
+B	b228	t228
+P	p228	Number 2527
+P	p229	Number 2541
+O	o229	type_lid p228 p229
+P	p230	String nth_hyp_result
+O	o230	type_lid p230
+T	t230	o230
+B	b230	t230
+T	t231	o229 b230
+B	b231	t231
+T	t232	o217 b228 b231
+B	b232	t232
+P	p232	String pre_normalize_lof
+O	o232	resource p232
+P	p233	Number 1586
+O	o233	type_prod p143 p233
+P	p234	Number 1579
+O	o234	type_lid p143 p234
+T	t234	o234 b13
+B	b234	t234
+P	p235	Number 1582
+O	o235	type_lid p235 p233
+T	t235	o235 b15
+B	b235	t235
+T	t236	o11 b235 b17
+B	b236	t236
+T	t237	o11 b234 b236
+B	b237	t237
+T	t238	o233 b237
+B	b238	t238
+P	p238	Number 1588
+P	p239	Number 1592
+O	o239	type_lid p238 p239
+T	t239	o239 b15
+B	b239	t239
+T	t240	o232 b238 b239
+B	b240	t240
+P	p240	String pre_normalize_simple
+O	o240	resource p240
+P	p241	Number 1076
+P	p242	Number 1087
+O	o242	type_prod p241 p242
+P	p243	Number 1080
+O	o243	type_lid p241 p243
+T	t243	o243 b13
+B	b243	t243
+P	p244	Number 1083
+O	o244	type_lid p244 p242
+T	t244	o244 b15
+B	b244	t244
+T	t245	o11 b244 b17
+B	b245	t245
+T	t246	o11 b243 b245
+B	b246	t246
+T	t247	o242 b246
+B	b247	t247
+P	p247	Number 1089
+P	p248	Number 1093
+O	o248	type_lid p247 p248
+T	t248	o248 b15
+B	b248	t248
+T	t249	o240 b247 b248
+B	b249	t249
+P	p249	String proof_initialize
+O	o249	resource p249
+P	p250	Number 1124
+P	p251	Number 1140
+O	o251	type_lid p250 p251
+P	p252	String initialize_entry
+O	o252	type_lid p252
+T	t252	o252
+B	b252	t252
+T	t253	o251 b252
+B	b253	t253
+P	p253	Number 1142
+P	p254	Number 1158
+O	o254	type_lid p253 p254
+T	t254	o254 b252
+B	b254	t254
+T	t255	o249 b253 b254
+B	b255	t255
+P	p255	String reduce
+O	o255	resource p255
+P	p256	Number 3426
+P	p257	Number 3438
+O	o257	type_lid p256 p257
+P	p258	String reduce_entry
+O	o258	type_lid p258
+T	t258	o258
+B	b258	t258
+T	t259	o257 b258
+B	b259	t259
+P	p259	Number 3440
+P	p260	Number 3451
+O	o260	type_lid p259 p260
+P	p261	String reduce_conv
+O	o261	type_lid p261
+T	t261	o261
+B	b261	t261
+T	t262	o260 b261
+B	b262	t262
+T	t263	o255 b259 b262
+B	b263	t263
+P	p263	String reduce_lof
+O	o263	resource p263
+P	p264	Number 2040
+P	p265	Number 2051
+O	o265	type_prod p264 p265
+P	p266	Number 2044
+O	o266	type_lid p264 p266
+T	t266	o266 b13
+B	b266	t266
+P	p267	Number 2047
+O	o267	type_lid p267 p265
+T	t267	o267 b15
+B	b267	t267
+T	t268	o11 b267 b17
+B	b268	t268
+T	t269	o11 b266 b268
+B	b269	t269
+T	t270	o265 b269
+B	b270	t270
+P	p270	Number 2053
+P	p271	Number 2057
+O	o271	type_lid p270 p271
+T	t271	o271 b15
+B	b271	t271
+T	t272	o263 b270 b271
+B	b272	t272
+P	p272	String select
+O	o272	resource p272
+P	p273	Number 1119
+O	o273	type_prod p273 p210
+P	p274	Number 1123
+O	o274	type_lid p273 p274
+T	t274	o274 b13
+B	b274	t274
+O	o275	type_lid p209 p210
+P	p275	String option_info
+O	o276	type_lid p275
+T	t276	o276
+B	b276	t276
+T	t277	o275 b276
+B	b277	t277
+T	t278	o11 b277 b17
+B	b278	t278
+T	t279	o11 b274 b278
+B	b279	t279
+T	t280	o273 b279
+B	b280	t280
+P	p280	Number 1151
+O	o280	type_lid p215 p280
+P	p281	String option_table
+O	o281	type_lid p281
+T	t281	o281
+B	b281	t281
+T	t282	o280 b281
+B	b282	t282
+T	t283	o272 b280 b282
+B	b283	t283
+P	p283	String simp_typeinf
+O	o283	resource p283
+P	p284	Number 2863
+P	p285	Number 2889
+O	o285	type_lid p284 p285
+P	p286	String simp_typeinf_resource_info
+O	o286	type_lid p286
+T	t286	o286
+B	b286	t286
+T	t287	o285 b286
+B	b287	t287
+P	p287	Number 2891
+P	p288	Number 2908
+O	o288	type_lid p287 p288
+P	p289	String simp_typeinf_func
+O	o289	type_lid p289
+T	t289	o289
+B	b289	t289
+T	t290	o288 b289
+B	b290	t290
+T	t291	o283 b287 b290
+B	b291	t291
+P	p291	String sqsimple
+O	o291	resource p291
+P	p292	Number 1364
+P	p293	Number 1380
+O	o293	type_prod p292 p293
+P	p294	Number 1368
+O	o294	type_lid p292 p294
+T	t294	o294 b13
+B	b294	t294
+P	p295	Number 1371
+O	o295	type_apply p295 p293
+P	p296	Number 1376
+O	o296	type_lid p296 p293
+T	t296	o296 b104
+B	b296	t296
+P	p297	Number 1375
+O	o297	type_lid p295 p297
+T	t297	o297 b13
+B	b297	t297
+T	t298	o295 b296 b297
+B	b298	t298
+T	t299	o11 b298 b17
+B	b299	t299
+T	t300	o11 b294 b299
+B	b300	t300
+T	t301	o293 b300
+B	b301	t301
+P	p301	Number 1382
+P	p302	Number 1394
+O	o302	type_fun p301 p302
+P	p303	Number 1386
+O	o303	type_lid p301 p303
+T	t303	o303 b13
+B	b303	t303
+P	p304	Number 1390
+O	o304	type_lid p304 p302
+T	t304	o304 b115
+B	b304	t304
+T	t305	o302 b303 b304
+B	b305	t305
+T	t306	o291 b301 b305
+B	b306	t306
+P	p306	String squash
+O	o306	resource p306
+P	p307	Number 3737
+P	p308	Number 3748
+O	o308	type_lid p307 p308
+P	p309	String squash_info
+O	o309	type_lid p309
+T	t309	o309
+B	b309	t309
+T	t310	o308 b309
+B	b310	t310
+P	p310	Number 3750
+P	p311	Number 3760
+O	o311	type_lid p310 p311
+P	p312	String squash_out
+O	o312	type_lid p312
+T	t312	o312
+B	b312	t312
+T	t313	o311 b312
+B	b313	t313
+T	t314	o306 b310 b313
+B	b314	t314
+P	p314	String sub
+O	o314	resource p314
+P	p315	Number 2524
+O	o315	type_lid p315 p229
+P	p316	String sub_resource_info
+O	o316	type_lid p316
+T	t316	o316
+B	b316	t316
+T	t317	o315 b316
+B	b317	t317
+P	p317	Number 2543
+P	p318	Number 2549
+O	o318	type_lid p317 p318
+T	t318	o318 b29
+B	b318	t318
+T	t319	o314 b317 b318
+B	b319	t319
+P	p319	String subst
+O	o319	resource p319
+P	p320	Number 4305
+P	p321	Number 4335
+O	o321	type_prod p320 p321
+P	p322	Number 4309
+O	o322	type_lid p320 p322
+T	t322	o322 b13
+B	b322	t322
+P	p323	Number 4313
+P	p324	Number 4334
+O	o324	type_fun p323 p324
+P	p325	Number 4317
+O	o325	type_lid p323 p325
+T	t325	o325 b13
+B	b325	t325
+P	p326	Number 4321
+O	o326	type_fun p326 p324
+P	p327	Number 4324
+O	o327	type_lid p326 p327
+T	t327	o327 b121
+B	b327	t327
+P	p328	Number 4328
+O	o328	type_lid p328 p324
+T	t328	o328 b29
+B	b328	t328
+T	t329	o326 b327 b328
+B	b329	t329
+T	t330	o324 b325 b329
+B	b330	t330
+T	t331	o11 b330 b17
+B	b331	t331
+T	t332	o11 b322 b331
+B	b332	t332
+T	t333	o321 b332
+B	b333	t333
+P	p333	Number 4337
+P	p334	Number 4358
+O	o334	type_fun p333 p334
+P	p335	Number 4341
+O	o335	type_lid p333 p335
+T	t335	o335 b13
+B	b335	t335
+P	p336	Number 4345
+O	o336	type_fun p336 p334
+P	p337	Number 4348
+O	o337	type_lid p336 p337
+T	t337	o337 b121
+B	b337	t337
+P	p338	Number 4352
+O	o338	type_lid p338 p334
+T	t338	o338 b29
+B	b338	t338
+T	t339	o336 b337 b338
+B	b339	t339
+T	t340	o334 b335 b339
+B	b340	t340
+T	t341	o319 b333 b340
+B	b341	t341
+P	p341	String toploop
+O	o341	resource p341
+P	p342	Number 1478
+O	o342	type_lid p177 p342
+P	p343	String item
+O	o343	type_lid p343
+T	t343	o343
+B	b343	t343
+T	t344	o342 b343
+B	b344	t344
+P	p344	Number 1480
+P	p345	Number 1502
+O	o345	type_fun p344 p345
+P	p346	Number 1489
+O	o346	type_apply p344 p346
+P	p347	Number 1485
+O	o347	type_lid p347 p346
+T	t347	o347 b104
+B	b347	t347
+P	p348	Number 1484
+O	o348	type_lid p344 p348
+T	t348	o348 b343
+B	b348	t348
+T	t349	o346 b347 b348
+B	b349	t349
+P	p349	Number 1493
+O	o349	type_lid p349 p345
+P	p350	String top_table
+O	o350	type_lid p350
+T	t350	o350
+B	b350	t350
+T	t351	o349 b350
+B	b351	t351
+T	t352	o345 b349 b351
+B	b352	t352
+T	t353	o341 b344 b352
+B	b353	t353
+P	p353	String typeinf
+O	o353	resource p353
+P	p354	Number 3323
+P	p355	Number 3344
+O	o355	type_lid p354 p355
+P	p356	String typeinf_resource_info
+O	o356	type_lid p356
+T	t356	o356
+B	b356	t356
+T	t357	o355 b356
+B	b357	t357
+P	p357	Number 3346
+P	p358	Number 3358
+O	o358	type_lid p357 p358
+P	p359	String typeinf_func
+O	o359	type_lid p359
+T	t359	o359
+B	b359	t359
+T	t360	o358 b359
+B	b360	t360
+T	t361	o353 b357 b360
+B	b361	t361
+P	p361	String typeinf_subst
+O	o361	resource p361
+P	p362	Number 2997
+P	p363	Number 3015
+O	o363	type_lid p362 p363
+P	p364	String typeinf_subst_info
+O	o364	type_lid p364
+T	t364	o364
+B	b364	t364
+T	t365	o363 b364
+B	b365	t365
+P	p365	Number 3017
+P	p366	Number 3034
+O	o366	type_lid p365 p366
+P	p367	String typeinf_subst_fun
+O	o367	type_lid p367
+T	t367	o367
+B	b367	t367
+T	t368	o366 b367
+B	b368	t368
+T	t369	o361 b365 b368
+B	b369	t369
+T	t370	o b369 b7
+B	b370	t370
+T	t371	o b361 b370
+B	b371	t371
+T	t372	o b353 b371
+B	b372	t372
+T	t373	o b341 b372
+B	b373	t373
+T	t374	o b319 b373
+B	b374	t374
+T	t375	o b314 b374
+B	b375	t375
+T	t376	o b306 b375
+B	b376	t376
+T	t377	o b291 b376
+B	b377	t377
+T	t378	o b283 b377
+B	b378	t378
+T	t379	o b272 b378
+B	b379	t379
+T	t380	o b263 b379
+B	b380	t380
+T	t381	o b255 b380
+B	b381	t381
+T	t382	o b249 b381
+B	b382	t382
+T	t383	o b240 b382
+B	b383	t383
+T	t384	o b232 b383
+B	b384	t384
+T	t385	o b217 b384
+B	b385	t385
+T	t386	o b208 b385
+B	b386	t386
+T	t387	o b199 b386
+B	b387	t387
+T	t388	o b190 b387
+B	b388	t388
+T	t389	o b181 b388
+B	b389	t389
+T	t390	o b171 b389
+B	b390	t390
+T	t391	o b163 b390
+B	b391	t391
+T	t392	o b152 b391
+B	b392	t392
+T	t393	o b135 b392
+B	b393	t393
+T	t394	o b97 b393
+B	b394	t394
+T	t395	o b86 b394
+B	b395	t395
+T	t396	o b73 b395
+B	b396	t396
+T	t397	o b60 b396
+B	b397	t397
+T	t398	o b48 b397
+B	b398	t398
+T	t399	o b40 b398
+B	b399	t399
+T	t400	o b22 b399
+B	b400	t400
+T	t401	o5 b8 b400
+B	b401	t401
+T	t402	o4 b401
+B	b402	t402
+P	p402	Number 679
+P	p403	Number 696
+O	o403	location p402 p403
+P	p404	String vir_l1sl6
+O	o404	parent p404
+T	t404	o404
+B	b404	t404
+T	t405	o b404 b7
+B	b405	t405
+T	t406	o5 b405 b400
+B	b406	t406
+T	t407	o403 b406
+B	b407	t407
+P	p407	Number 698
+P	p408	Number 716
+O	o408	location p407 p408
+NSummary!summary_item	summary_item	summary_item Summary
+O	o409	summary_item
+NOcaml!str_open	str_open	str_open Ocaml
+P	p409	Number 703
+O	o410	str_open p409 p408
+NOcaml!string	string	string Ocaml
+P	p410	String Basic_tactics
+O	o411	string p410
+T	t411	o411
+B	b411	t411
+T	t412	o11 b411 b17
+B	b412	t412
+T	t413	o410 b412
+B	b413	t413
+T	t414	o409 b413
+B	b414	t414
+T	t415	o408 b414
+B	b415	t415
+P	p415	Number 722
+P	p416	Number 727
+O	o416	location p415 p416
+NSummary!comment	comment	comment Summary
+O	o417	comment
+NComment	Comment	Comment NIL
+NComment!doc	doc	doc Comment
+O	o418	doc
+NComment!terms	terms	terms Comment
+O	o419	terms
+T	t419	o419
+B	b419	t419
+T	t420	o b419 b7
+B	b420	t420
+T	t421	o418 b420
+B	b421	t421
+T	t422	o417 b421
+B	b422	t422
+T	t423	o416 b422
+B	b423	t423
+P	p423	Number 789
+P	p424	Number 929
+O	o424	location p423 p424
+NSummary!define_term	define_term	define_term Summary
+O	o425	define_term
+NSummary!shape_class	shape_class	shape_class Summary
+P	p425	Number 0
+O	o426	shape_class p425
+T	t426	o426
+B	b426	t426
+NSummary!ty_term	ty_term	ty_term Summary
+O	o427	ty_term
+NVirs1_subst	Virs1_subst	Virs1_subst NIL
+NVirs1_subst!kmap	kmap	kmap Virs1_subst
+O	o428	kmap
+Vkids	kids	kids\\ \\
+B	b428	kids
+Vsh	sh	sh\\ \\
+B	b429	sh
+Nvar	var	var NIL
+P	p429	Var c
+O	o429	var p429
+T	t429	o429
+Vf	f	f\\ \\ t429
+B	b430	f c
+T	t430	o428 b428 b429 b430
+B	b431	t430
+T	t431	o428
+B	b432	t431
+NSummary!ty_bterm	ty_bterm	ty_bterm Summary
+O	o432	ty_bterm
+NPerv!Term	Term	Term Perv
+O	o433	Term
+T	t433	o433
+B	b433	t433
+T	t434	o432 b7 b433
+B	b434	t434
+T	t435	o b433 b7
+B	b435	t435
+T	t436	o432 b435 b433
+B	b436	t436
+T	t437	o b436 b7
+B	b437	t437
+T	t438	o b434 b437
+B	b438	t438
+T	t439	o b434 b438
+B	b439	t439
+T	t440	o427 b431 b432 b7 b439 b433
+B	b440	t440
+NSummary!term_def	term_def	term_def Summary
+P	p440	String unfold_kmap
+O	o440	term_def p440
+NItt_dfun	Itt_dfun	Itt_dfun NIL
+NItt_dfun!apply	apply	apply Itt_dfun
+O	o441	apply
+NItt_list	Itt_list	Itt_list NIL
+NItt_list!list_ind	list_ind	list_ind Itt_list
+O	o442	list_ind
+NItt_dfun!lambda	lambda	lambda Itt_dfun
+O	o443	lambda
+NBase_trivial	Base_trivial	Base_trivial NIL
+NBase_trivial!it	it	it Base_trivial
+O	o444	it
+T	t444	o444
+B	b444	t444 k
+T	t445	o443 b444
+B	b445	t445
+NItt_dprod	Itt_dprod	Itt_dprod NIL
+NItt_dprod!pair	pair	pair Itt_dprod
+O	o445	pair
+NItt_dprod!fst	fst	fst Itt_dprod
+O	o446	fst
+P	p446	Var k
+O	o447	var p446
+T	t447	o447
+B	b447	t447
+T	t448	o446 b447
+Vf	f448	f\\ \\ t448
+B	b448	f448
+P	p448	Var r
+O	o448	var p448
+T	t449	o448
+B	b449	t449
+NItt_dprod!snd	snd	snd Itt_dprod
+O	o449	snd
+T	t450	o449 b447
+B	b450	t450
+T	t451	o441 b449 b450
+B	b451	t451
+T	t452	o445 b448 b451
+B	b452	t452 k
+T	t453	o443 b452
+B	b453	t453 h t r
+T	t454	o442 b429 b445 b453
+B	b454	t454
+T	t455	o441 b454 b428
+B	b455	t455
+NSummary!public	public	public Summary
+O	o455	public
+T	t456	o455
+B	b456	t456
+T	t457	o440 b455 b7 b456
+B	b457	t457
+T	t458	o425 b426 b440 b457
+B	b458	t458
+T	t459	o424 b458
+B	b459	t459
+P	p459	Number 1071
+P	p460	Number 1144
+O	o460	location p459 p460
+NVirs1_subst!L1C	L1C	L1C Virs1_subst
+O	o461	L1C
+Vk	k	k\\ \\
+B	b461	k
+T	t461	o461 b461
+B	b462	t461
+T	t462	o461
+B	b463	t462
+T	t463	o b434 b7
+B	b464	t463
+T	t464	o427 b462 b463 b7 b464 b433
+B	b465	t464
+P	p465	String unfold_L1C
+O	o465	term_def p465
+NItt_set	Itt_set	Itt_set NIL
+NItt_set!set	set	set Itt_set
+O	o466	set
+NVir_l1slang	Vir_l1slang	Vir_l1slang NIL
+NVir_l1slang!L1SLang	L1SLang	L1SLang Vir_l1slang
+O	o467	L1SLang
+T	t467	o467 b461
+B	b467	t467
+NItt_equal	Itt_equal	Itt_equal NIL
+NItt_equal!equal	equal	equal Itt_equal
+O	o468	equal
+NItt_int_base	Itt_int_base	Itt_int_base NIL
+NItt_int_base!int	int	int Itt_int_base
+O	o469	int
+T	t469	o469
+B	b469	t469
+NItt_hoas_debruijn	Itt_hoas_debruijn	Itt_hoas_debruijn NIL
+NItt_hoas_debruijn!bdepth	bdepth	bdepth Itt_hoas_debruijn
+O	o470	bdepth
+P	p470	Var x
+O	o471	var p470
+T	t471	o471
+B	b471	t471
+T	t472	o470 b471
+B	b472	t472
+NItt_int_base!number	number	number Itt_int_base
+O	o472	number p425
+T	t473	o472
+B	b473	t473
+T	t474	o468 b469 b472 b473
+B	b474	t474 x
+T	t475	o466 b467 b474
+B	b475	t475
+T	t476	o465 b475 b7 b456
+B	b476	t476
+T	t477	o425 b426 b465 b476
+B	b477	t477
+T	t478	o460 b477
+B	b478	t478
+P	p478	Number 1150
+P	p479	Number 1155
+O	o479	location p478 p479
+NComment!rules	rules	rules Comment
+O	o480	rules
+T	t480	o480
+B	b480	t480
+T	t481	o b480 b7
+B	b481	t481
+T	t482	o418 b481
+B	b482	t482
+T	t483	o417 b482
+B	b483	t483
+T	t484	o479 b483
+B	b484	t484
+O	o484	location p425 p425
+NSummary!rewrite	rewrite	rewrite Summary
+P	p484	String kmap_nil
+O	o485	rewrite p484
+NItt_list!nil	nil485	nil Itt_list
+O	o486	nil485
+T	t486	o486
+B	b486	t486
+T	t487	o428 b428 b486 b430
+B	b487	t487
+B	b488	t444
+NSummary!interactive	interactive	interactive Summary
+O	o488	interactive
+NSummary!ext_rule	ext_rule	ext_rule Summary
+P	p488	String "(rw (higherC unfold_kmap thenC reduceC) 0 thenT autoT)"
+O	o489	ext_rule p488
+NSummary!status_incomplete	status_incomplete	status_incomplete Summary
+O	o490	status_incomplete
+T	t490	o490
+B	b490	t490
+NSummary!ext_unjustified	ext_unjustified	ext_unjustified Summary
+O	o491	ext_unjustified
+NSummary!tactic_arg	tactic_arg	tactic_arg Summary
+P	p491	String main
+O	o492	tactic_arg p491
+NSummary!msequent	msequent	msequent Summary
+O	o493	msequent
+NBase_rewrite	Base_rewrite	Base_rewrite NIL
+NBase_rewrite!sequent_arg	sequent_arg	sequent_arg Base_rewrite
+O	o494	sequent_arg
+T	t494	o494
+C	h	H\\ \\
+NPerv!rewrite	rewrite494	rewrite Perv
+O	o495	rewrite494
+Vkids	kids495	kids\\ H\\
+B	b495	kids495
+Vf	f495	f\\ H\\ t429
+B	b496	f495 c
+T	t496	o428 b495 b486 b496
+B	b497	t496
+T	t497	o495 b497 b488
+S	s	t494\\ h\\ t497
+B	b498	s
+T	t498	o493 b498 b7
+B	b499	t498
+NSummary!arg_named	arg_named	arg_named Summary
+P	p499	String ййexclude
+O	o499	arg_named p499
+NSummary!arg_term	arg_term	arg_term Summary
+O	o500	arg_term
+NPerv!select	select	select Perv
+NItt_list2	Itt_list2	Itt_list2 NIL
+NItt_list2!intensional_wf	intensional_wf	intensional_wf Itt_list2
+P	p500	Token intensional_wf
+O	o501	select p500
+T	t501	o501
+B	b501	t501
+T	t502	o500 b501
+B	b502	t502
+T	t503	o499 b502
+B	b503	t503
+NItt_hoas_vector	Itt_hoas_vector	Itt_hoas_vector NIL
+NItt_hoas_vector!denormalize	denormalize	denormalize Itt_hoas_vector
+P	p503	Token denormalize
+O	o503	select p503
+T	t504	o503
+B	b504	t504
+T	t505	o500 b504
+B	b505	t505
+T	t506	o499 b505
+B	b506	t506
+NItt_hoas_relax	Itt_hoas_relax	Itt_hoas_relax NIL
+NItt_hoas_relax!relax	relax	relax Itt_hoas_relax
+P	p506	Token relax
+O	o506	select p506
+T	t507	o506
+B	b507	t507
+T	t508	o500 b507
+B	b508	t508
+T	t509	o499 b508
+B	b509	t509
+T	t510	o b509 b7
+B	b510	t510
+T	t511	o b506 b510
+B	b511	t511
+T	t512	o b503 b511
+B	b512	t512
+T	t513	o492 b499 b512
+B	b513	t513
+T	t514	o491 b513 b7
+B	b514	t514
+T	t515	o489 b490 b514 b7 b7
+B	b515	t515
+T	t516	o488 b515
+B	b516	t516
+NSummary!resource_defs	resource_defs	resource_defs Summary
+P	p516	Number 1184
+P	p517	Number 1190
+O	o517	resource_defs p516 p517 p255
+T	t517	o517 b456 b7
+B	b517	t517
+T	t518	o b517 b7
+B	b518	t518
+T	t519	o485 b487 b488 b516 b518
+B	b519	t519
+T	t520	o484 b519
+B	b520	t520
+P	p520	String kmap_cons
+O	o520	rewrite p520
+NItt_list!cons	cons	cons Itt_list
+O	o521	cons
+Vh	h521	h\\ \\
+B	b521	h521
+Vt	t521	t\\ \\
+B	b522	t521
+T	t522	o521 b521 b522
+B	b523	t522
+T	t523	o428 b428 b523 b430
+B	b524	t523
+T	t524	o446 b428
+Vf	f524	f\\ \\ t524
+B	b525	f524
+T	t525	o449 b428
+B	b526	t525
+T	t526	o428 b526 b522 b430
+B	b527	t526
+T	t527	o445 b525 b527
+B	b528	t527
+Vh	h528	h\\ H\\
+B	b529	h528
+Vt	t529	t\\ H\\
+B	b530	t529
+T	t530	o521 b529 b530
+B	b531	t530
+T	t531	o428 b495 b531 b496
+B	b532	t531
+T	t532	o446 b495
+Vf	f532	f\\ H\\ t532
+B	b533	f532
+T	t533	o449 b495
+B	b534	t533
+T	t534	o428 b534 b530 b496
+B	b535	t534
+T	t535	o445 b533 b535
+B	b536	t535
+T	t536	o495 b532 b536
+S	s536	t494\\ h\\ t536
+B	b537	s536
+T	t537	o493 b537 b7
+B	b538	t537
+T	t538	o492 b538 b512
+B	b539	t538
+T	t539	o491 b539 b7
+B	b540	t539
+T	t540	o489 b490 b540 b7 b7
+B	b541	t540
+T	t541	o488 b541
+B	b542	t541
+P	p542	Number 1261
+P	p543	Number 1267
+O	o543	resource_defs p542 p543 p255
+T	t543	o543 b456 b7
+B	b543	t543
+T	t544	o b543 b7
+B	b544	t544
+T	t545	o520 b524 b528 b542 b544
+B	b545	t545
+T	t546	o484 b545
+B	b546	t546
+NSummary!rule	rule	rule Summary
+P	p546	String l1c_wf
+O	o546	rule p546
+NSummary!meta_implies	meta_implies	meta_implies Summary
+O	o547	meta_implies
+NSummary!meta_theorem	meta_theorem	meta_theorem Summary
+O	o548	meta_theorem
+NItt_nat	Itt_nat	Itt_nat NIL
+NItt_nat!nat	nat	nat Itt_nat
+O	o549	nat
+T	t549	o549
+B	b549	t549
+Vk	k549	k\\ H\\
+B	b550	k549
+T	t550	o468 b549 b550 b550
+S	s550	t494\\ h\\ t550
+B	b551	s550
+T	t551	o548 b551
+B	b552	t551
+NItt_equal!type	type	type Itt_equal
+O	o552	type
+T	t552	o461 b550
+B	b553	t552
+T	t553	o552 b553
+S	s553	t494\\ h\\ t553
+B	b554	s553
+T	t554	o548 b554
+B	b555	t554
+T	t555	o547 b552 b555
+B	b556	t555
+P	p556	String "(assumT 1 thenT rw (higherC unfold_L1C) 0 thenT autoT)"
+O	o556	ext_rule p556
+T	t556	o b551 b7
+B	b557	t556
+T	t557	o493 b554 b557
+B	b558	t557
+T	t558	o492 b558 b512
+B	b559	t558
+T	t559	o491 b559 b7
+B	b560	t559
+T	t560	o556 b490 b560 b7 b7
+B	b561	t560
+T	t561	o488 b561
+B	b562	t561
+P	p562	Number 1395
+O	o562	resource_defs p41 p562 p152
+NOcaml!uid	uid	uid Ocaml
+P	p563	Number 1393
+O	o563	uid p563 p562
+P	p564	String []
+O	o564	uid p564
+T	t564	o564
+B	b564	t564
+T	t565	o563 b564
+B	b565	t565
+T	t566	o b565 b7
+B	b566	t566
+T	t567	o562 b456 b566
+B	b567	t567
+T	t568	o b567 b7
+B	b568	t568
+T	t569	o546 b7 b556 b562 b568
+B	b569	t569
+T	t570	o484 b569
+B	b570	t570
+P	p570	String l1c_slang
+O	o570	rule p570
+NSummary!term_param	term_param	term_param Summary
+O	o571	term_param
+T	t571	o571 b553
+B	b571	t571
+T	t572	o b571 b7
+B	b572	t572
+Vx	x	x\\ H\\
+B	b573	x
+T	t573	o468 b553 b573 b573
+S	s573	t494\\ h\\ t573
+B	b574	s573
+T	t574	o548 b574
+B	b575	t574
+T	t575	o467 b550
+B	b576	t575
+T	t576	o468 b576 b573 b573
+S	s576	t494\\ h\\ t576
+B	b577	s576
+T	t577	o548 b577
+B	b578	t577
+T	t578	o547 b575 b578
+B	b579	t578
+T	t579	o547 b552 b579
+B	b580	t579
+P	p580	String "(assumT 1 thenT assumT 2 thenT rw (higherC unfold_L1C) (-1) thenT autoT)"
+O	o580	ext_rule p580
+T	t580	o b574 b7
+B	b581	t580
+T	t581	o b551 b581
+B	b582	t581
+T	t582	o493 b577 b582
+B	b583	t582
+T	t583	o492 b583 b512
+B	b584	t583
+T	t584	o491 b584 b7
+B	b585	t584
+T	t585	o580 b490 b585 b7 b7
+B	b586	t585
+T	t586	o488 b586
+B	b587	t586
+NSummary!term_binding	term_binding	term_binding Summary
+O	o587	term_binding
+P	p587	Number 1503
+P	p588	Number 1531
+O	o588	resource_defs p587 p588 p152
+NOcaml!apply	apply588	apply Ocaml
+O	o589	apply588 p182 p588
+O	o590	uid p182 p588
+P	p590	String ::
+O	o591	uid p590
+T	t591	o591
+B	b591	t591
+T	t592	o590 b591
+B	b592	t592
+P	p592	Number 1510
+P	p593	Number 1530
+O	o593	apply588 p592 p593
+NOcaml!lid	lid	lid Ocaml
+P	p594	Number 1523
+O	o594	lid p592 p594
+P	p595	String intro_typeinf
+O	o595	lid p595
+T	t595	o595
+B	b595	t595
+T	t596	o594 b595
+B	b596	t596
+P	p596	Number 1524
+O	o596	lid p596 p593
+P	p597	Var _$item_bnd1
+O	o597	var p597
+T	t597	o597
+B	b597	t597
+T	t598	o596 b597
+B	b598	t598
+T	t599	o593 b596 b598
+B	b599	t599
+T	t600	o589 b592 b599
+B	b600	t600
+T	t601	o590 b564
+B	b601	t601
+T	t602	o589 b600 b601
+B	b602	t602
+T	t603	o b602 b7
+B	b603	t603
+T	t604	o588 b456 b603
+B	b604	t604
+T	t605	o b604 b7
+B	b605	t605 _$item_bnd1
+T	t606	o587 b573 b605
+B	b606	t606
+T	t607	o570 b572 b580 b587 b606
+B	b607	t607
+T	t608	o484 b607
+B	b608	t608
+P	p608	String l1c_bterm0
+O	o608	rule p608
+NItt_hoas_bterm	Itt_hoas_bterm	Itt_hoas_bterm NIL
+NItt_hoas_bterm!BTerm	BTerm	BTerm Itt_hoas_bterm
+O	o609	BTerm
+T	t609	o609 b473
+B	b609	t609
+T	t610	o468 b609 b573 b573
+S	s610	t494\\ h\\ t610
+B	b610	s610
+T	t611	o548 b610
+B	b611	t611
+T	t612	o547 b575 b611
+B	b612	t612
+T	t613	o547 b552 b612
+B	b613	t613
+P	p613	String "(assumT 1 thenT assumT 2 thenT rw (higherC unfold_L1C) (-1) thenT dT (-1) thenT rw (higherC unfold_BTerm2) 0 thenT dT 0 thenT tryT (completeT autoT) thenT l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'k} >> thenT autoT)"
+O	o613	ext_rule p613
+T	t614	o493 b610 b582
+B	b614	t614
+T	t615	o492 b614 b512
+B	b615	t615
+T	t616	o491 b615 b7
+B	b616	t616
+T	t617	o613 b490 b616 b7 b7
+B	b617	t617
+T	t618	o488 b617
+B	b618	t618
+P	p618	Number 1698
+P	p619	Number 1726
+O	o619	resource_defs p618 p619 p152
+P	p620	Number 1704
+O	o620	apply588 p620 p619
+O	o621	uid p620 p619
+T	t621	o621 b591
+B	b621	t621
+P	p621	Number 1705
+P	p622	Number 1725
+O	o622	apply588 p621 p622
+P	p623	Number 1718
+O	o623	lid p621 p623
+T	t623	o623 b595
+B	b623	t623
+P	p624	Number 1719
+O	o624	lid p624 p622
+P	p625	Var _$item_bnd2
+O	o625	var p625
+T	t625	o625
+B	b625	t625
+T	t626	o624 b625
+B	b626	t626
+T	t627	o622 b623 b626
+B	b627	t627
+T	t628	o620 b621 b627
+B	b628	t628
+T	t629	o621 b564
+B	b629	t629
+T	t630	o620 b628 b629
+B	b630	t630
+T	t631	o b630 b7
+B	b631	t631
+T	t632	o619 b456 b631
+B	b632	t632
+T	t633	o b632 b7
+B	b633	t633 _$item_bnd2
+T	t634	o587 b573 b633
+B	b634	t634
+T	t635	o608 b572 b613 b618 b634
+B	b635	t635
+T	t636	o484 b635
+B	b636	t636
+P	p636	String kidl_kmap
+O	o636	rule p636
+NItt_list!list	list	list Itt_list
+O	o637	list
+NItt_dprod!prod	prod	prod Itt_dprod
+O	o638	prod
+T	t638	o638 b549 b549
+B	b638	t638
+T	t639	o637 b638
+B	b639	t639
+Vsh	sh639	sh\\ H\\
+B	b640	sh639
+T	t640	o468 b639 b640 b640
+S	s640	t494\\ h\\ t640
+B	b641	s640
+T	t641	o548 b641
+B	b642	t641
+NItt_logic	Itt_logic	Itt_logic NIL
+NItt_logic!all	all	all Itt_logic
+O	o642	all
+NItt_isect	Itt_isect	Itt_isect NIL
+NItt_isect!top	top	top Itt_isect
+O	o643	top
+T	t643	o643
+B	b643	t643
+NVir_slang	Vir_slang	Vir_slang NIL
+NVir_slang!kidl	kidl	kidl Vir_slang
+O	o644	kidl
+P	p644	Var kids
+O	o645	var p644
+T	t645	o645
+B	b645	t645
+T	t646	o428 b645 b640 b496
+B	b646	t646
+T	t647	o644 b646 b640
+B	b647	t647
+NItt_list2!map	map	map Itt_list2
+O	o647	map
+T	t648	o644 b645 b640
+B	b648	t648
+T	t649	o647 b496 b648
+B	b649	t649
+T	t650	o495 b647 b649
+B	b650	t650 kids
+T	t651	o642 b643 b650
+S	s651	t494\\ h\\ t651
+B	b651	s651
+T	t652	o548 b651
+B	b652	t652
+T	t653	o547 b642 b652
+B	b653	t653
+P	p653	String "(assumT 1 thenT genAssumT [1] thenT (dT 0 thenT tryT (completeT autoT)) thenT moveToConclT 4 thenT dT 3 thenLT [(dT 0 thenT tryT (completeT autoT)) thenMT (rw reduceC 0 thenT autoT); (dT 0 thenT tryT (completeT autoT)) thenMT (rw reduceC 0 thenT instHypT [<< snd{'kids} >>] 5 thenT tryT (completeT autoT) thenMT (rw (higherC (hypC (-1))) 0 thenT autoT))])"
+O	o653	ext_rule p653
+T	t654	o b641 b7
+B	b654	t654
+T	t655	o493 b651 b654
+B	b655	t655
+T	t656	o492 b655 b512
+B	b656	t656
+T	t657	o491 b656 b7
+B	b657	t657
+T	t658	o653 b490 b657 b7 b7
+B	b658	t658
+T	t659	o488 b658
+B	b659	t659
+T	t660	o636 b7 b653 b659 b7
+B	b660	t660
+T	t661	o484 b660
+B	b661	t661
+P	p661	String skids_sbt_kidl_wf
+O	o661	rule p661
+Vn	n	n\\ H\\
+B	b662	n
+T	t662	o571 b662
+B	b663	t662
+Vd	d	d\\ H\\
+B	b664	d
+T	t664	o571 b664
+B	b665	t664
+T	t665	o b665 b7
+B	b666	t665
+T	t666	o b663 b666
+B	b667	t666
+T	t667	o468 b549 b662 b662
+S	s667	t494\\ h\\ t667
+B	b668	s667
+T	t668	o548 b668
+B	b669	t668
+T	t669	o468 b549 b664 b664
+S	s669	t494\\ h\\ t669
+B	b670	s669
+T	t670	o548 b670
+B	b671	t670
+NVir_slang!SKids	SKids	SKids Vir_slang
+O	o671	SKids
+NVir_slang!SBT	SBT	SBT Vir_slang
+O	o672	SBT
+NVir_l1slang!ssig1	ssig1	ssig1 Vir_l1slang
+O	o673	ssig1
+T	t673	o673
+B	b673	t673
+P	p673	Number 2
+O	o674	number p673
+T	t674	o674
+B	b674	t674
+P	p674	Var s
+O	o675	var p674
+T	t675	o675
+B	b675	t675
+T	t676	o672 b673 b674 b662 b675
+B	b676	t676 s
+T	t677	o671 b676 b640 b664
+B	b677	t677
+T	t678	o468 b677 b550 b550
+S	s678	t494\\ h\\ t678
+B	b678	s678
+T	t679	o548 b678
+B	b679	t679
+T	t680	o609
+B	b680	t680
+T	t681	o637 b680
+B	b681	t681
+T	t682	o644 b550 b640
+B	b682	t682
+T	t683	o468 b681 b682 b682
+S	s683	t494\\ h\\ t683
+B	b683	s683
+T	t684	o548 b683
+B	b684	t684
+T	t685	o547 b679 b684
+B	b685	t685
+T	t686	o547 b642 b685
+B	b686	t686
+T	t687	o547 b671 b686
+B	b687	t687
+T	t688	o547 b669 b687
+B	b688	t688
+P	p688	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT genAssumT [3; 4] thenT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (moveToConclT 7 thenT dT 6 thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (rw reduceC (-1) thenT dT (-1) thenT rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (dT 9 thenT l1lang_in_bterm << L1Lang{sig1} >> thenT subtypeT << SBT{ssig1; 2; 'n; snd{'u}} >> thenT tryT (completeT autoT) thenT (assertT << all s: nat. (SBT{ssig1; 2; 'n; 's} subtype L1Lang{sig1}) >> thenLT [sbt1_lang_all thenT autoT; instHypT [<< snd{'u} >>] (-1) thenT autoT]))))))"
+O	o688	ext_rule p688
+P	p689	String ""
+O	o689	tactic_arg p689
+T	t689	o b678 b7
+B	b689	t689
+T	t690	o b641 b689
+B	b690	t690
+T	t691	o b670 b690
+B	b691	t691
+T	t692	o b668 b691
+B	b692	t692
+T	t693	o493 b683 b692
+B	b693	t693
+T	t694	o689 b693 b512
+B	b694	t694
+T	t695	o491 b694 b7
+B	b695	t695
+T	t696	o688 b490 b695 b7 b7
+B	b696	t696
+T	t697	o488 b696
+B	b697	t697
+T	t698	o661 b667 b688 b697 b7
+B	b698	t698
+T	t699	o484 b698
+B	b699	t699
+P	p699	String skids_l1s_kidl_wf
+O	o699	rule p699
+T	t700	o467 b675
+B	b700	t700 s
+T	t701	o671 b700 b640 b664
+B	b701	t701
+T	t702	o468 b701 b550 b550
+S	s702	t494\\ h\\ t702
+B	b702	s702
+T	t703	o548 b702
+B	b703	t703
+T	t704	o547 b703 b684
+B	b704	t704
+T	t705	o547 b642 b704
+B	b705	t705
+T	t706	o547 b671 b705
+B	b706	t706
+P	p706	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT genAssumT [2; 3] thenT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (moveToConclT 6 thenT dT 5 thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (rw reduceC (-1) thenT dT (-1) thenT rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (dT 8 thenT l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{snd{'u}} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))"
+O	o706	ext_rule p706
+T	t707	o b702 b7
+B	b707	t707
+T	t708	o b641 b707
+B	b708	t708
+T	t709	o b670 b708
+B	b709	t709
+T	t710	o493 b683 b709
+B	b710	t710
+T	t711	o689 b710 b512
+B	b711	t711
+T	t712	o491 b711 b7
+B	b712	t712
+T	t713	o706 b490 b712 b7 b7
+B	b713	t713
+T	t714	o488 b713
+B	b714	t714
+T	t715	o699 b666 b706 b714 b7
+B	b715	t715
+T	t716	o484 b715
+B	b716	t716
+P	p716	String skids_slang_bound
+O	o716	rule p716
+NItt_squash	Itt_squash	Itt_squash NIL
+NItt_squash!squash	squash	squash Itt_squash
+O	o717	squash
+NItt_logic!exists	exists	exists Itt_logic
+O	o718	exists
+P	p718	Var n
+O	o719	var p718
+T	t719	o719
+B	b719	t719
+T	t720	o672 b673 b674 b719 b675
+B	b720	t720 s
+T	t721	o671 b720 b640 b664
+B	b721	t721
+P	p721	Var k2
+O	o721	var p721
+T	t722	o721
+B	b722	t722
+T	t723	o644 b722 b640
+B	b723	t723
+T	t724	o468 b681 b723 b648
+B	b724	t724 k2
+T	t725	o718 b721 b724
+B	b725	t725 n
+T	t726	o718 b549 b725
+B	b726	t726
+T	t727	o717 b726
+B	b727	t727 kids
+T	t728	o642 b701 b727
+S	s728	t494\\ h\\ t728
+B	b728	s728
+T	t729	o548 b728
+B	b729	t729
+T	t730	o547 b642 b729
+B	b730	t730
+T	t731	o547 b671 b730
+B	b731	t731
+P	p731	String "((assumT 1 thenT assumT 2 thenT genAssumT [2] thenT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (moveToConclT 5 thenT dT 4 thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenLT [(dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (rw reduceC 0 thenT rw reduceC (-1) thenT dT 0 thenT withT << 0 >> (dT 0) thenT tryT (completeT autoT) thenT withT << it >> (dT 0) thenT tryT (completeT autoT) thenT rw reduceC 0 thenT autoT); (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (rw reduceC (-1) thenT dT 7 thenT instHypT [<< 'v >>] 6 thenT tryT (completeT (nthHypT 8)) thenMT (dT 9 thenT dT 9 thenT dT (-1) thenT dT 7 thenT rw (higherC unfold_L1SLang thenC higherC unfold_SLang) 7 thenT tunionElimination_eq 7 thenT tryT (completeT autoT) thenT assertT << bdepth{'z1} = 'd +@ fst{'u} in int >> thenLT [hypSubstT 15 0 thenT tryT (completeT autoT) thenT tryT (completeT (firstT [completeT (assertT << bdepth{'vv} in int >> thenAT (sbt1_un_bdepth << snd{'u} >> thenT tryT (completeT autoT)) thenMT autoT); completeT (dT 0 thenT tryT (completeT autoT) thenT sbt1_un_bdepth << snd{'u} >> thenT tryT (completeT autoT))])) thenT tryT (completeT (nthHypT 8)); dT 0 thenT withT << 'n +@ 'n1 >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT withT << ('z1, 'k2) >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT))]))])) thenLT [rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (nthHypT 16)) thenT tryT (completeT (subtypeT << SBT{ssig1; 2; 'n1; snd{'u}} >> thenT tryT (completeT autoT) thenT sbt1_le thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (sbt1_bdepth_int << SBT{ssig1; 2; 'n +@ 'n1; snd{'u}} >> thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)))))) thenT tryT (completeT (subtypeT << SKids{s. SBT{ssig1; 2; 'n; 's}; 'v1; 'd} >> thenT tryT (completeT autoT) thenT skids_monotone thenT tryT (completeT autoT) thenT dT 0 thenT tryT (completeT autoT) thenT sbt1_le thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)))); rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT subtypeT << SBT{ssig1; 2; 'n1; snd{'u}} >> thenT tryT (completeT autoT) thenT (assertT << all s: nat. (SBT{ssig1; 2; 'n1; 's} subtype L1Lang{sig1}) >> thenLT [sbt1_lang_all thenT autoT; instHypT [<< snd{'u} >>] (-1) thenT autoT]))); dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (skids_sbt_kidl_wf << 'n +@ 'n1 >> << 'd >> thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (skids_l1s_kidl_wf << 'd >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT dT 0 thenT tryT (completeT autoT) thenT rw (higherC unfold_L1SLang) 0 thenT subtypeT << SBT{ssig1; 2; 'n1; snd{'u}} >> thenT tryT (completeT autoT))); dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (skids_sbt_kidl_wf << 'n +@ 'n1 >> << 'd >> thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (skids_l1s_kidl_wf << 'd >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT dT 0 thenT tryT (completeT autoT) thenT rw (higherC unfold_L1SLang) 0 thenT subtypeT << SBT{ssig1; 2; 'n1; snd{'u}} >> thenT tryT (completeT autoT)))])"
+O	o731	ext_rule p731
+T	t732	o b670 b654
+B	b732	t732
+T	t733	o493 b728 b732
+B	b733	t733
+T	t734	o689 b733 b512
+B	b734	t734
+T	t735	o491 b734 b7
+B	b735	t735
+T	t736	o731 b490 b735 b7 b7
+B	b736	t736
+T	t737	o488 b736
+B	b737	t737
+T	t738	o716 b7 b731 b737 b7
+B	b738	t738
+T	t739	o484 b738
+B	b739	t739
+P	p739	String slang_intro_node
+O	o739	rule p739
+NItt_list2!listmem_set	listmem_set	listmem_set Itt_list2
+O	o740	listmem_set
+NVir_slang!SEntry	SEntry	SEntry Vir_slang
+O	o741	SEntry
+T	t741	o741
+B	b741	t741
+T	t742	o740 b673 b741
+B	b742	t742
+Ve	e	e\\ H\\
+B	b743	e
+T	t743	o468 b742 b743 b743
+S	s743	t494\\ h\\ t743
+B	b744	s743
+T	t744	o548 b744
+B	b745	t744
+NVir_slang!sshape	sshape	sshape Vir_slang
+O	o745	sshape
+T	t745	o745 b743
+B	b746	t745
+T	t746	o671 b700 b746 b664
+B	b747	t746
+T	t747	o468 b747 b495 b495
+S	s747	t494\\ h\\ t747
+B	b748	s747
+T	t748	o548 b748
+B	b749	t748
+NVir_slang!ssort	ssort	ssort Vir_slang
+O	o749	ssort
+T	t749	o749 b743
+B	b750	t749
+T	t750	o467 b750
+B	b751	t750
+NItt_hoas_debruijn!mk_bterm	mk_bterm	mk_bterm Itt_hoas_debruijn
+O	o751	mk_bterm
+NVir_slang!sop	sop	sop Vir_slang
+O	o752	sop
+T	t752	o752 b743
+B	b752	t752
+T	t753	o644 b495 b746
+B	b753	t753
+T	t754	o751 b664 b752 b753
+B	b754	t754
+T	t755	o468 b751 b754 b754
+S	s755	t494\\ h\\ t755
+B	b755	s755
+T	t756	o548 b755
+B	b756	t756
+T	t757	o547 b749 b756
+B	b757	t757
+T	t758	o547 b745 b757
+B	b758	t758
+T	t759	o547 b671 b758
+B	b759	t759
+P	p759	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assertT << all kids: SKids{s. L1SLang{'s}; sshape{'e}; 'd}. squash{exst n: nat. exst k2: SKids{s. SBT{ssig1; 2; 'n; 's}; sshape{'e}; 'd}. kidl{'k2; sshape{'e}} = kidl{'kids; sshape{'e}} in list{BTerm}} >> thenLT [skids_slang_bound thenT tryT (completeT autoT) thenT tryT (completeT (sshape_wf thenT tryT (completeT autoT) thenT subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)); instHypT [<< 'kids >>] (-1) thenT tryT (completeT autoT) thenT dT (-1) thenT dT (-1) thenT dT (-1) thenT (sqSubstT << kidl{'kids; sshape{'e}} ~ kidl{'k2; sshape{'e}} >> 0 thenAT (sqsimple_sq << list{BTerm} >> thenT tryT (completeT autoT) thenT tryT (completeT (equalitySym thenT nthHypT 8)))) thenT rw (higherC unfold_L1SLang) 0 thenT subtypeT << SBT{ssig1; 2; 'n +@ 1; ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (sbt_intro_node thenT tryT (completeT autoT))) thenT tryT (completeT (sbt_subtype_slang thenT tryT (completeT autoT) thenT ssort_wf thenT tryT (completeT autoT) thenT subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT))])"
+O	o759	ext_rule p759
+T	t760	o b748 b7
+B	b760	t760
+T	t761	o b744 b760
+B	b761	t761
+T	t762	o b670 b761
+B	b762	t762
+T	t763	o493 b755 b762
+B	b763	t763
+T	t764	o492 b763 b512
+B	b764	t764
+T	t765	o491 b764 b7
+B	b765	t765
+T	t766	o759 b490 b765 b7 b7
+B	b766	t766
+T	t767	o488 b766
+B	b767	t767
+T	t768	o739 b7 b759 b767 b7
+B	b768	t768
+T	t769	o484 b768
+B	b769	t769
+P	p769	String skids_choose
+O	o769	rule p769
+Vm	m	m\\ H\\
+B	b770	m
+T	t770	o571 b770
+B	b771	t770
+NItt_hoas_base	Itt_hoas_base	Itt_hoas_base NIL
+NItt_hoas_base!bind	bind	bind Itt_hoas_base
+O	o771	bind
+T	t771	o771 b496
+B	b772	t771
+T	t772	o571 b772
+B	b773	t772
+NPerv!bind	bind773	bind Perv
+O	o773	bind773
+P	p773	Var a
+O	o774	var p773
+T	t774	o774
+VG	G	G\\ H\\ t774 t447
+B	b774	G a k
+T	t775	o773 b774
+B	b775	t775
+T	t776	o571 b775
+B	b776	t776
+T	t777	o b776 b7
+B	b777	t777
+T	t778	o b773 b777
+B	b778	t778
+T	t779	o b771 b778
+B	b779	t779
+T	t780	o b665 b779
+B	b780	t780
+T	t781	o468 b469 b770 b770
+S	s781	t494\\ h\\ t781
+B	b781	s781
+T	t782	o548 b781
+B	b782	t782
+NItt_int_base!add	add	add Itt_int_base
+O	o782	add
+T	t783	o782 b664 b770
+B	b783	t783
+T	t784	o468 b549 b783 b783
+S	s784	t494\\ h\\ t784
+B	b784	s784
+T	t785	o548 b784
+B	b785	t785
+T	t786	o468 b701 b495 b495
+S	s786	t494\\ h\\ t786
+B	b786	s786
+T	t787	o548 b786
+B	b787	t787
+B	b788	t774
+T	t788	o467 b788
+B	b789	t788
+B	b790	G
+T	t790	o552 b790
+B	b791	t790 k
+T	t791	o642 b789 b791
+B	b792	t791 a
+T	t792	o642 b549 b792
+S	s792	t494\\ h\\ t792
+B	b793	s792
+T	t793	o548 b793
+B	b794	t793
+NItt_int_ext	Itt_int_ext	Itt_int_ext NIL
+NItt_int_ext!ge	ge	ge Itt_int_ext
+O	o794	ge
+T	t794	o470 b447
+B	b795	t794
+T	t795	o794 b795 b664
+B	b796	t795 k
+T	t796	o466 b789 b796
+B	b797	t796
+NItt_logic!implies	implies	implies Itt_logic
+O	o797	implies
+P	p797	Var w
+O	o798	var p797
+T	t798	o798
+B	b798	t798
+T	t799	o470 b798
+B	b799	t799
+T	t800	o782 b795 b770
+B	b800	t800
+T	t801	o468 b469 b799 b800
+B	b801	t801 w
+T	t802	o466 b789 b801
+B	b802	t802
+Vf	f802	f\\ H\\ t447
+B	b803	f802
+T	t803	o468 b680 b798 b803
+B	b804	t803 w
+T	t804	o718 b802 b804
+B	b805	t804
+T	t805	o717 b805
+B	b806	t805
+T	t806	o797 b790 b806
+B	b807	t806 k
+T	t807	o642 b797 b807
+B	b808	t807 a
+T	t808	o642 b549 b808
+S	s808	t494\\ h\\ t808
+B	b809	s808
+T	t809	o548 b809
+B	b810	t809
+NVir_slang!SAll	SAll	SAll Vir_slang
+O	o810	SAll
+T	t810	o717 b790
+B	b811	t810 a k
+T	t811	o810 b495 b640 b811
+S	s811	t494\\ h\\ t811
+B	b812	s811
+T	t812	o548 b812
+B	b813	t812
+T	t813	o671 b700 b640 b783
+B	b814	t813
+T	t814	o644 b495 b640
+B	b815	t814
+T	t815	o647 b496 b815
+B	b816	t815
+T	t816	o468 b681 b723 b816
+B	b817	t816 k2
+T	t817	o718 b814 b817
+B	b818	t817
+T	t818	o717 b818
+S	s818	t494\\ h\\ t818
+B	b819	s818
+T	t819	o548 b819
+B	b820	t819
+T	t820	o547 b813 b820
+B	b821	t820
+T	t821	o547 b810 b821
+B	b822	t821
+T	t822	o547 b794 b822
+B	b823	t822
+T	t823	o547 b787 b823
+B	b824	t823
+T	t824	o547 b642 b824
+B	b825	t824
+T	t825	o547 b785 b825
+B	b826	t825
+T	t826	o547 b782 b826
+B	b827	t826
+T	t827	o547 b671 b827
+B	b828	t827
+P	p828	String "((assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assumT 5 thenT assumT 6 thenT assumT 7 thenT assumT 8 thenT genAssumT [4; 5; 8] thenT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT (moveToConclT 11 thenT dT 10 thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenLT [(dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT ((dT 0 thenT tryT (completeT autoT)) thenMT (rw reduceC 0 thenT dT 0 thenT withT << it >> (dT 0) thenT tryT (completeT autoT) thenT rw reduceC 0 thenT autoT)); (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))) thenMT ((dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT (sall_wf << 'd >> << bind{s. L1SLang{'s}} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT dT 0 thenT tryT (completeT autoT) thenT backThruHypT 7 thenT tryT (completeT autoT))) thenMT (rw reduceC (-1) thenT rw reduceC (-2) thenT dT (-1) thenT dT 13 thenT rw reduceC 15 thenT rw reduceC 16 thenT instHypT [<< 'v >>] 12 thenT tryT (completeT autoT) thenMT (dT (-1) thenLT [nthHypT 16; dT 17 thenT dT 17 thenT dT 13 thenT dT 16 thenT instHypT [<< snd{'u} >>; << 'u1 >>] 8 thenT tryT (completeT autoT) thenMT (dT (-1) thenLT [nthHypT 16; dT (-1) thenT dT (-1) thenT dT (-2) thenT dT 0 thenT withT << ('w1, 'k2) >> (dT 0) thenT tryT (completeT autoT)])]))) thenT tryT (completeT (sall_wf << 'd >> << bind{s. L1SLang{'s}} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT dT 0 thenT tryT (completeT autoT) thenT backThruHypT 7 thenT tryT (completeT autoT)))])) thenLT [(rw reduceC 0 thenT tryT (completeT autoT) thenMT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (dT 21 thenT dT 14 thenT omegaT thenT autoT)))))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (firstT [completeT (dT 0 thenT autoT); completeT (dT 0 thenT omegaT thenT autoT); completeT (dT 0 thenT dT 21 thenT dT 14 thenT omegaT thenT autoT); completeT (dT 21 thenT dT 14 thenT omegaT thenT autoT); completeT (dT 21 thenT dT 14 thenT rw reduceC 0 thenT omegaT thenT autoT)])))); dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (skids_l1s_kidl_wf << 'd +@ 'm >> thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)))) thenT rw reduceC 0 thenT dT 0 thenT tryT (completeT autoT)])"
+O	o828	ext_rule p828
+T	t828	o b812 b7
+B	b829	t828
+T	t829	o b809 b829
+B	b830	t829
+T	t830	o b793 b830
+B	b831	t830
+T	t831	o b786 b831
+B	b832	t831
+T	t832	o b641 b832
+B	b833	t832
+T	t833	o b784 b833
+B	b834	t833
+T	t834	o b781 b834
+B	b835	t834
+T	t835	o b670 b835
+B	b836	t835
+T	t836	o493 b819 b836
+B	b837	t836
+T	t837	o689 b837 b512
+B	b838	t837
+T	t838	o491 b838 b7
+B	b839	t838
+T	t839	o828 b490 b839 b7 b7
+B	b840	t839
+T	t840	o488 b840
+B	b841	t840
+T	t841	o769 b780 b828 b841 b7
+B	b842	t841
+T	t842	o484 b842
+B	b843	t842
+P	p843	String l1s_bind_bterm
+O	o843	rule p843
+Va	a	a\\ H\\
+B	b844	a
+T	t844	o571 b844
+B	b845	t844
+T	t845	o b845 b7
+B	b846	t845
+T	t846	o468 b549 b844 b844
+S	s846	t494\\ h\\ t846
+B	b847	s846
+T	t847	o548 b847
+B	b848	t847
+T	t848	o467 b844
+B	b849	t848
+T	t849	o468 b849 b530 b530
+S	s849	t494\\ h\\ t849
+B	b850	s849
+T	t850	o548 b850
+B	b851	t850
+T	t851	o468 b549 b770 b770
+S	s851	t494\\ h\\ t851
+B	b852	s851
+T	t852	o548 b852
+B	b853	t852
+NItt_hoas_vector!bind	bind853	bind Itt_hoas_vector
+O	o853	bind853
+B	b854	t529 x
+T	t854	o853 b770 b854
+B	b855	t854
+T	t855	o468 b680 b855 b855
+S	s855	t494\\ h\\ t855
+B	b856	s855
+T	t856	o548 b856
+B	b857	t856
+T	t857	o547 b853 b857
+B	b858	t857
+T	t858	o547 b851 b858
+B	b859	t858
+T	t859	o547 b848 b859
+B	b860	t859
+P	p860	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assertT << 't in L1Lang{sig1} >> thenLT [l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT); assertT << wkL{'t} >> thenLT [wkL_all thenT tryT (completeT autoT); rw (higherC unfold_wkL) (-1) thenT instHypT [<< 'm >>] (-1) thenT tryT (completeT autoT) thenT dT (-1) thenT rw (higherC unfold_BTerm2) (-1) thenT dT (-1) thenT tryT (completeT autoT)]])"
+O	o860	ext_rule p860
+T	t860	o b852 b7
+B	b861	t860
+T	t861	o b850 b861
+B	b862	t861
+T	t862	o b847 b862
+B	b863	t862
+T	t863	o493 b856 b863
+B	b864	t863
+T	t864	o492 b864 b512
+B	b865	t864
+T	t865	o491 b865 b7
+B	b866	t865
+T	t866	o860 b490 b866 b7 b7
+B	b867	t866
+T	t867	o488 b867
+B	b868	t867
+T	t868	o843 b846 b860 b868 b7
+B	b869	t868
+T	t869	o484 b869
+B	b870	t869
+P	p870	String slang_weaken_depth
+O	o870	rule p870
+T	t870	o470 b855
+B	b871	t870
+T	t871	o470 b530
+B	b872	t871
+T	t872	o782 b872 b770
+B	b873	t872
+T	t873	o468 b469 b871 b873
+S	s873	t494\\ h\\ t873
+B	b874	s873
+T	t874	o548 b874
+B	b875	t874
+T	t875	o547 b853 b875
+B	b876	t875
+T	t876	o547 b851 b876
+B	b877	t876
+T	t877	o547 b848 b877
+B	b878	t877
+T	t878	o493 b874 b863
+B	b879	t878
+T	t879	o492 b879 b512
+B	b880	t879
+T	t880	o491 b880 b7
+B	b881	t880
+T	t881	o860 b490 b881 b7 b7
+B	b882	t881
+T	t882	o488 b882
+B	b883	t882
+T	t883	o870 b846 b878 b883 b7
+B	b884	t883
+T	t884	o484 b884
+B	b885	t884
+P	p885	String slang_weaken_all
+O	o885	rule p885
+P	p886	Var m
+O	o886	var p886
+T	t886	o886
+B	b886	t886
+P	p887	Var t
+O	o887	var p887
+T	t887	o887
+B	b887	t887 x
+T	t888	o853 b886 b887
+B	b888	t888
+T	t889	o468 b680 b798 b888
+B	b889	t889 w
+T	t890	o718 b789 b889
+B	b890	t890
+T	t891	o717 b890
+B	b891	t891 m
+T	t892	o642 b549 b891
+B	b892	t892
+T	t893	o717 b892
+B	b893	t893 t
+T	t894	o642 b789 b893
+B	b894	t894 a
+T	t895	o642 b549 b894
+S	s895	t494\\ h\\ t895
+B	b895	s895
+T	t896	o548 b895
+B	b896	t896
+P	p896	String "((rw (higherC unfold_L1SLang) 0 thenT slang_induction << ssig1 >> << 2 >> thenT tryT (completeT autoT) thenLT [(dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)))))))); dT 0 thenT (dT 0 thenT tryT (completeT autoT)) thenT dT 0 thenT withT << var{'m +@ 'l; 'r} >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC reduce_bind_var) 0 thenT autoT)) thenT tryT (completeT (l1s_bind_bterm << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT autoT)))))))); dT 0 thenT (dT 0 thenT tryT (completeT autoT)) thenT assertT << squash{exst k2: SKids{s. L1SLang{'s}; sshape{'e}; 'd +@ 'm}. kidl{'k2; sshape{'e}} = map{c. bind{'m; 'c}; kidl{'kids; sshape{'e}}} in list{BTerm}} >> thenLT [skids_choose << 'd >> << 'm >> << bind{c. bind{'m; 'c}} >> << bind{a, k. all m1: nat. squash{exst w: L1SLang{'a}. 'w = bind{'m1; 'k} in BTerm}} >> thenT tryT (completeT autoT) thenT tryT (completeT (sshape_wf thenT tryT (completeT autoT) thenT subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT ((dT 0 thenT tryT (completeT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))))))))))))) thenT tryT (completeT ((dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))))))))))) thenMT (dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))))))))))) thenMT (dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))))))))))) thenMT (instHypT [<< 'm >>] (-1) thenT tryT (completeT autoT) thenT dT (-1) thenT dT (-1) thenT dT 0 thenT withT << 'w >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (sqSubstT << 'w ~ bind{'m; 'k} >> 0 thenAT (sqsimple_sq << BTerm >> thenT tryT (completeT autoT))) thenT slang_weaken_depth << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT (sqSubstT << 'w ~ bind{'m; 'k} >> 0 thenAT (sqsimple_sq << BTerm >> thenT tryT (completeT autoT))) thenT dT 8 thenT slang_weaken_depth << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT tryT (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))))))))) thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1s_bind_bterm << 'a >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 8 thenT l1s_bind_bterm << 'a >> thenT tryT (completeT autoT)))))))))))))) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT nthHypT 5)); dT (-1) thenT dT (-1) thenT dT 0 thenT withT << mk_bterm{'d +@ 'm; sop{'e}; kidl{'k2; sshape{'e}}} >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC (makeFoldC << L1SLang{'s} >> unfold_L1SLang)) 0 thenT slang_intro_node thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))) thenT tryT (completeT ((sqSubstT << bind{'m; mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}}} ~ mk_bterm{'d +@ 'm; sop{'e}; map{y. bind{'m; 'y}; kidl{'kids; sshape{'e}}}} >> 0 thenAT (assertT << all mm: nat. all dd: nat. all ll: list. bind{'mm; mk_bterm{'dd; sop{'e}; 'll}} ~ mk_bterm{'dd +@ 'mm; sop{'e}; map{y. bind{'mm; 'y}; 'll}} >> thenLT [bindn_mk_aux; instHypT [<< 'm >>; << 'd >>; << kidl{'kids; sshape{'e}} >>] (-1) thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << list{BTerm} >> thenT tryT (completeT autoT) thenT skids_l1s_kidl_wf << 'd >> thenT tryT (completeT autoT) thenT tryT (completeT (sshape_wf thenT tryT (completeT autoT) thenT subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))))])) thenT (sqSubstT << map{y. bind{'m; 'y}; kidl{'kids; sshape{'e}}} ~ kidl{'k2; sshape{'e}} >> 0 thenAT (sqsimple_sq << list{BTerm} >> thenT tryT (completeT autoT) thenT tryT (completeT (equalitySym thenT nthHypT 9))))))]]) thenLT [subtypeT << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (slang_intro_node thenT tryT (completeT autoT))) thenT tryT (completeT (tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))); (sqSubstT << bind{'m; mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}}} ~ mk_bterm{'d +@ 'm; sop{'e}; map{y. bind{'m; 'y}; kidl{'kids; sshape{'e}}}} >> 0) thenLT [assertT << all mm: nat. all dd: nat. all ll: list. bind{'mm; mk_bterm{'dd; sop{'e}; 'll}} ~ mk_bterm{'dd +@ 'mm; sop{'e}; map{y. bind{'mm; 'y}; 'll}} >> thenLT [bindn_mk_aux; instHypT [<< 'm >>; << 'd >>; << kidl{'kids; sshape{'e}} >>] (-1) thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << list{BTerm} >> thenT tryT (completeT autoT) thenT skids_l1s_kidl_wf << 'd >> thenT tryT (completeT autoT) thenT tryT (completeT (sshape_wf thenT tryT (completeT autoT) thenT subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))))]; (sqSubstT << map{y. bind{'m; 'y}; kidl{'kids; sshape{'e}}} ~ kidl{'k2; sshape{'e}} >> 0) thenLT [sqsimple_sq << list{BTerm} >> thenT tryT (completeT autoT) thenT tryT (completeT (equalitySym thenT nthHypT 8)); l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT slang_intro_node thenT tryT (completeT autoT)]]; dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (ssort_wf thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))))) thenT tryT (completeT (l1s_bind_bterm << ssort{'e} >> thenT tryT (completeT autoT) thenT tryT (completeT (slang_intro_node thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (ssort_wf thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT))))))])"
+O	o896	ext_rule p896
+T	t897	o493 b895 b7
+B	b897	t897
+T	t898	o492 b897 b512
+B	b898	t898
+T	t899	o491 b898 b7
+B	b899	t899
+T	t900	o896 b490 b899 b7 b7
+B	b900	t900
+T	t901	o488 b900
+B	b901	t901
+T	t902	o885 b7 b896 b901 b7
+B	b902	t902
+T	t903	o484 b902
+B	b903	t903
+P	p903	String slang_weaken
+O	o903	rule p903
+T	t904	o468 b849 b855 b855
+S	s904	t494\\ h\\ t904
+B	b904	s904
+T	t905	o548 b904
+B	b905	t905
+T	t906	o547 b853 b905
+B	b906	t906
+T	t907	o547 b851 b906
+B	b907	t907
+T	t908	o547 b848 b907
+B	b908	t908
+P	p908	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assertT << all a: nat. all t: L1SLang{'a}. squash{(all m: nat. squash{exst w: L1SLang{'a}. 'w = bind{'m; 't} in BTerm})} >> thenLT [slang_weaken_all; instHypT [<< 'a >>; << 't >>] (-1) thenT tryT (completeT autoT) thenT dT (-1) thenT instHypT [<< 'm >>] (-1) thenT tryT (completeT autoT) thenT dT (-1) thenT dT (-1) thenT (sqSubstT << bind{'m; 't} ~ 'w >> 0 thenAT (sqsimple_sq << BTerm >> thenT tryT (completeT autoT) thenT tryT (completeT (equalitySym thenT nthHypT (-1))))) thenT tryT (completeT autoT)])"
+O	o908	ext_rule p908
+T	t909	o493 b904 b863
+B	b909	t909
+T	t910	o492 b909 b512
+B	b910	t910
+T	t911	o491 b910 b7
+B	b911	t911
+T	t912	o908 b490 b911 b7 b7
+B	b912	t912
+T	t913	o488 b912
+B	b913	t913
+T	t914	o903 b846 b908 b913 b7
+B	b914	t914
+T	t915	o484 b914
+B	b915	t915
+P	p915	String bindn_sq_int
+O	o915	rule p915
+T	t916	o468 b469 b844 b844
+S	s916	t494\\ h\\ t916
+B	b916	s916
+T	t917	o548 b916
+B	b917	t917
+Vb	b918	b\\ H\\
+B	b919	b918
+T	t919	o468 b469 b919 b919
+S	s919	t494\\ h\\ t919
+B	b920	s919
+T	t920	o548 b920
+B	b921	t920
+T	t921	o468 b469 b844 b919
+S	s921	t494\\ h\\ t921
+B	b922	s921
+T	t922	o548 b922
+B	b923	t922
+T	t923	o853 b844 b854
+B	b924	t923
+T	t924	o853 b919 b854
+B	b925	t924
+T	t925	o495 b924 b925
+S	s925	t494\\ h\\ t925
+B	b926	s925
+T	t926	o548 b926
+B	b927	t926
+T	t927	o547 b923 b927
+B	b928	t927
+T	t928	o547 b921 b928
+B	b929	t928
+T	t929	o547 b917 b929
+B	b930	t929
+P	p930	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT sqSubstT << 'a ~ 'b >> 0 thenAT (int_sqequal thenT autoT) thenT autoT)"
+O	o930	ext_rule p930
+T	t930	o b922 b7
+B	b931	t930
+T	t931	o b920 b931
+B	b932	t931
+T	t932	o b916 b932
+B	b933	t932
+T	t933	o493 b926 b933
+B	b934	t933
+T	t934	o689 b934 b512
+B	b935	t934
+T	t935	o491 b935 b7
+B	b936	t935
+T	t936	o930 b490 b936 b7 b7
+B	b937	t936
+T	t937	o488 b937
+B	b938	t937
+T	t938	o915 b7 b930 b938 b7
+B	b939	t938
+T	t939	o484 b939
+B	b940	t939
+P	p940	String substl_var_pre
+O	o940	rule p940
+T	t940	o637 b643
+B	b941	t940
+P	p941	Var l
+O	o941	var p941
+T	t941	o941
+B	b942	t941
+NItt_list2!length	length	length Itt_list2
+O	o942	length
+T	t942	o942 b675
+B	b943	t942
+T	t943	o794 b942 b943
+B	b944	t943
+NItt_hoas_vector!substl	substl	substl Itt_hoas_vector
+O	o944	substl
+NItt_hoas_debruijn!var	var944	var Itt_hoas_debruijn
+O	o945	var944
+T	t945	o945 b942 b449
+B	b945	t945
+T	t946	o944 b945 b675
+B	b946	t946
+NItt_int_base!sub	sub	sub Itt_int_base
+O	o946	sub
+T	t947	o946 b942 b943
+B	b947	t947
+T	t948	o945 b947 b449
+B	b948	t948
+T	t949	o495 b946 b948
+B	b949	t949
+T	t950	o797 b944 b949
+B	b950	t950 r
+T	t951	o642 b549 b950
+B	b951	t951 l
+T	t952	o642 b549 b951
+B	b952	t952 s
+T	t953	o642 b941 b952
+S	s953	t494\\ h\\ t953
+B	b953	s953
+T	t954	o548 b953
+B	b954	t954
+P	p954	String "(dT 0 thenT tryT (completeT autoT) thenT dT (-1) thenLT [(dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (rw reduceC 0 thenT tryT (completeT autoT)); (dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (rw (higherC reduce_substl_step) 0 thenT rw reduceC (-1) thenT (sqSubstT << var{'l; 'r} ~ var{('l -@ 1) +@ 1; 'r} >> 0 thenAT (sqSubstT << ('l -@ 1) +@ 1 ~ 'l >> 0 thenAT (int_sqequal thenT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])))) thenT tryT (completeT autoT))) thenT (rw (higherC subst_var) 0 thenAT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])))) thenT instHypT [<< 'l -@ 1 >>; << 'r >>] 5 thenT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT]))) thenMT (dT (-1) thenLT [tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT]))); rw (higherC (hypC (-1))) 0 thenT (sqSubstT << ('l -@ 1) -@ length{'v} ~ 'l -@ length{'u :: 'v} >> 0 thenAT (int_sqequal thenT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT]))))) thenT tryT (completeT autoT)]))])"
+O	o954	ext_rule p954
+T	t955	o493 b953 b7
+B	b955	t955
+T	t956	o492 b955 b512
+B	b956	t956
+T	t957	o491 b956 b7
+B	b957	t957
+T	t958	o954 b490 b957 b7 b7
+B	b958	t958
+T	t959	o488 b958
+B	b959	t959
+T	t960	o940 b7 b954 b959 b7
+B	b960	t960
+T	t961	o484 b960
+B	b961	t961
+P	p961	String substl_var_post
+O	o961	rule p961
+NItt_logic!and	and	and Itt_logic
+O	o962	and
+NItt_int_base!lt	lt	lt Itt_int_base
+O	o963	lt
+T	t963	o963 b942 b943
+B	b963	t963
+T	t964	o782 b942 b449
+B	b964	t964
+P	p964	Number 1
+O	o964	number p964
+T	t965	o964
+B	b965	t965
+T	t966	o782 b964 b965
+B	b966	t966
+T	t967	o794 b966 b943
+B	b967	t967
+T	t968	o962 b963 b967
+B	b968	t968
+T	t969	o946 b966 b943
+B	b969	t969
+NItt_list2!nth	nth	nth Itt_list2
+O	o969	nth
+T	t970	o969 b675 b942
+B	b970	t970 x
+T	t971	o853 b969 b970
+B	b971	t971
+T	t972	o495 b946 b971
+B	b972	t972
+T	t973	o797 b968 b972
+B	b973	t973 r
+T	t974	o642 b549 b973
+B	b974	t974 l
+T	t975	o642 b549 b974
+B	b975	t975 s
+T	t976	o642 b941 b975
+S	s976	t494\\ h\\ t976
+B	b976	s976
+T	t977	o548 b976
+B	b977	t977
+P	p977	String "(dT 0 thenT tryT (completeT autoT) thenT dT (-1) thenLT [(dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (dT (-1) thenT rw reduceC (-1) thenT rw reduceC (-2) thenT omegaT thenT autoT); (dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (dT (-1) thenT rw (higherC reduce_substl_step) 0 thenT rw reduceC (-1) thenT rw reduceC (-2) thenT moveToConclT 9 thenT moveToConclT 8 thenT dT 6 thenT tryT (completeT autoT) thenLT [(dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT rw (higherC subst_var0) 0 thenT (rw (higherC reduce_substl_bindn2) 0 thenAT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])))) thenT rw reduceC 0 thenT tryT (completeT autoT) thenT bindn_sq_int thenT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT]))); (dT 0 thenT tryT (completeT autoT)) thenMT (dT 0 thenT tryT (completeT autoT)) thenMT (rw (higherC subst_var) 0 thenAT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])))) thenT instHypT [<< 'm >>; << 'r >>] 5 thenT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT]))) thenMT (dT (-1) thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT]))); rw (higherC (hypC (-1))) 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT bindn_sq_int thenT tryT (completeT autoT) thenT tryT (completeT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT (assertT << 0 <= length{'v} >> thenLT [autoT; rw reduceC 0 thenT rw reduceC (-2) thenT omegaT thenT autoT])))])])] thenT tryT (completeT autoT))"
+O	o977	ext_rule p977
+T	t978	o493 b976 b7
+B	b978	t978
+T	t979	o492 b978 b512
+B	b979	t979
+T	t980	o491 b979 b7
+B	b980	t980
+T	t981	o977 b490 b980 b7 b7
+B	b981	t981
+T	t982	o488 b981
+B	b982	t982
+T	t983	o961 b7 b977 b982 b7
+B	b983	t983
+T	t984	o484 b983
+B	b984	t984
+P	p984	String l1c_alllist_depth
+O	o984	rule p984
+T	t985	o571 b550
+B	b985	t985
+T	t986	o b985 b7
+B	b986	t986
+T	t987	o637 b553
+B	b987	t987
+Vs	s987	s\\ H\\
+B	b988	s987
+T	t988	o468 b987 b988 b988
+S	s988	t494\\ h\\ t988
+B	b989	s988
+T	t989	o548 b989
+B	b990	t989
+NItt_list2!all_list	all_list	all_list Itt_list2
+O	o990	all_list
+T	t990	o990 b988 b474
+S	s990	t494\\ h\\ t990
+B	b991	s990
+T	t991	o548 b991
+B	b992	t991
+T	t992	o547 b990 b992
+B	b993	t992
+T	t993	o547 b552 b993
+B	b994	t993
+P	p994	String "(assumT 1 thenT assumT 2 thenT dT 0 thenT tryT (completeT autoT) thenT assertT << nth{'s; 'i} in L1C{'k} >> thenLT [autoT; rw (higherC unfold_L1C) (-1) thenT dT (-1) thenT tryT (completeT autoT)])"
+O	o994	ext_rule p994
+T	t994	o b989 b7
+B	b995	t994
+T	t995	o b551 b995
+B	b996	t995
+T	t996	o493 b991 b996
+B	b997	t996
+T	t997	o492 b997 b512
+B	b998	t997
+T	t998	o491 b998 b7
+B	b999	t998
+T	t999	o994 b490 b999 b7 b7
+B	b1000	t999
+T	t1000	o488 b1000
+B	b1001	t1000
+T	t1001	o984 b986 b994 b1001 b7
+B	b1002	t1001
+T	t1002	o484 b1002
+B	b1003	t1002
+P	p1003	String l1c_list_lang
+O	o1003	rule p1003
+NVirl1_sig	Virl1_sig	Virl1_sig NIL
+NVirl1_sig!L1Lang	L1Lang	L1Lang Virl1_sig
+O	o1004	L1Lang
+NVirl1_sig!sig1	sig1	sig1 Virl1_sig
+O	o1005	sig1
+T	t1005	o1005
+B	b1005	t1005
+T	t1006	o1004 b1005
+B	b1006	t1006
+T	t1007	o637 b1006
+B	b1007	t1007
+T	t1008	o468 b1007 b988 b988
+S	s1008	t494\\ h\\ t1008
+B	b1008	s1008
+T	t1009	o548 b1008
+B	b1009	t1009
+T	t1010	o547 b990 b1009
+B	b1010	t1010
+T	t1011	o547 b552 b1010
+B	b1011	t1011
+P	p1011	String "(assumT 1 thenT assumT 2 thenT subtypeT << list{L1C{'k}} >> thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT dT 0 thenT tryT (completeT autoT) thenT l1slang_mem_lang << L1SLang{'k} >> thenT tryT (completeT autoT))))"
+O	o1011	ext_rule p1011
+T	t1012	o493 b1008 b996
+B	b1012	t1012
+T	t1013	o492 b1012 b512
+B	b1013	t1013
+T	t1014	o491 b1013 b7
+B	b1014	t1014
+T	t1015	o1011 b490 b1014 b7 b7
+B	b1015	t1015
+T	t1016	o488 b1015
+B	b1016	t1016
+T	t1017	o1003 b986 b1011 b1016 b7
+B	b1017	t1017
+T	t1018	o484 b1017
+B	b1018	t1018
+P	p1018	String l1s_substl_bterm
+O	o1018	rule p1018
+T	t1019	o461 b674
+B	b1019	t1019
+T	t1020	o637 b1019
+B	b1020	t1020
+T	t1021	o468 b1020 b988 b988
+S	s1021	t494\\ h\\ t1021
+B	b1021	s1021
+T	t1022	o548 b1021
+B	b1022	t1022
+T	t1023	o942 b988
+B	b1023	t1023
+T	t1024	o794 b872 b1023
+S	s1024	t494\\ h\\ t1024
+B	b1024	s1024
+T	t1025	o548 b1024
+B	b1025	t1025
+T	t1026	o944 b530 b988
+B	b1026	t1026
+T	t1027	o468 b680 b1026 b1026
+S	s1027	t494\\ h\\ t1027
+B	b1027	s1027
+T	t1028	o548 b1027
+B	b1028	t1028
+T	t1029	o547 b1025 b1028
+B	b1029	t1029
+T	t1030	o547 b1022 b1029
+B	b1030	t1030
+T	t1031	o547 b851 b1030
+B	b1031	t1031
+T	t1032	o547 b848 b1031
+B	b1032	t1032
+P	p1032	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT l1lang_in_bterm << L1Lang{sig1} >> thenT fwdL_use2 << bdepth{'t} -@ length{'s} >> << 0 >> << bdepth{'t} >> thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT omegaT thenT autoT)) thenT tryT (completeT (l1c_list_lang << 2 >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1c_alllist_depth << 2 >> thenT tryT (completeT autoT))) thenT tryT (completeT (lang_substl thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT))))))"
+O	o1032	ext_rule p1032
+T	t1033	o b1024 b7
+B	b1033	t1033
+T	t1034	o b1021 b1033
+B	b1034	t1034
+T	t1035	o b850 b1034
+B	b1035	t1035
+T	t1036	o b847 b1035
+B	b1036	t1036
+T	t1037	o493 b1027 b1036
+B	b1037	t1037
+T	t1038	o492 b1037 b512
+B	b1038	t1038
+T	t1039	o491 b1038 b7
+B	b1039	t1039
+T	t1040	o1032 b490 b1039 b7 b7
+B	b1040	t1040
+T	t1041	o488 b1040
+B	b1041	t1041
+T	t1042	o1018 b846 b1032 b1041 b7
+B	b1042	t1042
+T	t1043	o484 b1042
+B	b1043	t1043
+P	p1043	String slang_substl_all
+O	o1043	rule p1043
+B	b1044	t887
+T	t1044	o470 b1044
+B	b1045	t1044
+T	t1045	o794 b1045 b943
+B	b1046	t1045
+T	t1046	o946 b1045 b943
+B	b1047	t1046
+T	t1047	o468 b469 b799 b1047
+B	b1048	t1047 w
+T	t1048	o466 b789 b1048
+B	b1049	t1048
+T	t1049	o944 b1044 b675
+B	b1050	t1049
+T	t1050	o468 b680 b798 b1050
+B	b1051	t1050 w
+T	t1051	o718 b1049 b1051
+B	b1052	t1051
+T	t1052	o717 b1052
+B	b1053	t1052
+T	t1053	o797 b1046 b1053
+B	b1054	t1053 s
+T	t1054	o642 b1020 b1054
+B	b1055	t1054
+T	t1055	o717 b1055
+B	b1056	t1055 t
+T	t1056	o642 b789 b1056
+B	b1057	t1056 a
+T	t1057	o642 b549 b1057
+S	s1057	t494\\ h\\ t1057
+B	b1058	s1057
+T	t1058	o548 b1058
+B	b1059	t1058
+P	p1059	String "((rw (higherC unfold_L1SLang) 0 thenT slang_induction << ssig1 >> << 2 >> thenT tryT (completeT autoT)) thenLT [(dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))); (dT 0 thenT (dT 0 thenT tryT (completeT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT dT 0 thenT rw reduceC (-1) thenT decideT << length{'s} <= 'l >> thenT tryT (completeT autoT)) thenLT [withT << var{'l -@ length{'s}; 'r} >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (omegaT thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 2} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw reduceC 0 thenT autoT)))))) thenT tryT (completeT (assertT << all s: list. all l: nat. all r: nat. (length{'s} <= 'l => substl{var{'l; 'r}; 's} ~ var{'l -@ length{'s}; 'r}) >> thenLT [substl_var_pre; instHypT [<< 's >>; << 'l >>; << 'r >>] (-1) thenT tryT (completeT autoT) thenMT (dT (-1) thenLT [tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)); rw (higherC (hypC (-1))) 0 thenT autoT])])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)))))); withT << bind{(('l +@ 'r +@ 1) -@ length{'s}); nth{'s; 'l}} >> (dT 0) thenLT [dT 0 thenLT [(subtypeT << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (slang_weaken << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (l1c_slang << L1C{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))))); dT 0 thenT (assertT << bdepth{bind{(('l +@ 'r +@ 1) -@ length{'s}); nth{'s; 'l}}} = bdepth{nth{'s; 'l}} +@ (('l +@ 'r +@ 1) -@ length{'s}) in int >> thenAT (slang_weaken_depth << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (l1c_slang << L1C{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT (assertT << nth{'s; 'l} in L1C{2} >> thenAT (tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT rw (higherC unfold_L1C) (-1) thenT dT (-1) thenT rw reduceC 0 thenT rw reduceC 7 thenT tryT (completeT autoT) thenT tryT (completeT (firstT [completeT (hypSubstT 7 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{2} >> thenT tryT (completeT autoT))) thenT (assertT << bdepth{nth{'s; 'l}} = 0 in int >> thenAT (tryT (completeT (nthHypT 9)) thenT tryT (completeT (nthHypT 10)))) thenT hypSubstT (-1) 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{2} >> thenT tryT (completeT autoT))) thenT tryT (completeT (rw reduceC 0 thenT autoT)) thenT tryT (completeT (omegaT thenT autoT))); completeT (assertT << bdepth{nth{'s; 'l}} = 0 in int >> thenAT (tryT (completeT (nthHypT 9)) thenT tryT (completeT (nthHypT 10))) thenT omegaT thenT autoT); completeT (omegaT thenT autoT); completeT (dT 9 thenT omegaT thenT autoT); completeT (dT 10 thenT omegaT thenT autoT); completeT ((sqSubstT << ('l +@ 'r) +@ 1 ~ 'l +@ ('r +@ 1) >> 0 thenAT (int_sqequal thenT tryT (completeT autoT) thenT tryT (completeT (omegaT thenT autoT)))) thenT dT 9 thenT omegaT thenT autoT); completeT ((sqSubstT << 'l +@ ('r +@ 1) ~ ('l +@ 'r) +@ 1 >> 0 thenAT (int_sqequal thenT tryT (completeT autoT) thenT tryT (completeT (omegaT thenT autoT)))) thenT dT 9 thenT omegaT thenT autoT)])); dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 2} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw reduceC 0 thenT autoT))]; assertT << all s: list. all l: nat. all r: nat. (('l < length{'s} & length{'s} <= 'l +@ 'r +@ 1) => substl{var{'l; 'r}; 's} ~ bind{('l +@ 'r +@ 1) -@ length{'s}; nth{'s; 'l}}) >> thenLT [substl_var_post; instHypT [<< 's >>; << 'l >>; << 'r >>] (-1) thenT tryT (completeT autoT) thenMT (dT (-1) thenLT [dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)); rw (higherC (hypC (-1))) 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1s_bind_bterm << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (l1c_slang << L1C{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT))))])]; dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{2} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 2 >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT))))]]; (dT 0 thenT (dT 0 thenT tryT (completeT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT rw reduceC (-1) thenT tryT (completeT autoT) thenMT (assertT << squash{exst k2: SKids{z. L1SLang{'z}; sshape{'e}; 'd +@ (0 -@ length{'s})}. kidl{'k2; sshape{'e}} = map{c. substl{'c; 's}; kidl{'kids; sshape{'e}}} in list{BTerm}} >> thenLT [skids_choose << 'd >> << (0 -@ length{'s}) >> << bind{c. substl{'c; 's}} >> << bind{a, k. all s1: list{L1C{2}}. (length{'s1} <= bdepth{'k} => squash{exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'k} -@ length{'s1} in int}. 'w = substl{'k; 's1} in BTerm})} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (sshape_wf thenT tryT (completeT autoT) thenT subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT ((dT 0 thenT tryT (completeT autoT)) thenT (dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))))) thenT tryT (completeT ((dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT (tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))) thenT tryT (completeT (dT 9 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))) thenMT ((dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT (tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))) thenT tryT (completeT (dT 9 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))))))))))))))))) thenMT ((dT 0 thenT tryT (completeT autoT)) thenT tryT (completeT (tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))) thenT tryT (completeT (dT 9 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))))))))))))))))) thenMT (instHypT [<< 's >>] (-1) thenT tryT (completeT autoT) thenT tryT (completeT (tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))) thenT tryT (completeT (dT 9 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))) thenMT (dT 11 thenLT [dT 9 thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (firstT [completeT (omegaT thenT autoT); completeT (assertT << bdepth{'k} >= 'd >> thenAT (nthHypT 10) thenT omegaT thenT autoT thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT)))); completeT (dT 10 thenT omegaT thenT autoT)])); dT 11 thenT dT 11 thenT dT 0 thenT withT << 'w >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (dT 11 thenT dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT (assertT << bdepth{'w} = bdepth{'k} -@ length{'s} in int >> thenAT (nthHypT 12)) thenT hypSubstT (-1) 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 9 thenT l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (rw reduceC 0 thenT autoT)) thenT tryT (completeT (omegaT thenT autoT thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 9 thenT l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))))) thenT tryT (completeT (dT 9 thenT omegaT thenT autoT thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 9 thenT l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))))))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 9 thenT l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (dT 9 thenT l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT))))))))) thenT tryT (completeT (tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))))))))))))) thenT tryT (completeT (dT 9 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; 'a} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{'a} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << 'a >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))))))))))))))))])))) thenT tryT (completeT (tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT nthHypT 5)); dT (-1) thenT dT (-1) thenT dT 0 thenT withT << mk_bterm{'d +@ (0 -@ length{'s}); sop{'e}; kidl{'k2; sshape{'e}}} >> (dT 0) thenT tryT (completeT autoT) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (slang_intro_node thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT (tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))))) thenT tryT (completeT (dT 0 thenT rw reduceC 0 thenT tryT (completeT autoT) thenT tryT (completeT (omegaT thenT autoT)))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (slang_bdepth_wf << SLang{ssig1; 2; ssort{'e}} >> thenT tryT (completeT autoT))) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (rw reduceC 0 thenT autoT)))))) thenT tryT (completeT ((sqSubstT << mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}} ~ mk_bterm{length{'s} +@ ('d -@ length{'s}); sop{'e}; kidl{'kids; sshape{'e}}} >> 0 thenAT (sqSubstT << length{'s} +@ ('d -@ length{'s}) ~ 'd >> 0 thenAT (int_sqequal thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT))) thenT tryT (completeT autoT))) thenT (sqSubstT << substl{mk_bterm{length{'s} +@ ('d -@ length{'s}); sop{'e}; kidl{'kids; sshape{'e}}}; 's} ~ mk_bterm{'d -@ length{'s}; sop{'e}; map{x. substl{'x; 's}; kidl{'kids; sshape{'e}}}} >> 0 thenAT (assertT << all k: nat. all st: list. substl{mk_bterm{length{'s} +@ 'k; sop{'e}; 'st}; 's} ~ mk_bterm{'k; sop{'e}; map{x. substl{'x; 's}; 'st}} >> thenLT [substl_mk_aux thenT tryT (completeT autoT); instHypT [<< 'd -@ length{'s} >>; << kidl{'kids; sshape{'e}} >>] (-1) thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (subtypeT << list{BTerm} >> thenT tryT (completeT autoT) thenT skids_l1s_kidl_wf << 'd >> thenT tryT (completeT autoT) thenT tryT (completeT (sshape_wf thenT tryT (completeT autoT) thenT subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT))))])) thenT (sqSubstT << map{x. substl{'x; 's}; kidl{'kids; sshape{'e}}} ~ kidl{'k2; sshape{'e}} >> 0 thenAT (sqsimple_sq << list{BTerm} >> thenT tryT (completeT autoT) thenT tryT (completeT (equalitySym thenT nthHypT 9)))) thenT (sqSubstT << 'd +@ (0 -@ length{'s}) ~ 'd -@ length{'s} >> 0 thenAT (int_sqequal thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT tryT (completeT autoT) thenT tryT (completeT ((sqSubstT << 'd -@ length{'s} ~ 'd +@ (0 -@ length{'s}) >> 0 thenAT (int_sqequal thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)))) thenT l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT slang_intro_node thenT tryT (completeT autoT) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (ssort_wf thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))))))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)))) thenT tryT (completeT (l1s_substl_bterm << ssort{'e} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT))))))])) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1slang_bdepth_wf << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (slang_intro_node thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))) thenT tryT (completeT (ssort_wf thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))))))) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT tryT (completeT (l1lang_in_bterm << L1Lang{sig1} >> thenT l1slang_mem_lang << L1SLang{ssort{'e}} >> thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (ssort_wf thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))))) thenT tryT (completeT (l1s_substl_bterm << ssort{'e} >> thenT tryT (completeT autoT) thenT tryT (completeT (slang_intro_node thenT tryT (completeT autoT) thenT tryT (completeT (rw (higherC unfold_L1SLang) 0 thenT autoT)) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))) thenT tryT (completeT (ssort_wf thenT tryT (completeT autoT) thenT tryT (completeT (subtypeT << listmem_set{ssig1; SEntry} >> thenT tryT (completeT autoT) thenT rw (higherC unfold_listmem_set) 0 thenT autoT)))) thenT tryT (completeT (rw reduceC 0 thenT omegaT thenT autoT)) thenT tryT (completeT (dT 0 thenT tryT (completeT autoT) thenT rw reduceC 0 thenT omegaT thenT autoT))))))])"
+O	o1059	ext_rule p1059
+T	t1059	o493 b1058 b7
+B	b1060	t1059
+T	t1060	o492 b1060 b512
+B	b1061	t1060
+T	t1061	o491 b1061 b7
+B	b1062	t1061
+T	t1062	o1059 b490 b1062 b7 b7
+B	b1063	t1062
+T	t1063	o488 b1063
+B	b1064	t1063
+T	t1064	o1043 b7 b1059 b1064 b7
+B	b1065	t1064
+T	t1065	o484 b1065
+B	b1066	t1065
+P	p1066	String slang_substl
+O	o1066	rule p1066
+T	t1066	o468 b849 b1026 b1026
+S	s1066	t494\\ h\\ t1066
+B	b1067	s1066
+T	t1067	o548 b1067
+B	b1068	t1067
+T	t1068	o547 b1025 b1068
+B	b1069	t1068
+T	t1069	o547 b1022 b1069
+B	b1070	t1069
+T	t1070	o547 b851 b1070
+B	b1071	t1070
+T	t1071	o547 b848 b1071
+B	b1072	t1071
+P	p1072	String "(assumT 1 thenT assumT 2 thenT assumT 3 thenT assumT 4 thenT assertT << all a: nat. all t: L1SLang{'a}. squash{(all s: list{L1C{2}}. (length{'s} <= bdepth{'t} => squash{exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'t} -@ length{'s} in int}. 'w = substl{'t; 's} in BTerm}))} >> thenLT [slang_substl_all; instHypT [<< 'a >>; << 't >>] (-1) thenT tryT (completeT autoT) thenT dT (-1) thenT instHypT [<< 's >>] (-1) thenT tryT (completeT autoT) thenMT (dT (-1) thenLT [nthHypT 5; dT (-1) thenT dT (-1) thenT dT (-2) thenT (sqSubstT << substl{'t; 's} ~ 'w >> 0 thenAT (sqsimple_sq << BTerm >> thenT tryT (completeT autoT) thenT tryT (completeT (equalitySym thenT nthHypT (-1))))) thenT tryT (completeT autoT) thenT tryT (completeT (nthHypT (-2)))])])"
+O	o1072	ext_rule p1072
+T	t1072	o493 b1067 b1036
+B	b1073	t1072
+T	t1073	o492 b1073 b512
+B	b1074	t1073
+T	t1074	o491 b1074 b7
+B	b1075	t1074
+T	t1075	o1072 b490 b1075 b7 b7
+B	b1076	t1075
+T	t1076	o488 b1076
+B	b1077	t1076
+T	t1077	o1066 b846 b1072 b1077 b7
+B	b1078	t1077
+T	t1078	o484 b1078
+B	b1079	t1078
+P	p1079	String slang_substl_depth
+O	o1079	rule p1079
+T	t1079	o470 b1026
+B	b1080	t1079
+T	t1080	o946 b872 b1023
+B	b1081	t1080
+T	t1081	o468 b469 b1080 b1081
+S	s1081	t494\\ h\\ t1081
+B	b1082	s1081
+T	t1082	o548 b1082
+B	b1083	t1082
+T	t1083	o547 b1025 b1083
+B	b1084	t1083
+T	t1084	o547 b1022 b1084
+B	b1085	t1084
+T	t1085	o547 b851 b1085
+B	b1086	t1085
+T	t1086	o547 b848 b1086
+B	b1087	t1086
+T	t1087	o493 b1082 b1036
+B	b1088	t1087
+T	t1088	o492 b1088 b512
+B	b1089	t1088
+T	t1089	o491 b1089 b7
+B	b1090	t1089
+T	t1090	o1072 b490 b1090 b7 b7
+B	b1091	t1090
+T	t1091	o488 b1091
+B	b1092	t1091
+T	t1092	o1079 b846 b1087 b1092 b7
+B	b1093	t1092
+T	t1093	o484 b1093
+B	b1094	t1093
+T	t1094	o b1094 b7
+B	b1095	t1094
+T	t1095	o b1079 b1095
+B	b1096	t1095
+T	t1096	o b1066 b1096
+B	b1097	t1096
+T	t1097	o b1043 b1097
+B	b1098	t1097
+T	t1098	o b1018 b1098
+B	b1099	t1098
+T	t1099	o b1003 b1099
+B	b1100	t1099
+T	t1100	o b984 b1100
+B	b1101	t1100
+T	t1101	o b961 b1101
+B	b1102	t1101
+T	t1102	o b940 b1102
+B	b1103	t1102
+T	t1103	o b915 b1103
+B	b1104	t1103
+T	t1104	o b903 b1104
+B	b1105	t1104
+T	t1105	o b885 b1105
+B	b1106	t1105
+T	t1106	o b870 b1106
+B	b1107	t1106
+T	t1107	o b843 b1107
+B	b1108	t1107
+T	t1108	o b769 b1108
+B	b1109	t1108
+T	t1109	o b739 b1109
+B	b1110	t1109
+T	t1110	o b716 b1110
+B	b1111	t1110
+T	t1111	o b699 b1111
+B	b1112	t1111
+T	t1112	o b661 b1112
+B	b1113	t1112
+T	t1113	o b636 b1113
+B	b1114	t1113
+T	t1114	o b608 b1114
+B	b1115	t1114
+T	t1115	o b570 b1115
+B	b1116	t1115
+T	t1116	o b546 b1116
+B	b1117	t1116
+T	t1117	o b520 b1117
+B	b1118	t1117
+T	t1118	o b484 b1118
+B	b1119	t1118
+T	t1119	o b478 b1119
+B	b1120	t1119
+T	t1120	o b459 b1120
+B	b1121	t1120
+T	t1121	o b423 b1121
+B	b1122	t1121
+T	t1122	o b415 b1122
+B	b1123	t1122
+T	t1123	o b407 b1123
+B	b1124	t1123
+T	t1124	o b402 b1124
+B	b1125	t1124
+T	t1125	o b2 b1125

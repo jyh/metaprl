@@ -135,6 +135,32 @@ interactive s1_kid0 'a 'd :
    sequent { <H> >- s1m{'a; 't; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} } -->
    sequent { <H> >- s1q{'a; substl{'t; 's}; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} }
 
+(* A binder child (depth d + m, m > 0) under a substitution shorter than its depth: eta, membership at the remaining depth,
+   and the IH's hypothesis list extended by one atom. *)
+interactive s1_eta 'a 'd 'm :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in {k: SLang{ssig1; 2; 'a} | bdepth{'k} = 'd +@ 'm in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} < 'd +@ 'm } -->
+   sequent { <H> >- substl{'t; 's} ~ bind{x. substl{'t; append{'s; 'x :: nil}}} }
+
+interactive s1_bind_mem 'a 'd 'm :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 't in {k: SLang{ssig1; 2; 'a} | bdepth{'k} = 'd +@ 'm in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} +@ 'r = 'd +@ 'm in int } -->
+   sequent { <H> >- substl{'t; 's} in {k: L1SLang{'a} | bdepth{'k} = 'r in int} }
+
+interactive s1_snoc :
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   sequent { <H> >- all s: list{L1Atom}. all x: L1Atom. (all_list{'s; y. 'Pa['y]} => ('Pa['x] =>
+      all_list{append{'s; 'x :: nil}; y. 'Pa['y]})) }
+
 (* THE STRENGTHENING: every sort, every term of it, every closing substitution by atoms satisfying Pa. Same premises. *)
 interactive s1_strong :
    [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->

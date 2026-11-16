@@ -97,11 +97,12 @@ interactive skids_choose 'd 'm bind{c. 'f['c]} bind{a, k. 'G['a; 'k]} :
    [wf] sequent { <H> >- 'kids in SKids{s. L1SLang{'s}; 'sh; 'd} } -->
    [wf] sequent { <H> >- all a: nat. all k: L1SLang{'a}. ('G['a; 'k] Type) } -->
    sequent { <H> >- all a: nat. all k: {k: L1SLang{'a} | 'd <= bdepth{'k}}. ('G['a; 'k] =>
-      exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'k} +@ 'm in int}. 'w = 'f['k] in BTerm) } -->
+      squash{exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'k} +@ 'm in int}. 'w = 'f['k] in BTerm}) } -->
    sequent { <H> >- SAll{'kids; 'sh; a, k. squash{'G['a; 'k]}} } -->
    sequent { <H> >- squash{exst k2: SKids{s. L1SLang{'s}; 'sh; 'd +@ 'm}. kidl{'k2; 'sh} = map{c. 'f['c]; kidl{'kids; 'sh}} in list{BTerm}} }
 
-(* WEAKENING by m dummy outer binders. The motive names an EQUAL member (a membership is a type only when it holds);
+(* WEAKENING by m dummy outer binders. The ∀m sits OUTSIDE an inner squash: squash does not commute with ∀, so a
+   squash{∀m. ∃w} could not be built from the children's squashed facts. The motive names an EQUAL member (a membership is a type only when it holds);
    bind{m; t} is in BTerm by Virl1_lsub's wkL_all, and BTerm is sqsimple. The depth is wkL_all's. *)
 interactive l1s_bind_bterm 'a :
    [wf] sequent { <H> >- 'a in nat } -->
@@ -116,7 +117,7 @@ interactive slang_weaken_depth 'a :
    sequent { <H> >- bdepth{bind{'m; 't}} = bdepth{'t} +@ 'm in int }
 
 interactive slang_weaken_all :
-   sequent { <H> >- all a: nat. all t: L1SLang{'a}. squash{(all m: nat. exst w: L1SLang{'a}. 'w = bind{'m; 't} in BTerm)} }
+   sequent { <H> >- all a: nat. all t: L1SLang{'a}. squash{(all m: nat. squash{exst w: L1SLang{'a}. 'w = bind{'m; 't} in BTerm})} }
 
 interactive slang_weaken 'a :
    [wf] sequent { <H> >- 'a in nat } -->
@@ -144,7 +145,7 @@ interactive substl_var_post :
    L1Lang (so in BTerm) by Virl1_lsub's lang_substl. *)
 interactive slang_substl_all :
    sequent { <H> >- all a: nat. all t: L1SLang{'a}. squash{(all s: list{L1C{2}}. (length{'s} <= bdepth{'t} =>
-      exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'t} -@ length{'s} in int}. 'w = substl{'t; 's} in BTerm))} }
+      squash{exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'t} -@ length{'s} in int}. 'w = substl{'t; 's} in BTerm}))} }
 
 interactive slang_substl 'a :
    [wf] sequent { <H> >- 'a in nat } -->

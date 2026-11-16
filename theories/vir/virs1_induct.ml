@@ -161,6 +161,21 @@ interactive s1_snoc :
    sequent { <H> >- all s: list{L1Atom}. all x: L1Atom. (all_list{'s; y. 'Pa['y]} => ('Pa['x] =>
       all_list{append{'s; 'x :: nil}; y. 'Pa['y]})) }
 
+(* Using a binder premise at a concrete term: its hypothesis "a_lam{..} in L1Atom" is a type only when it holds, so the
+   premise cannot become a formula (assumT); the lemma brings the goal to the premise's own shape and matches it (nthAssumT). *)
+interactive s1_use_a4 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} bind{x. 'F['x]} 'T :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [A4] sequent { <H>; ty: L1Ty; e: L1Atom -> L1Exp; a_lam{'ty; x. 'e 'x} in L1Atom; 'Pt['ty];
+                  all x: L1Atom. ('Pa['x] => 'Pe['e 'x]) >- 'Pa[a_lam{'ty; x. 'e 'x}] } -->
+   [wf] sequent { <H> >- 'T in L1Ty } -->
+   [wf] sequent { <H> >- lambda{x. 'F['x]} in L1Atom -> L1Exp } -->
+   sequent { <H> >- mk_term{lam_op; 'T :: bind{x. 'F['x]} :: nil} in L1Atom } -->
+   sequent { <H> >- 'Pt['T] } -->
+   sequent { <H> >- all x: L1Atom. ('Pa['x] => 'Pe['F['x]]) } -->
+   sequent { <H> >- 'Pa[mk_term{lam_op; 'T :: bind{x. 'F['x]} :: nil}] }
+
 (* THE STRENGTHENING: every sort, every term of it, every closing substitution by atoms satisfying Pa. Same premises. *)
 interactive s1_strong :
    [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->

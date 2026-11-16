@@ -87,8 +87,34 @@ interactive slang_intro_node :
    [wf] sequent { <H> >- 'kids in SKids{s. L1SLang{'s}; sshape{'e}; 'd} } -->
    sequent { <H> >- mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}} in L1SLang{ssort{'e}} }
 
+(* CHOOSING a witness tuple: when each child k (depth >= d) satisfying G has an equal member of its sort at depth
+   bdepth k + m, the tuple of children has an equal tuple at depth d + m (the node case of weakening and substitution). *)
+interactive skids_choose 'd 'm bind{c. 'f['c]} bind{a, k. 'G['a; 'k]} :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'm in int } -->
+   [wf] sequent { <H> >- 'd +@ 'm in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'kids in SKids{s. L1SLang{'s}; 'sh; 'd} } -->
+   [wf] sequent { <H> >- all a: nat. all k: L1SLang{'a}. ('G['a; 'k] Type) } -->
+   sequent { <H> >- all a: nat. all k: {k: L1SLang{'a} | 'd <= bdepth{'k}}. ('G['a; 'k] =>
+      exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'k} +@ 'm in int}. 'w = 'f['k] in BTerm) } -->
+   sequent { <H> >- SAll{'kids; 'sh; a, k. squash{'G['a; 'k]}} } -->
+   sequent { <H> >- squash{exst k2: SKids{s. L1SLang{'s}; 'sh; 'd +@ 'm}. kidl{'k2; 'sh} = map{c. 'f['c]; kidl{'kids; 'sh}} in list{BTerm}} }
+
 (* WEAKENING by m dummy outer binders. The motive names an EQUAL member (a membership is a type only when it holds);
    bind{m; t} is in BTerm by Virl1_lsub's wkL_all, and BTerm is sqsimple. The depth is wkL_all's. *)
+interactive l1s_bind_bterm 'a :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 't in L1SLang{'a} } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- bind{'m; 't} in BTerm }
+
+interactive slang_weaken_depth 'a :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 't in L1SLang{'a} } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- bdepth{bind{'m; 't}} = bdepth{'t} +@ 'm in int }
+
 interactive slang_weaken_all :
    sequent { <H> >- all a: nat. all t: L1SLang{'a}. squash{(all m: nat. exst w: L1SLang{'a}. 'w = bind{'m; 't} in BTerm)} }
 
@@ -97,12 +123,6 @@ interactive slang_weaken 'a :
    [wf] sequent { <H> >- 't in L1SLang{'a} } -->
    [wf] sequent { <H> >- 'm in nat } -->
    sequent { <H> >- bind{'m; 't} in L1SLang{'a} }
-
-interactive slang_weaken_depth 'a :
-   [wf] sequent { <H> >- 'a in nat } -->
-   [wf] sequent { <H> >- 't in L1SLang{'a} } -->
-   [wf] sequent { <H> >- 'm in nat } -->
-   sequent { <H> >- bdepth{bind{'m; 't}} = bdepth{'t} +@ 'm in int }
 
 (* Equal depths give the same weakening. *)
 interactive bindn_sq_int :

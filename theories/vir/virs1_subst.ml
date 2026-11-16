@@ -47,18 +47,6 @@ interactive kidl_kmap :
    [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
    sequent { <H> >- all kids: top. kidl{kmap{'kids; 'sh; c. 'f['c]}; 'sh} ~ map{c. 'f['c]; kidl{'kids; 'sh}} }
 
-(* A mapped tuple is a tuple at the shifted depth, when f maps each child into its sort and shifts its depth by m. *)
-interactive kmap_wf 'd bind{s. 'X['s]} :
-   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
-   [wf] sequent { <H> >- 'd in nat } -->
-   [wf] sequent { <H> >- 'm in int } -->
-   [wf] sequent { <H> >- all a: nat. ('X['a] Type & all k: 'X['a]. bdepth{'k} in nat) } -->
-   [wf] sequent { <H> >- all a: nat. ('Y['a] Type & all k: 'Y['a]. bdepth{'k} in nat) } -->
-   [wf] sequent { <H> >- 'kids in SKids{s. 'X['s]; 'sh; 'd} } -->
-   [wf] sequent { <H> >- 'd +@ 'm in nat } -->
-   sequent { <H> >- SAll{'kids; 'sh; a, k. squash{('f['k] in 'Y['a] & bdepth{'f['k]} = bdepth{'k} +@ 'm in int)}} } -->
-   sequent { <H> >- kmap{'kids; 'sh; c. 'f['c]} in SKids{s. 'Y['s]; 'sh; 'd +@ 'm} }
-
 (* A node whose children are in SLang is in SLang (the union's bound is the max of the children's). The bound is stated
    through an EQUAL tuple (a membership is a type only when it holds, so `kids in SKids{SBT n}` cannot be quantified);
    list{BTerm} is sqsimple, so the equality becomes a squiggle at the use. *)
@@ -140,6 +128,24 @@ interactive substl_var_pre :
 interactive substl_var_post :
    sequent { <H> >- all s: list. all l: nat. all r: nat. (('l < length{'s} & length{'s} <= 'l +@ 'r +@ 1) =>
       substl{var{'l; 'r}; 's} ~ bind{('l +@ 'r +@ 1) -@ length{'s}; nth{'s; 'l}}) }
+
+(* Closed atoms are closed L1Lang members; partial substitution stays in BTerm (Virl1_lsub's fwdL). *)
+interactive l1c_alllist_depth 'k :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 's in list{L1C{'k}} } -->
+   sequent { <H> >- all_list{'s; x. bdepth{'x} = 0 in int} }
+
+interactive l1c_list_lang 'k :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 's in list{L1C{'k}} } -->
+   sequent { <H> >- 's in list{L1Lang{sig1}} }
+
+interactive l1s_substl_bterm 'a :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 't in L1SLang{'a} } -->
+   [wf] sequent { <H> >- 's in list{L1C{2}} } -->
+   sequent { <H> >- length{'s} <= bdepth{'t} } -->
+   sequent { <H> >- substl{'t; 's} in BTerm }
 
 (* THE SORTED SUBSTITUTION LEMMA. Motive as for weakening: an equal member, at the right depth; substl{t; s} is in
    L1Lang (so in BTerm) by Virl1_lsub's lang_substl. *)

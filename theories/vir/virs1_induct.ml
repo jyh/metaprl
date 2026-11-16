@@ -161,6 +161,31 @@ interactive s1_snoc :
    sequent { <H> >- all s: list{L1Atom}. all x: L1Atom. (all_list{'s; y. 'Pa['y]} => ('Pa['x] =>
       all_list{append{'s; 'x :: nil}; y. 'Pa['y]})) }
 
+interactive s1_kid0_e bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} 'd 'b 's :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'b in {k: SLang{ssig1; 2; 3} | bdepth{'k} = 'd in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- all_list{'s; x. 'Pa['x]} } -->
+   sequent { <H> >- s1m{3; 'b; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} } -->
+   sequent { <H> >- 'Pe[substl{'b; 's}] }
+
+(* The IH of a binder child (sort 3, depth d + 1) as the premises' body hypothesis. *)
+interactive s1_body1 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} 'd 'b 's :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'b in {k: SLang{ssig1; 2; 3} | bdepth{'k} = 'd +@ 1 in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- all_list{'s; x. 'Pa['x]} } -->
+   sequent { <H> >- s1m{3; 'b; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} } -->
+   sequent { <H> >- all z: L1Atom. ('Pa['z] => 'Pe[substl{'b; append{'s; 'z :: nil}}]) }
+
 (* Using a binder premise at a concrete term: its hypothesis "a_lam{..} in L1Atom" is a type only when it holds, so the
    premise cannot become a formula (assumT); the lemma brings the goal to the premise's own shape and matches it (nthAssumT). *)
 interactive s1_use_a4 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} bind{x. 'F['x]} 'T :

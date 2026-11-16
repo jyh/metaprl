@@ -105,6 +105,14 @@ interactive s1m_wf :
    [wf] sequent { <H> >- 't in L1SLang{'a} } -->
    sequent { <H> >- s1m{'a; 't; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} Type }
 
+(* Substitution through a node whose depth is exactly the substitution's length (Virl1_tot4 substl_mk_aux at k = 0). *)
+interactive substl_mk_len :
+   [wf] sequent { <H> >- 's in list } -->
+   [wf] sequent { <H> >- 'st in list } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- substl{mk_bterm{'d; 'op; 'st}; 's} ~ mk_bterm{0; 'op; map{x. substl{'x; 's}; 'st}} }
+
 (* THE STRENGTHENING: every sort, every term of it, every closing substitution by atoms satisfying Pa. Same premises. *)
 interactive s1_strong :
    [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->

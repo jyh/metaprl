@@ -113,6 +113,28 @@ interactive substl_mk_len :
    sequent { <H> >- length{'s} = 'd in int } -->
    sequent { <H> >- substl{mk_bterm{'d; 'op; 'st}; 's} ~ mk_bterm{0; 'op; map{x. substl{'x; 's}; 'st}} }
 
+(* A depth-0 child of a node at depth d (|s| = d): its substitution is closed, and its IH holds at s. *)
+interactive s1_kid0_mem 'a 'd :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in {k: SLang{ssig1; 2; 'a} | bdepth{'k} = 'd in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- substl{'t; 's} in L1C{'a} }
+
+interactive s1_kid0 'a 'd :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in {k: SLang{ssig1; 2; 'a} | bdepth{'k} = 'd in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- all_list{'s; x. 'Pa['x]} } -->
+   sequent { <H> >- s1m{'a; 't; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} } -->
+   sequent { <H> >- s1q{'a; substl{'t; 's}; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} }
+
 (* THE STRENGTHENING: every sort, every term of it, every closing substitution by atoms satisfying Pa. Same premises. *)
 interactive s1_strong :
    [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->

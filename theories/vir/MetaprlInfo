@@ -109,3 +109,5 @@ MPFILES[] =
     virs2_bind
     virs2_lam
     virs2_fix
+    virs2_rsub
+    virs2_intro

@@ -66,6 +66,7 @@ Modules: `virs1_subst` (sorted substitution), `virs1_induct` (§1). No L1–L5 m
   - Helper: `s2_tyeq_all` (ty_eq is reflexive on every sort-0 term; one slang_induction, 356,806 steps) and `s2_ty_refl`.
   - NOT YET (HOAS binder rules, vir's report 3): inversion for let, lam and fix, derivable from virl1_tsub; introduction for them
     needs the converse token lemma. Until those exist, both are declared not derived.
+    (SUPERSEDED: inversion was derived in D-SU9 at 13:4x; introduction was derived in D-SU10 at 14:2x.)
 
 - **D-SU9** (§2, binder rules in HOAS form; vir's report 3). Modules `virs2_bind`, `virs2_lam`, `virs2_fix`: 14 rules, all grounded.
   - INVERSION is proved for every binder, with no token in any statement:
@@ -79,6 +80,27 @@ Modules: `virs1_subst` (sorted substitution), `virs1_induct` (§1). No L1–L5 m
   - The point lemmas (`r_*_body_at`) take the atom as a rule variable, so no tactic names an introduced binder (LESSONS B-trap: dT renames).
   - INTRODUCTION for let, lam and fix is NOT DERIVED. It needs the converse of token replacement (a typed atom → its token keeps inl),
     which the arm does not have. Priced at 0.2–0.4 seat-day (Tait-style, the mirror of virl1_tsub).
+    (SUPERSEDED 11-16 14:2x: introduction is now DERIVED, D-SU10.)
+
+- **D-SU10** (§2, binder INTRODUCTION; row 716). Modules `virs2_rsub` (22 rules) and `virs2_intro` (16 rules), all grounded.
+  - THE CONVERSE TOKEN LEMMA (`virs2_rsub`): `rsubst_lemma` / `rsubst_lemma2`. In a tyok body of one or two binders, the binder's token may
+    REPLACE a closed v with tc{bfalse; v} = inl{ty}, and every inl result of tc is kept.
+    - ONE PREMISE BEYOND THE FORWARD LEMMA: `ratom{v}` (expression-mode tc, tcRest and tcArgs at v give inr). It is semantically redundant
+      for an atom-typed v (its operator is an atom operator). It is stated, not derived, and every witness discharges it by computation.
+    - Method: virl1_tsub's case lemmas are direction-free and are reused. Its motives, uses, prim case, node cases and induction are a
+      textual rename of its proof trees (rsubP_mk is 120,669 primitive steps). The variable case is new (`rvar_core`, `rrest_core`,
+      `rargs_core`), as is `ragree_snoc`.
+  - EVERY L1 TYPE HAS AN ATOM (`s2_inhab_all`, by `l1_surface_induction`): num_z, a_true, and a_lam{t1; x. e_ret{w}} with w an atom of t2.
+    Introduction needs this because the HOAS premise (all x: L1Atom. atyp{x; t1} ⇒ …) has to be instantiated at some atom. Their sorted
+    memberships are built through virs1_subst's `slang_intro_node` (`s2_node_l1c`).
+  - INTRODUCTION, with no token in any statement:
+    - `r_let_intro`: styp{e1; t1} and ∀x: L1Atom. atyp{x; t1} ⇒ styp{e2 x; t2} give styp{e_let{t1; e1; x. e2 x}; t2}.
+    - `r_lam_intro`: ∀x. atyp{x; t1} ⇒ styp{e x; t2} gives atyp{a_lam{t1; y. e y}; ty_arrow{t1; t2}}.
+    - `r_fix_intro`: ∀f x. atyp{f; arrow} ⇒ atyp{x; t1} ⇒ styp{e f x; t2} gives atyp{a_fix{…}; ty_arrow{t1; t2}}.
+    Their side premises are the same memberships as the inversion rules (the node in its sort, the types in L1Ty, the body as a function).
+  - MUTANT (red backwards): when r_let_intro's body premise types at t1 instead of t2, and r_lam_intro's binder at t2 instead of t1,
+    exactly those two rules go incomplete (14/16) on the same script. No mutant was run for the converse lemma: its extra premise
+    is redundant, so dropping it would not falsify the statement.
 
 ## Status (11-16 13:50, by `date`)
 §2: `virs2_safe` 15/15 and `virs2_rules` 25/25 complete, all grounded; plus `virs2_bind` 5/5, `virs2_lam` 5/5, `virs2_fix` 4/4; all grounded; the five exported together 13:49 (one lock hold); a fresh replay of each from its .prla is complete (6ba475a00).

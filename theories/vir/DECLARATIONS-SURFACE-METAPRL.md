@@ -41,7 +41,47 @@ Modules: `virs1_subst` (sorted substitution), `virs1_induct` (§1). No L1–L5 m
   den_wf. Control: with the value step removed the proof stops at the force (`weak_dest_terms` over an unevaluated
   `aeval{a}`), which is where SURFACE-E3 separates form (a) from form (b).
 
-## Status (11-16 12:31, by `date`)
-§3: `virs3_probe` 2/2 complete in session, both grounded (check_all); export queued on the fleet lock.
+- **D-SU7** (§2, design (A), posted 12:33 and read by maestro and vir, no prediction departs) `virs2_safe`. The judgement is
+  `styp{e; tau} := tc{btrue; e} = inl{tau} in BTerm{0} + unit`, which is the arm's checker in expression mode. A step, a run and
+  "terminal or steps" are named (`l1steps`, `l1reach`, `l1final`). The tie to the existing theorems is `s2_tyok_all`: every
+  `L1SLang` term is `tyok`, so the sorts already put a type term in every type position. It is one `slang_induction` at ssig1
+  (36 entries, the sl6 machinery), 366,642 primitive steps. With the definition, that lemma carries virl1_pres's preservation,
+  progress, safety and determinism to `s2_preservation`, `s2_progress`, `s2_safety` and `s2_determinism` over closed `e: L1Exp`,
+  `tau: L1Ty`. No statement names mk_bterm, bdepth, BTerm, L1Lang or tyok. `BTerm` and `tyok` remain inside the definitions;
+  this is vir's report 1 (ERRATA SURFACE-E4).
+  - `s2_preservation` takes the step's result as `e1: L1Exp`, so it does not by itself claim that L1Exp is closed under a step.
+    That closure is a separate item: progress with a witness in L1Exp.
+  - `s2_determinism` concludes `e1 = e2 in L1Exp`.
+  - The per-form rules come next (vir's report 2). Binder rules take the HOAS form (vir's report 3). Introduction for a binder needs the converse of
+    virl1_tsub's token replacement; until that lemma exists, it is declared NOT DERIVED. e_eff gets a negative rule (tc gives inr on eff).
+
+- **D-SU8** (§2, the per-form rules; vir's report 2) `virs2_rules`: 25 rules, all grounded.
+  - The atom judgement is `atyp{a; tau} := tc{bfalse; a} = inl{tau} in BTerm{0} + unit`.
+  - TYPING RULES on surface forms, with no SU2 token in any statement: `r_ret`, `r_app`, `r_if`; `r_num_z`, `r_num_b0`, `r_num_b1`,
+    `r_num_neg`, `r_true`, `r_false`; `r_not`; and one rule per binary operator: `r_add`, `r_sub`, `r_mul`, `r_lt`, `r_le`, `r_eq`, `r_and`, `r_or`.
+    Operators get a rule each rather than one through `pty`, so no `BTerm` appears in a premise.
+  - INVERSION: `r_ret_inv`.
+  - e_eff: `r_eff_none` (not styp of any e_eff whose operator is in L1Eff) holds VACUOUSLY. L1Eff is empty because ssig1 has no
+    sort-4 entry (E2/E3), so no e_eff is a surface expression. The checker's own clause (inr on eff) is not what the proof uses.
+  - Helper: `s2_tyeq_all` (ty_eq is reflexive on every sort-0 term; one slang_induction, 356,806 steps) and `s2_ty_refl`.
+  - NOT YET (HOAS binder rules, vir's report 3): inversion for let, lam and fix, derivable from virl1_tsub; introduction for them
+    needs the converse token lemma. Until those exist, both are declared not derived.
+
+- **D-SU9** (§2, binder rules in HOAS form; vir's report 3). Modules `virs2_bind`, `virs2_lam`, `virs2_fix`: 14 rules, all grounded.
+  - INVERSION is proved for every binder, with no token in any statement:
+    - `r_let_inv_e1`: styp of a let ⇒ styp of its bound expression at the declared type.
+    - `r_let_inv_body`: styp of a let ⇒ ∀x: L1Atom. atyp{x; t1} ⇒ styp{e2 x; t2}.
+    - `r_lam_inv`: atyp of a lam at ty_arrow{t1; t2} ⇒ ∀x. atyp{x; t1} ⇒ styp{e x; t2}.
+    - `r_fix_inv`: atyp of a fix at the arrow ⇒ ∀f x. atyp{f; arrow} ⇒ atyp{x; t1} ⇒ styp{e f x; t2}.
+    Each rests on virl1_tsub's `subst_lemma` / `subst_lemma2` (token → typed atom keeps inl).
+  - The body facts (BTerm, depth, tyok) come out of the node through itt_hoas_bterm_wf's `mk_bterm_wf_forward2` and `bind0_is_top`
+    (`s2_let_body`, `s2_lam_body`, `s2_fix_body`). Helpers: `ite_inl_inv`, `s2_arrow_inj` (outl plus ty_eq), `s2_atom_tyok`, `atyp_wf_arrow`.
+  - The point lemmas (`r_*_body_at`) take the atom as a rule variable, so no tactic names an introduced binder (LESSONS B-trap: dT renames).
+  - INTRODUCTION for let, lam and fix is NOT DERIVED. It needs the converse of token replacement (a typed atom → its token keeps inl),
+    which the arm does not have. Priced at 0.2–0.4 seat-day (Tait-style, the mirror of virl1_tsub).
+
+## Status (11-16 13:00, by `date`)
+§2: `virs2_safe` 15/15 and `virs2_rules` 25/25 complete, all grounded; plus `virs2_bind` 5/5, `virs2_lam` 5/5, `virs2_fix` 4/4; all grounded; the five exported together (one lock hold), queued 13:22.
+§3: `virs3_probe` 2/2, both grounded; exported 12:32, a fresh replay from the .prla 2/2 (82d96343e).
 `virs1_subst` 24/24 and `virs1_induct` 32/32 exported; a fresh replay of both from the `.prla` reads complete.
 `s1_strong` is one refine of 289,543 primitive steps; `l1_surface_induction` follows from it at s = nil (2,448 steps).

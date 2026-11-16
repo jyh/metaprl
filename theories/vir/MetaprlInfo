@@ -104,3 +104,8 @@ MPFILES[] =
     virs1_subst
     virs1_induct
     virs3_probe
+    virs2_safe
+    virs2_rules
+    virs2_bind
+    virs2_lam
+    virs2_fix

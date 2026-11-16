@@ -70,6 +70,16 @@ interactive l1eff_bterm :
    [wf] sequent { <H> >- 'p in L1Eff } -->
    sequent { <H> >- mk_term{'p; nil} in BTerm }
 
+(* Argument lists of closed atoms are closed terms. *)
+interactive args1_bterm :
+   [wf] sequent { <H> >- 'a1 in L1Atom } -->
+   sequent { <H> >- args_cons{'a1; args_nil} in BTerm }
+
+interactive args2_bterm :
+   [wf] sequent { <H> >- 'a1 in L1Atom } -->
+   [wf] sequent { <H> >- 'a2 in L1Atom } -->
+   sequent { <H> >- args_cons{'a1; args_cons{'a2; args_nil}} in BTerm }
+
 (* A closing substitution lands in the closed sort. *)
 interactive substl_closed_l1c 'a :
    [wf] sequent { <H> >- 'a in nat } -->

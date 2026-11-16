@@ -201,6 +201,21 @@ interactive s1_use_a4 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} bind{x.
    sequent { <H> >- all x: L1Atom. ('Pa['x] => 'Pe['F['x]]) } -->
    sequent { <H> >- 'Pa[mk_term{lam_op; 'T :: bind{x. 'F['x]} :: nil}] }
 
+interactive s1_use_e2 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} bind{x. 'F['x]} 'T 'E1 :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [E2] sequent { <H>; ty: L1Ty; e1: L1Exp; e2: L1Atom -> L1Exp; e_let{'ty; 'e1; x. 'e2 'x} in L1Exp;
+                  'Pt['ty]; 'Pe['e1]; all x: L1Atom. ('Pa['x] => 'Pe['e2 'x]) >- 'Pe[e_let{'ty; 'e1; x. 'e2 'x}] } -->
+   [wf] sequent { <H> >- 'T in L1Ty } -->
+   [wf] sequent { <H> >- 'E1 in L1Exp } -->
+   [wf] sequent { <H> >- lambda{x. 'F['x]} in L1Atom -> L1Exp } -->
+   sequent { <H> >- mk_term{let_op; 'T :: 'E1 :: bind{x. 'F['x]} :: nil} in L1Exp } -->
+   sequent { <H> >- 'Pt['T] } -->
+   sequent { <H> >- 'Pe['E1] } -->
+   sequent { <H> >- all x: L1Atom. ('Pa['x] => 'Pe['F['x]]) } -->
+   sequent { <H> >- 'Pe[mk_term{let_op; 'T :: 'E1 :: bind{x. 'F['x]} :: nil}] }
+
 (* THE STRENGTHENING: every sort, every term of it, every closing substitution by atoms satisfying Pa. Same premises. *)
 interactive s1_strong :
    [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->

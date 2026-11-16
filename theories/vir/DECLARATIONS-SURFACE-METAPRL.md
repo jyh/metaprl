@@ -80,8 +80,8 @@ Modules: `virs1_subst` (sorted substitution), `virs1_induct` (§1). No L1–L5 m
   - INTRODUCTION for let, lam and fix is NOT DERIVED. It needs the converse of token replacement (a typed atom → its token keeps inl),
     which the arm does not have. Priced at 0.2–0.4 seat-day (Tait-style, the mirror of virl1_tsub).
 
-## Status (11-16 13:00, by `date`)
-§2: `virs2_safe` 15/15 and `virs2_rules` 25/25 complete, all grounded; plus `virs2_bind` 5/5, `virs2_lam` 5/5, `virs2_fix` 4/4; all grounded; the five exported together (one lock hold), queued 13:22.
+## Status (11-16 13:50, by `date`)
+§2: `virs2_safe` 15/15 and `virs2_rules` 25/25 complete, all grounded; plus `virs2_bind` 5/5, `virs2_lam` 5/5, `virs2_fix` 4/4; all grounded; the five exported together 13:49 (one lock hold); a fresh replay of each from its .prla is complete (6ba475a00).
 §3: `virs3_probe` 2/2, both grounded; exported 12:32, a fresh replay from the .prla 2/2 (82d96343e).
 `virs1_subst` 24/24 and `virs1_induct` 32/32 exported; a fresh replay of both from the `.prla` reads complete.
 `s1_strong` is one refine of 289,543 primitive steps; `l1_surface_induction` follows from it at s = nil (2,448 steps).

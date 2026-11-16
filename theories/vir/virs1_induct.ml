@@ -57,6 +57,44 @@ interactive l1op2_wf {| intro [] |} : sequent { <H> >- L1Op2 Type }
 interactive l1eff_wf {| intro [] |} : sequent { <H> >- L1Eff Type }
 
 (* THE TARGET (OBJECT-SURFACE-L1 §1), with SURFACE-E1/E2 applied. *)
+(* The operator lists' nullary terms are closed terms. *)
+interactive l1op1_bterm :
+   [wf] sequent { <H> >- 'p in L1Op1 } -->
+   sequent { <H> >- mk_term{'p; nil} in BTerm }
+
+interactive l1op2_bterm :
+   [wf] sequent { <H> >- 'p in L1Op2 } -->
+   sequent { <H> >- mk_term{'p; nil} in BTerm }
+
+interactive l1eff_bterm :
+   [wf] sequent { <H> >- 'p in L1Eff } -->
+   sequent { <H> >- mk_term{'p; nil} in BTerm }
+
+(* A closing substitution lands in the closed sort. *)
+interactive substl_closed_l1c 'a :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 't in L1SLang{'a} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} = bdepth{'t} in int } -->
+   sequent { <H> >- substl{'t; 's} in L1C{'a} }
+
+(* The motive is a type. *)
+interactive s1q_wf :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'u in L1C{'a} } -->
+   sequent { <H> >- s1q{'a; 'u; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} Type }
+
+interactive s1m_wf :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 't in L1SLang{'a} } -->
+   sequent { <H> >- s1m{'a; 't; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} Type }
+
 (* THE STRENGTHENING: every sort, every term of it, every closing substitution by atoms satisfying Pa. Same premises. *)
 interactive s1_strong :
    [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->

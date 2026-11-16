@@ -7,6 +7,7 @@
  * Template: virl1_lsub (wkL, fwdL: the unsorted L1Lang versions). The node case is generic (kmap maps a child tuple).
  *)
 extends Vir_l1slang
+extends Vir_l1sl6
 
 open Basic_tactics
 
@@ -58,11 +59,27 @@ interactive kmap_wf 'd bind{s. 'X['s]} :
    sequent { <H> >- SAll{'kids; 'sh; a, k. squash{('f['k] in 'Y['a] & bdepth{'f['k]} = bdepth{'k} +@ 'm in int)}} } -->
    sequent { <H> >- kmap{'kids; 'sh; c. 'f['c]} in SKids{s. 'Y['s]; 'sh; 'd +@ 'm} }
 
-(* A node whose children are in SLang is in SLang (the union's bound is the max of the children's). *)
+(* A node whose children are in SLang is in SLang (the union's bound is the max of the children's). The bound is stated
+   through an EQUAL tuple (a membership is a type only when it holds, so `kids in SKids{SBT n}` cannot be quantified);
+   list{BTerm} is sqsimple, so the equality becomes a squiggle at the use. *)
+interactive skids_sbt_kidl_wf 'n 'd :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'k in SKids{s. SBT{ssig1; 2; 'n; 's}; 'sh; 'd} } -->
+   sequent { <H> >- kidl{'k; 'sh} in list{BTerm} }
+
+interactive skids_l1s_kidl_wf 'd :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
+   [wf] sequent { <H> >- 'k in SKids{s. L1SLang{'s}; 'sh; 'd} } -->
+   sequent { <H> >- kidl{'k; 'sh} in list{BTerm} }
+
 interactive skids_slang_bound :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 'sh in list{nat * nat} } -->
-   sequent { <H> >- all kids: SKids{s. L1SLang{'s}; 'sh; 'd}. squash{exst n: nat. 'kids in SKids{s. SBT{ssig1; 2; 'n; 's}; 'sh; 'd}} }
+   sequent { <H> >- all kids: SKids{s. L1SLang{'s}; 'sh; 'd}. squash{exst n: nat. exst k2: SKids{s. SBT{ssig1; 2; 'n; 's}; 'sh; 'd}.
+      kidl{'k2; 'sh} = kidl{'kids; 'sh} in list{BTerm}} }
 
 interactive slang_intro_node :
    [wf] sequent { <H> >- 'd in nat } -->
@@ -70,9 +87,10 @@ interactive slang_intro_node :
    [wf] sequent { <H> >- 'kids in SKids{s. L1SLang{'s}; sshape{'e}; 'd} } -->
    sequent { <H> >- mk_bterm{'d; sop{'e}; kidl{'kids; sshape{'e}}} in L1SLang{ssort{'e}} }
 
-(* WEAKENING by m dummy outer binders. *)
+(* WEAKENING by m dummy outer binders. The motive names an EQUAL member (a membership is a type only when it holds);
+   bind{m; t} is in BTerm by Virl1_lsub's wkL_all, and BTerm is sqsimple. The depth is wkL_all's. *)
 interactive slang_weaken_all :
-   sequent { <H> >- all a: nat. all t: L1SLang{'a}. squash{(all m: nat. (bind{'m; 't} in L1SLang{'a} & bdepth{bind{'m; 't}} = bdepth{'t} +@ 'm in int))} }
+   sequent { <H> >- all a: nat. all t: L1SLang{'a}. squash{(all m: nat. exst w: L1SLang{'a}. 'w = bind{'m; 't} in BTerm)} }
 
 interactive slang_weaken 'a :
    [wf] sequent { <H> >- 'a in nat } -->
@@ -102,10 +120,11 @@ interactive substl_var_post :
    sequent { <H> >- all s: list. all l: nat. all r: nat. (('l < length{'s} & length{'s} <= 'l +@ 'r +@ 1) =>
       substl{var{'l; 'r}; 's} ~ bind{('l +@ 'r +@ 1) -@ length{'s}; nth{'s; 'l}}) }
 
-(* THE SORTED SUBSTITUTION LEMMA. *)
+(* THE SORTED SUBSTITUTION LEMMA. Motive as for weakening: an equal member, at the right depth; substl{t; s} is in
+   L1Lang (so in BTerm) by Virl1_lsub's lang_substl. *)
 interactive slang_substl_all :
    sequent { <H> >- all a: nat. all t: L1SLang{'a}. squash{(all s: list{L1C{2}}. (length{'s} <= bdepth{'t} =>
-      (substl{'t; 's} in L1SLang{'a} & bdepth{substl{'t; 's}} = bdepth{'t} -@ length{'s} in int)))} }
+      exst w: {w: L1SLang{'a} | bdepth{'w} = bdepth{'t} -@ length{'s} in int}. 'w = substl{'t; 's} in BTerm))} }
 
 interactive slang_substl 'a :
    [wf] sequent { <H> >- 'a in nat } -->

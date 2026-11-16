@@ -146,6 +146,15 @@ interactive s1_eta 'a 'd 'm :
    sequent { <H> >- length{'s} < 'd +@ 'm } -->
    sequent { <H> >- substl{'t; 's} ~ bind{x. substl{'t; append{'s; 'x :: nil}}} }
 
+interactive s1_eta2 'a 'd 'm :
+   [wf] sequent { <H> >- 'a in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 't in {k: SLang{ssig1; 2; 'a} | bdepth{'k} = 'd +@ 'm in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} +@ 2 <= 'd +@ 'm } -->
+   sequent { <H> >- substl{'t; 's} ~ bind{f. bind{x. subst{subst{substl{'t; 's}; 'f}; 'x}}} }
+
 interactive s1_bind_mem 'a 'd 'm :
    [wf] sequent { <H> >- 'a in nat } -->
    [wf] sequent { <H> >- 'd in nat } -->
@@ -186,6 +195,25 @@ interactive s1_body1 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} 'd 'b 's
    sequent { <H> >- s1m{3; 'b; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} } -->
    sequent { <H> >- all z: L1Atom. ('Pa['z] => 'Pe[substl{'b; append{'s; 'z :: nil}}]) }
 
+interactive s1_body2 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} 'd 'b 's :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'b in {k: SLang{ssig1; 2; 3} | bdepth{'k} = 'd +@ 2 in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- all_list{'s; x. 'Pa['x]} } -->
+   sequent { <H> >- s1m{3; 'b; x. 'Pt['x]; x. 'Pa['x]; x. 'Pe['x]} } -->
+   sequent { <H> >- all z: L1Atom. all w: L1Atom. ('Pa['z] => ('Pa['w] => 'Pe[subst{subst{substl{'b; 's}; 'z}; 'w}])) }
+
+interactive s1_fun2 'd 'b 's :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'b in {k: SLang{ssig1; 2; 3} | bdepth{'k} = 'd +@ 2 in int} } -->
+   [wf] sequent { <H> >- 's in list{L1Atom} } -->
+   sequent { <H> >- length{'s} = 'd in int } -->
+   sequent { <H> >- lambda{z. lambda{w. subst{subst{substl{'b; 's}; 'z}; 'w}}} in L1Atom -> L1Atom -> L1Exp }
+
 (* Using a binder premise at a concrete term: its hypothesis "a_lam{..} in L1Atom" is a type only when it holds, so the
    premise cannot become a formula (assumT); the lemma brings the goal to the premise's own shape and matches it (nthAssumT). *)
 interactive s1_use_a4 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} bind{x. 'F['x]} 'T :
@@ -215,6 +243,22 @@ interactive s1_use_e2 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} bind{x.
    sequent { <H> >- 'Pe['E1] } -->
    sequent { <H> >- all x: L1Atom. ('Pa['x] => 'Pe['F['x]]) } -->
    sequent { <H> >- 'Pe[mk_term{let_op; 'T :: 'E1 :: bind{x. 'F['x]} :: nil}] }
+
+interactive s1_use_a5 bind{x. 'Pt['x]} bind{x. 'Pa['x]} bind{x. 'Pe['x]} bind{f, x. 'F['f; 'x]} 'T1 'T2 :
+   [wf] sequent { <H>; t: L1Ty >- 'Pt['t] Type } -->
+   [wf] sequent { <H>; t: L1Atom >- 'Pa['t] Type } -->
+   [wf] sequent { <H>; t: L1Exp >- 'Pe['t] Type } -->
+   [A5] sequent { <H>; ty1: L1Ty; ty2: L1Ty; e: L1Atom -> L1Atom -> L1Exp; a_fix{'ty1; 'ty2; f, x. 'e 'f 'x} in L1Atom;
+                  'Pt['ty1]; 'Pt['ty2]; all f: L1Atom. all x: L1Atom. ('Pa['f] => 'Pa['x] => 'Pe['e 'f 'x])
+                  >- 'Pa[a_fix{'ty1; 'ty2; f, x. 'e 'f 'x}] } -->
+   [wf] sequent { <H> >- 'T1 in L1Ty } -->
+   [wf] sequent { <H> >- 'T2 in L1Ty } -->
+   [wf] sequent { <H> >- lambda{f. lambda{x. 'F['f; 'x]}} in L1Atom -> L1Atom -> L1Exp } -->
+   sequent { <H> >- mk_term{fix_op; 'T1 :: 'T2 :: bind{f. bind{x. 'F['f; 'x]}} :: nil} in L1Atom } -->
+   sequent { <H> >- 'Pt['T1] } -->
+   sequent { <H> >- 'Pt['T2] } -->
+   sequent { <H> >- all f: L1Atom. all x: L1Atom. ('Pa['f] => 'Pa['x] => 'Pe['F['f; 'x]]) } -->
+   sequent { <H> >- 'Pa[mk_term{fix_op; 'T1 :: 'T2 :: bind{f. bind{x. 'F['f; 'x]}} :: nil}] }
 
 (* THE STRENGTHENING: every sort, every term of it, every closing substitution by atoms satisfying Pa. Same premises. *)
 interactive s1_strong :

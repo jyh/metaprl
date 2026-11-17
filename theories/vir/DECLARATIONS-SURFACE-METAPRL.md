@@ -102,7 +102,27 @@ Modules: `virs1_subst` (sorted substitution), `virs1_induct` (§1). No L1–L5 m
     exactly those two rules go incomplete (14/16) on the same script. No mutant was run for the converse lemma: its extra premise
     is redundant, so dropping it would not falsify the statement.
 
-## Status (11-16 13:50, by `date`)
+- **D-SU11** (§2, row 717, optional: L1Exp IS CLOSED UNDER A STEP). Module `virs2_step`: 27 rules, all grounded.
+  - THE THEOREM: `s2_step_exp`: for e in L1Exp and e1 in BTerm{0}, l1step{e} = inl{e1} gives e1 in L1Exp. So the e1 premise of
+    `s2_preservation` (D-SU7) is discharged by the step itself, and a run of l1steps from a surface expression stays in L1Exp.
+    It is the corollary of `s2_step_all` (by `l1_surface_induction`), whose motive also says a returned value is an atom:
+    retval{e} = inl{v} gives v in L1Atom. The let-ret step needs that second half for the bound expression.
+  - THE VALUES (15 rules, h179): every value aeval gives of an atom is an atom (`s2_aeval_all`, `s2_aeval_atom`), through the
+    numerals, vencn/venc/vbool and interp.
+  - THE LET NODE'S SORTED BODY (no SLang node inversion existed in the arm, D-SU9): `s2_let_entry` (the let entry is the only
+    ssig1 entry at let_op; a 36-way split of the signature), `s2_let_kid_sbt` (an SBT{n} node of sort 3 equal to a let node has its
+    third child in L1SLang{3}; the variable arm is empty because the variable sort is 2), `s2_let_kid`, `s2_let_body_sort`.
+    Helper `s2_sbt_bterm`.
+  - THE LET NODE, CONSTRUCTED: `s2_let_exp` (by virs2_intro's `s2_node_l1c` at the let entry) and `s2_let_swap` (a let with a
+    new bound expression in L1Exp is in L1Exp again).
+  - THE CLOSURE: `s2_retval0_wf` (retval of a closed term is in BTerm{0} + unit; the arm had no such wf rule), `s2_appval_all` /
+    `s2_appval_exp` (only lam and fix apply, and their results are surface expressions), `s2_step_all`, `s2_step_exp`.
+  - No statement elsewhere changes; no prediction is asked of this row (vir 15:06: row 717 is unpredicted).
+  - MUTANT (red backwards): stating the let entry's third child at depth 0 instead of 1 leaves `s2_let_entry` and its consumer
+    `s2_let_kid_sbt` incomplete (25/27) on the same script; restored by sha and re-run 27/27.
+
+## Status (11-16 16:20, by `date`)
+§2 row 717: `virs2_step` 27/27, all grounded on a clean replay (reset + all.mp + check_all); exported 16:16, a fresh replay from the .prla 27/27.
 §2: `virs2_safe` 15/15 and `virs2_rules` 25/25 complete, all grounded; plus `virs2_bind` 5/5, `virs2_lam` 5/5, `virs2_fix` 4/4; all grounded; the five exported together 13:49 (one lock hold); a fresh replay of each from its .prla is complete (6ba475a00).
 §3: `virs3_probe` 2/2, both grounded; exported 12:32, a fresh replay from the .prla 2/2 (82d96343e).
 `virs1_subst` 24/24 and `virs1_induct` 32/32 exported; a fresh replay of both from the `.prla` reads complete.

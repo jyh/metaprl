@@ -7,6 +7,8 @@ extends Virc1_anf
 extends Virl1_tot4
 extends Virs1_subst
 
+open Basic_tactics
+
 (************************************************************************
  * List plumbing for a node case of a BTerm induction: the IH arrives as all_list{st; v. f[v] in BTerm{bdepth{v} +@ k}},
  * and a membership is a type only when it holds, so the IH never moves into an antecedent. The map is read index by
@@ -174,11 +176,59 @@ interactive anf_bindn :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- anfk{'k; bind{'n; 't}} ~ bind{'n; anfk{'k; 't}} }
 
+(* Three more per-form equations (the virc1_anf template). A let whose bound expression is a VARIABLE is returned
+ * whole (anfk's inner dest_bterm has 't at its var arm, so the body is not flattened either; no L2 expression has a
+ * variable there). A lam in a let's bound position takes the default arm, and an expression-sort anf leaves a lam as
+ * it is. The M-S1-4 witness computes through them. *)
+interactive_rw anfd_let_lam {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; lam_op; 'st1} :: 'e2 :: nil in list{BTerm}) -->
+   (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; lam_op; 'st1} :: 'e2 :: nil}) -->
+   ('st1 in list{BTerm}) --> (compatible_shapes{'d1; shape{lam_op}; 'st1}) -->
+   anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; lam_op; 'st1} :: 'e2 :: nil}} <-->
+   mk_bterm{'d; let_op; 'ty :: anfk{0; mk_bterm{'d1; lam_op; 'st1}} :: anfk{0; 'e2} :: nil}
+
+interactive_rw anfd_let_var {| reduce |} :
+   ('d in nat) --> ('l in nat) --> ('r in nat) --> ('ty :: var{'l; 'r} :: 'e2 :: nil in list{BTerm}) -->
+   (compatible_shapes{'d; shape{let_op}; 'ty :: var{'l; 'r} :: 'e2 :: nil}) -->
+   anfk{0; mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: 'e2 :: nil}} <--> mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: 'e2 :: nil}
+
+interactive_rw anfd_lam0 {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{lam_op}; 'st}) -->
+   anfk{0; mk_bterm{'d; lam_op; 'st}} <--> mk_bterm{'d; lam_op; 'st}
+
+(* subst at a NUMERAL depth or level (subst_mkbterm / subst_var want 'n +@ 1). *)
+interactive_rw subst_mk_num :
+   ('n in nat) --> (1 <= 'n) -->
+   subst{mk_bterm{'n; 'op; 'btl}; 't} <--> mk_bterm{'n -@ 1; 'op; subst_list{'btl; 't}}
+
+interactive_rw subst_var_num :
+   ('l in nat) --> ('r in nat) --> (1 <= 'l) -->
+   subst{var{'l; 'r}; 't} <--> var{'l -@ 1; 'r}
+
+(* FINDING M-S1-4 (head 186, 11-26, BEFORE any proof of anf_subst1): head 185's statement, for every v in BTerm{0},
+ *    anfk{k; subst{t; v}} ~ subst{anfk{k; t}; anfk{1; v}},
+ * is FALSE. A variable at an EXPRESSION position of t (cs0: let x <- y in ret x) is left alone by anfk{0} and then
+ * replaced by the flattened anfk{1; v}; substituting first puts v at that position, where anfk{0} leaves a lam
+ * unflattened. With v = cv0 (a lam whose body c1t1 is not flat) the two sides compute to different terms (ms4_lhs
+ * carries c1t1, ms4_rhs carries c1t1f). A let or eff value would also be rotated on one side only. *)
+define unfold_cs0 : cs0 <--> bind{y. e_let{ty_int; 'y; x. e_ret{'x}}}
+define unfold_cv0 : cv0 <--> a_lam{ty_int; z. c1t1}
+interactive ms4_lhs : sequent { <H> >- anfk{0; subst{cs0; cv0}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1}; x. e_ret{'x}} }
+interactive ms4_rhs : sequent { <H> >- subst{anfk{0; cs0}; anfk{1; cv0}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
+
+(* RESTATED (fork S1-F5, arm (b)): v is a value that anf already fixes at BOTH sorts and that no rotation fires on
+ * (rotk). Every value the simulation substitutes is anfk{1; v0} for an atom v0, which meets all three. *)
+define unfold_rotk : rotk{'t} <-->
+   dest_bterm{'t; l, r. bfalse; d, op, st. bor{is_same_op{'op; let_op}; is_same_op{'op; eff_op}}}
+
 interactive anf_subst1 :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
    [wf] sequent { <H> >- 'v in BTerm{0} } -->
    sequent { <H> >- 1 <= bdepth{'t} } -->
+   sequent { <H> >- anfk{0; 'v} ~ 'v } -->
+   sequent { <H> >- anfk{1; 'v} ~ 'v } -->
+   sequent { <H> >- "assert"{bnot{rotk{'v}}} } -->
    sequent { <H> >- anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; anfk{1; 'v}} }
 
 interactive anf_idem_k :

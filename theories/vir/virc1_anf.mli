@@ -2,6 +2,7 @@
 extends Virl2_step
 
 declare wk{'d; 't}
+declare is_eop{'op}
 declare anfk{'k; 't}
 declare anf{'e}
 declare anfv{'a}

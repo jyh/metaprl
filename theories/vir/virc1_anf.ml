@@ -59,14 +59,57 @@ define unfold_anf : anf{'e} <--> anfk{0; 'e}
 define unfold_anfv : anfv{'a} <--> anfk{1; 'a}
 
 (************************************************************************
+ * anf by equations, one per form (the form a concrete run and the
+ * simulation proof use; the step2_* equations are L2's).
+ *)
+interactive_rw anf_ret {| reduce |} : anfk{0; e_ret{'a}} <--> e_ret{anfk{1; 'a}}
+interactive_rw anf_app {| reduce |} : anfk{0; e_app{'a1; 'a2}} <--> e_app{anfk{1; 'a1}; 'a2}
+interactive_rw anf_if {| reduce |} : anfk{0; e_if{'a; 'e1; 'e2}} <--> e_if{'a; anfk{0; 'e1}; anfk{0; 'e2}}
+interactive_rw anf_eff {| reduce |} :
+   ('o in Operator) -->
+   anfk{0; e_eff{'ty; 'o; 'al; x. 'e['x]}} <--> e_eff{'ty; 'o; 'al; x. anfk{0; 'e['x]}}
+interactive_rw anf_let_let {| reduce |} :
+   anfk{0; e_let{'ty; e_let{'ty1; 'e1; y. 'e3['y]}; x. 'e2['x]}} <-->
+   anfk{0; e_let{'ty1; 'e1; y. e_let{'ty; 'e3['y]; x. 'e2['x]}}}
+interactive_rw anf_let_eff {| reduce |} :
+   anfk{0; e_let{'ty; e_eff{'ty1; 'o; 'al; y. 'e3['y]}; x. 'e2['x]}} <-->
+   anfk{0; e_eff{'ty1; 'o; 'al; y. e_let{'ty; 'e3['y]; x. 'e2['x]}}}
+interactive_rw anf_let_ret {| reduce |} :
+   anfk{0; e_let{'ty; e_ret{'a}; x. 'e2['x]}} <--> e_let{'ty; anfk{0; e_ret{'a}}; x. anfk{0; 'e2['x]}}
+interactive_rw anf_let_app {| reduce |} :
+   anfk{0; e_let{'ty; e_app{'a1; 'a2}; x. 'e2['x]}} <--> e_let{'ty; anfk{0; e_app{'a1; 'a2}}; x. anfk{0; 'e2['x]}}
+interactive_rw anf_let_if {| reduce |} :
+   anfk{0; e_let{'ty; e_if{'a; 'e1; 'e3}; x. 'e2['x]}} <--> e_let{'ty; anfk{0; e_if{'a; 'e1; 'e3}}; x. anfk{0; 'e2['x]}}
+interactive_rw anfv_lam {| reduce |} : anfk{1; a_lam{'ty; x. 'e['x]}} <--> a_lam{'ty; x. anfk{0; 'e['x]}}
+interactive_rw anfv_fix {| reduce |} :
+   anfk{1; a_fix{'ty1; 'ty2; g, x. 'e['g; 'x]}} <--> a_fix{'ty1; 'ty2; g, x. anfk{0; 'e['g; 'x]}}
+interactive_rw anfv_num_z {| reduce |} : anfk{1; num_z} <--> num_z
+interactive_rw anfv_num_b0 {| reduce |} : anfk{1; num_b0{'n}} <--> num_b0{'n}
+interactive_rw anfv_num_b1 {| reduce |} : anfk{1; num_b1{'n}} <--> num_b1{'n}
+interactive_rw anfv_num_neg {| reduce |} : anfk{1; num_neg{'n}} <--> num_neg{'n}
+interactive_rw anfv_true {| reduce |} : anfk{1; a_true} <--> a_true
+interactive_rw anfv_false {| reduce |} : anfk{1; a_false} <--> a_false
+interactive_rw anfv_prim {| reduce |} : anfk{1; a_prim{'p; 'args}} <--> a_prim{'p; 'args}
+interactive_rw anfv_unit {| reduce |} : anfk{1; a_unit} <--> a_unit
+interactive_rw anfv_capv {| reduce |} : anfk{1; capv{'p}} <--> capv{'p}
+
+(************************************************************************
  * Concrete checks (the definition computes as the header says).
  *)
 define unfold_c1t1 : c1t1 <-->
    e_let{ty_int; e_let{ty_int; e_ret{lit1}; y. e_ret{'y}}; x. e_ret{'x}}
+(* At a variable position anf leaves anfv{y}: a value substituted there is then flattened (anfv), which is
+ * what the commutation lemma says. *)
 define unfold_c1t1f : c1t1f <-->
-   e_let{ty_int; e_ret{lit1}; y. e_let{ty_int; e_ret{'y}; x. e_ret{'x}}}
+   e_let{ty_int; e_ret{lit1}; y. e_let{ty_int; e_ret{anfv{'y}}; x. e_ret{anfv{'x}}}}
+define unfold_l2t1a : l2t1a <-->
+   e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; c.
+   e_eff{ty_int; store_op; args_cons{'c; args_cons{lit0; args_cons{lit7; args_nil}}}; c2.
+   e_eff{ty_int; load_op; args_cons{'c2; args_cons{lit0; args_nil}}; v.
+   e_eff{ty_int; free_op; args_cons{'c2; args_nil}; u. e_ret{anfv{'v}}}}}}
 
 interactive c1t1_anf : sequent { <H> >- anf{c1t1} ~ c1t1f }
-interactive c1t1_run : sequent { <H> >- l2run{3; (c1t1, st0)} ~ inl{venc{1}} }
-interactive c1t1f_run : sequent { <H> >- l2run{3; (c1t1f, st0)} ~ inl{venc{1}} }
-interactive l2t1_anf : sequent { <H> >- anf{l2t1} ~ l2t1 }
+interactive c1t1_run : sequent { <H> >- l2run{3; (c1t1, st0)} ~ inl{lit1} }
+interactive c1t1f_run : sequent { <H> >- l2run{3; (c1t1f, st0)} ~ inl{lit1} }
+interactive l2t1_anf : sequent { <H> >- anf{l2t1} ~ l2t1a }
+

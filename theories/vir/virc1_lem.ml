@@ -363,6 +363,15 @@ interactive bindn_mk_sq :
    [wf] sequent { <H> >- 'st in list } -->
    sequent { <H> >- bind{'n; mk_bterm{'d; 'op; 'st}} ~ mk_bterm{'d +@ 'n; 'op; map{z. bind{'n; 'z}; 'st}} }
 
+(* The same two facts as conditional rewrites, so a sweep pushes binders through whatever node a case reaches. *)
+interactive_rw bindn_mk_rw :
+   ('n in nat) --> ('d in nat) --> ('st in list) -->
+   bind{'n; mk_bterm{'d; 'op; 'st}} <--> mk_bterm{'d +@ 'n; 'op; map{z. bind{'n; 'z}; 'st}}
+
+interactive_rw bindn_var_rw :
+   ('n in nat) --> ('l in nat) --> ('r in nat) -->
+   bind{'n; var{'l; 'r}} <--> var{'l +@ 'n; 'r}
+
 (* n outer binders deepen each kid by n, so a node's shape stays compatible (list induction, shape generalised). *)
 interactive bdepth_bindn :
    [wf] sequent { <H> >- 'n in nat } -->

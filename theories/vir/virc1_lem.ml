@@ -350,6 +350,19 @@ interactive anf_wf :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- anfk{'k; 't} in BTerm{bdepth{'t}} }
 
+(* n outer binders over a variable and over a node (structural plumbing for anf_bindn). *)
+interactive bindn_var_sq :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'l in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   sequent { <H> >- bind{'n; var{'l; 'r}} ~ var{'l +@ 'n; 'r} }
+
+interactive bindn_mk_sq :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- bind{'n; mk_bterm{'d; 'op; 'st}} ~ mk_bterm{'d +@ 'n; 'op; map{z. bind{'n; 'z}; 'st}} }
+
 interactive anf_bindn :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'n in nat } -->

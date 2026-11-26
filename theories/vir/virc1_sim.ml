@@ -48,6 +48,27 @@ interactive vbool_anfk1 :
    [wf] sequent { <H> >- 'b in bool } -->
    sequent { <H> >- anfk{1; vbool{'b}} ~ vbool{'b} }
 
+(* vdec at a node, one step, the kids' bind wrappers removed (subterms_lemma; compat gives their depths). *)
+interactive_rw vdec_mk_rw :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   vdec{mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_same_op{'op; num_b0_op}; 2 *@ vdec{hd{'st}};
+   ifthenelse{is_same_op{'op; num_b1_op}; (2 *@ vdec{hd{'st}}) +@ 1;
+   ifthenelse{is_same_op{'op; num_neg_op}; (- vdec{hd{'st}}); 0}}}
+
+(* A squiggle is a type only when it holds (squiggleType), so a per-kid fact that must sit in an antecedent is an
+ * equality in int (int is sqsimple). anf_wf0 as an intro rule, so autoT sees vdec{anfk{1; t}} in int. *)
+interactive anfk_bterm_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- anfk{'k; 't} in BTerm }
+
+(* The first kid, flattened, has the same vdec when every kid does (nil: both sides are vdec{hd{nil}}). *)
+interactive vdec_hd_map :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- all_list{'st; t. vdec{anfk{1; 't}} = vdec{'t} in int} } -->
+   sequent { <H> >- vdec{hd{map{x. anfk{1; 'x}; 'st}}} ~ vdec{hd{'st}} }
+
 (* vdec reads b0/b1/neg chains, each one kid by its shape. *)
 interactive vdec_anfk1 :
    [wf] sequent { <H> >- 't in BTerm } -->

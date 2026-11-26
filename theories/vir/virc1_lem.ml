@@ -556,6 +556,20 @@ interactive anfk0_rotk :
    sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
    sequent { <H> >- "assert"{bnot{rotk{anfk{0; mk_bterm{'d; 'op; 'st}}}}} }
 
+interactive anf_wf0 :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- anfk{'k; 't} in BTerm }
+
+(* The sort test as rewrites: under a split on beq_int{k; 1}, an outer anfk{k; .} is anfk{1; .} or anfk{0; .}. *)
+interactive_rw anfk_1_rw :
+   ('k in int) --> ("assert"{beq_int{'k; 1}}) -->
+   anfk{'k; 't} <--> anfk{1; 't}
+
+interactive_rw anfk_ne1_rw :
+   ('k in int) --> ('t in BTerm) --> ("assert"{bnot{beq_int{'k; 1}}}) -->
+   anfk{'k; 't} <--> anfk{0; 't}
+
 interactive anf_idem_k :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

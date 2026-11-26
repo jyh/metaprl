@@ -363,6 +363,32 @@ interactive bindn_mk_sq :
    [wf] sequent { <H> >- 'st in list } -->
    sequent { <H> >- bind{'n; mk_bterm{'d; 'op; 'st}} ~ mk_bterm{'d +@ 'n; 'op; map{z. bind{'n; 'z}; 'st}} }
 
+(* n outer binders deepen each kid by n, so a node's shape stays compatible (list induction, shape generalised). *)
+interactive bdepth_bindn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{bind{'n; 't}} = bdepth{'t} +@ 'n in int }
+
+interactive compat_bindn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'sh in list{int} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; 'sh; 'st} } -->
+   sequent { <H> >- compatible_shapes{'d +@ 'n; 'sh; map{z. bind{'n; 'z}; 'st}} }
+
+(* The rotations' inner let under n outer binders (wk_bindn on its two weakened kids). *)
+interactive let_bindn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- 'd <= bdepth{'ty} } -->
+   sequent { <H> >- 'd <= bdepth{'e2} } -->
+   sequent { <H> >- bind{'n; mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil}} ~
+      mk_bterm{('d +@ 'n) +@ 1; let_op; wk{'d +@ 'n; bind{'n; 'ty}} :: bind{'n; 'c} :: wk{'d +@ 'n; bind{'n; 'e2}} :: nil} }
+
 interactive anf_bindn :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'n in nat } -->

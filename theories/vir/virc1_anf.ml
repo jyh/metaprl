@@ -25,88 +25,162 @@ extends Virl2_step
 
 open Basic_tactics
 
+(* Weakening for the rotations (S1-F4 (a), head 185): wkend{d; t} takes a depth-d bterm to depth d+1 with a new
+ * innermost binder it does not use; wkmid{d; t} takes a depth-(d+1) bterm to depth d+2, inserting an unused binder
+ * at position d (just outside its own innermost one). At d = 0 both reduce to plain HOAS binders. *)
+define unfold_wkend : wkend{'d; 't} <--> bind{'d +@ 1; xs. substl{'t; nth_prefix{'xs; 'd}}}
+define unfold_wkmid : wkmid{'d; 't} <-->
+   bind{'d +@ 2; xs. substl{'t; append{nth_prefix{'xs; 'd}; cons{nth{'xs; 'd +@ 1}; nil}}}}
+
+(* anfk is DEPTH-AWARE (S1-F4 (a), finding M-S1-2): it recurses on a child bterm at that child's own depth, never
+ * by substituting a meta-variable, rebuilds with mk_bterm at the node's depth d, and returns a variable unchanged.
+ * So the output of a BTerm{n} is a BTerm{n} (no stuck anfk at a bound leaf). *)
 define unfold_anfk : anfk{'k; 't} <-->
    fix{f. lambda{k. lambda{t. dest_bterm{'t; l, r. 't; d, op, st.
    ifthenelse{beq_int{'k; 1};
       (* an atom: flatten inside a lam or fix body *)
       ifthenelse{is_same_op{'op; lam_op};
-         mk_term{lam_op; hd{'st} :: bind{x. ('f 0) subst{hd{tl{'st}}; 'x}} :: nil};
+         mk_bterm{'d; lam_op; hd{'st} :: ('f 0) hd{tl{'st}} :: nil};
       ifthenelse{is_same_op{'op; fix_op};
-         mk_term{fix_op; hd{'st} :: hd{tl{'st}} ::
-            bind{g. bind{x. ('f 0) subst{subst{hd{tl{tl{'st}}}; 'g}; 'x}}} :: nil};
+         mk_bterm{'d; fix_op; hd{'st} :: hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil};
       't}};
       (* an expression *)
       ifthenelse{is_same_op{'op; let_op};
          dest_bterm{hd{tl{'st}}; l1, r1. 't; d1, op1, st1.
             ifthenelse{is_same_op{'op1; let_op};
-               ('f 0) mk_term{let_op; hd{'st1} :: hd{tl{'st1}} ::
-                  bind{y. mk_term{let_op; hd{'st} :: subst{hd{tl{tl{'st1}}}; 'y} :: hd{tl{tl{'st}}} :: nil}} :: nil};
+               ('f 0) mk_bterm{'d; let_op; hd{'st1} :: hd{tl{'st1}} ::
+                  mk_bterm{'d +@ 1; let_op; wkend{'d; hd{'st}} :: hd{tl{tl{'st1}}} :: wkmid{'d; hd{tl{tl{'st}}}} :: nil} :: nil};
             ifthenelse{is_same_op{'op1; eff_op};
-               ('f 0) mk_term{eff_op; hd{'st1} :: hd{tl{'st1}} :: hd{tl{tl{'st1}}} ::
-                  bind{y. mk_term{let_op; hd{'st} :: subst{hd{tl{tl{tl{'st1}}}}; 'y} :: hd{tl{tl{'st}}} :: nil}} :: nil};
-               mk_term{let_op; hd{'st} :: ('f 0) hd{tl{'st}} :: bind{x. ('f 0) subst{hd{tl{tl{'st}}}; 'x}} :: nil}}}};
+               ('f 0) mk_bterm{'d; eff_op; hd{'st1} :: hd{tl{'st1}} :: hd{tl{tl{'st1}}} ::
+                  mk_bterm{'d +@ 1; let_op; wkend{'d; hd{'st}} :: hd{tl{tl{tl{'st1}}}} :: wkmid{'d; hd{tl{tl{'st}}}} :: nil} :: nil};
+               mk_bterm{'d; let_op; hd{'st} :: ('f 0) hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil}}}};
       ifthenelse{is_same_op{'op; eff_op};
-         mk_term{eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: bind{x. ('f 0) subst{hd{tl{tl{tl{'st}}}}; 'x}} :: nil};
+         mk_bterm{'d; eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: ('f 0) hd{tl{tl{tl{'st}}}} :: nil};
       ifthenelse{is_same_op{'op; if_op};
-         mk_term{if_op; hd{'st} :: ('f 0) hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil};
+         mk_bterm{'d; if_op; hd{'st} :: ('f 0) hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil};
       ifthenelse{is_same_op{'op; ret_op};
-         mk_term{ret_op; ('f 1) hd{'st} :: nil};
+         mk_bterm{'d; ret_op; ('f 1) hd{'st} :: nil};
       ifthenelse{is_same_op{'op; app_op};
-         mk_term{app_op; ('f 1) hd{'st} :: hd{tl{'st}} :: nil};
+         mk_bterm{'d; app_op; ('f 1) hd{'st} :: hd{tl{'st}} :: nil};
       't}}}}}}}}}} 'k 't
 
 define unfold_anf : anf{'e} <--> anfk{0; 'e}
 define unfold_anfv : anfv{'a} <--> anfk{1; 'a}
 
+(* mk_term is mk_bterm at depth 0 (a HOAS program reaches the depth-general equations through it). *)
+interactive_rw anf_mkt : mk_term{'op; 'st} <--> mk_bterm{0; 'op; 'st}
+
 (************************************************************************
- * anf by equations, one per form (the form a concrete run and the
- * simulation proof use; the step2_* equations are L2's).
+ * anf by equations at ANY depth d (S1-F4 (a)): one per form, over mk_bterm{d; op; ...}.
+ * A HOAS form reaches these through bind_mkbterm (bind{x. mk_bterm{n; op; l}} = mk_bterm{n+1; op; bind_list l}).
  *)
-interactive_rw anf_ret {| reduce |} : anfk{0; e_ret{'a}} <--> e_ret{anfk{1; 'a}}
-interactive_rw anf_app {| reduce |} : anfk{0; e_app{'a1; 'a2}} <--> e_app{anfk{1; 'a1}; 'a2}
-interactive_rw anf_if {| reduce |} : anfk{0; e_if{'a; 'e1; 'e2}} <--> e_if{'a; anfk{0; 'e1}; anfk{0; 'e2}}
-interactive_rw anf_eff {| reduce |} :
-   ('o in Operator) -->
-   anfk{0; e_eff{'ty; 'o; 'al; x. 'e['x]}} <--> e_eff{'ty; 'o; 'al; x. anfk{0; 'e['x]}}
-interactive_rw anf_let_let {| reduce |} :
-   anfk{0; e_let{'ty; e_let{'ty1; 'e1; y. 'e3['y]}; x. 'e2['x]}} <-->
-   anfk{0; e_let{'ty1; 'e1; y. e_let{'ty; 'e3['y]; x. 'e2['x]}}}
-interactive_rw anf_let_eff {| reduce |} :
-   anfk{0; e_let{'ty; e_eff{'ty1; 'o; 'al; y. 'e3['y]}; x. 'e2['x]}} <-->
-   anfk{0; e_eff{'ty1; 'o; 'al; y. e_let{'ty; 'e3['y]; x. 'e2['x]}}}
-interactive_rw anf_let_ret {| reduce |} :
-   anfk{0; e_let{'ty; e_ret{'a}; x. 'e2['x]}} <--> e_let{'ty; anfk{0; e_ret{'a}}; x. anfk{0; 'e2['x]}}
-interactive_rw anf_let_app {| reduce |} :
-   anfk{0; e_let{'ty; e_app{'a1; 'a2}; x. 'e2['x]}} <--> e_let{'ty; anfk{0; e_app{'a1; 'a2}}; x. anfk{0; 'e2['x]}}
-interactive_rw anf_let_if {| reduce |} :
-   anfk{0; e_let{'ty; e_if{'a; 'e1; 'e3}; x. 'e2['x]}} <--> e_let{'ty; anfk{0; e_if{'a; 'e1; 'e3}}; x. anfk{0; 'e2['x]}}
-interactive_rw anfv_lam {| reduce |} : anfk{1; a_lam{'ty; x. 'e['x]}} <--> a_lam{'ty; x. anfk{0; 'e['x]}}
-interactive_rw anfv_fix {| reduce |} :
-   anfk{1; a_fix{'ty1; 'ty2; g, x. 'e['g; 'x]}} <--> a_fix{'ty1; 'ty2; g, x. anfk{0; 'e['g; 'x]}}
-interactive_rw anfv_num_z {| reduce |} : anfk{1; num_z} <--> num_z
-interactive_rw anfv_num_b0 {| reduce |} : anfk{1; num_b0{'n}} <--> num_b0{'n}
-interactive_rw anfv_num_b1 {| reduce |} : anfk{1; num_b1{'n}} <--> num_b1{'n}
-interactive_rw anfv_num_neg {| reduce |} : anfk{1; num_neg{'n}} <--> num_neg{'n}
-interactive_rw anfv_true {| reduce |} : anfk{1; a_true} <--> a_true
-interactive_rw anfv_false {| reduce |} : anfk{1; a_false} <--> a_false
-interactive_rw anfv_prim {| reduce |} : anfk{1; a_prim{'p; 'args}} <--> a_prim{'p; 'args}
-interactive_rw anfv_unit {| reduce |} : anfk{1; a_unit} <--> a_unit
-interactive_rw anfv_capv {| reduce |} : anfk{1; capv{'p}} <--> capv{'p}
+interactive_rw anfd_var {| reduce |} :
+   ('l in nat) --> ('r in nat) -->
+   anfk{'k; var{'l; 'r}} <--> var{'l; 'r}
+
+interactive_rw anfd_ret {| reduce |} :
+   ('d in nat) --> ('a :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{ret_op}; 'a :: nil}) -->
+   anfk{0; mk_bterm{'d; ret_op; 'a :: nil}} <--> mk_bterm{'d; ret_op; anfk{1; 'a} :: nil}
+
+interactive_rw anfd_app {| reduce |} :
+   ('d in nat) --> ('a1 :: 'a2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{app_op}; 'a1 :: 'a2 :: nil}) -->
+   anfk{0; mk_bterm{'d; app_op; 'a1 :: 'a2 :: nil}} <--> mk_bterm{'d; app_op; anfk{1; 'a1} :: 'a2 :: nil}
+
+interactive_rw anfd_if {| reduce |} :
+   ('d in nat) --> ('a :: 'e1 :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{if_op}; 'a :: 'e1 :: 'e2 :: nil}) -->
+   anfk{0; mk_bterm{'d; if_op; 'a :: 'e1 :: 'e2 :: nil}} <--> mk_bterm{'d; if_op; 'a :: anfk{0; 'e1} :: anfk{0; 'e2} :: nil}
+
+interactive_rw anfd_eff {| reduce |} :
+   ('d in nat) --> ('ty :: 'o :: 'al :: 'c :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{eff_op}; 'ty :: 'o :: 'al :: 'c :: nil}) -->
+   anfk{0; mk_bterm{'d; eff_op; 'ty :: 'o :: 'al :: 'c :: nil}} <--> mk_bterm{'d; eff_op; 'ty :: 'o :: 'al :: anfk{0; 'c} :: nil}
+
+interactive_rw anfd_let_let {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil}) -->
+   ('ty1 :: 'e1 :: 'e3 :: nil in list{BTerm}) --> (compatible_shapes{'d1; shape{let_op}; 'ty1 :: 'e1 :: 'e3 :: nil}) -->
+   anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil}} <-->
+   anfk{0; mk_bterm{'d; let_op; 'ty1 :: 'e1 :: mk_bterm{'d +@ 1; let_op; wkend{'d; 'ty} :: 'e3 :: wkmid{'d; 'e2} :: nil} :: nil}}
+
+interactive_rw anfd_let_eff {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; eff_op; 'ty1 :: 'o :: 'al :: 'e3 :: nil} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; eff_op; 'ty1 :: 'o :: 'al :: 'e3 :: nil} :: 'e2 :: nil}) -->
+   ('ty1 :: 'o :: 'al :: 'e3 :: nil in list{BTerm}) --> (compatible_shapes{'d1; shape{eff_op}; 'ty1 :: 'o :: 'al :: 'e3 :: nil}) -->
+   anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; eff_op; 'ty1 :: 'o :: 'al :: 'e3 :: nil} :: 'e2 :: nil}} <-->
+   anfk{0; mk_bterm{'d; eff_op; 'ty1 :: 'o :: 'al :: mk_bterm{'d +@ 1; let_op; wkend{'d; 'ty} :: 'e3 :: wkmid{'d; 'e2} :: nil} :: nil}}
+
+interactive_rw anfd_let_ret {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; ret_op; 'st1} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; ret_op; 'st1} :: 'e2 :: nil}) -->
+   ('st1 in list{BTerm}) --> (compatible_shapes{'d1; shape{ret_op}; 'st1}) -->
+   anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; ret_op; 'st1} :: 'e2 :: nil}} <-->
+   mk_bterm{'d; let_op; 'ty :: anfk{0; mk_bterm{'d1; ret_op; 'st1}} :: anfk{0; 'e2} :: nil}
+
+interactive_rw anfd_let_app {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; app_op; 'st1} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; app_op; 'st1} :: 'e2 :: nil}) -->
+   ('st1 in list{BTerm}) --> (compatible_shapes{'d1; shape{app_op}; 'st1}) -->
+   anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; app_op; 'st1} :: 'e2 :: nil}} <-->
+   mk_bterm{'d; let_op; 'ty :: anfk{0; mk_bterm{'d1; app_op; 'st1}} :: anfk{0; 'e2} :: nil}
+
+interactive_rw anfd_let_if {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; if_op; 'st1} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; if_op; 'st1} :: 'e2 :: nil}) -->
+   ('st1 in list{BTerm}) --> (compatible_shapes{'d1; shape{if_op}; 'st1}) -->
+   anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; if_op; 'st1} :: 'e2 :: nil}} <-->
+   mk_bterm{'d; let_op; 'ty :: anfk{0; mk_bterm{'d1; if_op; 'st1}} :: anfk{0; 'e2} :: nil}
+
+interactive_rw anfdv_lam {| reduce |} :
+   ('d in nat) --> ('ty :: 'b :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{lam_op}; 'ty :: 'b :: nil}) -->
+   anfk{1; mk_bterm{'d; lam_op; 'ty :: 'b :: nil}} <--> mk_bterm{'d; lam_op; 'ty :: anfk{0; 'b} :: nil}
+
+interactive_rw anfdv_fix {| reduce |} :
+   ('d in nat) --> ('ty1 :: 'ty2 :: 'b :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{fix_op}; 'ty1 :: 'ty2 :: 'b :: nil}) -->
+   anfk{1; mk_bterm{'d; fix_op; 'ty1 :: 'ty2 :: 'b :: nil}} <--> mk_bterm{'d; fix_op; 'ty1 :: 'ty2 :: anfk{0; 'b} :: nil}
+
+interactive_rw anfdv_num_z {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{num_z_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; num_z_op; 'st}} <--> mk_bterm{'d; num_z_op; 'st}
+
+interactive_rw anfdv_num_b0 {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{num_b0_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; num_b0_op; 'st}} <--> mk_bterm{'d; num_b0_op; 'st}
+
+interactive_rw anfdv_num_b1 {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{num_b1_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; num_b1_op; 'st}} <--> mk_bterm{'d; num_b1_op; 'st}
+
+interactive_rw anfdv_num_neg {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{num_neg_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; num_neg_op; 'st}} <--> mk_bterm{'d; num_neg_op; 'st}
+
+interactive_rw anfdv_true {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{true_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; true_op; 'st}} <--> mk_bterm{'d; true_op; 'st}
+
+interactive_rw anfdv_false {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{false_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; false_op; 'st}} <--> mk_bterm{'d; false_op; 'st}
+
+interactive_rw anfdv_prim {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{prim_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; prim_op; 'st}} <--> mk_bterm{'d; prim_op; 'st}
+
+interactive_rw anfdv_unit_val {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{unit_val_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; unit_val_op; 'st}} <--> mk_bterm{'d; unit_val_op; 'st}
+
+interactive_rw anfdv_capv {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{capv_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; capv_op; 'st}} <--> mk_bterm{'d; capv_op; 'st}
 
 (************************************************************************
  * Concrete checks (the definition computes as the header says).
  *)
 define unfold_c1t1 : c1t1 <-->
    e_let{ty_int; e_let{ty_int; e_ret{lit1}; y. e_ret{'y}}; x. e_ret{'x}}
-(* At a variable position anf leaves anfv{y}: a value substituted there is then flattened (anfv), which is
- * what the commutation lemma says. *)
+(* The flattening carries the bound variables unchanged (M-S1-2: the head-184 definition left anfv{y} there). *)
 define unfold_c1t1f : c1t1f <-->
-   e_let{ty_int; e_ret{lit1}; y. e_let{ty_int; e_ret{anfv{'y}}; x. e_ret{anfv{'x}}}}
+   e_let{ty_int; e_ret{lit1}; y. e_let{ty_int; e_ret{'y}; x. e_ret{'x}}}
 define unfold_l2t1a : l2t1a <-->
    e_eff{ty_int; alloc_op; args_cons{lit1; args_nil}; c.
    e_eff{ty_int; store_op; args_cons{'c; args_cons{lit0; args_cons{lit7; args_nil}}}; c2.
    e_eff{ty_int; load_op; args_cons{'c2; args_cons{lit0; args_nil}}; v.
-   e_eff{ty_int; free_op; args_cons{'c2; args_nil}; u. e_ret{anfv{'v}}}}}}
+   e_eff{ty_int; free_op; args_cons{'c2; args_nil}; u. e_ret{'v}}}}}
 
 interactive c1t1_anf : sequent { <H> >- anf{c1t1} ~ c1t1f }
 interactive c1t1_run : sequent { <H> >- l2run{3; (c1t1, st0)} ~ inl{lit1} }

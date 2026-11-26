@@ -3,8 +3,6 @@
  * modulo anf (the lockstep form was refuted before any proof: M-S1-1 below).  STATED BEFORE ANY PROOF (OBJECT-COMPILER §5: a stage's
  * theorem is not stated after its proof).  Proofs owed; see the S1 design page.
  *
- * anfb{b}: anf under one binder (a let body or an effect continuation).
- *
  * The claim that NO fo2 premise is needed here is part of the statement: a
  * lam/fix value reaches an expression position only through app_val, and
  * anf flattens every lam/fix in a ret or app position and leaves anfv{x} at
@@ -16,24 +14,13 @@ extends Virl2_step
 
 open Basic_tactics
 
-define unfold_anfb : anfb{'b} <--> bind{x. anfk{0; subst{'b; 'x}}}
-
-(* anfv is idempotent on closed atoms. *)
-interactive anfv_idem :
-   [wf] sequent { <H> >- 'a in BTerm{0} } -->
-   sequent { <H> >- anfk{1; anfk{1; 'a}} ~ anfk{1; 'a} }
+(* The substitution and idempotence lemmas are Virc1_lem's (anf_subst1, anf_idem_k), restated for the depth-aware anf;
+ * head 184's anfb / anf_subst / anfv_idem were stated against the lazy HOAS anf of M-S1-2 and are retired. *)
 
 (* aeval2 commutes with anfv: an atom's value, flattened, is the flattened atom's value. *)
 interactive aeval2_anfv :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->
    sequent { <H> >- aeval2{anfk{1; 'a}} ~ decide{aeval2{'a}; v. inl{anfk{1; 'v}}; x. inr{it}} }
-
-(* THE COMMUTATION LEMMA: substituting a value, then flattening, is flattening, then substituting the flattened value. *)
-interactive anf_subst :
-   [wf] sequent { <H> >- 'b in BTerm } -->
-   [wf] sequent { <H> >- bdepth{'b} = 1 in nat } -->
-   [wf] sequent { <H> >- 'v in BTerm{0} } -->
-   sequent { <H> >- anfk{0; subst{'b; 'v}} ~ subst{anfb{'b}; anfk{1; 'v}} }
 
 (* FINDING M-S1-1 (head 185, 11-25, BEFORE any proof of this file): the syntactic lockstep
  * statement head 184 wrote here,
@@ -51,11 +38,6 @@ define unfold_cx : cx <-->
 interactive cx_step : sequent { <H> >- l2step{(cx, st0)} ~ inl{(c1t1, st0)} }
 interactive_rw cx_anf : anfk{0; cx} <--> cx
 interactive cx_anf_step : sequent { <H> >- l2step{(anfk{0; cx}, st0)} ~ inl{(c1t1, st0)} }
-
-(* anf is idempotent on closed expressions (anf_step's successor is not itself flat). *)
-interactive anf_idem :
-   [wf] sequent { <H> >- 'e in BTerm{0} } -->
-   sequent { <H> >- anfk{0; anfk{0; 'e}} ~ anfk{0; 'e} }
 
 (* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :

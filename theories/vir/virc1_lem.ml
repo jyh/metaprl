@@ -6,3 +6,80 @@
 extends Virc1_anf
 extends Virl1_tot4
 extends Virs1_subst
+
+(************************************************************************
+ * The measure that the rotations decrease: a let counts its bound expression twice.
+ *   let x <- (let y <- e1 in e3) in e2  -->  let y <- e1 in (let x <- e3 in e2)   drops by 2 mu{e1} + mu{ty1} + 1
+ *   let x <- (eff ...; e3) in e2        -->  eff ...; (let x <- e3 in e2)          drops by mu{ty1} + mu{o} + mu{al} + 1
+ *)
+define unfold_musum : musum{'st; x. 'f['x]} <--> list_ind{'st; 0; h, tl, r. 'f['h] +@ 'r}
+define unfold_mu : mu{'t} <-->
+   fix{g. lambda{t. dest_bterm{'t; l, r. 1; d, op, st.
+      ifthenelse{is_same_op{'op; let_op};
+         1 +@ ('g hd{'st}) +@ (2 *@ ('g hd{tl{'st}})) +@ ('g hd{tl{tl{'st}}});
+         1 +@ musum{'st; x. 'g 'x}}}}} 't
+
+(************************************************************************
+ * wk (structural induction on t).
+ *)
+interactive wk_wf :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 'd <= bdepth{'t} } -->
+   sequent { <H> >- wk{'d; 't} in BTerm{bdepth{'t} +@ 1} }
+
+(* n outer binders shift the insertion point by n. *)
+interactive wk_bindn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 'd <= bdepth{'t} } -->
+   sequent { <H> >- wk{'d +@ 'n; bind{'n; 't}} ~ bind{'n; wk{'d; 't}} }
+
+(* Substituting the outermost binder commutes with inserting one further in. *)
+interactive wk_subst :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 'd +@ 1 <= bdepth{'t} } -->
+   sequent { <H> >- subst{wk{'d +@ 1; 't}; 'v} ~ wk{'d; subst{'t; 'v}} }
+
+(************************************************************************
+ * The measure.
+ *)
+interactive mu_wf :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- mu{'t} in nat }
+
+interactive mu_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 'd <= bdepth{'t} } -->
+   sequent { <H> >- mu{wk{'d; 't}} = mu{'t} in int }
+
+(************************************************************************
+ * anf (induction on mu): it stays in BTerm at the same depth, commutes with outer binders and with substitution of the
+ * outermost binder (flattening the substituted value), and is idempotent.
+ *)
+interactive anf_wf :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- anfk{'k; 't} in BTerm{bdepth{'t}} }
+
+interactive anf_bindn :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- anfk{'k; bind{'n; 't}} ~ bind{'n; anfk{'k; 't}} }
+
+interactive anf_subst1 :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 1 <= bdepth{'t} } -->
+   sequent { <H> >- anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; anfk{1; 'v}} }
+
+interactive anf_idem_k :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- anfk{'k; anfk{'k; 't}} ~ anfk{'k; 't} }

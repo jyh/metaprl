@@ -2,3 +2,5 @@
 extends Virc1_anf
 extends Virl1_tot4
 extends Virs1_subst
+declare musum{'st; x. 'f['x]}
+declare mu{'t}

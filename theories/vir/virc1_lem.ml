@@ -650,6 +650,17 @@ interactive_rw anfk_ne1_rw :
    ('k in int) --> ('t in BTerm) --> ("assert"{bnot{beq_int{'k; 1}}}) -->
    anfk{'k; 't} <--> anfk{0; 't}
 
+interactive anf_map_list :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- map{x. anfk{1; 'x}; 'st} in list{BTerm} }
+
+interactive anf_map_cs :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; map{x. anfk{1; 'x}; 'st}} }
+
 interactive anf_map_idem 'm 'd 'op :
    [wf] sequent { <H> >- 'm in nat } -->
    [wf] sequent { <H> >- 'd in nat } -->

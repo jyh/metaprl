@@ -492,6 +492,15 @@ interactive let_subst :
    sequent { <H> >- subst{mk_bterm{('d +@ 1) +@ 1; let_op; wk{'d +@ 1; 'ty} :: 'c :: wk{'d +@ 1; 'e2} :: nil}; 'v} ~
       mk_bterm{'d +@ 1; let_op; wk{'d; subst{'ty; 'v}} :: subst{'c; 'v} :: wk{'d; subst{'e2; 'v}} :: nil} }
 
+interactive map_subst_wf 'd 'sh :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- 1 <= 'd } -->
+   sequent { <H> >- compatible_shapes{'d; 'sh; 'st} } -->
+   sequent { <H> >- map{bt. subst{'bt; 'w}; 'st} in list{BTerm} }
+
 (* A value fixed by anf at both sorts is fixed at every k (k <> 1 is the expression sort). *)
 interactive anfk_v :
    [wf] sequent { <H> >- 'k in int } -->

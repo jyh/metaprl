@@ -40,17 +40,17 @@ interactive anf_subst :
  *    l2step{(e, s)} = inl{(e1, s1)}  ==>  l2step{(anf{e}, s)} = inl{(anf{e1}, s1)},
  * is FALSE. L2 steps a let by congruence on its bound expression (step2_let_if, step2_let_app),
  * and a step can expose a let in bound position that anf would have rotated: cx below steps to
- * c1t1, whose flattening is c1t1f (c1t1_anf), while anf{cx} steps to cxs, whose bound expression is
- * still a let. cx_step and cx_anf_step compute both sides. The same happens at let-of-app (a
- * function body that is a let). RESTATED: the simulation holds MODULO anf: the flattened program
- * takes one step to a term with the same flattening as the source's successor. *)
+ * c1t1, whose flattening is c1t1f (c1t1_anf), while cx is ALREADY flat (cx_anf), so anf{cx} steps to c1t1 itself,
+ * whose bound expression is still a let (cx_anf_step). The same happens at let-of-app (a function body that is a
+ * let). RESTATED: the simulation holds MODULO anf: the flattened program takes one step to a term with the same
+ * flattening as the source's successor. (Head 185 first proved this witness against the head-184 definition,
+ * 2e7400488; it is re-proved here against the depth-aware anf of S1-F4 (a).) *)
 define unfold_cx : cx <-->
    e_let{ty_int; e_if{a_true; e_let{ty_int; e_ret{lit1}; z. e_ret{'z}}; e_ret{lit0}}; x. e_ret{'x}}
-define unfold_cxs : cxs <-->
-   e_let{ty_int; e_let{ty_int; e_ret{lit1}; z. e_ret{anfv{'z}}}; x. e_ret{anfv{'x}}}
 
 interactive cx_step : sequent { <H> >- l2step{(cx, st0)} ~ inl{(c1t1, st0)} }
-interactive cx_anf_step : sequent { <H> >- l2step{(anfk{0; cx}, st0)} ~ inl{(cxs, st0)} }
+interactive_rw cx_anf : anfk{0; cx} <--> cx
+interactive cx_anf_step : sequent { <H> >- l2step{(anfk{0; cx}, st0)} ~ inl{(c1t1, st0)} }
 
 (* anf is idempotent on closed expressions (anf_step's successor is not itself flat). *)
 interactive anf_idem :

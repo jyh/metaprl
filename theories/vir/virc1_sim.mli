@@ -4,4 +4,3 @@ extends Virl2_step
 
 declare anfb{'b}
 declare cx
-declare cxs

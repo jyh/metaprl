@@ -25,12 +25,10 @@ extends Virl2_step
 
 open Basic_tactics
 
-(* Weakening for the rotations (S1-F4 (a), head 185): wkend{d; t} takes a depth-d bterm to depth d+1 with a new
- * innermost binder it does not use; wkmid{d; t} takes a depth-(d+1) bterm to depth d+2, inserting an unused binder
- * at position d (just outside its own innermost one). At d = 0 both reduce to plain HOAS binders. *)
-define unfold_wkend : wkend{'d; 't} <--> bind{'d +@ 1; xs. substl{'t; nth_prefix{'xs; 'd}}}
-define unfold_wkmid : wkmid{'d; 't} <-->
-   bind{'d +@ 2; xs. substl{'t; append{nth_prefix{'xs; 'd}; cons{nth{'xs; 'd +@ 1}; nil}}}}
+(* Weakening for the rotations (S1-F4 (a), head 185): wk{d; t} inserts one unused binder at position d. A depth-d type
+ * becomes depth d+1 with a new innermost binder; a depth-(d+1) let body becomes depth d+2 with the new binder just
+ * outside its own. At d = 0 it is the plain HOAS bind{y. t}. *)
+define unfold_wk : wk{'d; 't} <--> bind{'d; vs. bind{y. substl{'t; 'vs}}}
 
 (* anfk is DEPTH-AWARE (S1-F4 (a), finding M-S1-2): it recurses on a child bterm at that child's own depth, never
  * by substituting a meta-variable, rebuilds with mk_bterm at the node's depth d, and returns a variable unchanged.
@@ -49,10 +47,10 @@ define unfold_anfk : anfk{'k; 't} <-->
          dest_bterm{hd{tl{'st}}; l1, r1. 't; d1, op1, st1.
             ifthenelse{is_same_op{'op1; let_op};
                ('f 0) mk_bterm{'d; let_op; hd{'st1} :: hd{tl{'st1}} ::
-                  mk_bterm{'d +@ 1; let_op; wkend{'d; hd{'st}} :: hd{tl{tl{'st1}}} :: wkmid{'d; hd{tl{tl{'st}}}} :: nil} :: nil};
+                  mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{'st1}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil};
             ifthenelse{is_same_op{'op1; eff_op};
                ('f 0) mk_bterm{'d; eff_op; hd{'st1} :: hd{tl{'st1}} :: hd{tl{tl{'st1}}} ::
-                  mk_bterm{'d +@ 1; let_op; wkend{'d; hd{'st}} :: hd{tl{tl{tl{'st1}}}} :: wkmid{'d; hd{tl{tl{'st}}}} :: nil} :: nil};
+                  mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{tl{'st1}}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil};
                mk_bterm{'d; let_op; hd{'st} :: ('f 0) hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil}}}};
       ifthenelse{is_same_op{'op; eff_op};
          mk_bterm{'d; eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: ('f 0) hd{tl{tl{tl{'st}}}} :: nil};
@@ -69,6 +67,22 @@ define unfold_anfv : anfv{'a} <--> anfk{1; 'a}
 
 (* mk_term is mk_bterm at depth 0 (a HOAS program reaches the depth-general equations through it). *)
 interactive_rw anf_mkt : mk_term{'op; 'st} <--> mk_bterm{0; 'op; 'st}
+
+(* A HOAS binder over a node is that node one level deeper (explicit child lists, so a child may mention x), and the
+ * HOAS identity binder is the variable var{0; 0}. *)
+interactive_rw anf_hbv : bind{x. 'x} <--> var{0; 0}
+interactive_rw anf_hbv1 : bind{x. bind{y. 'x}} <--> var{0; 1}
+interactive_rw anf_hb0 : ('n in nat) --> bind{x. mk_bterm{'n; 'op; nil}} <--> mk_bterm{'n +@ 1; 'op; nil}
+interactive_rw anf_hb1 : ('n in nat) -->
+   bind{x. mk_bterm{'n; 'op; 'a1['x] :: nil}} <--> mk_bterm{'n +@ 1; 'op; bind{x. 'a1['x]} :: nil}
+interactive_rw anf_hb2 : ('n in nat) -->
+   bind{x. mk_bterm{'n; 'op; 'a1['x] :: 'a2['x] :: nil}} <--> mk_bterm{'n +@ 1; 'op; bind{x. 'a1['x]} :: bind{x. 'a2['x]} :: nil}
+interactive_rw anf_hb3 : ('n in nat) -->
+   bind{x. mk_bterm{'n; 'op; 'a1['x] :: 'a2['x] :: 'a3['x] :: nil}} <-->
+   mk_bterm{'n +@ 1; 'op; bind{x. 'a1['x]} :: bind{x. 'a2['x]} :: bind{x. 'a3['x]} :: nil}
+interactive_rw anf_hb4 : ('n in nat) -->
+   bind{x. mk_bterm{'n; 'op; 'a1['x] :: 'a2['x] :: 'a3['x] :: 'a4['x] :: nil}} <-->
+   mk_bterm{'n +@ 1; 'op; bind{x. 'a1['x]} :: bind{x. 'a2['x]} :: bind{x. 'a3['x]} :: bind{x. 'a4['x]} :: nil}
 
 (************************************************************************
  * anf by equations at ANY depth d (S1-F4 (a)): one per form, over mk_bterm{d; op; ...}.
@@ -98,13 +112,13 @@ interactive_rw anfd_let_let {| reduce |} :
    ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil}) -->
    ('ty1 :: 'e1 :: 'e3 :: nil in list{BTerm}) --> (compatible_shapes{'d1; shape{let_op}; 'ty1 :: 'e1 :: 'e3 :: nil}) -->
    anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil}} <-->
-   anfk{0; mk_bterm{'d; let_op; 'ty1 :: 'e1 :: mk_bterm{'d +@ 1; let_op; wkend{'d; 'ty} :: 'e3 :: wkmid{'d; 'e2} :: nil} :: nil}}
+   anfk{0; mk_bterm{'d; let_op; 'ty1 :: 'e1 :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e3 :: wk{'d; 'e2} :: nil} :: nil}}
 
 interactive_rw anfd_let_eff {| reduce |} :
    ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; eff_op; 'ty1 :: 'o :: 'al :: 'e3 :: nil} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; eff_op; 'ty1 :: 'o :: 'al :: 'e3 :: nil} :: 'e2 :: nil}) -->
    ('ty1 :: 'o :: 'al :: 'e3 :: nil in list{BTerm}) --> (compatible_shapes{'d1; shape{eff_op}; 'ty1 :: 'o :: 'al :: 'e3 :: nil}) -->
    anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; eff_op; 'ty1 :: 'o :: 'al :: 'e3 :: nil} :: 'e2 :: nil}} <-->
-   anfk{0; mk_bterm{'d; eff_op; 'ty1 :: 'o :: 'al :: mk_bterm{'d +@ 1; let_op; wkend{'d; 'ty} :: 'e3 :: wkmid{'d; 'e2} :: nil} :: nil}}
+   anfk{0; mk_bterm{'d; eff_op; 'ty1 :: 'o :: 'al :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e3 :: wk{'d; 'e2} :: nil} :: nil}}
 
 interactive_rw anfd_let_ret {| reduce |} :
    ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; ret_op; 'st1} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; ret_op; 'st1} :: 'e2 :: nil}) -->

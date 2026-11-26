@@ -1,8 +1,7 @@
 (* O95 OBJECT-COMPILER S1 part 1: A-normal form for L2. *)
 extends Virl2_step
 
-declare wkend{'d; 't}
-declare wkmid{'d; 't}
+declare wk{'d; 't}
 declare anfk{'k; 't}
 declare anf{'e}
 declare anfv{'a}

@@ -52,7 +52,8 @@ define unfold_anfk : anfk{'k; 't} <-->
       't}}}};
       (* an expression *)
       ifthenelse{is_same_op{'op; let_op};
-         dest_bterm{hd{tl{'st}}; l1, r1. 't; d1, op1, st1.
+         (* S1-F6 (b), M-S1-5: a variable in the bound position keeps the let, and its body is flattened too *)
+         dest_bterm{hd{tl{'st}}; l1, r1. mk_bterm{'d; let_op; hd{'st} :: hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil}; d1, op1, st1.
             ifthenelse{is_same_op{'op1; let_op};
                ('f 0) mk_bterm{'d; let_op; hd{'st1} :: hd{tl{'st1}} ::
                   mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{'st1}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil};

@@ -213,7 +213,7 @@ interactive_rw anfk_mk :
       mk_bterm{'d; 'op; 'st}}}}};
       
       ifthenelse{is_same_op{'op; let_op};
-         dest_bterm{hd{tl{'st}}; l1, r1. mk_bterm{'d; 'op; 'st}; d1, op1, st1.
+         dest_bterm{hd{tl{'st}}; l1, r1. mk_bterm{'d; let_op; hd{'st} :: hd{tl{'st}} :: anfk{0; hd{tl{tl{'st}}}} :: nil}; d1, op1, st1.
             ifthenelse{is_same_op{'op1; let_op};
                anfk{0; mk_bterm{'d; let_op; hd{'st1} :: hd{tl{'st1}} ::
                   mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{'st1}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil}};
@@ -404,9 +404,8 @@ interactive anf_bindn :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- anfk{'k; bind{'n; 't}} ~ bind{'n; anfk{'k; 't}} }
 
-(* Three more per-form equations (the virc1_anf template). A let whose bound expression is a VARIABLE is returned
- * whole (anfk's inner dest_bterm has 't at its var arm, so the body is not flattened either; no L2 expression has a
- * variable there). A lam in a let's bound position takes the default arm, and an expression-sort anf leaves a lam as
+(* Three more per-form equations (the virc1_anf template). A let whose bound expression is a VARIABLE keeps it, and
+ * since S1-F6 (b) its body is flattened like any other let's (no L2 expression has a variable there). A lam in a let's bound position takes the default arm, and an expression-sort anf leaves a lam as
  * it is. The M-S1-4 witness computes through them. *)
 interactive_rw anfd_let_lam {| reduce |} :
    ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; lam_op; 'st1} :: 'e2 :: nil in list{BTerm}) -->
@@ -418,7 +417,7 @@ interactive_rw anfd_let_lam {| reduce |} :
 interactive_rw anfd_let_var {| reduce |} :
    ('d in nat) --> ('l in nat) --> ('r in nat) --> ('ty :: var{'l; 'r} :: 'e2 :: nil in list{BTerm}) -->
    (compatible_shapes{'d; shape{let_op}; 'ty :: var{'l; 'r} :: 'e2 :: nil}) -->
-   anfk{0; mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: 'e2 :: nil}} <--> mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: 'e2 :: nil}
+   anfk{0; mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: 'e2 :: nil}} <--> mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: anfk{0; 'e2} :: nil}
 
 interactive_rw anfd_lam0 {| reduce |} :
    ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{lam_op}; 'st}) -->
@@ -449,11 +448,13 @@ interactive ms4_rhs : sequent { <H> >- subst{anfk{0; cs0}; anfk{1; cv0}} ~ e_let
  * is not flattened), while after the substitution the bound expression is the value v, a node, so anfk takes the
  * default arm and DOES flatten the body. With cs5 = (let x <- y in ret cv0) under y and cv5 = (lam z. ret z) (flat,
  * so it meets all three value premises), the two sides compute to different terms: ms5_lhs carries c1t1f inside
- * cv0's lam, ms5_rhs carries c1t1. *)
+ * cv0's lam, ms5_rhs (before S1-F6 (b)) carried c1t1. *)
 define unfold_cs5 : cs5 <--> bind{y. e_let{ty_int; 'y; x. e_ret{cv0}}}
 define unfold_cv5 : cv5 <--> a_lam{ty_int; z. e_ret{'z}}
 interactive ms5_lhs : sequent { <H> >- anfk{0; subst{cs5; cv5}} ~ e_let{ty_int; cv5; x. e_ret{a_lam{ty_int; z. c1t1f}}} }
-interactive ms5_rhs : sequent { <H> >- subst{anfk{0; cs5}; anfk{1; cv5}} ~ e_let{ty_int; cv5; x. e_ret{cv0}} }
+(* Under the definition before S1-F6 (b), ms5_rhs computed to e_let{ty_int; cv5; x. e_ret{cv0}} (proved at metaprl
+ * 2d9b72604, branch mojave/vir-s1d). With the let-var arm flattening the body, both sides now compute to the same term. *)
+interactive ms5_rhs : sequent { <H> >- subst{anfk{0; cs5}; anfk{1; cv5}} ~ e_let{ty_int; cv5; x. e_ret{a_lam{ty_int; z. c1t1f}}} }
 interactive ms5_v0 : sequent { <H> >- anfk{0; cv5} ~ cv5 }
 interactive ms5_v1 : sequent { <H> >- anfk{1; cv5} ~ cv5 }
 

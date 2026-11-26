@@ -444,10 +444,52 @@ define unfold_cv0 : cv0 <--> a_lam{ty_int; z. c1t1}
 interactive ms4_lhs : sequent { <H> >- anfk{0; subst{cs0; cv0}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1}; x. e_ret{'x}} }
 interactive ms4_rhs : sequent { <H> >- subst{anfk{0; cs0}; anfk{1; cv0}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
 
+(* FINDING M-S1-5 (head 187, 11-26, BEFORE any proof of the restated anf_subst1): the S1-F5 (b) premises on v do not
+ * suffice. A let whose bound expression is the substituted VARIABLE is returned whole by anfk (anfd_let_var: its body
+ * is not flattened), while after the substitution the bound expression is the value v, a node, so anfk takes the
+ * default arm and DOES flatten the body. With cs5 = (let x <- y in ret cv0) under y and cv5 = (lam z. ret z) (flat,
+ * so it meets all three value premises), the two sides compute to different terms: ms5_lhs carries c1t1f inside
+ * cv0's lam, ms5_rhs carries c1t1. *)
+define unfold_cs5 : cs5 <--> bind{y. e_let{ty_int; 'y; x. e_ret{cv0}}}
+define unfold_cv5 : cv5 <--> a_lam{ty_int; z. e_ret{'z}}
+interactive ms5_lhs : sequent { <H> >- anfk{0; subst{cs5; cv5}} ~ e_let{ty_int; cv5; x. e_ret{a_lam{ty_int; z. c1t1f}}} }
+interactive ms5_rhs : sequent { <H> >- subst{anfk{0; cs5}; anfk{1; cv5}} ~ e_let{ty_int; cv5; x. e_ret{cv0}} }
+interactive ms5_v0 : sequent { <H> >- anfk{0; cv5} ~ cv5 }
+interactive ms5_v1 : sequent { <H> >- anfk{1; cv5} ~ cv5 }
+
 (* RESTATED (fork S1-F5, arm (b)): v is a value that anf already fixes at BOTH sorts and that no rotation fires on
  * (rotk). Every value the simulation substitutes is anfk{1; v0} for an atom v0, which meets all three. *)
 define unfold_rotk : rotk{'t} <-->
    dest_bterm{'t; l, r. bfalse; d, op, st. bor{is_same_op{'op; let_op}; is_same_op{'op; eff_op}}}
+
+interactive ms5_vr : sequent { <H> >- "assert"{bnot{rotk{cv5}}} }
+
+(* Plumbing for anf_subst1. Every k other than 1 is the expression sort; substitution at the outer binder lowers each
+ * kid's depth by one (shape compatible one level down); and the rotations' inner let commutes with it (wk_subst). *)
+interactive anfk_ne1 :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'k; 1}}} } -->
+   sequent { <H> >- anfk{'k; 't} ~ anfk{0; 't} }
+
+interactive compat_subst :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d +@ 1; 'sh; 'st} } -->
+   sequent { <H> >- compatible_shapes{'d; 'sh; map{bt. subst{'bt; 'w}; 'st}} }
+
+interactive let_subst :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 'd +@ 1 <= bdepth{'ty} } -->
+   sequent { <H> >- 'd +@ 1 <= bdepth{'e2} } -->
+   sequent { <H> >- subst{mk_bterm{('d +@ 1) +@ 1; let_op; wk{'d +@ 1; 'ty} :: 'c :: wk{'d +@ 1; 'e2} :: nil}; 'v} ~
+      mk_bterm{'d +@ 1; let_op; wk{'d; subst{'ty; 'v}} :: subst{'c; 'v} :: wk{'d; subst{'e2; 'v}} :: nil} }
 
 interactive anf_subst1 :
    [wf] sequent { <H> >- 'k in int } -->

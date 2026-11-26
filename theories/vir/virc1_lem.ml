@@ -77,6 +77,29 @@ interactive wk_bindn :
    sequent { <H> >- 'd <= bdepth{'t} } -->
    sequent { <H> >- wk{'d +@ 'n; bind{'n; 't}} ~ bind{'n; wk{'d; 't}} }
 
+(* n outer binders over a term deepen it by n (Virl2_semr's bindn_wf, which is not exported to this module). *)
+interactive bindn_bt :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bind{'n; 't} in BTerm{bdepth{'t} +@ 'n} }
+
+(* Inserting at level 0 is one outer binder; inserting at or below n outer binders' level adds one more. *)
+interactive wk0_bind :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- wk{0; 't} ~ bind{x. 't} }
+
+interactive wk_bindn0 :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- wk{'n; bind{'n; 't}} ~ bind{'n; wk{0; 't}} }
+
+interactive wk_bind_lo :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 'd <= 'r } -->
+   sequent { <H> >- wk{'d; bind{'r; 't}} ~ bind{'r +@ 1; 't} }
+
 (* Substituting the outermost binder commutes with inserting one further in. *)
 interactive wk_subst :
    [wf] sequent { <H> >- 'd in nat } -->

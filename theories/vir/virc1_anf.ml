@@ -27,8 +27,11 @@ open Basic_tactics
 
 (* Weakening for the rotations (S1-F4 (a), head 185): wk{d; t} inserts one unused binder at position d. A depth-d type
  * becomes depth d+1 with a new innermost binder; a depth-(d+1) let body becomes depth d+2 with the new binder just
- * outside its own. At d = 0 it is the plain HOAS bind{y. t}. *)
-define unfold_wk : wk{'d; 't} <--> bind{'d; vs. bind{y. substl{'t; 'vs}}}
+ * outside its own. It is structural (a variable outside the insertion point keeps its index l and gains one on its right;
+ * one inside moves to l + 1), so every lemma about wk is a structural induction. *)
+define unfold_wk : wk{'d; 't} <-->
+   fix{f. lambda{t. dest_bterm{'t; l, r. ifthenelse{lt_bool{'l; 'd}; var{'l; 'r +@ 1}; var{'l +@ 1; 'r}};
+      d1, op, st. mk_bterm{'d1 +@ 1; 'op; map{x. 'f 'x; 'st}}}}} 't
 
 (* anfk is DEPTH-AWARE (S1-F4 (a), finding M-S1-2): it recurses on a child bterm at that child's own depth, never
  * by substituting a meta-variable, rebuilds with mk_bterm at the node's depth d, and returns a variable unchanged.
@@ -72,6 +75,14 @@ define unfold_anfv : anfv{'a} <--> anfk{1; 'a}
 
 (* mk_term is mk_bterm at depth 0 (a HOAS program reaches the depth-general equations through it). *)
 interactive_rw anf_mkt : mk_term{'op; 'st} <--> mk_bterm{0; 'op; 'st}
+
+interactive_rw wkd_var {| reduce |} :
+   ('l in nat) --> ('r in nat) -->
+   wk{'d; var{'l; 'r}} <--> ifthenelse{lt_bool{'l; 'd}; var{'l; 'r +@ 1}; var{'l +@ 1; 'r}}
+
+interactive_rw wkd_mk {| reduce |} :
+   ('d1 in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d1; shape{'op}; 'st}) -->
+   wk{'d; mk_bterm{'d1; 'op; 'st}} <--> mk_bterm{'d1 +@ 1; 'op; map{x. wk{'d; 'x}; 'st}}
 
 (* A HOAS binder over a node is that node one level deeper (explicit child lists, so a child may mention x), and the
  * HOAS identity binder is the variable var{0; 0}. *)

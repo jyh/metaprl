@@ -11,7 +11,7 @@
  * every variable, so a substituted value is flattened where it lands.  If a
  * proof needs fo2, that is a finding against this header, written as one.
  *)
-extends Virc1_anf
+extends Virc1_lem
 extends Virl2_step
 
 open Basic_tactics

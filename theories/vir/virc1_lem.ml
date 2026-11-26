@@ -165,6 +165,47 @@ interactive mu_wk :
  * anf (induction on mu): it stays in BTerm at the same depth, commutes with outer binders and with substitution of the
  * outermost binder (flattening the substituted value), and is idempotent.
  *)
+(* anfk at a node, one step (its definition unrolled once with the recursive calls named). *)
+interactive_rw anfk_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   anfk{'k; mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{beq_int{'k; 1};
+      
+      ifthenelse{is_same_op{'op; lam_op};
+         mk_bterm{'d; lam_op; hd{'st} :: anfk{0; hd{tl{'st}}} :: nil};
+      ifthenelse{is_same_op{'op; fix_op};
+         mk_bterm{'d; fix_op; hd{'st} :: hd{tl{'st}} :: anfk{0; hd{tl{tl{'st}}}} :: nil};
+      
+      ifthenelse{is_same_op{'op; cons_op};
+         mk_bterm{'d; cons_op; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: nil};
+      ifthenelse{is_same_op{'op; prim_op};
+         mk_bterm{'d; prim_op; hd{'st} :: anfk{1; hd{tl{'st}}} :: nil};
+      mk_bterm{'d; 'op; 'st}}}}};
+      
+      ifthenelse{is_same_op{'op; let_op};
+         dest_bterm{hd{tl{'st}}; l1, r1. mk_bterm{'d; 'op; 'st}; d1, op1, st1.
+            ifthenelse{is_same_op{'op1; let_op};
+               anfk{0; mk_bterm{'d; let_op; hd{'st1} :: hd{tl{'st1}} ::
+                  mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{'st1}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil}};
+            ifthenelse{is_same_op{'op1; eff_op};
+               anfk{0; mk_bterm{'d; eff_op; hd{'st1} :: hd{tl{'st1}} :: hd{tl{tl{'st1}}} ::
+                  mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{tl{'st1}}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil}};
+               mk_bterm{'d; let_op; hd{'st} :: anfk{0; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil}}}};
+      ifthenelse{is_same_op{'op; eff_op};
+         mk_bterm{'d; eff_op; hd{'st} :: hd{tl{'st}} :: anfk{1; hd{tl{tl{'st}}}} :: anfk{0; hd{tl{tl{tl{'st}}}}} :: nil};
+      ifthenelse{is_same_op{'op; if_op};
+         mk_bterm{'d; if_op; anfk{1; hd{'st}} :: anfk{0; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil};
+      ifthenelse{is_same_op{'op; ret_op};
+         mk_bterm{'d; ret_op; anfk{1; hd{'st}} :: nil};
+      ifthenelse{is_same_op{'op; app_op};
+         mk_bterm{'d; app_op; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: nil};
+      mk_bterm{'d; 'op; 'st}}}}}}}
+
+(* The measure is positive. *)
+interactive mu_pos :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 1 <= mu{'t} }
+
 interactive anf_wf :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

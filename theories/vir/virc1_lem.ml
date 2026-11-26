@@ -165,6 +165,36 @@ interactive mu_wk :
  * anf (induction on mu): it stays in BTerm at the same depth, commutes with outer binders and with substitution of the
  * outermost binder (flattening the substituted value), and is idempotent.
  *)
+(* Generic node plumbing for the anf lemmas: a node's kid count is its operator's arity; a list of known length is its
+ * heads; a term in BTerm is a variable or a node (as equalities in BTerm, which is sqsimple). *)
+interactive op_len 'd :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- length{'st} = length{shape{'op}} in int }
+
+interactive kids1 :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- length{'st} = 1 in int } -->
+   sequent { <H> >- 'st ~ (hd{'st} :: nil) }
+
+interactive kids2 :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- length{'st} = 2 in int } -->
+   sequent { <H> >- 'st ~ (hd{'st} :: hd{tl{'st}} :: nil) }
+
+interactive kids4 :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- length{'st} = 4 in int } -->
+   sequent { <H> >- 'st ~ (hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: hd{tl{tl{tl{'st}}}} :: nil) }
+
+interactive bterm_cases :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- (exst l: nat. exst r: nat. 'e = var{'l; 'r} in BTerm) or
+      (exst d1: nat. exst op1: Operator. exst st1: list{BTerm}. exst c: squash{compatible_shapes{'d1; shape{'op1}; 'st1}}.
+         'e = mk_bterm{'d1; 'op1; 'st1} in BTerm) }
+
 (* anfk at a node, one step (its definition unrolled once with the recursive calls named). *)
 interactive_rw anfk_mk :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->

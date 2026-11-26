@@ -542,6 +542,16 @@ interactive anf_subst1 :
    sequent { <H> >- "assert"{bnot{rotk{'v}}} } -->
    sequent { <H> >- anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; anfk{1; 'v}} }
 
+(* An expression-sort anf of a node that is neither a let nor an eff is not one either (plumbing for anf_idem_k). *)
+interactive anfk0_rotk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; let_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
+   sequent { <H> >- "assert"{bnot{rotk{anfk{0; mk_bterm{'d; 'op; 'st}}}}} }
+
 interactive anf_idem_k :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

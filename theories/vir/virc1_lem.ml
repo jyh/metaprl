@@ -52,6 +52,23 @@ interactive wk_wf :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- wk{'d; 't} in BTerm{bdepth{'t} +@ 1} }
 
+(* Plumbing for the binder lemmas: a map is fixed by its values on the list's elements, and one HOAS binder over a
+ * term deepens it by one. *)
+interactive map_ext_sq :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- all_list{'l; v. 'f['v] ~ 'g['v]} } -->
+   sequent { <H> >- map{x. 'f['x]; 'l} ~ map{x. 'g['x]; 'l} }
+
+interactive bind1_dwf :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bind{x. 't} in BTerm{bdepth{'t} +@ 1} }
+
+(* One outer binder shifts the insertion point by one (structural induction on t). *)
+interactive wk_bind1 :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- wk{'d +@ 1; bind{x. 't}} ~ bind{x. wk{'d; 't}} }
+
 (* n outer binders shift the insertion point by n. *)
 interactive wk_bindn :
    [wf] sequent { <H> >- 'n in nat } -->

@@ -39,6 +39,18 @@ interactive cx_step : sequent { <H> >- l2step{(cx, st0)} ~ inl{(c1t1, st0)} }
 interactive_rw cx_anf : anfk{0; cx} <--> cx
 interactive cx_anf_step : sequent { <H> >- l2step{(anfk{0; cx}, st0)} ~ inl{(c1t1, st0)} }
 
+(* FINDING M-S1-6 (head 188, 11-26, BEFORE any proof of anf_step): anf_step as stated below is FALSE for a BTerm{0}
+ * with no sort premise. M-S1-4's witness, placed under a let-ret, is a counterexample: cw6 binds y to cv0 (a lam whose
+ * body c1t1 is not flat) and uses y at an EXPRESSION position. The source steps by substitution to a let whose bound
+ * expression is cv0 itself, which anfk{0} leaves unflattened (ms6_l). anfk{0; cw6} substitutes anfk{1; cv0} instead,
+ * so its successor carries c1t1f (ms6_anf), a fixed point of anfk{0} (ms6_r). The two flattenings differ in that lam's body. *)
+define unfold_cw6 : cw6 <--> e_let{ty_int; e_ret{cv0}; y. e_let{ty_int; 'y; x. e_ret{'x}}}
+interactive ms6_src : sequent { <H> >- l2step{(cw6, st0)} ~ inl{(e_let{ty_int; cv0; x. e_ret{'x}}, st0)} }
+interactive_rw ms6_a : anfk{0; cw6} <--> e_let{ty_int; e_ret{a_lam{ty_int; z. c1t1f}}; y. e_let{ty_int; 'y; x. e_ret{'x}}}
+interactive ms6_anf : sequent { <H> >- l2step{(anfk{0; cw6}, st0)} ~ inl{(e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}}, st0)} }
+interactive ms6_l : sequent { <H> >- anfk{0; e_let{ty_int; cv0; x. e_ret{'x}}} ~ e_let{ty_int; cv0; x. e_ret{'x}} }
+interactive ms6_r : sequent { <H> >- anfk{0; e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
+
 (* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->

@@ -3,3 +3,4 @@ extends Virc1_lem
 extends Virl2_step
 
 declare cx
+declare cw6

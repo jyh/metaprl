@@ -361,6 +361,17 @@ interactive mu_kids :
    sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
    sequent { <H> >- all_list{'st; v. mu{'v} < mu{mk_bterm{'d; 'op; 'st}}} }
 
+(* The mu-IH at every child, for any property: the map leaves of anf_bindn, anf_subst1 and anf_idem_k. *)
+interactive mu_ih_kids 'm 'd 'op :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- mu{mk_bterm{'d; 'op; 'st}} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => 'P['t]) } -->
+   sequent { <H> >- all_list{'st; v. 'P['v]} }
+
 interactive anf_map_wf 'n :
    [wf] sequent { <H> >- 'n in nat } -->
    [wf] sequent { <H> >- 'd in nat } -->
@@ -423,6 +434,17 @@ interactive let_bindn :
    sequent { <H> >- 'd <= bdepth{'e2} } -->
    sequent { <H> >- bind{'n; mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil}} ~
       mk_bterm{('d +@ 'n) +@ 1; let_op; wk{'d +@ 'n; bind{'n; 'ty}} :: bind{'n; 'c} :: wk{'d +@ 'n; bind{'n; 'e2}} :: nil} }
+
+interactive anf_map_bindn 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- mu{mk_bterm{'d; 'op; 'st}} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all k: int. anfk{'k; bind{'n; 't}} ~ bind{'n; anfk{'k; 't}}) } -->
+   sequent { <H> >- mk_bterm{'d +@ 'n; 'op; map{x. anfk{1; 'x}; map{z. bind{'n; 'z}; 'st}}} ~ bind{'n; mk_bterm{'d; 'op; map{x. anfk{1; 'x}; 'st}}} }
 
 interactive anf_bindn :
    [wf] sequent { <H> >- 'k in int } -->
@@ -608,6 +630,16 @@ interactive_rw anfk_1_rw :
 interactive_rw anfk_ne1_rw :
    ('k in int) --> ('t in BTerm) --> ("assert"{bnot{beq_int{'k; 1}}}) -->
    anfk{'k; 't} <--> anfk{0; 't}
+
+interactive anf_map_idem 'm 'd 'op :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- mu{mk_bterm{'d; 'op; 'st}} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all k: int. anfk{'k; anfk{'k; 't}} ~ anfk{'k; 't}) } -->
+   sequent { <H> >- map{x. anfk{1; 'x}; map{x. anfk{1; 'x}; 'st}} ~ map{x. anfk{1; 'x}; 'st} }
 
 interactive anf_idem_k :
    [wf] sequent { <H> >- 'k in int } -->

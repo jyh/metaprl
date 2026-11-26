@@ -1,6 +1,6 @@
 (*
- * O95 OBJECT-COMPILER, the MetaPRL arm, stage S1 (part 2): anf is a lockstep
- * simulation of -->2.  STATED BEFORE ANY PROOF (OBJECT-COMPILER §5: a stage's
+ * O95 OBJECT-COMPILER, the MetaPRL arm, stage S1 (part 2): anf is a simulation of -->2
+ * modulo anf (the lockstep form was refuted before any proof: M-S1-1 below).  STATED BEFORE ANY PROOF (OBJECT-COMPILER §5: a stage's
  * theorem is not stated after its proof).  Proofs owed; see the S1 design page.
  *
  * anfb{b}: anf under one binder (a let body or an effect continuation).
@@ -35,12 +35,34 @@ interactive anf_subst :
    [wf] sequent { <H> >- 'v in BTerm{0} } -->
    sequent { <H> >- anfk{0; subst{'b; 'v}} ~ subst{anfb{'b}; anfk{1; 'v}} }
 
-(* THE LOCKSTEP SIMULATION (S1 part 2). *)
+(* FINDING M-S1-1 (head 185, 11-25, BEFORE any proof of this file): the syntactic lockstep
+ * statement head 184 wrote here,
+ *    l2step{(e, s)} = inl{(e1, s1)}  ==>  l2step{(anf{e}, s)} = inl{(anf{e1}, s1)},
+ * is FALSE. L2 steps a let by congruence on its bound expression (step2_let_if, step2_let_app),
+ * and a step can expose a let in bound position that anf would have rotated: cx below steps to
+ * c1t1, whose flattening is c1t1f (c1t1_anf), while anf{cx} steps to cxs, whose bound expression is
+ * still a let. cx_step and cx_anf_step compute both sides. The same happens at let-of-app (a
+ * function body that is a let). RESTATED: the simulation holds MODULO anf: the flattened program
+ * takes one step to a term with the same flattening as the source's successor. *)
+define unfold_cx : cx <-->
+   e_let{ty_int; e_if{a_true; e_let{ty_int; e_ret{lit1}; z. e_ret{'z}}; e_ret{lit0}}; x. e_ret{'x}}
+define unfold_cxs : cxs <-->
+   e_let{ty_int; e_let{ty_int; e_ret{lit1}; z. e_ret{anfv{'z}}}; x. e_ret{anfv{'x}}}
+
+interactive cx_step : sequent { <H> >- l2step{(cx, st0)} ~ inl{(c1t1, st0)} }
+interactive cx_anf_step : sequent { <H> >- l2step{(anfk{0; cx}, st0)} ~ inl{(cxs, st0)} }
+
+(* anf is idempotent on closed expressions (anf_step's successor is not itself flat). *)
+interactive anf_idem :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- anfk{0; anfk{0; 'e}} ~ anfk{0; 'e} }
+
+(* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- l2step{('e, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
-   sequent { <H> >- l2step{(anfk{0; 'e}, 's)} = inl{(anfk{0; 'e1}, 's1)} in (BTerm{0} * Store) + unit }
+   sequent { <H> >- decide{l2step{(anfk{0; 'e}, 's)}; c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
 
 interactive anf_stuck :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
@@ -48,9 +70,11 @@ interactive anf_stuck :
    sequent { <H> >- l2step{('e, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- l2step{(anfk{0; 'e}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
 
-(* A run of n steps: the source returns v iff its flattening returns anfv{v}. *)
+(* A run of n steps returns the same value, compared after flattening (RESTATED with M-S1-1: a run
+ * of the flattened program passes through terms that are not themselves flat, so its value is
+ * compared under anfv on both sides; at int and bool the comparison is equality). *)
 interactive anf_run :
    [wf] sequent { <H> >- 'n in nat } -->
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- l2run{'n; (anfk{0; 'e}, 's)} = decide{l2run{'n; ('e, 's)}; v. inl{anfk{1; 'v}}; x. inr{it}} in BTerm{0} + unit }
+   sequent { <H> >- decide{l2run{'n; (anfk{0; 'e}, 's)}; v. inl{anfk{1; 'v}}; x. inr{it}} = decide{l2run{'n; ('e, 's)}; v. inl{anfk{1; 'v}}; x. inr{it}} in BTerm{0} + unit }

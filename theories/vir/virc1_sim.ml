@@ -48,7 +48,9 @@ define unfold_cw6 : cw6 <--> e_let{ty_int; e_ret{cv0}; y. e_let{ty_int; 'y; x. e
 interactive ms6_src : sequent { <H> >- l2step{(cw6, st0)} ~ inl{(e_let{ty_int; cv0; x. e_ret{'x}}, st0)} }
 interactive_rw ms6_a : anfk{0; cw6} <--> e_let{ty_int; e_ret{a_lam{ty_int; z. c1t1f}}; y. e_let{ty_int; 'y; x. e_ret{'x}}}
 interactive ms6_anf : sequent { <H> >- l2step{(anfk{0; cw6}, st0)} ~ inl{(e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}}, st0)} }
-interactive ms6_l : sequent { <H> >- anfk{0; e_let{ty_int; cv0; x. e_ret{'x}}} ~ e_let{ty_int; cv0; x. e_ret{'x}} }
+(* Under S1-F7 (a) (anf a congruence: an atom node takes the atom branch at either sort) the source successor flattens to
+ * ms6_r's term as well. Before it, ms6_l read ~ e_let{ty_int; cv0; x. e_ret{'x}} (proved at metaprl fa092d79d). *)
+interactive ms6_l : sequent { <H> >- anfk{0; e_let{ty_int; cv0; x. e_ret{'x}}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
 interactive ms6_r : sequent { <H> >- anfk{0; e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
 
 (* THE SIMULATION (S1 part 2), modulo anf. *)

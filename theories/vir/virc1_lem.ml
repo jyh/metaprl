@@ -200,36 +200,33 @@ interactive_rw anfk_mk :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
    anfk{'k; mk_bterm{'d; 'op; 'st}} <-->
    ifthenelse{beq_int{'k; 1};
-      
       ifthenelse{is_same_op{'op; lam_op};
-         mk_bterm{'d; lam_op; hd{'st} :: anfk{0; hd{tl{'st}}} :: nil};
+         mk_bterm{'d; lam_op; anfk{1; hd{'st}} :: anfk{0; hd{tl{'st}}} :: nil};
       ifthenelse{is_same_op{'op; fix_op};
-         mk_bterm{'d; fix_op; hd{'st} :: hd{tl{'st}} :: anfk{0; hd{tl{tl{'st}}}} :: nil};
-      
-      ifthenelse{is_same_op{'op; cons_op};
-         mk_bterm{'d; cons_op; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: nil};
-      ifthenelse{is_same_op{'op; prim_op};
-         mk_bterm{'d; prim_op; hd{'st} :: anfk{1; hd{tl{'st}}} :: nil};
-      mk_bterm{'d; 'op; 'st}}}}};
-      
+         mk_bterm{'d; fix_op; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil};
+         mk_bterm{'d; 'op; map{x. anfk{1; 'x}; 'st}}}};
       ifthenelse{is_same_op{'op; let_op};
-         dest_bterm{hd{tl{'st}}; l1, r1. mk_bterm{'d; let_op; hd{'st} :: hd{tl{'st}} :: anfk{0; hd{tl{tl{'st}}}} :: nil}; d1, op1, st1.
+         dest_bterm{hd{tl{'st}}; l1, r1. mk_bterm{'d; let_op; anfk{1; hd{'st}} :: hd{tl{'st}} :: anfk{0; hd{tl{tl{'st}}}} :: nil}; d1, op1, st1.
             ifthenelse{is_same_op{'op1; let_op};
                anfk{0; mk_bterm{'d; let_op; hd{'st1} :: hd{tl{'st1}} ::
                   mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{'st1}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil}};
             ifthenelse{is_same_op{'op1; eff_op};
                anfk{0; mk_bterm{'d; eff_op; hd{'st1} :: hd{tl{'st1}} :: hd{tl{tl{'st1}}} ::
                   mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{tl{'st1}}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil}};
-               mk_bterm{'d; let_op; hd{'st} :: anfk{0; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil}}}};
+               mk_bterm{'d; let_op; anfk{1; hd{'st}} :: anfk{0; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil}}}};
       ifthenelse{is_same_op{'op; eff_op};
-         mk_bterm{'d; eff_op; hd{'st} :: hd{tl{'st}} :: anfk{1; hd{tl{tl{'st}}}} :: anfk{0; hd{tl{tl{tl{'st}}}}} :: nil};
+         mk_bterm{'d; eff_op; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: anfk{1; hd{tl{tl{'st}}}} :: anfk{0; hd{tl{tl{tl{'st}}}}} :: nil};
       ifthenelse{is_same_op{'op; if_op};
          mk_bterm{'d; if_op; anfk{1; hd{'st}} :: anfk{0; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil};
       ifthenelse{is_same_op{'op; ret_op};
          mk_bterm{'d; ret_op; anfk{1; hd{'st}} :: nil};
       ifthenelse{is_same_op{'op; app_op};
          mk_bterm{'d; app_op; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: nil};
-      mk_bterm{'d; 'op; 'st}}}}}}}
+      ifthenelse{is_same_op{'op; lam_op};
+         mk_bterm{'d; lam_op; anfk{1; hd{'st}} :: anfk{0; hd{tl{'st}}} :: nil};
+      ifthenelse{is_same_op{'op; fix_op};
+         mk_bterm{'d; fix_op; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil};
+         mk_bterm{'d; 'op; map{x. anfk{1; 'x}; 'st}}}}}}}}}}
 
 (* The measure is positive. *)
 interactive mu_pos :
@@ -345,6 +342,29 @@ interactive rot_eff_mu2 :
    sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'n +@ 1 } -->
    sequent { <H> >- mu{mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}} <= 'n }
 
+(* S1-F7 (a): the congruence default rebuilds a node with anfk{1} on EVERY child, so the inductions need the induction
+ * hypothesis at every child: each child's measure is below the node's. *)
+interactive musum_le :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- all_list{'l; v. mu{'v} <= musum{'l; x. mu{'x}}} }
+
+interactive mu_kids :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; v. mu{'v} < mu{mk_bterm{'d; 'op; 'st}}} }
+
+interactive anf_map_wf 'n :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- mu{mk_bterm{'d; 'op; 'st}} <= 'n +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'n => all k: int. anfk{'k; 't} in BTerm{bdepth{'t}}) } -->
+   sequent { <H> >- mk_bterm{'d; 'op; map{x. anfk{1; 'x}; 'st}} in BTerm{'d} }
+
 interactive anf_wf :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
@@ -412,16 +432,16 @@ interactive_rw anfd_let_lam {| reduce |} :
    (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; lam_op; 'st1} :: 'e2 :: nil}) -->
    ('st1 in list{BTerm}) --> (compatible_shapes{'d1; shape{lam_op}; 'st1}) -->
    anfk{0; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; lam_op; 'st1} :: 'e2 :: nil}} <-->
-   mk_bterm{'d; let_op; 'ty :: anfk{0; mk_bterm{'d1; lam_op; 'st1}} :: anfk{0; 'e2} :: nil}
+   mk_bterm{'d; let_op; anfk{1; 'ty} :: anfk{0; mk_bterm{'d1; lam_op; 'st1}} :: anfk{0; 'e2} :: nil}
 
 interactive_rw anfd_let_var {| reduce |} :
    ('d in nat) --> ('l in nat) --> ('r in nat) --> ('ty :: var{'l; 'r} :: 'e2 :: nil in list{BTerm}) -->
    (compatible_shapes{'d; shape{let_op}; 'ty :: var{'l; 'r} :: 'e2 :: nil}) -->
-   anfk{0; mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: 'e2 :: nil}} <--> mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: anfk{0; 'e2} :: nil}
+   anfk{0; mk_bterm{'d; let_op; 'ty :: var{'l; 'r} :: 'e2 :: nil}} <--> mk_bterm{'d; let_op; anfk{1; 'ty} :: var{'l; 'r} :: anfk{0; 'e2} :: nil}
 
 interactive_rw anfd_lam0 {| reduce |} :
    ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{lam_op}; 'st}) -->
-   anfk{0; mk_bterm{'d; lam_op; 'st}} <--> mk_bterm{'d; lam_op; 'st}
+   anfk{0; mk_bterm{'d; lam_op; 'st}} <--> anfk{1; mk_bterm{'d; lam_op; 'st}}
 
 (* subst at a NUMERAL depth or level (subst_mkbterm / subst_var want 'n +@ 1). *)
 interactive_rw subst_mk_num :
@@ -440,7 +460,9 @@ interactive_rw subst_var_num :
  * carries c1t1, ms4_rhs carries c1t1f). A let or eff value would also be rotated on one side only. *)
 define unfold_cs0 : cs0 <--> bind{y. e_let{ty_int; 'y; x. e_ret{'x}}}
 define unfold_cv0 : cv0 <--> a_lam{ty_int; z. c1t1}
-interactive ms4_lhs : sequent { <H> >- anfk{0; subst{cs0; cv0}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1}; x. e_ret{'x}} }
+(* Under S1-F7 (a) (M-S1-6) the expression sort flattens a lam too, so ms4_lhs now computes to ms4_rhs's term; before it,
+ * ms4_lhs carried c1t1 (proved at metaprl fa092d79d, branch mojave/vir-s1d). *)
+interactive ms4_lhs : sequent { <H> >- anfk{0; subst{cs0; cv0}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
 interactive ms4_rhs : sequent { <H> >- subst{anfk{0; cs0}; anfk{1; cv0}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
 
 (* FINDING M-S1-5 (head 187, 11-26, BEFORE any proof of the restated anf_subst1): the S1-F5 (b) premises on v do not
@@ -570,7 +592,7 @@ interactive anfk_let_def :
    [wf] sequent { <H> >- 'e2 in BTerm } -->
    sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
    sequent { <H> >- "assert"{bnot{rotk{'x}}} } -->
-   sequent { <H> >- anfk{0; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} ~ mk_bterm{'d; let_op; 'ty :: anfk{0; 'x} :: anfk{0; 'e2} :: nil} }
+   sequent { <H> >- anfk{0; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} ~ mk_bterm{'d; let_op; anfk{1; 'ty} :: anfk{0; 'x} :: anfk{0; 'e2} :: nil} }
 
 (* The sort test as rewrites: under a split on beq_int{k; 1}, an outer anfk{k; .} is anfk{1; .} or anfk{0; .}. *)
 interactive_rw anfk_1_rw :

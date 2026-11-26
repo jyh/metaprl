@@ -561,6 +561,17 @@ interactive anf_wf0 :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- anfk{'k; 't} in BTerm }
 
+(* A let whose bound expression is no let or eff: anf flattens both its kids, whether the bound one is a variable
+ * (the S1-F6 (b) arm; anfk of a variable is itself) or a node (the default arm). *)
+interactive anfk_let_def :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- "assert"{bnot{rotk{'x}}} } -->
+   sequent { <H> >- anfk{0; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} ~ mk_bterm{'d; let_op; 'ty :: anfk{0; 'x} :: anfk{0; 'e2} :: nil} }
+
 (* The sort test as rewrites: under a split on beq_int{k; 1}, an outer anfk{k; .} is anfk{1; .} or anfk{0; .}. *)
 interactive_rw anfk_1_rw :
    ('k in int) --> ("assert"{beq_int{'k; 1}}) -->

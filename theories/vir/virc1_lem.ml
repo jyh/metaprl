@@ -236,6 +236,115 @@ interactive mu_pos :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- 1 <= mu{'t} }
 
+interactive mu_int :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- mu{'t} in int }
+
+(* Arithmetic glue that keeps omega away from a measure whose argument it would renormalise. *)
+interactive lt_pred_le 'b :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- 'a < 'b } -->
+   sequent { <H> >- 'b <= 'n +@ 1 } -->
+   sequent { <H> >- 'a <= 'n }
+
+(* The two rotations, on named kids: the rotated term is a BTerm at the same depth, and its measure is smaller than the
+ * source's (let x <- (let y <- a; b in c) in e2, resp. let x <- (y <- a(b, c); e) in e2). *)
+interactive rot_let_wf :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   sequent { <H> >- mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil} in BTerm{'d} }
+
+interactive rot_let_mu :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}} < ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} }
+
+interactive rot_let_mu2 :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'n +@ 1 } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}} <= 'n }
+
+interactive rot_eff_wf :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   sequent { <H> >- mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil} in BTerm{'d} }
+
+interactive rot_eff_mu :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   sequent { <H> >- mu{mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}} < ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} }
+
+interactive rot_eff_mu2 :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'n in int } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'n +@ 1 } -->
+   sequent { <H> >- mu{mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}} <= 'n }
+
 interactive anf_wf :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

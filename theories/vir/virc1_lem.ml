@@ -582,6 +582,25 @@ interactive compat_subst1 :
    sequent { <H> >- compatible_shapes{'d; 'sh; 'st} } -->
    sequent { <H> >- compatible_shapes{'d -@ 1; 'sh; map{bt. subst{'bt; 'w}; 'st}} }
 
+interactive kid_depth 'op :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- all_list{'st; w. 'd <= bdepth{'w}} }
+
+interactive anf_map_subst 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 1 <= 'd } -->
+   sequent { <H> >- mu{mk_bterm{'d; 'op; 'st}} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => (1 <= bdepth{'t} => all k: int. anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; 'v})) } -->
+   sequent { <H> >- mk_bterm{'d -@ 1; 'op; map{x. anfk{1; 'x}; map{bt. subst{'bt; 'v}; 'st}}} ~ subst{mk_bterm{'d; 'op; map{x. anfk{1; 'x}; 'st}}; 'v} }
+
 interactive anf_subst1 :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

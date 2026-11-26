@@ -542,6 +542,10 @@ interactive anf_subst1 :
    sequent { <H> >- "assert"{bnot{rotk{'v}}} } -->
    sequent { <H> >- anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; anfk{1; 'v}} }
 
+interactive_rw rotk_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list) -->
+   rotk{mk_bterm{'d; 'op; 'st}} <--> bor{is_same_op{'op; let_op}; is_same_op{'op; eff_op}}
+
 (* An expression-sort anf of a node that is neither a let nor an eff is not one either (plumbing for anf_idem_k). *)
 interactive anfk0_rotk :
    [wf] sequent { <H> >- 'd in nat } -->

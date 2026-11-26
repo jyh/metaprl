@@ -8,6 +8,31 @@ extends Virl1_tot4
 extends Virs1_subst
 
 (************************************************************************
+ * List plumbing for a node case of a BTerm induction: the IH arrives as all_list{st; v. f[v] in BTerm{bdepth{v} +@ k}},
+ * and a membership is a type only when it holds, so the IH never moves into an antecedent. The map is read index by
+ * index instead (list_of_fun, compatible_shapes1).
+ *)
+interactive cs_nth :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- all sh: list{nat}. all st: list{BTerm}. (compatible_shapes{'n; 'sh; 'st} =>
+      (length{'st} = length{'sh} in nat & all i: Index{'st}. bdepth{nth{'st; 'i}} = nth{'sh; 'i} +@ 'n in nat)) }
+
+interactive kids_map_wf 'sk :
+   [wf] sequent { <H> >- 'sk in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- all_list{'st; v. 'f['v] in BTerm{bdepth{'v} +@ 'sk}} } -->
+   sequent { <H> >- map{x. 'f['x]; 'st} in list{BTerm} }
+
+interactive kids_map_cs :
+   [wf] sequent { <H> >- 'sk in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- all_list{'st; v. 'f['v] in BTerm{bdepth{'v} +@ 'sk}} } -->
+   sequent { <H> >- compatible_shapes{'n; 'sh; 'st} } -->
+   sequent { <H> >- compatible_shapes{'n +@ 'sk; 'sh; map{x. 'f['x]; 'st}} }
+
+(************************************************************************
  * The measure that the rotations decrease: a let counts its bound expression twice.
  *   let x <- (let y <- e1 in e3) in e2  -->  let y <- e1 in (let x <- e3 in e2)   drops by 2 mu{e1} + mu{ty1} + 1
  *   let x <- (eff ...; e3) in e2        -->  eff ...; (let x <- e3 in e2)          drops by mu{ty1} + mu{o} + mu{al} + 1
@@ -25,7 +50,6 @@ define unfold_mu : mu{'t} <-->
 interactive wk_wf :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 't in BTerm } -->
-   sequent { <H> >- 'd <= bdepth{'t} } -->
    sequent { <H> >- wk{'d; 't} in BTerm{bdepth{'t} +@ 1} }
 
 (* n outer binders shift the insertion point by n. *)

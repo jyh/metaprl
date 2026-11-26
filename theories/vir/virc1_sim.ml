@@ -17,6 +17,42 @@ open Basic_tactics
 (* The substitution and idempotence lemmas are Virc1_lem's (anf_subst1, anf_idem_k), restated for the depth-aware anf;
  * head 184's anfb / anf_subst / anfv_idem were stated against the lazy HOAS anf of M-S1-2 and are retired. *)
 
+(* aeval2_anfv's plumbing (head 189; seats/mojave AEVAL-PLAN). anfk{1} is a congruence: it keeps every node's depth and
+ * operator, so a destructor that reads only those cannot tell anfk{1; t} from t. *)
+(* The head (depth and op, or the variable's indices) as a first-order term; splitITE cannot work under the SO
+ * destructor of dest_anfk1 (compose2), so the case split is done here. *)
+interactive_rw anfk1_head_rw :
+   ('t in BTerm) -->
+   dest_bterm{anfk{1; 't}; l, r. inr{('l, 'r)}; d, op, st. inl{('d, 'op)}} <--> dest_bterm{'t; l, r. inr{('l, 'r)}; d, op, st. inl{('d, 'op)}}
+
+(* A destructor that ignores the kids factors through the head. *)
+interactive_rw dest_head_rw :
+   ('x in BTerm) -->
+   dest_bterm{'x; l, r. 'A['l; 'r]; d, op, st. 'B['d; 'op]} <-->
+   decide{dest_bterm{'x; l, r. inr{('l, 'r)}; d, op, st. inl{('d, 'op)}}; p. spread{'p; d, op. 'B['d; 'op]}; q. spread{'q; l, r. 'A['l; 'r]}}
+
+interactive dest_anfk1 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- dest_bterm{anfk{1; 't}; l, r. 'A['l; 'r]; d, op, st. 'B['d; 'op]} ~ dest_bterm{'t; l, r. 'A['l; 'r]; d, op, st. 'B['d; 'op]} }
+
+(* anfk{1} fixes interp's results. *)
+interactive vencn_anfk1 :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- anfk{1; vencn{'n}} ~ vencn{'n} }
+
+interactive venc_anfk1 :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- anfk{1; venc{'i}} ~ venc{'i} }
+
+interactive vbool_anfk1 :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- anfk{1; vbool{'b}} ~ vbool{'b} }
+
+(* vdec reads b0/b1/neg chains, each one kid by its shape. *)
+interactive vdec_anfk1 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- vdec{anfk{1; 't}} ~ vdec{'t} }
+
 (* aeval2 commutes with anfv: an atom's value, flattened, is the flattened atom's value. *)
 interactive aeval2_anfv :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->

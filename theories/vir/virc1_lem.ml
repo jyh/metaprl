@@ -501,6 +501,19 @@ interactive map_subst_wf 'd 'sh :
    sequent { <H> >- compatible_shapes{'d; 'sh; 'st} } -->
    sequent { <H> >- map{bt. subst{'bt; 'w}; 'st} in list{BTerm} }
 
+(* let_subst at the depth anfk_mk's rotation writes ('d +@ 1 over kids weakened at 'd). *)
+interactive let_subst2 :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 1 <= 'd } -->
+   sequent { <H> >- 'd <= bdepth{'ty} } -->
+   sequent { <H> >- 'd <= bdepth{'e2} } -->
+   sequent { <H> >- subst{mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil}; 'v} ~
+      mk_bterm{'d; let_op; wk{'d -@ 1; subst{'ty; 'v}} :: subst{'c; 'v} :: wk{'d -@ 1; subst{'e2; 'v}} :: nil} }
+
 (* A value fixed by anf at both sorts is fixed at every k (k <> 1 is the expression sort). *)
 interactive anfk_v :
    [wf] sequent { <H> >- 'k in int } -->

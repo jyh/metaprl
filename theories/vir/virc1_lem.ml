@@ -111,6 +111,44 @@ interactive wk_subst :
 (************************************************************************
  * The measure.
  *)
+interactive_rw mu_var :
+   ('l in nat) --> ('r in nat) -->
+   mu{var{'l; 'r}} <--> 1
+
+interactive_rw mu_mk :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   mu{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; let_op};
+         1 +@ mu{hd{'st}} +@ (2 *@ mu{hd{tl{'st}}}) +@ mu{hd{tl{tl{'st}}}};
+         1 +@ musum{'st; x. mu{'x}}}
+
+(* musum is a sum of a mapped list, so its well-formedness is a list induction with no antecedent (a membership is a
+ * type only when it holds, so an all_list of memberships never moves into a formula). *)
+interactive musum_map :
+   [wf] sequent { <H> >- 'l in list } -->
+   sequent { <H> >- musum{'l; x. 'f['x]} ~ musum{map{x. 'f['x]; 'l}; y. 'y} }
+
+interactive musum_nat :
+   [wf] sequent { <H> >- 'l in list{nat} } -->
+   sequent { <H> >- musum{'l; y. 'y} in nat }
+
+interactive map_nat_wf :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- all_list{'st; v. 'f['v] in nat} } -->
+   sequent { <H> >- map{x. 'f['x]; 'st} in list{nat} }
+
+(* A let node has exactly three kids. *)
+interactive let_len3 'd :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'st} } -->
+   sequent { <H> >- length{'st} = 3 in int }
+
+interactive let_kids3 :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- length{'st} = 3 in int } -->
+   sequent { <H> >- 'st ~ (hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: nil) }
+
 interactive mu_wf :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- mu{'t} in nat }

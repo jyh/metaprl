@@ -344,6 +344,12 @@ interactive rot_eff_mu2 :
 
 (* S1-F7 (a): the congruence default rebuilds a node with anfk{1} on EVERY child, so the inductions need the induction
  * hypothesis at every child: each child's measure is below the node's. *)
+interactive_rw musum_cons : musum{'h :: 't; x. 'f['x]} <--> 'f['h] +@ musum{'t; x. 'f['x]}
+
+interactive musum_mu_nat :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- musum{'l; x. mu{'x}} in nat }
+
 interactive musum_le :
    [wf] sequent { <H> >- 'l in list{BTerm} } -->
    sequent { <H> >- all_list{'l; v. mu{'v} <= musum{'l; x. mu{'x}}} }

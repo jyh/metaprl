@@ -41,7 +41,12 @@ define unfold_anfk : anfk{'k; 't} <-->
          mk_bterm{'d; lam_op; hd{'st} :: ('f 0) hd{tl{'st}} :: nil};
       ifthenelse{is_same_op{'op; fix_op};
          mk_bterm{'d; fix_op; hd{'st} :: hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil};
-      't}};
+      (* M-S1-3: every atom that can hold an atom is flattened too (an argument list, a prim's arguments) *)
+      ifthenelse{is_same_op{'op; cons_op};
+         mk_bterm{'d; cons_op; ('f 1) hd{'st} :: ('f 1) hd{tl{'st}} :: nil};
+      ifthenelse{is_same_op{'op; prim_op};
+         mk_bterm{'d; prim_op; hd{'st} :: ('f 1) hd{tl{'st}} :: nil};
+      't}}}};
       (* an expression *)
       ifthenelse{is_same_op{'op; let_op};
          dest_bterm{hd{tl{'st}}; l1, r1. 't; d1, op1, st1.
@@ -53,13 +58,13 @@ define unfold_anfk : anfk{'k; 't} <-->
                   mk_bterm{'d +@ 1; let_op; wk{'d; hd{'st}} :: hd{tl{tl{tl{'st1}}}} :: wk{'d; hd{tl{tl{'st}}}} :: nil} :: nil};
                mk_bterm{'d; let_op; hd{'st} :: ('f 0) hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil}}}};
       ifthenelse{is_same_op{'op; eff_op};
-         mk_bterm{'d; eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: ('f 0) hd{tl{tl{tl{'st}}}} :: nil};
+         mk_bterm{'d; eff_op; hd{'st} :: hd{tl{'st}} :: ('f 1) hd{tl{tl{'st}}} :: ('f 0) hd{tl{tl{tl{'st}}}} :: nil};
       ifthenelse{is_same_op{'op; if_op};
-         mk_bterm{'d; if_op; hd{'st} :: ('f 0) hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil};
+         mk_bterm{'d; if_op; ('f 1) hd{'st} :: ('f 0) hd{tl{'st}} :: ('f 0) hd{tl{tl{'st}}} :: nil};
       ifthenelse{is_same_op{'op; ret_op};
          mk_bterm{'d; ret_op; ('f 1) hd{'st} :: nil};
       ifthenelse{is_same_op{'op; app_op};
-         mk_bterm{'d; app_op; ('f 1) hd{'st} :: hd{tl{'st}} :: nil};
+         mk_bterm{'d; app_op; ('f 1) hd{'st} :: ('f 1) hd{tl{'st}} :: nil};
       't}}}}}}}}}} 'k 't
 
 define unfold_anf : anf{'e} <--> anfk{0; 'e}
@@ -98,15 +103,15 @@ interactive_rw anfd_ret {| reduce |} :
 
 interactive_rw anfd_app {| reduce |} :
    ('d in nat) --> ('a1 :: 'a2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{app_op}; 'a1 :: 'a2 :: nil}) -->
-   anfk{0; mk_bterm{'d; app_op; 'a1 :: 'a2 :: nil}} <--> mk_bterm{'d; app_op; anfk{1; 'a1} :: 'a2 :: nil}
+   anfk{0; mk_bterm{'d; app_op; 'a1 :: 'a2 :: nil}} <--> mk_bterm{'d; app_op; anfk{1; 'a1} :: anfk{1; 'a2} :: nil}
 
 interactive_rw anfd_if {| reduce |} :
    ('d in nat) --> ('a :: 'e1 :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{if_op}; 'a :: 'e1 :: 'e2 :: nil}) -->
-   anfk{0; mk_bterm{'d; if_op; 'a :: 'e1 :: 'e2 :: nil}} <--> mk_bterm{'d; if_op; 'a :: anfk{0; 'e1} :: anfk{0; 'e2} :: nil}
+   anfk{0; mk_bterm{'d; if_op; 'a :: 'e1 :: 'e2 :: nil}} <--> mk_bterm{'d; if_op; anfk{1; 'a} :: anfk{0; 'e1} :: anfk{0; 'e2} :: nil}
 
 interactive_rw anfd_eff {| reduce |} :
    ('d in nat) --> ('ty :: 'o :: 'al :: 'c :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{eff_op}; 'ty :: 'o :: 'al :: 'c :: nil}) -->
-   anfk{0; mk_bterm{'d; eff_op; 'ty :: 'o :: 'al :: 'c :: nil}} <--> mk_bterm{'d; eff_op; 'ty :: 'o :: 'al :: anfk{0; 'c} :: nil}
+   anfk{0; mk_bterm{'d; eff_op; 'ty :: 'o :: 'al :: 'c :: nil}} <--> mk_bterm{'d; eff_op; 'ty :: 'o :: anfk{1; 'al} :: anfk{0; 'c} :: nil}
 
 interactive_rw anfd_let_let {| reduce |} :
    ('d in nat) --> ('d1 in nat) --> ('ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; let_op; 'ty1 :: 'e1 :: 'e3 :: nil} :: 'e2 :: nil}) -->
@@ -146,6 +151,14 @@ interactive_rw anfdv_fix {| reduce |} :
    ('d in nat) --> ('ty1 :: 'ty2 :: 'b :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{fix_op}; 'ty1 :: 'ty2 :: 'b :: nil}) -->
    anfk{1; mk_bterm{'d; fix_op; 'ty1 :: 'ty2 :: 'b :: nil}} <--> mk_bterm{'d; fix_op; 'ty1 :: 'ty2 :: anfk{0; 'b} :: nil}
 
+interactive_rw anfdv_cons {| reduce |} :
+   ('d in nat) --> ('a :: 'l :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{cons_op}; 'a :: 'l :: nil}) -->
+   anfk{1; mk_bterm{'d; cons_op; 'a :: 'l :: nil}} <--> mk_bterm{'d; cons_op; anfk{1; 'a} :: anfk{1; 'l} :: nil}
+
+interactive_rw anfdv_prim {| reduce |} :
+   ('d in nat) --> ('p :: 'al :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{prim_op}; 'p :: 'al :: nil}) -->
+   anfk{1; mk_bterm{'d; prim_op; 'p :: 'al :: nil}} <--> mk_bterm{'d; prim_op; 'p :: anfk{1; 'al} :: nil}
+
 interactive_rw anfdv_num_z {| reduce |} :
    ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{num_z_op}; 'st}) -->
    anfk{1; mk_bterm{'d; num_z_op; 'st}} <--> mk_bterm{'d; num_z_op; 'st}
@@ -170,10 +183,6 @@ interactive_rw anfdv_false {| reduce |} :
    ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{false_op}; 'st}) -->
    anfk{1; mk_bterm{'d; false_op; 'st}} <--> mk_bterm{'d; false_op; 'st}
 
-interactive_rw anfdv_prim {| reduce |} :
-   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{prim_op}; 'st}) -->
-   anfk{1; mk_bterm{'d; prim_op; 'st}} <--> mk_bterm{'d; prim_op; 'st}
-
 interactive_rw anfdv_unit_val {| reduce |} :
    ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{unit_val_op}; 'st}) -->
    anfk{1; mk_bterm{'d; unit_val_op; 'st}} <--> mk_bterm{'d; unit_val_op; 'st}
@@ -181,6 +190,10 @@ interactive_rw anfdv_unit_val {| reduce |} :
 interactive_rw anfdv_capv {| reduce |} :
    ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{capv_op}; 'st}) -->
    anfk{1; mk_bterm{'d; capv_op; 'st}} <--> mk_bterm{'d; capv_op; 'st}
+
+interactive_rw anfdv_nil {| reduce |} :
+   ('d in nat) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{nil_op}; 'st}) -->
+   anfk{1; mk_bterm{'d; nil_op; 'st}} <--> mk_bterm{'d; nil_op; 'st}
 
 (************************************************************************
  * Concrete checks (the definition computes as the header says).

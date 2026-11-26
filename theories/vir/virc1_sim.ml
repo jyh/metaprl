@@ -74,6 +74,23 @@ interactive vdec_anfk1 :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- vdec{anfk{1; 't}} ~ vdec{'t} }
 
+(* interp reads its arguments only through is_num / vdec / is_true / is_false, all blind to anfk{1}. *)
+interactive interp_anfk1 :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm } -->
+   [wf] sequent { <H> >- 'v2 in BTerm } -->
+   sequent { <H> >- interp{'p; anfk{1; 'v1}; anfk{1; 'v2}} ~ interp{'p; 'v1; 'v2} }
+
+interactive_rw venc_anfk1_rw : ('i in int) --> anfk{1; venc{'i}} <--> venc{'i}
+interactive_rw vbool_anfk1_rw : ('b in bool) --> anfk{1; vbool{'b}} <--> vbool{'b}
+
+(* interp's results are venc / vbool values (or inr), which anfk{1} fixes. *)
+interactive interp_res :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm } -->
+   [wf] sequent { <H> >- 'v2 in BTerm } -->
+   sequent { <H> >- decide{interp{'p; 'v1; 'v2}; v. inl{anfk{1; 'v}}; x. inr{it}} ~ interp{'p; 'v1; 'v2} }
+
 (* aeval2 commutes with anfv: an atom's value, flattened, is the flattened atom's value. *)
 interactive aeval2_anfv :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->

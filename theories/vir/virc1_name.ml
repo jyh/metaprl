@@ -634,6 +634,17 @@ interactive unnamek_wf :
    sequent { <H> >- "assert"{fnlt{length{'fs}; 't}} } -->
    sequent { <H> >- unnamek{'n; 'fs; 't} in BTerm{bdepth{'t}} }
 
+(* app_val0_wf (virl1_tot3.ml:29) with the fix's self substitution generalized to any closed g (head 198, stated before any
+ * proof): bapp substitutes fname{k}, not the entry itself, so bapp0_wf is this at g := fname{k}. *)
+interactive appg0_wf :
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'g in BTerm{0} } -->
+   sequent { <H> >- dest_bterm{'f; l, r. inr{it}; d, op, st.
+      ifthenelse{is_same_op{'op; lam_op}; inl{subst{hd{tl{'st}}; 'v}};
+      ifthenelse{is_same_op{'op; fix_op}; inl{subst{subst{hd{tl{tl{'st}}}; 'g}; 'v}};
+      inr{it}}}} in BTerm{0} + unit }
+
 interactive bapp0_wf :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
    [wf] sequent { <H> >- 'k in int } -->

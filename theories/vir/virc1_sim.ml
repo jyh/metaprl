@@ -459,6 +459,99 @@ interactive rot_eff_step :
    sequent { <H> >- decide{l2step{(mk_bterm{0; eff_op; 'T2 :: 'O :: 'al :: mk_bterm{0 +@ 1; let_op; wk{0; 'T} :: 'k2 :: wk{0; 'k} :: nil} :: nil}, 's)};
       c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
 
+(* STEP-PLAN L6, THE PLUG (head 192, stated before any proof): anf_step's congruence case (a let whose bound is an if or
+ * an app) needs anfk{0} of a let as a function of anfk{0} of its bound. plug walks the let/eff spine of a flat term t at
+ * depth d (down the continuation, at depth d+1, weakening T and k at d) and puts let_d(T; tail; k) at its first other
+ * head, or at a variable. *)
+define unfold_plug : plug{'d; 't; 'T; 'k} <-->
+   fix{f. lambda{d. lambda{t. lambda{T. lambda{k. dest_bterm{'t; l, r. mk_bterm{'d; let_op; 'T :: 't :: 'k :: nil}; d1, op, st.
+      ifthenelse{is_same_op{'op; let_op};
+         mk_bterm{'d1; let_op; hd{'st} :: hd{tl{'st}} :: ((('f ('d +@ 1)) hd{tl{tl{'st}}}) wk{'d; 'T}) wk{'d; 'k} :: nil};
+      ifthenelse{is_same_op{'op; eff_op};
+         mk_bterm{'d1; eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: ((('f ('d +@ 1)) hd{tl{tl{tl{'st}}}}) wk{'d; 'T}) wk{'d; 'k} :: nil};
+         mk_bterm{'d; let_op; 'T :: 't :: 'k :: nil}}}}}}}}} 'd 't 'T 'k
+
+(* L6w: two weakenings commute (the lower insertion point first). Structural. *)
+interactive wk_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'e in nat } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- 'd <= 'e } -->
+   sequent { <H> >- wk{'e +@ 1; wk{'d; 'x}} ~ wk{'d; wk{'e; 'x}} }
+
+(* L6b: anfk commutes with a weakening at or above the term's own depth (rotations by wk_wk). mu induction. *)
+interactive anf_wk :
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 'd <= bdepth{'t} } -->
+   sequent { <H> >- anfk{'j; wk{'d; 't}} ~ wk{'d; anfk{'j; 't}} }
+
+(* plug, one unrolling at a variable and at a node. *)
+interactive_rw plug_var_rw :
+   ('l in nat) --> ('r in nat) -->
+   plug{'d; var{'l; 'r}; 'T; 'k} <--> mk_bterm{'d; let_op; 'T :: var{'l; 'r} :: 'k :: nil}
+
+interactive_rw plug_mk_rw :
+   ('d1 in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d1; shape{'op}; 'st}) -->
+   plug{'d; mk_bterm{'d1; 'op; 'st}; 'T; 'k} <-->
+      ifthenelse{is_same_op{'op; let_op};
+         mk_bterm{'d1; let_op; hd{'st} :: hd{tl{'st}} :: plug{'d +@ 1; hd{tl{tl{'st}}}; wk{'d; 'T}; wk{'d; 'k}} :: nil};
+      ifthenelse{is_same_op{'op; eff_op};
+         mk_bterm{'d1; eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: plug{'d +@ 1; hd{tl{tl{tl{'st}}}}; wk{'d; 'T}; wk{'d; 'k}} :: nil};
+         mk_bterm{'d; let_op; 'T :: mk_bterm{'d1; 'op; 'st} :: 'k :: nil}}}
+
+(* L6a *)
+interactive plug_wf :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'T in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'k in BTerm{'d +@ 1} } -->
+   sequent { <H> >- plug{'d; 't; 'T; 'k} in BTerm{'d} }
+
+(* L6p: a weakening at or below the plug's depth passes through it (wk_wk at the spine). *)
+interactive plug_wk :
+   [wf] sequent { <H> >- 'e in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'A in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'T in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'k in BTerm{'d +@ 1} } -->
+   sequent { <H> >- 'e <= 'd } -->
+   sequent { <H> >- wk{'e; plug{'d; 'A; 'T; 'k}} ~ plug{'d +@ 1; wk{'e; 'A}; wk{'e; 'T}; wk{'e; 'k}} }
+
+(* L6c: plugging into a plug is plugging into its tail. *)
+interactive plug_assoc :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'A in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'T1 in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'B in BTerm{'d +@ 1} } -->
+   [wf] sequent { <H> >- 'T in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'k in BTerm{'d +@ 1} } -->
+   sequent { <H> >- plug{'d; plug{'d; 'A; 'T1; 'B}; 'T; 'k} ~ plug{'d; 'A; 'T1; plug{'d +@ 1; 'B; wk{'d; 'T}; wk{'d; 'k}}} }
+
+(* L6d: anfk{0} of a let is the plug of its flattened bound. mu induction on t, generalised over d, T, k. *)
+interactive anf_plug :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'T in BTerm{'d} } -->
+   [wf] sequent { <H> >- 'k in BTerm{'d +@ 1} } -->
+   sequent { <H> >- anfk{0; mk_bterm{'d; let_op; 'T :: 't :: 'k :: nil}} ~ plug{'d; anfk{0; 't}; anfk{1; 'T}; anfk{0; 'k}} }
+
+(* L6e: the two corollaries case 1d uses, at depth 0. *)
+interactive anf_let_cong :
+   [wf] sequent { <H> >- 'X in BTerm{0} } -->
+   [wf] sequent { <H> >- 'Y in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   sequent { <H> >- anfk{0; 'X} ~ anfk{0; 'Y} } -->
+   sequent { <H> >- anfk{0; mk_bterm{0; let_op; 'T :: 'X :: 'k :: nil}} ~ anfk{0; mk_bterm{0; let_op; 'T :: 'Y :: 'k :: nil}} }
+
+interactive anf_let_idem :
+   [wf] sequent { <H> >- 'X in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   sequent { <H> >- anfk{0; mk_bterm{0; let_op; anfk{1; 'T} :: 'X :: anfk{0; 'k} :: nil}} ~ anfk{0; mk_bterm{0; let_op; 'T :: 'X :: 'k :: nil}} }
+
 (* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->

@@ -248,6 +248,62 @@ interactive is_terminal_anf :
    [wf] sequent { <H> >- 'e in BTerm } -->
    sequent { <H> >- is_terminal{anfk{0; 'e}} ~ is_terminal{'e} }
 
+(* STEP-PLAN L2 (head 191, stated before any proof): argev commutes with anfk{1}, the values mapped by anfk{1}.
+ * Plumbing first: argev at a node and a variable (one unrolling, as vdec_mk_rw), its wf and aeval2's (for the case
+ * splits), aeval2_anfv at every term (its proof never used the depth), and a decide commuting conversion. *)
+interactive_rw argev_mk_rw :
+   ('d in nat) --> ('c in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'c}; 'st}) -->
+   argev{mk_bterm{'d; 'c; 'st}} <-->
+   ifthenelse{is_same_op{'c; nil_op}; inl{nil};
+   ifthenelse{is_same_op{'c; cons_op};
+      decide{aeval2{hd{'st}}; v. decide{argev{hd{tl{'st}}}; vs. inl{'v :: 'vs}; x. inr{it}}; x. inr{it}};
+   inr{it}}}
+
+interactive_rw argev_var_rw : ('l in nat) --> ('r in nat) --> argev{var{'l; 'r}} <--> inr{it}
+(* A lam or fix node is no argument list, whatever its kids (no compat, as aeval_lam_rw). *)
+interactive_rw argev_lam_rw : ('d in nat) --> ('L in list) --> argev{mk_bterm{'d; lam_op; 'L}} <--> inr{it}
+interactive_rw argev_fix_rw : ('d in nat) --> ('L in list) --> argev{mk_bterm{'d; fix_op; 'L}} <--> inr{it}
+
+interactive aeval2_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- aeval2{'t} in BTerm + unit }
+
+interactive argev_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'al in BTerm } -->
+   sequent { <H> >- argev{'al} in list{BTerm} + unit }
+
+interactive aeval2_anfk1 :
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- aeval2{anfk{1; 'a}} ~ decide{aeval2{'a}; v. inl{anfk{1; 'v}}; x. inr{it}} }
+
+interactive_rw dec_dec_c 'A 'B :
+   ('X in 'A + 'B) -->
+   decide{decide{'X; u. 'P['u]; v. 'Q['v]}; a. 'R['a]; b. 'S['b]} <-->
+   decide{'X; u. decide{'P['u]; a. 'R['a]; b. 'S['b]}; v. decide{'Q['v]; a. 'R['a]; b. 'S['b]}}
+
+interactive argev_anfk1 :
+   [wf] sequent { <H> >- 'al in BTerm } -->
+   sequent { <H> >- argev{anfk{1; 'al}} ~ decide{argev{'al}; vs. inl{map{x. anfk{1; 'x}; 'vs}}; x. inr{it}} }
+
+(* STEP-PLAN L3 (head 191, stated before any proof): effop is blind to anfk{1} on its argument values. It reads them
+ * only through is_num, vdec and capbase (its results come from the store), and each is blind to anfk{1}. *)
+interactive is_num_anfk1 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_num{anfk{1; 't}} ~ is_num{'t} }
+
+interactive capbase_anfk1 :
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   sequent { <H> >- capbase{anfk{1; 'c}} ~ capbase{'c} }
+
+interactive_rw is_num_anfk1_rw : ('t in BTerm) --> is_num{anfk{1; 't}} <--> is_num{'t}
+interactive_rw vdec_anfk1_rw : ('t in BTerm) --> vdec{anfk{1; 't}} <--> vdec{'t}
+interactive_rw capbase_anfk1_rw : ('t in BTerm) --> capbase{anfk{1; 't}} <--> capbase{'t}
+
+interactive effop_anfk1 :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm} } -->
+   sequent { <H> >- effop{'o; map{x. anfk{1; 'x}; 'vs}; 's} ~ effop{'o; 'vs; 's} }
+
 (* FINDING M-S1-1 (head 185, 11-25, BEFORE any proof of this file): the syntactic lockstep
  * statement head 184 wrote here,
  *    l2step{(e, s)} = inl{(e1, s1)}  ==>  l2step{(anf{e}, s)} = inl{(anf{e1}, s1)},

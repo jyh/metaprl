@@ -605,6 +605,14 @@ interactive plug_assoc :
    [wf] sequent { <H> >- 'k in BTerm{'d +@ 1} } -->
    sequent { <H> >- plug{'d; plug{'d; 'A; 'T1; 'B}; 'T; 'k} ~ plug{'d; 'A; 'T1; plug{'d +@ 1; 'B; wk{'d; 'T}; wk{'d; 'k}}} }
 
+(* L6d plumbing (head 193, stated before any proof): at a head that is no let or eff, plug is the let itself (anf_plug's
+ * default case, through anfk0_rotk). *)
+interactive plug_default :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- "assert"{bnot{rotk{'x}}} } -->
+   sequent { <H> >- plug{'d; 'x; 'T; 'k} ~ mk_bterm{'d; let_op; 'T :: 'x :: 'k :: nil} }
+
 (* L6d: anfk{0} of a let is the plug of its flattened bound. mu induction on t, generalised over d, T, k. *)
 interactive anf_plug :
    [wf] sequent { <H> >- 'd in nat } -->

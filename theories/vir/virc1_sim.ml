@@ -776,6 +776,44 @@ interactive is_false_anfk1 :
    sequent { <H> >- is_false{anfk{1; 'v}} ~ is_false{'v} }
 
 (* THE SIMULATION (S1 part 2), modulo anf. *)
+(* STEP-PLAN anf_step cases with no induction (head 194, stated before any proof), in anf_step's own premise/conclusion form
+ * at a fixed head: S-RET (a let whose bound is a ret), S-APP, S-IF, S-EFF (a top-level eff). *)
+interactive anf_step_ret :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'a :: nil} :: 'k :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'a :: nil} :: 'k :: nil}}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
+interactive anf_step_app :
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; app_op; 'f :: 'v :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; app_op; 'f :: 'v :: nil}}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
+interactive anf_step_if :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
+interactive anf_step_eff :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'O in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->

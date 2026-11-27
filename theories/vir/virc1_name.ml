@@ -614,6 +614,12 @@ interactive nofn_fnlt :
    sequent { <H> >- "assert"{nofn{'t}} } -->
    sequent { <H> >- "assert"{fnlt{'k; 't}} }
 
+(* MOVED head 198 above nmokk_fnlt, whose proof cites it (a rule cites only earlier rules: probe p76); text unchanged. *)
+interactive eop_not_fname :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   sequent { <H> >- "assert"{is_eop{'op}} } -->
+   sequent { <H> >- is_same_op{'op; fname_op} ~ bfalse }
+
 interactive nmokk_fnlt :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
@@ -642,11 +648,6 @@ interactive bstep0_wf :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- "assert"{nmokk{length{'fs}; 't}} } -->
    sequent { <H> >- bstep{'fs; ('t, 's)} in (BTerm{0} * Store) + unit }
-
-interactive eop_not_fname :
-   [wf] sequent { <H> >- 'op in Operator } -->
-   sequent { <H> >- "assert"{is_eop{'op}} } -->
-   sequent { <H> >- is_same_op{'op; fname_op} ~ bfalse }
 
 interactive aeval2_eop :
    [wf] sequent { <H> >- 'd in nat } -->

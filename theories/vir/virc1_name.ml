@@ -401,6 +401,8 @@ interactive bex_kids :
    sequent { <H> >- "assert"{bnot{bexists_list{'st; x. bnot{'f['x]}}}} } -->
    sequent { <H> >- all_list{'st; t. "assert"{'f['t]}} }
 
+interactive is_fname_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- is_fname{'t} in bool }
+(* head 197, stated before any proof: nmokk_wf's call clause reads is_fname of a kid. *)
 interactive nofn_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofn{'t} in bool }
 interactive nofun_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofun{'t} in bool }
 interactive nmokk_wf {| intro [] |} : [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nmokk{'n; 't} in bool }

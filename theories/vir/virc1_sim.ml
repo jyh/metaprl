@@ -201,6 +201,20 @@ interactive anfk_vw :
    sequent { <H> >- anfk{1; 'v} ~ 'w } -->
    sequent { <H> >- anfk{'k; 'v} ~ 'w }
 
+(* anf_map_subst (Virc1_lem) with the right side's value named w (the map leaf of anf_subst_w). *)
+interactive anf_map_subst_w 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 1 <= 'd } -->
+   sequent { <H> >- mu{mk_bterm{'d; 'op; 'st}} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => (1 <= bdepth{'t} => all k: int. anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; 'w})) } -->
+   [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- mk_bterm{'d -@ 1; 'op; map{x. anfk{1; 'x}; map{bt. subst{'bt; 'v}; 'st}}} ~ subst{mk_bterm{'d; 'op; map{x. anfk{1; 'x}; 'st}}; 'w} }
+
 interactive anf_subst_w :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

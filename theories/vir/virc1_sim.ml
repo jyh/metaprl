@@ -236,6 +236,18 @@ interactive anf_subst_at :
    sequent { <H> >- "assert"{bnot{rotk{'v}}} } -->
    sequent { <H> >- anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; anfk{1; 'v}} }
 
+(* STEP-PLAN L1 (head 191). anfk keeps a node's head at k = 1 (a congruence), and at k = 0 changes it only by a rotation,
+ * whose result is a let or an eff: so is_terminal (a ret head) is blind to anfk at EITHER sort. Stated at every k so the
+ * proof is anf_wf's mu induction verbatim; is_terminal_anf is the k = 0 instance anf_run uses. *)
+interactive is_terminal_anfk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_terminal{anfk{'k; 't}} ~ is_terminal{'t} }
+
+interactive is_terminal_anf :
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   sequent { <H> >- is_terminal{anfk{0; 'e}} ~ is_terminal{'e} }
+
 (* FINDING M-S1-1 (head 185, 11-25, BEFORE any proof of this file): the syntactic lockstep
  * statement head 184 wrote here,
  *    l2step{(e, s)} = inl{(e1, s1)}  ==>  l2step{(anf{e}, s)} = inl{(anf{e1}, s1)},

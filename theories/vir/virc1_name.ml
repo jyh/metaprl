@@ -455,7 +455,14 @@ define unfold_tn1 : tn1 <-->
 
 define unfold_tn2 : tn2 <--> e_let{ty_arrow{ty_int; ty_int}; e_ret{a_lam{ty_int; x. e_ret{'x}}}; f. e_ret{'f}}
 
+(* FINDING M-S1b-2 (b) (head 197, before any proof of name_step): a fix entry whose body names ITSELF directly (not
+ * through its self binder) passes fo2ent's fix clause (names <= k after the self substitution), and then name_step is
+ * FALSE: with fs = fs3 and t = app{fname{0}; lit0}, l2step on the readback gives app{fname{0}; lit0} (the inner name is
+ * read back at fuel 0, so it stays a name) while bstep's readback gives app{E; lit0}.  The pin below must be REJECTED. *)
+define unfold_fs3 : fs3 <--> (a_fix{ty_int; ty_int; f, x. e_app{fname{0}; 'x}} :: nil)
+
 interactive tn1_fo2 : sequent { <H> >- fo2{tn1} = btrue in bool }
+interactive tn3_fs : sequent { <H> >- fo2fs{fs3} = bfalse in bool }
 interactive tn2_fo2 : sequent { <H> >- fo2{tn2} = bfalse in bool }
 interactive tn1_src : sequent { <H> >- l2run{5; (tn1, st0)} = inl{lit1} in BTerm{0} + unit }
 interactive tn1_b : sequent { <H> >- spread{nm{tn1}; fs, m. brun{'fs; 5; ('m, st0)}} = inl{lit1} in BTerm{0} + unit }

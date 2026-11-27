@@ -866,6 +866,18 @@ interactive anf_step_let_cong :
    sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}}, 's)};
       c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
 
+(* anf_sim's let case (head 194, stated before its proof): the IH a premise below mu of the let; cases on the bound's head
+ * (ret: anf_step_ret; let / eff: anf_step_via through the rotation; app / if: anf_step_let_cong; else the source is stuck). *)
+interactive anf_sim_let :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- all ee: BTerm{0}. (mu{'ee} < mu{mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}} => all ss: Store. simf{'ee; 'ss}) } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
 interactive anf_sim :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->

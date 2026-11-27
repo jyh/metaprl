@@ -192,6 +192,26 @@ interactive anfk_at :
    sequent { <H> >- anfk{0; 'v} ~ anfk{1; 'v} } -->
    sequent { <H> >- anfk{'k; 'v} ~ anfk{1; 'v} }
 
+(* L0 through a fresh name w for the right side's value (anf_subst1's proof, its right-side v renamed w; a pattern there
+ * needs a plain variable, which anfk{1; v} is not). L0 is this at w = anfk{1; v}. *)
+interactive anfk_vw :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- anfk{0; 'v} ~ 'w } -->
+   sequent { <H> >- anfk{1; 'v} ~ 'w } -->
+   sequent { <H> >- anfk{'k; 'v} ~ 'w }
+
+interactive anf_subst_w :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 1 <= bdepth{'t} } -->
+   sequent { <H> >- anfk{0; 'v} ~ 'w } -->
+   sequent { <H> >- anfk{1; 'v} ~ 'w } -->
+   sequent { <H> >- "assert"{bnot{rotk{'v}}} } -->
+   sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; 'w} }
+
 interactive anf_subst_at :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

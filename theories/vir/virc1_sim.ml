@@ -390,6 +390,40 @@ interactive ms6_anf : sequent { <H> >- l2step{(anfk{0; cw6}, st0)} ~ inl{(e_let{
 interactive ms6_l : sequent { <H> >- anfk{0; e_let{ty_int; cv0; x. e_ret{'x}}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
 interactive ms6_r : sequent { <H> >- anfk{0; e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}}} ~ e_let{ty_int; a_lam{ty_int; z. c1t1f}; x. e_ret{'x}} }
 
+
+(* STEP-PLAN L5 plumbing (head 191, stated before any proof). *)
+(* A substitution undoes a weakening at level 0 (wk0_bind: the weakened term is a vacuous binder). *)
+interactive wk0_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- subst{wk{0; 't}; 'v} ~ 't }
+
+(* l2step at a closed let node, one unrolling (the recursive call refolded, as vdec_mk_rw). *)
+interactive_rw l2step_let_rw :
+   ('T in BTerm) --> ('b in BTerm) --> ('k in BTerm) --> (compatible_shapes{0; shape{let_op}; 'T :: 'b :: 'k :: nil}) -->
+   l2step{(mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}, 's)} <-->
+   dest_bterm{'b; l1, r1. inr{it}; d1, op1, st1.
+      ifthenelse{is_same_op{'op1; ret_op};
+         decide{aeval2{hd{'st1}}; v. inl{(subst{'k; 'v}, 's)}; x. inr{it}};
+         decide{l2step{('b, 's)}; c1. inl{(mk_term{let_op; 'T :: fst{'c1} :: 'k :: nil}, snd{'c1})}; x. inr{it}}}}
+
+(* l2step at a closed eff node, one unrolling. *)
+interactive_rw l2step_eff_rw :
+   ('T in BTerm) --> ('O in BTerm) --> ('al in BTerm) --> ('k in BTerm) -->
+   (compatible_shapes{0; shape{eff_op}; 'T :: 'O :: 'al :: 'k :: nil}) -->
+   l2step{(mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}, 's)} <-->
+   dest_bterm{'O; l2, r2. inr{it}; d2, o, st2.
+      decide{argev{'al}; vs. decide{effop{'o; 'vs; 's}; rs. inl{(subst{'k; fst{'rs}}, snd{'rs})}; x. inr{it}}; x. inr{it}}}
+
+(* A depth-1 let node under one substitution (the rotation's continuation after its outer bound steps by ret). *)
+interactive subst_let1 :
+   [wf] sequent { <H> >- 'A in BTerm } -->
+   [wf] sequent { <H> >- 'B in BTerm } -->
+   [wf] sequent { <H> >- 'C in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- compatible_shapes{1; shape{let_op}; 'A :: 'B :: 'C :: nil} } -->
+   sequent { <H> >- subst{mk_bterm{1; let_op; 'A :: 'B :: 'C :: nil}; 'v} ~ mk_bterm{0; let_op; subst{'A; 'v} :: subst{'B; 'v} :: subst{'C; 'v} :: nil} }
+
 (* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->

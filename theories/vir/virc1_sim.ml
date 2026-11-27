@@ -471,6 +471,19 @@ define unfold_plug : plug{'d; 't; 'T; 'k} <-->
          mk_bterm{'d1; eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: ((('f ('d +@ 1)) hd{tl{tl{tl{'st}}}}) wk{'d; 'T}) wk{'d; 'k} :: nil};
          mk_bterm{'d; let_op; 'T :: 't :: 'k :: nil}}}}}}}}} 'd 't 'T 'k
 
+(* lt_bool by cases (Virl3_run's l3_lt_t / l3_lt_f, which is not an ancestor here; head 192, stated before its proof). *)
+interactive c1_lt_t :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'a < 'b } -->
+   sequent { <H> >- lt_bool{'a; 'b} ~ btrue }
+
+interactive c1_lt_f :
+   [wf] sequent { <H> >- 'a in int } -->
+   [wf] sequent { <H> >- 'b in int } -->
+   sequent { <H> >- 'b <= 'a } -->
+   sequent { <H> >- lt_bool{'a; 'b} ~ bfalse }
+
 (* L6w: two weakenings commute (the lower insertion point first). Structural. *)
 interactive wk_wk :
    [wf] sequent { <H> >- 'd in nat } -->
@@ -500,6 +513,13 @@ interactive_rw plug_mk_rw :
       ifthenelse{is_same_op{'op; eff_op};
          mk_bterm{'d1; eff_op; hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: plug{'d +@ 1; hd{tl{tl{tl{'st}}}}; wk{'d; 'T}; wk{'d; 'k}} :: nil};
          mk_bterm{'d; let_op; 'T :: mk_bterm{'d1; 'op; 'st} :: 'k :: nil}}}
+
+(* wk_wf at a named depth (head 192, stated before its proof). *)
+interactive wk_wfn :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm{'n} } -->
+   sequent { <H> >- wk{'d; 't} in BTerm{'n +@ 1} }
 
 (* L6a *)
 interactive plug_wf :

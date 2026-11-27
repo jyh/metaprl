@@ -202,6 +202,77 @@ interactive fo2_inv :
    sequent { <H> >- spread{nm{'e}; fs, m. "and"{(fo2fs{'fs} = btrue in bool); (binv{'fs; 'm} = btrue in bool)}} }
 
 (************************************************************************
+ * N0: the per-form equations (head 196, stated before any proof; anfd_*'s shape, virc1_anf.ml:111-167).  A fix is
+ * unrolled once, at an address, inside each proof; no probe unrolls one by reduceC.
+ *)
+interactive_rw nofun_var {| reduce |} : ('l in nat) --> ('r in nat) --> nofun{var{'l; 'r}} <--> btrue
+interactive_rw nofn_var {| reduce |} : ('l in nat) --> ('r in nat) --> nofn{var{'l; 'r}} <--> btrue
+interactive_rw nmokk_var {| reduce |} : ('l in nat) --> ('r in nat) --> nmokk{'n; var{'l; 'r}} <--> btrue
+interactive_rw is_fname_var {| reduce |} : ('l in nat) --> ('r in nat) --> is_fname{var{'l; 'r}} <--> bfalse
+interactive_rw nmk_var {| reduce |} : ('l in nat) --> ('r in nat) --> nmk{'k; var{'l; 'r}} <--> (nil, var{'l; 'r})
+
+interactive_rw nofun_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   nofun{mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}; bfalse; list_ind{'st; btrue; a, tl, rr. band{nofun{'a}; 'rr}}}
+
+interactive_rw nofn_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   nofn{mk_bterm{'d; 'op; 'st}} <--> ifthenelse{is_same_op{'op; fname_op}; bfalse; list_ind{'st; btrue; a, tl, rr. band{nofn{'a}; 'rr}}}
+
+interactive_rw nmokk_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   nmokk{'n; mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_same_op{'op; fname_op}; bfalse;
+   ifthenelse{is_same_op{'op; app_op};
+      band{is_fname{hd{'st}}; band{lt_bool{fidx{hd{'st}}; 'n}; nmokk{'n; hd{tl{'st}}}}};
+      list_ind{'st; btrue; a, tl, rr. band{nmokk{'n; 'a}; 'rr}}}}
+
+interactive_rw is_fname_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   is_fname{mk_bterm{'d; 'op; 'st}} <--> is_same_op{'op; fname_op}
+
+interactive_rw fidx_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   fidx{mk_bterm{'d; 'op; 'st}} <--> vdec{hd{'st}}
+
+(* nmk: the chain step (a let whose bound expression is ret of a lam or fix atom), and the stop cases. *)
+interactive_rw nmk_chain {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('d2 in nat) --> ('op2 in Operator) --> ('k in nat) -->
+   ('ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil in list{BTerm}) -->
+   (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}) -->
+   (mk_bterm{'d2; 'op2; 'st2} :: nil in list{BTerm}) --> (compatible_shapes{'d1; shape{ret_op}; mk_bterm{'d2; 'op2; 'st2} :: nil}) -->
+   ('st2 in list{BTerm}) --> (compatible_shapes{'d2; shape{'op2}; 'st2}) -->
+   (bor{is_same_op{'op2; lam_op}; is_same_op{'op2; fix_op}} = btrue in bool) -->
+   nmk{'k; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}} <-->
+   spread{nmk{'k +@ 1; subst{'e2; fname{'k}}}; fs, m. (mk_bterm{'d2; 'op2; 'st2} :: 'fs, 'm)}
+
+interactive_rw nmk_nolet {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   (is_same_op{'op; let_op} = bfalse in bool) -->
+   nmk{'k; mk_bterm{'d; 'op; 'st}} <--> (nil, mk_bterm{'d; 'op; 'st})
+
+(* A let whose bound expression is a node other than ret ends the chain. *)
+interactive_rw nmk_let_nret {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('op1 in Operator) -->
+   ('ty :: mk_bterm{'d1; 'op1; 'st1} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; 'op1; 'st1} :: 'e2 :: nil}) -->
+   ('st1 in list{BTerm}) --> (compatible_shapes{'d1; shape{'op1}; 'st1}) -->
+   (is_same_op{'op1; ret_op} = bfalse in bool) -->
+   nmk{'k; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; 'op1; 'st1} :: 'e2 :: nil}} <-->
+   (nil, mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; 'op1; 'st1} :: 'e2 :: nil})
+
+(* A let of ret of an atom that is not a lam or fix ends the chain. *)
+interactive_rw nmk_let_retv {| reduce |} :
+   ('d in nat) --> ('d1 in nat) --> ('d2 in nat) --> ('op2 in Operator) -->
+   ('ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil in list{BTerm}) -->
+   (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}) -->
+   (mk_bterm{'d2; 'op2; 'st2} :: nil in list{BTerm}) --> (compatible_shapes{'d1; shape{ret_op}; mk_bterm{'d2; 'op2; 'st2} :: nil}) -->
+   ('st2 in list{BTerm}) --> (compatible_shapes{'d2; shape{'op2}; 'st2}) -->
+   (bor{is_same_op{'op2; lam_op}; is_same_op{'op2; fix_op}} = bfalse in bool) -->
+   nmk{'k; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}} <-->
+   (nil, mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil})
+
+(************************************************************************
  * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named
  * run returns the source's value; a program that returns a function is REJECTED.
  *)

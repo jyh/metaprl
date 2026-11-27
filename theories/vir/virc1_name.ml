@@ -404,6 +404,15 @@ interactive unnamek_subst :
 (* RESTATED head 196 before any proof (M-S1b-1): the value has no name, so its readback is itself (unnamek_nofn), and
  * the term's name nodes are well formed (fnok). *)
 
+(* A kid is at least as deep as its node (from cs_nth; head 196, stated before any proof). *)
+interactive cs_kid_ge 'sh :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'sh in list{nat} } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; 'sh; 'st} } -->
+   [wf] sequent { <H> >- 'i in Index{'st} } -->
+   sequent { <H> >- 'd <= bdepth{nth{'st; 'i}} }
+
 (* A variable-free kid keeps its index under substitution (the fact M-S1b-1 needs). *)
 interactive vdec_subst_nvz :
    [wf] sequent { <H> >- 'k in BTerm } -->

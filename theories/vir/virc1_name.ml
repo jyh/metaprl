@@ -346,6 +346,12 @@ interactive nofn_kids :
    sequent { <H> >- "assert"{bnot{bexists_list{'st; x. bnot{nofn{'x}}}}} } -->
    sequent { <H> >- all_list{'st; t. "assert"{nofn{'t}}} }
 
+(* virl2_sems.ml:69's bnot_sq, local to this module (head 196, stated before any proof). *)
+interactive bnot_sq1 :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{bnot{'b}} } -->
+   sequent { <H> >- 'b ~ bfalse }
+
 (* A term with no name reads back to itself. *)
 interactive unnamek_nofn :
    [wf] sequent { <H> >- 'n in nat } -->

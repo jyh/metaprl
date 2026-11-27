@@ -285,6 +285,9 @@ interactive_rw nmk_let_retv :
    nmk{'k; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}} <-->
    (nil, mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil})
 
+(* vdec of the zero numeral at any depth (head 196, stated before any proof). *)
+interactive_rw vdec_mkz {| reduce |} : ('d in nat) --> vdec{mk_bterm{'d; num_z_op; nil}} <--> 0
+
 (* fo2fsk on a list (head 196, stated before any proof). *)
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue
 interactive_rw fo2fsk_cons {| reduce |} : fo2fsk{'k; 'a :: 'l} <--> band{fo2ent{'k; 'a}; fo2fsk{'k +@ 1; 'l}}

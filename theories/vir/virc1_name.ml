@@ -477,6 +477,29 @@ interactive unnamek_subst :
  * the term's name nodes are well formed (fnok).  MOVED head 197 below cs_kid_ge and vdec_subst_nvz, which its proof uses
  * (a rule cites only rules declared before it); the statement is unchanged. *)
 
+(* vdec through outer binders, and a name read back under r binders (head 197, stated before any proof): N1b's var case. *)
+interactive vdec_bindn :
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- vdec{bind{'r; 'x}} ~ vdec{'x} }
+
+interactive unnamek_bindn_fname :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- unnamek{'n; 'fs; bind{'r; fname{'k}}} ~ bind{'r; unnamek{'n; 'fs; fname{'k}}} }
+
+(* N1b: readback commutes with substituting a closed NAME (head 197, stated before any proof): the naming lemma's fix
+ * case substitutes fname{k} for the self binder.  N1a's proof with the variable case read through unnamek_bindn_fname. *)
+interactive unnamek_subst_fname :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- unnamek{'n; 'fs; subst{'t; fname{'k}}} ~ subst{unnamek{'n; 'fs; 't}; unnamek{'n; 'fs; fname{'k}}} }
+
 (* fo2fsk on a list (head 196, stated before any proof). *)
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue
 interactive_rw fo2fsk_cons {| reduce |} : fo2fsk{'k; 'a :: 'l} <--> band{fo2ent{'k; 'a}; fo2fsk{'k +@ 1; 'l}}

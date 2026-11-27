@@ -288,6 +288,37 @@ interactive_rw nmk_let_retv :
 (* vdec of the zero numeral at any depth (head 196, stated before any proof). *)
 interactive_rw vdec_mkz {| reduce |} : ('d in nat) --> vdec{mk_bterm{'d; num_z_op; nil}} <--> 0
 
+(* bstep at a closed node, one unrolling (head 196, stated before any proof; l2step_*_rw's shape, virc1_sim.ml:402-428).
+ * Only the app case differs from l2step: a name in function position calls through the table. *)
+interactive_rw bstep_let_rw :
+   ('T in BTerm) --> ('b in BTerm) --> ('k in BTerm) --> (compatible_shapes{0; shape{let_op}; 'T :: 'b :: 'k :: nil}) -->
+   bstep{'fs; (mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}, 's)} <-->
+   dest_bterm{'b; l1, r1. inr{it}; d1, op1, st1.
+      ifthenelse{is_same_op{'op1; ret_op};
+         decide{aeval2{hd{'st1}}; v. inl{(subst{'k; 'v}, 's)}; x. inr{it}};
+         decide{bstep{'fs; ('b, 's)}; c1. inl{(mk_term{let_op; 'T :: fst{'c1} :: 'k :: nil}, snd{'c1})}; x. inr{it}}}}
+
+interactive_rw bstep_eff_rw :
+   ('T in BTerm) --> ('O in BTerm) --> ('al in BTerm) --> ('k in BTerm) -->
+   (compatible_shapes{0; shape{eff_op}; 'T :: 'O :: 'al :: 'k :: nil}) -->
+   bstep{'fs; (mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}, 's)} <-->
+   dest_bterm{'O; l2, r2. inr{it}; d2, o, st2.
+      decide{argev{'al}; vs. decide{effop{'o; 'vs; 's}; rs. inl{(subst{'k; fst{'rs}}, snd{'rs})}; x. inr{it}}; x. inr{it}}}
+
+interactive_rw bstep_app_rw :
+   ('f in BTerm) --> ('v in BTerm) --> (compatible_shapes{0; shape{app_op}; 'f :: 'v :: nil}) -->
+   bstep{'fs; (mk_bterm{0; app_op; 'f :: 'v :: nil}, 's)} <-->
+   ifthenelse{is_fname{'f};
+      decide{aeval2{'v}; vv. decide{bapp{'fs; fidx{'f}; 'vv}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}};
+      decide{aeval2{'f}; fv. decide{aeval2{'v}; vv. decide{app_val{'fv; 'vv}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}}; x. inr{it}}}
+
+interactive_rw bstep_if_rw :
+   ('a in BTerm) --> ('b1 in BTerm) --> ('b2 in BTerm) --> (compatible_shapes{0; shape{if_op}; 'a :: 'b1 :: 'b2 :: nil}) -->
+   bstep{'fs; (mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}, 's)} <-->
+   decide{aeval2{'a}; v. ifthenelse{is_true{'v}; inl{('b1, 's)}; ifthenelse{is_false{'v}; inl{('b2, 's)}; inr{it}}}; x. inr{it}}
+
+interactive_rw bstep_var : ('l in nat) --> ('r in nat) --> bstep{'fs; (var{'l; 'r}, 's)} <--> inr{it}
+
 (* fo2fsk on a list (head 196, stated before any proof). *)
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue
 interactive_rw fo2fsk_cons {| reduce |} : fo2fsk{'k; 'a :: 'l} <--> band{fo2ent{'k; 'a}; fo2fsk{'k +@ 1; 'l}}

@@ -661,6 +661,17 @@ interactive binv_kids 'd 'op :
    sequent { <H> >- "assert"{binv{'fs; mk_bterm{'d; 'op; 'st}}} } -->
    sequent { <H> >- all_list{'st; t. "assert"{binv{'fs; 't}}} }
 
+(* bstep at a head that does not step (l2step_other's shape, virc1_sim.ml:835; head 198, stated before any proof). *)
+interactive bstep_other :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; let_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; app_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; if_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
+   sequent { <H> >- bstep{'fs; (mk_bterm{0; 'op; 'st}, 's)} ~ inr{it} }
+
 interactive ns_ret :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
    sequent { <H> >- "assert"{fo2fs{'fs}} } -->

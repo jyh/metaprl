@@ -138,6 +138,10 @@ interactive fname_bt {| intro [] |} :
    [wf] sequent { <H> >- 'k in nat } -->
    sequent { <H> >- fname{'k} in BTerm{0} }
 
+interactive fname_bt1 {| intro [] |} :
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- fname{'k} in BTerm }
+
 (* A name is depth 0 (capv's l3_bdepth_capv, virl3_eq.ml:82; head 196, stated before any proof). *)
 interactive fname_bd :
    [wf] sequent { <H> >- 'k in nat } -->

@@ -826,6 +826,51 @@ interactive anf_step_eff :
    sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}}, 's)};
       c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
 
+(* STEP-PLAN head 194, THE INDUCTION (stated before any proof): simf is anf_step's conclusion over the source's own step,
+ * "true" where the source is stuck; anf_sim is proved by mu induction, dispatching to the lemmas below (the IH a premise). *)
+define unfold_simf : simf{'e; 's} <-->
+   decide{l2step{('e, 's)}; c0. decide{l2step{(anfk{0; 'e}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; fst{'c0}}); (snd{'c} = snd{'c0} in Store)}}; x. void}; x. "true"}
+
+interactive l2step_other :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; let_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; app_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; if_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; 'op; 'st}, 's)} ~ inr{it} }
+
+interactive anf_step_via 'R :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- anfk{0; 'e} ~ anfk{0; 'R} } -->
+   sequent { <H> >- decide{l2step{('R, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} } -->
+   sequent { <H> >- simf{'R; 's} } -->
+   sequent { <H> >- decide{l2step{(anfk{0; 'e}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
+interactive anf_step_let_cong :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{bnot{is_terminal{'b}}} } -->
+   sequent { <H> >- "assert"{bnot{is_terminal{anfk{0; 'b}}}} } -->
+   sequent { <H> >- anfk{0; mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}} ~ mk_bterm{0; let_op; anfk{1; 'T} :: anfk{0; 'b} :: anfk{0; 'k} :: nil} } -->
+   sequent { <H> >- simf{'b; 's} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(anfk{0; mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
+interactive anf_sim :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- simf{'e; 's} }
+
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->

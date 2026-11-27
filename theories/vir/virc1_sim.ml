@@ -663,6 +663,32 @@ interactive vatom_anfk1 :
    [wf] sequent { <H> >- 'v in BTerm } -->
    sequent { <H> >- vatom{anfk{1; 'v}} ~ vatom{'v} }
 
+(* L7b plumbing (head 193, stated before any proof): a numeral's op is no expression op; aeval's and interp's values are atoms,
+ * as a decide that is true on every inr. *)
+interactive num_op_eop :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   sequent { <H> >- "assert"{is_num_op{'op}} } -->
+   sequent { <H> >- "assert"{bnot{is_eop{'op}}} }
+
+interactive num_vatom :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- "assert"{is_num{'v}} } -->
+   sequent { <H> >- "assert"{vatom{'v}} }
+
+interactive interp_vatom :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm } -->
+   [wf] sequent { <H> >- 'v2 in BTerm } -->
+   sequent { <H> >- "assert"{decide{interp{'p; 'v1; 'v2}; v. vatom{'v}; x. btrue}} }
+
+interactive aeval_vatom :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{decide{aeval{'t}; v. vatom{'v}; x. btrue}} }
+
+interactive aeval2_vd :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{decide{aeval2{'t}; v. vatom{'v}; x. btrue}} }
+
 interactive aeval2_vatom 'a :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->
    sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->

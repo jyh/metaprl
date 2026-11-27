@@ -182,6 +182,26 @@ interactive aeval2_anfv :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->
    sequent { <H> >- aeval2{anfk{1; 'a}} ~ decide{aeval2{'a}; v. inl{anfk{1; 'v}}; x. inr{it}} }
 
+(* STEP-PLAN L0 (head 190, stated BEFORE any proof): substitution of an ATOM v commutes with anfk once the right side
+ * carries anfk{1; v}. anf_subst1 (Virc1_lem) needs v to be a fixed point of anfk{0} and anfk{1}; a value the source
+ * computes (aeval2) need not be one (M-S1-6), so anf_step needs this form. The premise slots follow anf_subst1's
+ * (6 is the wf fact for the right side). If it is false, the witness is written here as M-S1-7. *)
+interactive anfk_at :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- anfk{0; 'v} ~ anfk{1; 'v} } -->
+   sequent { <H> >- anfk{'k; 'v} ~ anfk{1; 'v} }
+
+interactive anf_subst_at :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- 1 <= bdepth{'t} } -->
+   sequent { <H> >- anfk{0; 'v} ~ anfk{1; 'v} } -->
+   sequent { <H> >- anfk{1; 'v} in BTerm{0} } -->
+   sequent { <H> >- "assert"{bnot{rotk{'v}}} } -->
+   sequent { <H> >- anfk{'k; subst{'t; 'v}} ~ subst{anfk{'k; 't}; anfk{1; 'v}} }
+
 (* FINDING M-S1-1 (head 185, 11-25, BEFORE any proof of this file): the syntactic lockstep
  * statement head 184 wrote here,
  *    l2step{(e, s)} = inl{(e1, s1)}  ==>  l2step{(anf{e}, s)} = inl{(anf{e1}, s1)},

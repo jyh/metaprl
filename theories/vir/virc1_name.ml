@@ -194,69 +194,6 @@ interactive fname_bd :
 
 interactive_rw fname_bdepth {| reduce |} : ('k in nat) --> bdepth{fname{'k}} <--> 0
 
-(* nm's output is a table of closed atoms and a closed main. *)
-interactive nm_wf :
-   [wf] sequent { <H> >- 'e in BTerm{0} } -->
-   sequent { <H> >- spread{nm{'e}; fs, m. "and"{('fs in list{BTerm{0}}); ('m in BTerm{0})}} }
-
-(* (C) THE CHAIN: the source runs through its head chain in |fs| steps to the readback of main, store unchanged. *)
-interactive chain_run :
-   [wf] sequent { <H> >- 'e in BTerm{0} } -->
-   [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- fo2{'e} = btrue in bool } -->
-   sequent { <H> >- spread{nm{'e}; fs, m. l2iter{length{'fs}; ('e, 's)} = inl{(unname{'fs; 'm}, 's)} in (BTerm{0} * Store) + unit} }
-
-(* (N1) THE NAMING LEMMA: readback is a LOCKSTEP bisimulation of bstep{fs} and l2step. *)
-interactive name_step :
-   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
-   [wf] sequent { <H> >- 't in BTerm{0} } -->
-   [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
-   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
-   sequent { <H> >- l2step{(unname{'fs; 't}, 's)} = decide{bstep{'fs; ('t, 's)}; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}} in (BTerm{0} * Store) + unit }
-
-(* (N2) bstep preserves the invariant. *)
-interactive binv_step :
-   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
-   [wf] sequent { <H> >- 't in BTerm{0} } -->
-   [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
-   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
-   sequent { <H> >- decide{bstep{'fs; ('t, 's)}; c. "and"{(fst{'c} in BTerm{0}); "and"{(snd{'c} in Store); (binv{'fs; fst{'c}} = btrue in bool)}}; x. "true"} }
-
-(* (N3) readback keeps terminality. *)
-interactive name_terminal :
-   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
-   [wf] sequent { <H> >- 't in BTerm{0} } -->
-   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
-   sequent { <H> >- is_terminal{unname{'fs; 't}} = is_terminal{'t} in bool }
-
-(* (N4) THE NAMED RUN: n steps of B and of L2 from the readback agree, configuration by configuration, and so
- * do the returned values (a returned atom holds no name, by binv). *)
-interactive name_iter :
-   [wf] sequent { <H> >- 'n in nat } -->
-   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
-   [wf] sequent { <H> >- 't in BTerm{0} } -->
-   [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
-   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
-   sequent { <H> >- l2iter{'n; (unname{'fs; 't}, 's)} = decide{biter{'fs; 'n; ('t, 's)}; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}} in (BTerm{0} * Store) + unit }
-
-interactive name_run :
-   [wf] sequent { <H> >- 'n in nat } -->
-   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
-   [wf] sequent { <H> >- 't in BTerm{0} } -->
-   [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
-   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
-   sequent { <H> >- l2run{'n; (unname{'fs; 't}, 's)} = brun{'fs; 'n; ('t, 's)} in BTerm{0} + unit }
-
-(* fo2 yields the invariants that N1-N4 assume. *)
-interactive fo2_inv :
-   [wf] sequent { <H> >- 'e in BTerm{0} } -->
-   sequent { <H> >- fo2{'e} = btrue in bool } -->
-   sequent { <H> >- spread{nm{'e}; fs, m. "and"{(fo2fs{'fs} = btrue in bool); (binv{'fs; 'm} = btrue in bool)}} }
-
 (************************************************************************
  * N0: the per-form equations (head 196, stated before any proof; anfd_*'s shape, virc1_anf.ml:111-167).  A fix is
  * unrolled once, at an address, inside each proof; no probe unrolls one by reduceC.
@@ -698,6 +635,163 @@ interactive aeval2_unname :
    [wf] sequent { <H> >- 'a in BTerm } -->
    sequent { <H> >- "assert"{nmokk{length{'fs}; 'a}} } -->
    sequent { <H> >- aeval2{unnamek{'n; 'fs; 'a}} ~ aeval2{'a} }
+
+(* NAME_STEP BY CASES (head 198, stated before any proof; S1a's anf_step decomposition, virc1_sim.ml:793-891).  nsf is the
+ * naming lemma's conclusion; each case lemma is it at a fixed head, with binv of that head; ns_let_cong takes the bound
+ * expression's own nsf as a premise (the induction's hypothesis).  Each case rewrites B's side into L2's by squiggles
+ * (N1a, N1b and stability are squiggles), so the only typing it owes is L2's side: l2step0_wf on a readback, by unnamek_wf. *)
+define unfold_nsf : nsf{'fs; 't; 's} <-->
+   (l2step{(unname{'fs; 't}, 's)} = decide{bstep{'fs; ('t, 's)}; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}} in (BTerm{0} * Store) + unit)
+
+interactive kids3 :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- length{'st} = 3 in int } -->
+   sequent { <H> >- 'st ~ (hd{'st} :: hd{tl{'st}} :: hd{tl{tl{'st}}} :: nil) }
+
+(* A node that is an expression but not a call passes binv's parts to its kids (a call's function kid is a name, which nmokk
+ * accepts only in call position). *)
+interactive binv_kids 'd 'op :
+   [wf] sequent { <H> >- 'fs in list } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_eop{'op}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; app_op}}} } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{'d; 'op; 'st}}} } -->
+   sequent { <H> >- all_list{'st; t. "assert"{binv{'fs; 't}}} }
+
+interactive ns_ret :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'a :: nil} :: 'k :: nil}}} } -->
+   sequent { <H> >- nsf{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'a :: nil} :: 'k :: nil}; 's} }
+
+interactive ns_app :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; app_op; 'f :: 'v :: nil}}} } -->
+   sequent { <H> >- nsf{'fs; mk_bterm{0; app_op; 'f :: 'v :: nil}; 's} }
+
+interactive ns_if :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}}} } -->
+   sequent { <H> >- nsf{'fs; mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}; 's} }
+
+interactive ns_eff :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'O in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}}} } -->
+   sequent { <H> >- nsf{'fs; mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}; 's} }
+
+interactive ns_let_cong :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'op1 in Operator } -->
+   [wf] sequent { <H> >- 'st1 in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op1}; 'st1} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op1; ret_op}}} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; 'op1; 'st1} :: 'k :: nil}}} } -->
+   sequent { <H> >- all ss: Store. nsf{'fs; mk_bterm{0; 'op1; 'st1}; 'ss} } -->
+   sequent { <H> >- nsf{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; 'op1; 'st1} :: 'k :: nil}; 's} }
+
+interactive ns_other :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; let_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; app_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; if_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; 'op; 'st}}} } -->
+   sequent { <H> >- nsf{'fs; mk_bterm{0; 'op; 'st}; 's} }
+
+(* THE NAMING STATEMENTS, MOVED head 198 below their support (a rule cites only rules declared above it); text unchanged. *)
+(* nm's output is a table of closed atoms and a closed main. *)
+interactive nm_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- spread{nm{'e}; fs, m. "and"{('fs in list{BTerm{0}}); ('m in BTerm{0})}} }
+
+(* (C) THE CHAIN: the source runs through its head chain in |fs| steps to the readback of main, store unchanged. *)
+interactive chain_run :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- spread{nm{'e}; fs, m. l2iter{length{'fs}; ('e, 's)} = inl{(unname{'fs; 'm}, 's)} in (BTerm{0} * Store) + unit} }
+
+(* (N1) THE NAMING LEMMA: readback is a LOCKSTEP bisimulation of bstep{fs} and l2step. *)
+interactive name_step :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- l2step{(unname{'fs; 't}, 's)} = decide{bstep{'fs; ('t, 's)}; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
+(* (N2) bstep preserves the invariant. *)
+interactive binv_step :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- decide{bstep{'fs; ('t, 's)}; c. "and"{(fst{'c} in BTerm{0}); "and"{(snd{'c} in Store); (binv{'fs; fst{'c}} = btrue in bool)}}; x. "true"} }
+
+(* (N3) readback keeps terminality. *)
+interactive name_terminal :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- is_terminal{unname{'fs; 't}} = is_terminal{'t} in bool }
+
+(* (N4) THE NAMED RUN: n steps of B and of L2 from the readback agree, configuration by configuration, and so
+ * do the returned values (a returned atom holds no name, by binv). *)
+interactive name_iter :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- l2iter{'n; (unname{'fs; 't}, 's)} = decide{biter{'fs; 'n; ('t, 's)}; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}} in (BTerm{0} * Store) + unit }
+
+interactive name_run :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- l2run{'n; (unname{'fs; 't}, 's)} = brun{'fs; 'n; ('t, 's)} in BTerm{0} + unit }
+
+(* fo2 yields the invariants that N1-N4 assume. *)
+interactive fo2_inv :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- spread{nm{'e}; fs, m. "and"{(fo2fs{'fs} = btrue in bool); (binv{'fs; 'm} = btrue in bool)}} }
 
 (************************************************************************
  * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named

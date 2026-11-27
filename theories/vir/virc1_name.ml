@@ -31,12 +31,12 @@ define unfold_fidx : fidx{'t} <--> dest_bterm{'t; l, r. 0; d, op, st. vdec{hd{'s
 define unfold_nofun : nofun{'t} <-->
    fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
       ifthenelse{bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}; bfalse;
-         list_ind{'st; btrue; a, tl, rr. band{'h 'a; 'rr}}}}}} 't
+         bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
 
 define unfold_nofn : nofn{'t} <-->
    fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
       ifthenelse{is_same_op{'op; fname_op}; bfalse;
-         list_ind{'st; btrue; a, tl, rr. band{'h 'a; 'rr}}}}}} 't
+         bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
 
 (* Names below n occur ONLY in app function position, and every app calls a name (C2 (a): no function value is
  * stored, returned or passed, and the function position of every call names a function). *)
@@ -45,7 +45,7 @@ define unfold_nmokk : nmokk{'n; 't} <-->
       ifthenelse{is_same_op{'op; fname_op}; bfalse;
       ifthenelse{is_same_op{'op; app_op};
          band{is_fname{hd{'st}}; band{lt_bool{fidx{hd{'st}}; 'n}; 'h hd{tl{'st}}}};
-         list_ind{'st; btrue; a, tl, rr. band{'h 'a; 'rr}}}}}}} 't
+         bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}}} 't
 
 (* The head chain: let f <- ret v in rest, v a lam or fix atom, is lifted to fs as v, and fname{k} replaces f in rest. *)
 define unfold_nmk : nmk{'k; 'e} <-->
@@ -227,11 +227,11 @@ interactive_rw nmk_var {| reduce |} : ('l in nat) --> ('r in nat) --> nmk{'k; va
 interactive_rw nofun_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
    nofun{mk_bterm{'d; 'op; 'st}} <-->
-   ifthenelse{bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}; bfalse; list_ind{'st; btrue; a, tl, rr. band{nofun{'a}; 'rr}}}
+   ifthenelse{bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}; bfalse; bnot{bexists_list{'st; x. bnot{nofun{'x}}}}}
 
 interactive_rw nofn_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
-   nofn{mk_bterm{'d; 'op; 'st}} <--> ifthenelse{is_same_op{'op; fname_op}; bfalse; list_ind{'st; btrue; a, tl, rr. band{nofn{'a}; 'rr}}}
+   nofn{mk_bterm{'d; 'op; 'st}} <--> ifthenelse{is_same_op{'op; fname_op}; bfalse; bnot{bexists_list{'st; x. bnot{nofn{'x}}}}}
 
 interactive_rw nmokk_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
@@ -239,7 +239,7 @@ interactive_rw nmokk_mk {| reduce |} :
    ifthenelse{is_same_op{'op; fname_op}; bfalse;
    ifthenelse{is_same_op{'op; app_op};
       band{is_fname{hd{'st}}; band{lt_bool{fidx{hd{'st}}; 'n}; nmokk{'n; hd{tl{'st}}}}};
-      list_ind{'st; btrue; a, tl, rr. band{nmokk{'n; 'a}; 'rr}}}}
+      bnot{bexists_list{'st; x. bnot{nmokk{'n; 'x}}}}}}
 
 interactive_rw is_fname_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
@@ -332,16 +332,10 @@ interactive_rw unnamek_mk {| reduce |} :
       mk_bterm{'d; 'op; map{x. unnamek{'n; 'fs; 'x}; 'st}}}
 
 (* The predicates are booleans (head 196, stated before any proof). *)
-(* RESTATED before any proof (head 196): an implication whose antecedent is a membership is well-formed only where the
- * membership holds, so the list induction is stated over squiggle disjunctions, which are always types. *)
-interactive band_fold_sq :
-   [wf] sequent { <H> >- 'st in list } -->
-   sequent { <H> >- all_list{'st; t. "or"{('f['t] ~ btrue); ('f['t] ~ bfalse)}} } -->
-   sequent { <H> >- "or"{(list_ind{'st; btrue; a, tl, rr. band{'f['a]; 'rr}} ~ btrue); (list_ind{'st; btrue; a, tl, rr. band{'f['a]; 'rr}} ~ bfalse)} }
-
-interactive nofn_sq : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- "or"{(nofn{'t} ~ btrue); (nofn{'t} ~ bfalse)} }
-interactive nofun_sq : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- "or"{(nofun{'t} ~ btrue); (nofun{'t} ~ bfalse)} }
-
+(* The kids' folds use bexists_list (head 196 RESTATEMENT of nofun/nofn/nmokk/is_flat/all_flat): an induction motive
+ * cannot carry a membership antecedent (in this logic a membership, an assert or a squiggle is a type only where it
+ * holds), and bexists_list_wf2 (itt_list2.ml:1356) gives the fold's wf from an indexed premise, which a bterm_induction
+ * step supplies.  band_fold_wf / band_fold_sq / nofn_sq / nofun_sq are withdrawn unproved. *)
 interactive nofn_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofn{'t} in bool }
 interactive nofun_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofun{'t} in bool }
 interactive nmokk_wf {| intro [] |} : [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nmokk{'n; 't} in bool }
@@ -349,7 +343,7 @@ interactive nmokk_wf {| intro [] |} : [wf] sequent { <H> >- 'n in int } --> [wf]
 (* The kids' nofn fold, read as a list property (head 196, stated before any proof). *)
 interactive nofn_kids :
    [wf] sequent { <H> >- 'st in list{BTerm} } -->
-   sequent { <H> >- "assert"{list_ind{'st; btrue; a, tl, rr. band{nofn{'a}; 'rr}}} } -->
+   sequent { <H> >- "assert"{bnot{bexists_list{'st; x. bnot{nofn{'x}}}}} } -->
    sequent { <H> >- all_list{'st; t. "assert"{nofn{'t}}} }
 
 (* A term with no name reads back to itself. *)
@@ -400,9 +394,9 @@ define unfold_is_flat : is_flat{'t} <-->
               dest_bterm{hd{tl{'st}}; l1, r1. btrue; d1, op1, st1.
                  bnot{bor{is_same_op{'op1; let_op}; is_same_op{'op1; eff_op}}}};
               btrue};
-           list_ind{'st; btrue; a, tl, rr. band{'h 'a; 'rr}}}}}} 't
+           bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
 
-define unfold_all_flat : all_flat{'fs} <--> list_ind{'fs; btrue; a, tl, rr. band{is_flat{'a}; 'rr}}
+define unfold_all_flat : all_flat{'fs} <--> bnot{bexists_list{'fs; x. bnot{is_flat{'x}}}}
 
 (* B configurations read back to L2 configurations. *)
 define unfold_bmap : bmap{'fs; 'p} <--> decide{'p; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}}

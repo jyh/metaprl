@@ -91,18 +91,19 @@ define unfold_nm : nm{'e} <--> nmk{0; 'e}
 (* Entry k: a lam whose body names only functions below k, or a fix whose body (self binder := fname{k}) names only
  * functions up to k; neither body holds a lam or fix. *)
 define unfold_fo2ent : fo2ent{'k; 'a} <-->
-   dest_bterm{'a; l, r. bfalse; d, op, st.
+   band{fnlt{'k; 'a}; dest_bterm{'a; l, r. bfalse; d, op, st.
       ifthenelse{is_same_op{'op; lam_op};
-         band{nofun{hd{tl{'st}}}; band{nmokk{'k; hd{tl{'st}}}; band{fnok{hd{tl{'st}}}; fnlt{'k; 'a}}}};
+         band{nofun{hd{tl{'st}}}; band{nmokk{'k; hd{tl{'st}}}; fnok{hd{tl{'st}}}}};
       ifthenelse{is_same_op{'op; fix_op};
          band{nofun{hd{tl{tl{'st}}}}; band{nmokk{'k +@ 1; subst{hd{tl{tl{'st}}}; fname{'k}}};
-            band{fnok{hd{tl{tl{'st}}}}; band{fnok{subst{hd{tl{tl{'st}}}; fname{'k}}}; fnlt{'k; 'a}}}}};
-         bfalse}}}
+            band{fnok{hd{tl{tl{'st}}}}; fnok{subst{hd{tl{tl{'st}}}; fname{'k}}}}}};
+         bfalse}}}}
 (* RESTATED head 197 before any proof of name_step (FINDING M-S1b-2 (b), pin tn3_fs): the stored body names only
  * functions BELOW k (fnlt), so a fix calls itself only through its self binder, and readback at fuel n >= k + 1 does
  * not depend on n; the bodies' name nodes are well formed (fnok, M-S1b-1), for a fix also after the self substitution
  * (the form the naming lemma substitutes into).  fnlt bounds the WHOLE entry (its type kids too, which readback also
- * maps), for a lam and a fix alike, so a proof reads it from either entry the same way (head 197, before any proof). *)
+ * maps), for a lam and a fix alike; it is the OUTER conjunct, so one band elimination reads it with no kid's wf
+ * (head 197, before any proof that reads it). *)
 
 define unfold_fo2fsk : fo2fsk{'k; 'fs} <-->
    fix{g. lambda{k. lambda{l. list_ind{'l; btrue; a, t, rr. band{fo2ent{'k; 'a}; ('g ('k +@ 1)) 't}}}}} 'k 'fs

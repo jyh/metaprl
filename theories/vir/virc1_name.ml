@@ -38,14 +38,27 @@ define unfold_nofn : nofn{'t} <-->
       ifthenelse{is_same_op{'op; fname_op}; bfalse;
          bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
 
+define unfold_fnlt : fnlt{'k; 't} <-->
+   fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+      band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{lt_bool{vdec{'x}; 'k}}}}; btrue};
+           bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
+(* Every name node in t names a function below k (head 197, before any proof; fnok's shape, a fold). *)
+
 (* Names below n occur ONLY in app function position, and every app calls a name (C2 (a): no function value is
  * stored, returned or passed, and the function position of every call names a function). *)
 define unfold_nmokk : nmokk{'n; 't} <-->
    fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
-      ifthenelse{is_same_op{'op; fname_op}; bfalse;
       ifthenelse{is_same_op{'op; app_op};
-         band{is_fname{hd{'st}}; band{lt_bool{fidx{hd{'st}}; 'n}; 'h hd{tl{'st}}}};
-         bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}}} 't
+         list_ind{'st; bfalse; f, rest, r1. band{is_fname{'f}; band{fnlt{'n; 'f}; list_ind{'rest; bfalse; a, rest2, r2. nofn{'a}}}}};
+      ifthenelse{is_eop{'op}; bnot{bexists_list{'st; x. bnot{'h 'x}}};
+         nofn{'t}}}}}} 't
+(* RESTATED head 197 before any proof of name_step (FINDING M-S1b-2 (a)): the head-196 form recursed into every kid, so
+ * it accepted a call buried in an atom (num_b0{app{fname{0}; lit0}}), which readback changes and aeval returns whole; the
+ * naming lemma would then need readback to commute with aeval, interp, vdec, subst and bind on terms holding names.
+ * Now a call's argument holds no name, an expression node (is_eop) recurses, and any other node (an atom, a type, an
+ * operator, an argument list) holds no name at all; a name node is not eop, so it is rejected there.  The two forms
+ * agree on grammatical L2, where no atom holds a call.  The call test reads its kids by list_ind (total) and bounds the
+ * name by fnlt (no hd of a possibly empty list). *)
 
 (* FINDING M-S1b-1 (head 196, before any proof of N1a): a name node's index is read from its kid by vdec, and a kid that
  * holds a variable changes its index under substitution, so readback does not commute with subst on such terms.
@@ -77,9 +90,17 @@ define unfold_nm : nm{'e} <--> nmk{0; 'e}
  * functions up to k; neither body holds a lam or fix. *)
 define unfold_fo2ent : fo2ent{'k; 'a} <-->
    dest_bterm{'a; l, r. bfalse; d, op, st.
-      ifthenelse{is_same_op{'op; lam_op}; band{nofun{hd{tl{'st}}}; nmokk{'k; hd{tl{'st}}}};
-      ifthenelse{is_same_op{'op; fix_op}; band{nofun{hd{tl{tl{'st}}}}; nmokk{'k +@ 1; subst{hd{tl{tl{'st}}}; fname{'k}}}};
+      ifthenelse{is_same_op{'op; lam_op};
+         band{nofun{hd{tl{'st}}}; band{nmokk{'k; hd{tl{'st}}}; band{fnok{hd{tl{'st}}}; fnlt{'k; hd{tl{'st}}}}}};
+      ifthenelse{is_same_op{'op; fix_op};
+         band{nofun{hd{tl{tl{'st}}}}; band{nmokk{'k +@ 1; subst{hd{tl{tl{'st}}}; fname{'k}}};
+            band{fnok{hd{tl{tl{'st}}}}; band{fnok{subst{hd{tl{tl{'st}}}; fname{'k}}}; fnlt{'k; hd{tl{tl{'st}}}}}}}};
          bfalse}}}
+(* RESTATED head 197 before any proof of name_step (FINDING M-S1b-2 (b), pin tn3_fs): the stored body names only
+ * functions BELOW k (fnlt), so a fix calls itself only through its self binder, and readback at fuel n >= k + 1 does
+ * not depend on n; the bodies' name nodes are well formed (fnok, M-S1b-1), for a fix also after the self substitution
+ * (the form the naming lemma substitutes into).  fnlt is implied by nmokk for a lam and is stated for both, so a proof
+ * reads it from either entry the same way. *)
 
 define unfold_fo2fsk : fo2fsk{'k; 'fs} <-->
    fix{g. lambda{k. lambda{l. list_ind{'l; btrue; a, t, rr. band{fo2ent{'k; 'a}; ('g ('k +@ 1)) 't}}}}} 'k 'fs
@@ -258,10 +279,19 @@ interactive_rw nofn_mk {| reduce |} :
 interactive_rw nmokk_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
    nmokk{'n; mk_bterm{'d; 'op; 'st}} <-->
-   ifthenelse{is_same_op{'op; fname_op}; bfalse;
    ifthenelse{is_same_op{'op; app_op};
-      band{is_fname{hd{'st}}; band{lt_bool{fidx{hd{'st}}; 'n}; nmokk{'n; hd{tl{'st}}}}};
-      bnot{bexists_list{'st; x. bnot{nmokk{'n; 'x}}}}}}
+      list_ind{'st; bfalse; f, rest, r1. band{is_fname{'f}; band{fnlt{'n; 'f}; list_ind{'rest; bfalse; a, rest2, r2. nofn{'a}}}}};
+   ifthenelse{is_eop{'op}; bnot{bexists_list{'st; x. bnot{nmokk{'n; 'x}}}};
+      nofn{mk_bterm{'d; 'op; 'st}}}}
+(* RESTATED head 197 with nmokk (M-S1b-2 (a)), before any proof of the new form. *)
+
+interactive_rw fnlt_var {| reduce |} : ('l in nat) --> ('r in nat) --> fnlt{'k; var{'l; 'r}} <--> btrue
+
+interactive_rw fnlt_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   fnlt{'k; mk_bterm{'d; 'op; 'st}} <-->
+   band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{lt_bool{vdec{'x}; 'k}}}}; btrue}; bnot{bexists_list{'st; x. bnot{fnlt{'k; 'x}}}}}
+(* head 197, stated before any proof (fnok_var / fnok_mk's shape). *)
 
 interactive_rw is_fname_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
@@ -360,6 +390,7 @@ interactive_rw unnamek_mk {| reduce |} :
  * step supplies.  band_fold_wf / band_fold_sq / nofn_sq / nofun_sq are withdrawn unproved. *)
 interactive nvz_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nvz{'t} in bool }
 interactive fnok_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- fnok{'t} in bool }
+interactive fnlt_wf {| intro [] |} : [wf] sequent { <H> >- 'k in int } --> [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- fnlt{'k; 't} in bool }
 
 (* The kids lemma for any boolean predicate (nofn_kids generalized; head 196, stated before any proof). *)
 interactive bex_kids :

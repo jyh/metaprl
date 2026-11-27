@@ -694,6 +694,48 @@ interactive aeval2_vatom 'a :
    sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
    sequent { <H> >- "assert"{vatom{'v}} }
 
+(* L7c plumbing (head 193, stated before any proof): a decide that is true on every inr, closed through effop's shapes (exact
+ * arity list matches, an if, a decide on an A + unit), and effop's three result values (capv, venc, a_unit) are atoms. *)
+interactive l1of_vd :
+   [wf] sequent { <H> >- 'vs in list{BTerm} } -->
+   sequent { <H>; a: BTerm >- "assert"{decide{'F['a]; rs. 'R['rs]; x. btrue}} } -->
+   sequent { <H> >- "assert"{decide{l1of{'vs; a. 'F['a]}; rs. 'R['rs]; x. btrue}} }
+
+interactive l2of_vd :
+   [wf] sequent { <H> >- 'vs in list{BTerm} } -->
+   sequent { <H>; a: BTerm; b: BTerm >- "assert"{decide{'F['a; 'b]; rs. 'R['rs]; x. btrue}} } -->
+   sequent { <H> >- "assert"{decide{l2of{'vs; a, b. 'F['a; 'b]}; rs. 'R['rs]; x. btrue}} }
+
+interactive l3of_vd :
+   [wf] sequent { <H> >- 'vs in list{BTerm} } -->
+   sequent { <H>; a: BTerm; b: BTerm; c: BTerm >- "assert"{decide{'F['a; 'b; 'c]; rs. 'R['rs]; x. btrue}} } -->
+   sequent { <H> >- "assert"{decide{l3of{'vs; a, b, c. 'F['a; 'b; 'c]}; rs. 'R['rs]; x. btrue}} }
+
+interactive vd_ite :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- "assert"{decide{'X; rs. 'R['rs]; x. btrue}} } -->
+   sequent { <H> >- "assert"{decide{'Y; rs. 'R['rs]; x. btrue}} } -->
+   sequent { <H> >- "assert"{decide{ifthenelse{'b; 'X; 'Y}; rs. 'R['rs]; x. btrue}} }
+
+interactive vd_dec 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'X in 'A + unit } -->
+   sequent { <H>; u: 'A >- "assert"{decide{'P['u]; rs. 'R['rs]; x. btrue}} } -->
+   sequent { <H> >- "assert"{decide{decide{'X; u. 'P['u]; w. inr{it}}; rs. 'R['rs]; x. btrue}} }
+
+interactive capv_vatom :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- "assert"{vatom{capv{'p}}} }
+
+interactive unit_vatom :
+   sequent { <H> >- "assert"{vatom{a_unit}} }
+
+interactive effop_vd :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{decide{effop{'o; 'vs; 's}; rs. vatom{fst{'rs}}; x. btrue}} }
+
 interactive effop_vatom 'o 'vs 's :
    [wf] sequent { <H> >- 'o in Operator } -->
    [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->

@@ -1046,6 +1046,10 @@ define unfold_relc : relc{'c; 'd} <-->
    "and"{(fst{'c} in BTerm{0}); "and"{(fst{'d} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; fst{'d}}); (snd{'c} = snd{'d} in Store)}}}
 define unfold_itrel : itrel{'p; 'q} <--> decide{'p; c. decide{'q; d. relc{'c; 'd}; z. void}; z. decide{'q; d. void; z. "true"}}
 
+interactive rv0_wf :
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- rv{'t} in BTerm{0} + unit }
+
 interactive rv_nt :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- "assert"{bnot{is_terminal{'t}}} } -->

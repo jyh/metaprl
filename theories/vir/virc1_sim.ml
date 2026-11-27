@@ -126,6 +126,11 @@ interactive_rw aeval_fix_rw : ('d in nat) --> ('L in list) --> aeval{mk_bterm{'d
 
 (* aeval's prim case, by level (head 190): the rest node (level 3) and the args node (level 2), each with the mu-IH
  * below its own node as a premise (the mu_ih_kids form: mu{node} <= m+1, the IH at <= m); aeval_anfk1's prim leaf applies prim_args after one case split on the op node. *)
+(* The IH premise of mu_ih_kids for the bound itself (prim_args reads mu{kid} <= m+1 off it). *)
+interactive mu_le_succ :
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => mu{'t} <= 'm +@ 1) }
+
 interactive prim_rest 'm :
    [wf] sequent { <H> >- 'm in nat } -->
    [wf] sequent { <H> >- 'p in Operator } -->

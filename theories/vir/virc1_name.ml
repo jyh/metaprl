@@ -596,6 +596,73 @@ interactive effop_nofn :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- "assert"{decide{effop{'o; 'vs; 's}; rs. nofn{fst{'rs}}; x. btrue}} }
 
+(* NAME_STEP'S SUPPORT (head 198, stated before any proof).  The naming lemma's conclusion is an equality in
+ * (BTerm{0} * Store) + unit, so both sides must be typed: readback of a term whose names are in range (unnamek_wf), and
+ * B's step on a term that nmokk accepts (bstep0_wf, through bapp0_wf).  nmokk bounds every name (nmokk_fnlt).  An atom
+ * position that nmokk accepts is an expression node, which aeval2 rejects before and after readback (aeval2_eop), or
+ * holds no name (aeval2_nmokk, aeval2_unname). *)
+interactive nofn_fnlt :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- "assert"{fnlt{'k; 't}} }
+
+interactive nmokk_fnlt :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nmokk{'k; 't}} } -->
+   sequent { <H> >- "assert"{fnlt{'k; 't}} }
+
+interactive unnamek_wf :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 't}} } -->
+   sequent { <H> >- unnamek{'n; 'fs; 't} in BTerm{bdepth{'t}} }
+
+interactive bapp0_wf :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   sequent { <H> >- 0 <= 'k } -->
+   sequent { <H> >- 'k < length{'fs} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bapp{'fs; 'k; 'v} in BTerm{0} + unit }
+
+interactive bstep0_wf :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{nmokk{length{'fs}; 't}} } -->
+   sequent { <H> >- bstep{'fs; ('t, 's)} in (BTerm{0} * Store) + unit }
+
+interactive eop_not_fname :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   sequent { <H> >- "assert"{is_eop{'op}} } -->
+   sequent { <H> >- is_same_op{'op; fname_op} ~ bfalse }
+
+interactive aeval2_eop :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_eop{'op}} } -->
+   sequent { <H> >- aeval2{mk_bterm{'d; 'op; 'st}} ~ inr{it} }
+
+interactive aeval2_nmokk 'k :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- "assert"{nmokk{'k; 'a}} } -->
+   sequent { <H> >- "assert"{decide{aeval2{'a}; v. nofn{'v}; x. btrue}} }
+
+interactive aeval2_unname :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- "assert"{nmokk{length{'fs}; 'a}} } -->
+   sequent { <H> >- aeval2{unnamek{'n; 'fs; 'a}} ~ aeval2{'a} }
+
 (************************************************************************
  * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named
  * run returns the source's value; a program that returns a function is REJECTED.

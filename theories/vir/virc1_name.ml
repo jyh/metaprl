@@ -319,10 +319,6 @@ interactive_rw bstep_if_rw :
 
 interactive_rw bstep_var : ('l in nat) --> ('r in nat) --> bstep{'fs; (var{'l; 'r}, 's)} <--> inr{it}
 
-(* Numerals are closed terms (virl4_prog.ml:198,200's statements, local to this module; head 196, before any proof). *)
-interactive numz0_bt {| intro [] |} : sequent { <H> >- num_z in BTerm{0} }
-interactive numb10_bt {| intro [] |} : [wf] sequent { <H> >- 'n in BTerm{0} } --> sequent { <H> >- num_b1{'n} in BTerm{0} }
-
 (* fo2fsk on a list (head 196, stated before any proof). *)
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue
 interactive_rw fo2fsk_cons {| reduce |} : fo2fsk{'k; 'a :: 'l} <--> band{fo2ent{'k; 'a}; fo2fsk{'k +@ 1; 'l}}

@@ -415,6 +415,18 @@ interactive_rw l2step_eff_rw :
    dest_bterm{'O; l2, r2. inr{it}; d2, o, st2.
       decide{argev{'al}; vs. decide{effop{'o; 'vs; 's}; rs. inl{(subst{'k; fst{'rs}}, snd{'rs})}; x. inr{it}}; x. inr{it}}}
 
+(* l2step at a closed app node and at a closed if node, one unrolling (head 194, stated before their proofs, for anf_step's
+ * S-APP and S-IF; the let and eff forms above are the template). *)
+interactive_rw l2step_app_rw :
+   ('f in BTerm) --> ('v in BTerm) --> (compatible_shapes{0; shape{app_op}; 'f :: 'v :: nil}) -->
+   l2step{(mk_bterm{0; app_op; 'f :: 'v :: nil}, 's)} <-->
+   decide{aeval2{'f}; fv. decide{aeval2{'v}; vv. decide{app_val{'fv; 'vv}; e1. inl{('e1, 's)}; x. inr{it}}; x. inr{it}}; x. inr{it}}
+
+interactive_rw l2step_if_rw :
+   ('a in BTerm) --> ('b1 in BTerm) --> ('b2 in BTerm) --> (compatible_shapes{0; shape{if_op}; 'a :: 'b1 :: 'b2 :: nil}) -->
+   l2step{(mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}, 's)} <-->
+   decide{aeval2{'a}; v. ifthenelse{is_true{'v}; inl{('b1, 's)}; ifthenelse{is_false{'v}; inl{('b2, 's)}; inr{it}}}; x. inr{it}}
+
 (* A depth-1 let node under one substitution (the rotation's continuation after its outer bound steps by ret). *)
 interactive subst_let1 :
    [wf] sequent { <H> >- 'A in BTerm } -->

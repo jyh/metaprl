@@ -424,6 +424,20 @@ interactive subst_let1 :
    sequent { <H> >- compatible_shapes{1; shape{let_op}; 'A :: 'B :: 'C :: nil} } -->
    sequent { <H> >- subst{mk_bterm{1; let_op; 'A :: 'B :: 'C :: nil}; 'v} ~ mk_bterm{0; let_op; subst{'A; 'v} :: subst{'B; 'v} :: subst{'C; 'v} :: nil} }
 
+
+(* STEP-PLAN L5, THE ROTATION (head 191, stated before any proof): if a closed let whose bound is a let steps, so does its
+ * rotation (anfk_mk's at d = 0), to a term with the same flattening and the same store. *)
+interactive rot_let_step :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b2 in BTerm{1} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: mk_bterm{0; let_op; 'T1 :: 'b1 :: 'b2 :: nil} :: 'k :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(mk_bterm{0; let_op; 'T1 :: 'b1 :: mk_bterm{0 +@ 1; let_op; wk{0; 'T} :: 'b2 :: wk{0; 'k} :: nil} :: nil}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
 (* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->

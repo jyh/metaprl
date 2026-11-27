@@ -40,9 +40,11 @@ define unfold_nofn : nofn{'t} <-->
 
 define unfold_fnlt : fnlt{'k; 't} <-->
    fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
-      band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{lt_bool{vdec{'x}; 'k}}}}; btrue};
+      band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{band{ge_bool{vdec{'x}; 0}; lt_bool{vdec{'x}; 'k}}}}}; btrue};
            bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
-(* Every name node in t names a function below k (head 197, before any proof; fnok's shape, a fold). *)
+(* Every name node in t names a function in [0, k) (head 197, before any proof; fnok's shape, a fold).  RESTATED head 197
+ * before any proof that uses it: the lower bound 0 (a negative index read nth{fs; -1}); ge_bool, not bnot{lt_bool}, which
+ * reduceC folds into ge_bool before it reduces the comparison. *)
 
 (* Names below n occur ONLY in app function position, and every app calls a name (C2 (a): no function value is
  * stored, returned or passed, and the function position of every call names a function). *)
@@ -91,16 +93,16 @@ define unfold_nm : nm{'e} <--> nmk{0; 'e}
 define unfold_fo2ent : fo2ent{'k; 'a} <-->
    dest_bterm{'a; l, r. bfalse; d, op, st.
       ifthenelse{is_same_op{'op; lam_op};
-         band{nofun{hd{tl{'st}}}; band{nmokk{'k; hd{tl{'st}}}; band{fnok{hd{tl{'st}}}; fnlt{'k; hd{tl{'st}}}}}};
+         band{nofun{hd{tl{'st}}}; band{nmokk{'k; hd{tl{'st}}}; band{fnok{hd{tl{'st}}}; fnlt{'k; 'a}}}};
       ifthenelse{is_same_op{'op; fix_op};
          band{nofun{hd{tl{tl{'st}}}}; band{nmokk{'k +@ 1; subst{hd{tl{tl{'st}}}; fname{'k}}};
-            band{fnok{hd{tl{tl{'st}}}}; band{fnok{subst{hd{tl{tl{'st}}}; fname{'k}}}; fnlt{'k; hd{tl{tl{'st}}}}}}}};
+            band{fnok{hd{tl{tl{'st}}}}; band{fnok{subst{hd{tl{tl{'st}}}; fname{'k}}}; fnlt{'k; 'a}}}}};
          bfalse}}}
 (* RESTATED head 197 before any proof of name_step (FINDING M-S1b-2 (b), pin tn3_fs): the stored body names only
  * functions BELOW k (fnlt), so a fix calls itself only through its self binder, and readback at fuel n >= k + 1 does
  * not depend on n; the bodies' name nodes are well formed (fnok, M-S1b-1), for a fix also after the self substitution
- * (the form the naming lemma substitutes into).  fnlt is implied by nmokk for a lam and is stated for both, so a proof
- * reads it from either entry the same way. *)
+ * (the form the naming lemma substitutes into).  fnlt bounds the WHOLE entry (its type kids too, which readback also
+ * maps), for a lam and a fix alike, so a proof reads it from either entry the same way (head 197, before any proof). *)
 
 define unfold_fo2fsk : fo2fsk{'k; 'fs} <-->
    fix{g. lambda{k. lambda{l. list_ind{'l; btrue; a, t, rr. band{fo2ent{'k; 'a}; ('g ('k +@ 1)) 't}}}}} 'k 'fs
@@ -290,7 +292,7 @@ interactive_rw fnlt_var {| reduce |} : ('l in nat) --> ('r in nat) --> fnlt{'k; 
 interactive_rw fnlt_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
    fnlt{'k; mk_bterm{'d; 'op; 'st}} <-->
-   band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{lt_bool{vdec{'x}; 'k}}}}; btrue}; bnot{bexists_list{'st; x. bnot{fnlt{'k; 'x}}}}}
+   band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{band{ge_bool{vdec{'x}; 0}; lt_bool{vdec{'x}; 'k}}}}}; btrue}; bnot{bexists_list{'st; x. bnot{fnlt{'k; 'x}}}}}
 (* head 197, stated before any proof (fnok_var / fnok_mk's shape). *)
 
 interactive_rw is_fname_mk {| reduce |} :

@@ -331,6 +331,12 @@ interactive_rw unnamek_mk {| reduce |} :
       ifthenelse{beq_int{'n; 0}; mk_bterm{'d; 'op; 'st}; bind{'d; unnamek{'n -@ 1; 'fs; nth{'fs; vdec{hd{'st}}}}}};
       mk_bterm{'d; 'op; map{x. unnamek{'n; 'fs; 'x}; 'st}}}
 
+(* The kids' nofn fold, read as a list property (head 196, stated before any proof). *)
+interactive nofn_kids :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- "assert"{list_ind{'st; btrue; a, tl, rr. band{nofn{'a}; 'rr}}} } -->
+   sequent { <H> >- all_list{'st; t. "assert"{nofn{'t}}} }
+
 (* A term with no name reads back to itself. *)
 interactive unnamek_nofn :
    [wf] sequent { <H> >- 'n in nat } -->

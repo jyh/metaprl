@@ -138,6 +138,13 @@ interactive fname_bt {| intro [] |} :
    [wf] sequent { <H> >- 'k in nat } -->
    sequent { <H> >- fname{'k} in BTerm{0} }
 
+(* A name is depth 0 (capv's l3_bdepth_capv, virl3_eq.ml:82; head 196, stated before any proof). *)
+interactive fname_bd :
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- bdepth{fname{'k}} = 0 in int }
+
+interactive_rw fname_bdepth {| reduce |} : ('k in nat) --> bdepth{fname{'k}} <--> 0
+
 (* nm's output is a table of closed atoms and a closed main. *)
 interactive nm_wf :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
@@ -236,8 +243,10 @@ interactive_rw fidx_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
    fidx{mk_bterm{'d; 'op; 'st}} <--> vdec{hd{'st}}
 
-(* nmk: the chain step (a let whose bound expression is ret of a lam or fix atom), and the stop cases. *)
-interactive_rw nmk_chain {| reduce |} :
+(* nmk: the chain step (a let whose bound expression is ret of a lam or fix atom), and the stop cases.
+ * The four cases with a boolean premise are NOT in the reduce resource: nmk_chain and nmk_let_retv share a redex, and
+ * reduceC took the one whose premise is false (probe p4, head 196). They are applied by name. *)
+interactive_rw nmk_chain :
    ('d in nat) --> ('d1 in nat) --> ('d2 in nat) --> ('op2 in Operator) --> ('k in nat) -->
    ('ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil in list{BTerm}) -->
    (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}) -->
@@ -247,13 +256,13 @@ interactive_rw nmk_chain {| reduce |} :
    nmk{'k; mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}} <-->
    spread{nmk{'k +@ 1; subst{'e2; fname{'k}}}; fs, m. (mk_bterm{'d2; 'op2; 'st2} :: 'fs, 'm)}
 
-interactive_rw nmk_nolet {| reduce |} :
+interactive_rw nmk_nolet :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
    (is_same_op{'op; let_op} = bfalse in bool) -->
    nmk{'k; mk_bterm{'d; 'op; 'st}} <--> (nil, mk_bterm{'d; 'op; 'st})
 
 (* A let whose bound expression is a node other than ret ends the chain. *)
-interactive_rw nmk_let_nret {| reduce |} :
+interactive_rw nmk_let_nret :
    ('d in nat) --> ('d1 in nat) --> ('op1 in Operator) -->
    ('ty :: mk_bterm{'d1; 'op1; 'st1} :: 'e2 :: nil in list{BTerm}) --> (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; 'op1; 'st1} :: 'e2 :: nil}) -->
    ('st1 in list{BTerm}) --> (compatible_shapes{'d1; shape{'op1}; 'st1}) -->
@@ -262,7 +271,7 @@ interactive_rw nmk_let_nret {| reduce |} :
    (nil, mk_bterm{'d; let_op; 'ty :: mk_bterm{'d1; 'op1; 'st1} :: 'e2 :: nil})
 
 (* A let of ret of an atom that is not a lam or fix ends the chain. *)
-interactive_rw nmk_let_retv {| reduce |} :
+interactive_rw nmk_let_retv :
    ('d in nat) --> ('d1 in nat) --> ('d2 in nat) --> ('op2 in Operator) -->
    ('ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil in list{BTerm}) -->
    (compatible_shapes{'d; shape{let_op}; 'ty :: mk_bterm{'d1; ret_op; mk_bterm{'d2; 'op2; 'st2} :: nil} :: 'e2 :: nil}) -->

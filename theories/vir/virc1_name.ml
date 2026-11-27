@@ -402,6 +402,12 @@ interactive unnamek_bindn_nofn :
    sequent { <H> >- "assert"{nofn{'t}} } -->
    sequent { <H> >- unnamek{'n; 'fs; bind{'r; 't}} ~ bind{'r; 't} }
 
+(* subst through d outer binders at a variable count (reduce_bindn_subst wants 'n +@ 1): N1a's name case, where the
+ * readback bind{d; ...} of a name node meets the substitution.  Head 197, stated before any proof. *)
+interactive_rw subst_bindn_num :
+   ('d in nat) --> (1 <= 'd) -->
+   subst{bind{'d; 'u}; 'v} <--> bind{'d -@ 1; 'u}
+
 (* N1a: readback commutes with substituting a closed value. *)
 interactive unnamek_subst :
    [wf] sequent { <H> >- 'n in nat } -->

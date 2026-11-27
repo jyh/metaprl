@@ -50,13 +50,13 @@ define unfold_nmokk : nmokk{'n; 't} <-->
 (* FINDING M-S1b-1 (head 196, before any proof of N1a): a name node's index is read from its kid by vdec, and a kid that
  * holds a variable changes its index under substitution, so readback does not commute with subst on such terms.
  * compile1 and bstep never make one (every name is the closed fname{k} substituted in), so the B invariant gains fnok:
- * every name node's kid has no variable node (nvz). *)
+ * every kid of a name node has no variable node (nvz; a fold, so no hd of a possibly empty list: RESTATED head 196). *)
 define unfold_nvz : nvz{'t} <-->
    fix{h. lambda{t. dest_bterm{'t; l, r. bfalse; d, op, st. bnot{bexists_list{'st; x. bnot{'h 'x}}}}}} 't
 
 define unfold_fnok : fnok{'t} <-->
    fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
-      band{ifthenelse{is_same_op{'op; fname_op}; nvz{hd{'st}}; btrue}; bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
+      band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{nvz{'x}}}}; btrue}; bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
 
 (* The head chain: let f <- ret v in rest, v a lam or fix atom, is lifted to fs as v, and fname{k} replaces f in rest. *)
 define unfold_nmk : nmk{'k; 'e} <-->
@@ -244,7 +244,7 @@ interactive_rw nvz_mk {| reduce |} :
 
 interactive_rw fnok_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
-   fnok{mk_bterm{'d; 'op; 'st}} <--> band{ifthenelse{is_same_op{'op; fname_op}; nvz{hd{'st}}; btrue}; bnot{bexists_list{'st; x. bnot{fnok{'x}}}}}
+   fnok{mk_bterm{'d; 'op; 'st}} <--> band{ifthenelse{is_same_op{'op; fname_op}; bnot{bexists_list{'st; x. bnot{nvz{'x}}}}; btrue}; bnot{bexists_list{'st; x. bnot{fnok{'x}}}}}
 
 interactive_rw nofun_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
@@ -358,6 +358,16 @@ interactive_rw unnamek_mk {| reduce |} :
  * cannot carry a membership antecedent (in this logic a membership, an assert or a squiggle is a type only where it
  * holds), and bexists_list_wf2 (itt_list2.ml:1356) gives the fold's wf from an indexed premise, which a bterm_induction
  * step supplies.  band_fold_wf / band_fold_sq / nofn_sq / nofun_sq are withdrawn unproved. *)
+interactive nvz_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nvz{'t} in bool }
+interactive fnok_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- fnok{'t} in bool }
+
+(* The kids lemma for any boolean predicate (nofn_kids generalized; head 196, stated before any proof). *)
+interactive bex_kids :
+   [wf] sequent { <H> >- 'st in list } -->
+   [wf] sequent { <H>; i: Index{'st} >- 'f[nth{'st; 'i}] in bool } -->
+   sequent { <H> >- "assert"{bnot{bexists_list{'st; x. bnot{'f['x]}}}} } -->
+   sequent { <H> >- all_list{'st; t. "assert"{'f['t]}} }
+
 interactive nofn_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofn{'t} in bool }
 interactive nofun_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofun{'t} in bool }
 interactive nmokk_wf {| intro [] |} : [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nmokk{'n; 't} in bool }

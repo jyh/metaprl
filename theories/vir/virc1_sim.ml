@@ -91,6 +91,44 @@ interactive interp_res :
    [wf] sequent { <H> >- 'v2 in BTerm } -->
    sequent { <H> >- decide{interp{'p; 'v1; 'v2}; v. inl{anfk{1; 'v}}; x. inr{it}} ~ interp{'p; 'v1; 'v2} }
 
+(* aeval at a node, one step: the kids' bind wrappers removed (compat), the recursive calls still aeval. *)
+interactive aeval_wf_i {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- aeval{'t} in BTerm + unit }
+
+interactive_rw dest_mk_rw :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   dest_bterm{mk_bterm{'d; 'op; 'st}; l, r. 'A['l; 'r]; d, op, st. 'B['d; 'op; 'st]} <--> 'B['d; 'op; 'st]
+
+interactive_rw aeval_mk_rw :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   aeval{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_num_op{'op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; true_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; false_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; lam_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; fix_op}; inl{mk_bterm{'d; 'op; 'st}};
+      ifthenelse{is_same_op{'op; prim_op};
+         dest_bterm{hd{'st}; l1, r1. inr{it}; d1, p, st1.
+         dest_bterm{hd{tl{'st}}; l2, r2. inr{it}; d2, c1, as1.
+            ifthenelse{is_same_op{'c1; cons_op};
+            decide{aeval{hd{'as1}}; v1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{aeval{hd{'as2}}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}}; inr{it}}}};
+      inr{it}}}}}}}
+
+(* A lam or fix node is its own value, whatever its kids (no compat: the prim branch is never reached). *)
+interactive_rw aeval_lam_rw : ('d in nat) --> ('L in list) --> aeval{mk_bterm{'d; lam_op; 'L}} <--> inl{mk_bterm{'d; lam_op; 'L}}
+interactive_rw aeval_fix_rw : ('d in nat) --> ('L in list) --> aeval{mk_bterm{'d; fix_op; 'L}} <--> inl{mk_bterm{'d; fix_op; 'L}}
+
+(* The general form, at every term: by mu induction (aeval recurses into a grandchild and a great-grandchild). *)
+interactive aeval_anfk1 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- aeval{anfk{1; 't}} ~ decide{aeval{'t}; v. inl{anfk{1; 'v}}; x. inr{it}} }
+
 (* aeval2 commutes with anfv: an atom's value, flattened, is the flattened atom's value. *)
 interactive aeval2_anfv :
    [wf] sequent { <H> >- 'a in BTerm{0} } -->

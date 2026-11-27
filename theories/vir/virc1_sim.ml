@@ -11,6 +11,7 @@
  *)
 extends Virc1_lem
 extends Virl2_step
+extends Virl2_tot
 
 open Basic_tactics
 

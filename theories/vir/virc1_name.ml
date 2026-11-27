@@ -118,10 +118,16 @@ define unfold_fo2 : fo2{'e} <--> band{nofn{'e}; spread{nm{'e}; fs, m. band{fo2fs
 
 (* A call through the table. *)
 define unfold_bapp : bapp{'fs; 'k; 'v} <-->
-   dest_bterm{nth{'fs; 'k}; l, r. inr{it}; d, op, st.
-      ifthenelse{is_same_op{'op; lam_op}; inl{subst{hd{tl{'st}}; 'v}};
-      ifthenelse{is_same_op{'op; fix_op}; inl{subst{subst{hd{tl{tl{'st}}}; fname{'k}}; 'v}};
-         inr{it}}}}
+   ifthenelse{band{ge_bool{'k; 0}; lt_bool{'k; length{'fs}}};
+      dest_bterm{nth{'fs; 'k}; l, r. inr{it}; d, op, st.
+         ifthenelse{is_same_op{'op; lam_op}; inl{subst{hd{tl{'st}}; 'v}};
+         ifthenelse{is_same_op{'op; fix_op}; inl{subst{subst{hd{tl{tl{'st}}}; fname{'k}}; 'v}};
+            inr{it}}}};
+      inr{it}}
+(* RESTATED head 198 (M-S1b-3), before any proof that unfolds it but bapp0_wf's (re-proved under this form): a call whose
+ * index is out of range is stuck (inr).  nth{fs; k} is not typed there, so without the guard B's step is typed only on
+ * terms whose names are in range, and every lemma about it would carry nmokk; with it, bstep is total on closed terms
+ * (bstep0_wf), as l2step is.  On a term binv accepts every name is in range, so the guard reads true and B is unchanged. *)
 
 (* B's step: l2step (virl2_step.ml:69) verbatim, but for the app case's first test. *)
 define unfold_bstep : bstep{'fs; 'c} <-->
@@ -605,7 +611,7 @@ interactive effop_nofn :
 
 (* NAME_STEP'S SUPPORT (head 198, stated before any proof).  The naming lemma's conclusion is an equality in
  * (BTerm{0} * Store) + unit, so both sides must be typed: readback of a term whose names are in range (unnamek_wf), and
- * B's step on a term that nmokk accepts (bstep0_wf, through bapp0_wf).  nmokk bounds every name (nmokk_fnlt).  An atom
+ * B's step (bstep0_wf, total on closed terms by bapp's range guard, M-S1b-3).  nmokk bounds every name (nmokk_fnlt).  An atom
  * position that nmokk accepts is an expression node, which aeval2 rejects before and after readback (aeval2_eop), or
  * holds no name (aeval2_nmokk, aeval2_unname). *)
 interactive nofn_fnlt :
@@ -648,8 +654,6 @@ interactive appg0_wf :
 interactive bapp0_wf :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
    [wf] sequent { <H> >- 'k in int } -->
-   sequent { <H> >- 0 <= 'k } -->
-   sequent { <H> >- 'k < length{'fs} } -->
    [wf] sequent { <H> >- 'v in BTerm{0} } -->
    sequent { <H> >- bapp{'fs; 'k; 'v} in BTerm{0} + unit }
 
@@ -657,8 +661,8 @@ interactive bstep0_wf :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
    [wf] sequent { <H> >- 't in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- "assert"{nmokk{length{'fs}; 't}} } -->
    sequent { <H> >- bstep{'fs; ('t, 's)} in (BTerm{0} * Store) + unit }
+(* RESTATED head 198 with M-S1b-3 (bapp's range guard), before any proof: no nmokk premise; bapp0_wf no index bounds. *)
 
 interactive aeval2_eop :
    [wf] sequent { <H> >- 'd in nat } -->

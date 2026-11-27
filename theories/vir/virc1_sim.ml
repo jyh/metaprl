@@ -1068,6 +1068,11 @@ interactive step_rel :
    sequent { <H> >- anfk{0; 'x} ~ anfk{0; 'y} } -->
    sequent { <H> >- itrel{l2step{('x, 's)}; l2step{('y, 's)}} }
 
+(* virl2_rules' iter2_succ, BY COPY (virl2_rules is not an ancestor here; the L5 A4 practice): the iteration at n + 1. *)
+interactive_rw l2iter_succ1 :
+   ('n in nat) -->
+   l2iter{'n +@ 1; 'c} <--> decide{l2iter{'n; 'c}; c1. ifthenelse{is_terminal{fst{'c1}}; inl{'c1}; l2step{'c1}}; x. inr{it}}
+
 interactive iter_rel :
    [wf] sequent { <H> >- 'n in nat } -->
    [wf] sequent { <H> >- 'x in BTerm{0} } -->

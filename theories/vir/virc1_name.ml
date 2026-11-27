@@ -480,8 +480,9 @@ interactive unnamek_subst :
 (* vdec through outer binders, and a name read back under r binders (head 197, stated before any proof): N1b's var case. *)
 interactive vdec_bindn :
    [wf] sequent { <H> >- 'r in nat } -->
-   [wf] sequent { <H> >- 'x in BTerm } -->
-   sequent { <H> >- vdec{bind{'r; 'x}} ~ vdec{'x} }
+   [wf] sequent { <H> >- 'u in BTerm } -->
+   sequent { <H> >- vdec{bind{'r; 'u}} ~ vdec{'u} }
+(* (the variable is 'u, not 'x: a toploop instance of bind{'r; 'x} displays and matches as B^x:r. x) *)
 
 interactive unnamek_bindn_fname :
    [wf] sequent { <H> >- 'n in nat } -->

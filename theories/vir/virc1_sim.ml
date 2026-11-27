@@ -425,6 +425,13 @@ interactive subst_let1 :
    sequent { <H> >- subst{mk_bterm{1; let_op; 'A :: 'B :: 'C :: nil}; 'v} ~ mk_bterm{0; let_op; subst{'A; 'v} :: subst{'B; 'v} :: subst{'C; 'v} :: nil} }
 
 
+(* A union result split at any left type (Virl2_sem's union_split_t is not an ancestor here); rot_let_step splits
+ * aeval2 at BTerm and l2step at BTerm{0} * Store (head 192, stated before any proof). *)
+interactive union_split_a 'A :
+   [wf] sequent { <H> >- 'A Type } -->
+   [wf] sequent { <H> >- 'x in 'A + unit } -->
+   sequent { <H> >- (exst t: 'A. 'x = inl{'t} in 'A + unit) or (exst u: unit. 'x = inr{'u} in 'A + unit) }
+
 (* STEP-PLAN L5, THE ROTATION (head 191, stated before any proof): if a closed let whose bound is a let steps, so does its
  * rotation (anfk_mk's at d = 0), to a term with the same flattening and the same store. *)
 interactive rot_let_step :

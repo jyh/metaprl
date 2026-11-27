@@ -200,3 +200,18 @@ interactive fo2_inv :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- fo2{'e} = btrue in bool } -->
    sequent { <H> >- spread{nm{'e}; fs, m. "and"{(fo2fs{'fs} = btrue in bool); (binv{'fs; 'm} = btrue in bool)}} }
+
+(************************************************************************
+ * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named
+ * run returns the source's value; a program that returns a function is REJECTED.
+ *)
+define unfold_tn1 : tn1 <-->
+   e_let{ty_arrow{ty_int; ty_int}; e_ret{a_fix{ty_int; ty_int; f, x. e_if{a_true; e_ret{'x}; e_app{'f; 'x}}}};
+      g. e_let{ty_int; e_app{'g; lit1}; y. e_ret{'y}}}
+
+define unfold_tn2 : tn2 <--> e_let{ty_arrow{ty_int; ty_int}; e_ret{a_lam{ty_int; x. e_ret{'x}}}; f. e_ret{'f}}
+
+interactive tn1_fo2 : sequent { <H> >- fo2{tn1} = btrue in bool }
+interactive tn2_fo2 : sequent { <H> >- fo2{tn2} = bfalse in bool }
+interactive tn1_src : sequent { <H> >- l2run{5; (tn1, st0)} = inl{lit1} in BTerm{0} + unit }
+interactive tn1_b : sequent { <H> >- spread{nm{tn1}; fs, m. brun{'fs; 5; ('m, st0)}} = inl{lit1} in BTerm{0} + unit }

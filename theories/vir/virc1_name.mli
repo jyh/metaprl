@@ -22,3 +22,5 @@ declare biter{'fs; 'n; 'c}
 declare brun{'fs; 'n; 'c}
 declare unnamek{'n; 'fs; 't}
 declare unname{'fs; 't}
+declare tn1
+declare tn2

@@ -1040,6 +1040,42 @@ interactive anf_stuck :
    sequent { <H> >- l2step{('e, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- l2step{(anfk{0; 'e}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
 
+(* STEP-PLAN head 195, anf_run (stated before any proof): the two runs carry SAME FLATTENING and the same store. *)
+define unfold_rv : rv{'t} <--> dest_bterm{'t; l, r. inr{it}; d, op, st. ifthenelse{is_same_op{'op; ret_op}; aeval2{hd{'st}}; inr{it}}}
+define unfold_relc : relc{'c; 'd} <-->
+   "and"{(fst{'c} in BTerm{0}); "and"{(fst{'d} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; fst{'d}}); (snd{'c} = snd{'d} in Store)}}}
+define unfold_itrel : itrel{'p; 'q} <--> decide{'p; c. decide{'q; d. relc{'c; 'd}; z. void}; z. decide{'q; d. void; z. "true"}}
+
+interactive rv_nt :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{bnot{is_terminal{'t}}} } -->
+   sequent { <H> >- rv{'t} ~ inr{it} }
+
+interactive rv_anf :
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   sequent { <H> >- decide{rv{'x}; v. inl{anfk{1; 'v}}; z. inr{it}} ~ rv{anfk{0; 'x}} }
+
+interactive rv_rel :
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} } -->
+   sequent { <H> >- anfk{0; 'x} ~ anfk{0; 'y} } -->
+   sequent { <H> >- decide{rv{'x}; v. inl{anfk{1; 'v}}; z. inr{it}} ~ decide{rv{'y}; v. inl{anfk{1; 'v}}; z. inr{it}} }
+
+interactive step_rel :
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- anfk{0; 'x} ~ anfk{0; 'y} } -->
+   sequent { <H> >- itrel{l2step{('x, 's)}; l2step{('y, 's)}} }
+
+interactive iter_rel :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- anfk{0; 'x} ~ anfk{0; 'y} } -->
+   sequent { <H> >- itrel{l2iter{'n; ('x, 's)}; l2iter{'n; ('y, 's)}} }
+
 (* A run of n steps returns the same value, compared after flattening (RESTATED with M-S1-1: a run
  * of the flattened program passes through terms that are not themselves flat, so its value is
  * compared under anfv on both sides; at int and bool the comparison is equality). *)

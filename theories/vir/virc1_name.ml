@@ -547,6 +547,55 @@ interactive unnamek_stable :
    sequent { <H> >- "assert"{fnlt{'m; 't}} } -->
    sequent { <H> >- unnamek{'n; 'fs; 't} ~ unnamek{'m; 'fs; 't} }
 
+(* VALUES HOLD NO NAME (head 198, stated before any proof): the naming lemma substitutes a step's value into a body and
+ * reads the result back, so N1a needs nofn of the value.  A value is the atom itself (nofn by nmokk, which the premise
+ * carries), or a result of interp (a numeral or a boolean), or of effop (a capability, a numeral, the unit).  The
+ * squiggle forms are virc1_sim's anfk1 shapes (vencn_anfk1 / venc_anfk1 / vbool_anfk1); the decide forms are its vatom
+ * shapes (interp_vatom / aeval_vatom / aeval2_vd / effop_vd), true on every inr. *)
+interactive vencn_nofn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- nofn{vencn{'n}} ~ btrue }
+
+interactive venc_nofn :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- nofn{venc{'i}} ~ btrue }
+
+interactive vbool_nofn :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- nofn{vbool{'b}} ~ btrue }
+
+interactive_rw venc_nofn_rw : ('i in int) --> nofn{venc{'i}} <--> btrue
+interactive_rw vbool_nofn_rw : ('b in bool) --> nofn{vbool{'b}} <--> btrue
+
+interactive interp_nofn :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm } -->
+   [wf] sequent { <H> >- 'v2 in BTerm } -->
+   sequent { <H> >- "assert"{decide{interp{'p; 'v1; 'v2}; v. nofn{'v}; x. btrue}} }
+
+interactive aeval_nofn :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- "assert"{decide{aeval{'t}; v. nofn{'v}; x. btrue}} }
+
+interactive aeval2_nofn :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- "assert"{decide{aeval2{'t}; v. nofn{'v}; x. btrue}} }
+
+interactive capv_nofn :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- "assert"{nofn{capv{'p}}} }
+
+interactive unit_nofn :
+   sequent { <H> >- "assert"{nofn{a_unit}} }
+
+interactive effop_nofn :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{decide{effop{'o; 'vs; 's}; rs. nofn{fst{'rs}}; x. btrue}} }
+
 (************************************************************************
  * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named
  * run returns the source's value; a program that returns a function is REJECTED.

@@ -958,6 +958,26 @@ interactive anfk0_nt :
    sequent { <H> >- "assert"{bnot{is_same_op{'op1; ret_op}}} } -->
    sequent { <H> >- "assert"{bnot{is_terminal{anfk{0; mk_bterm{0; 'op1; 'st1}}}}} }
 
+interactive let_stuck_bound 'T 'k :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 'k2 in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T2 :: 'b :: 'k2 :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
+
+interactive eff_stuck_cont 'k :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'O in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 'k2 in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2step{(mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k2 :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
+
 interactive rot_let_stuck :
    [wf] sequent { <H> >- 'T in BTerm{0} } -->
    [wf] sequent { <H> >- 'T1 in BTerm{0} } -->

@@ -215,3 +215,97 @@ interactive tn1_fo2 : sequent { <H> >- fo2{tn1} = btrue in bool }
 interactive tn2_fo2 : sequent { <H> >- fo2{tn2} = bfalse in bool }
 interactive tn1_src : sequent { <H> >- l2run{5; (tn1, st0)} = inl{lit1} in BTerm{0} + unit }
 interactive tn1_b : sequent { <H> >- spread{nm{tn1}; fs, m. brun{'fs; 5; ('m, st0)}} = inl{lit1} in BTerm{0} + unit }
+
+(************************************************************************
+ * S1b part 2 (head 196, S1b-F8 (c)): compile1, flatness, and THEOREM S1. STATED BEFORE ANY PROOF.
+ * Under (c), B keeps let-of-if (S2 compiles it to a join label), and flatness is anf's normal form: no let or eff in
+ * a let's bound position.  The identity fails is_flat (cx: let x <- (let y <- ...) is not flat).
+ *)
+define unfold_compile1 : compile1{'e} <--> spread{nm{'e}; fs, m. (map{a. anfk{1; 'a}; 'fs}, anfk{0; 'm})}
+
+define unfold_is_flat : is_flat{'t} <-->
+   fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+      band{ifthenelse{is_same_op{'op; let_op};
+              dest_bterm{hd{tl{'st}}; l1, r1. btrue; d1, op1, st1.
+                 bnot{bor{is_same_op{'op1; let_op}; is_same_op{'op1; eff_op}}}};
+              btrue};
+           list_ind{'st; btrue; a, tl, rr. band{'h 'a; 'rr}}}}}} 't
+
+define unfold_all_flat : all_flat{'fs} <--> list_ind{'fs; btrue; a, tl, rr. band{is_flat{'a}; 'rr}}
+
+(* B configurations read back to L2 configurations. *)
+define unfold_bmap : bmap{'fs; 'p} <--> decide{'p; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}}
+
+(* The S1 relation R (S1-F1 (a)): same flattening of the readback, EQUAL stores, and the B invariant. *)
+define unfold_rs1 : rs1{'fs; 'c; 'd} <--> "and"{relc{'c; (unname{'fs; fst{'d}}, snd{'d})}; (binv{'fs; fst{'d}} = btrue in bool)}
+
+(* (F) anf's output is flat, at every sort. *)
+interactive flat_anf :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_flat{anfk{'k; 't}} = btrue in bool }
+
+interactive flat_out :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- spread{compile1{'e}; fs, m. "and"{(is_flat{'m} = btrue in bool); (all_flat{'fs} = btrue in bool)}} }
+
+(* (N5) anf commutes with readback. *)
+interactive anf_unname :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- nmokk{length{'fs}; 't} = btrue in bool } -->
+   sequent { <H> >- anfk{'k; unnamek{'n; 'fs; 't}} ~ unnamek{'n; map{a. anfk{1; 'a}; 'fs}; anfk{'k; 't}} }
+
+(* compile1 keeps the invariants that the naming lemma assumes. *)
+interactive compile_inv :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- spread{compile1{'e}; fs, m. "and"{('fs in list{BTerm{0}}); "and"{('m in BTerm{0}); "and"{(fo2fs{'fs} = btrue in bool); (binv{'fs; 'm} = btrue in bool)}}}} }
+
+(* THEOREM S1, the run (config level): n B steps from main are related by R to n + |fs| source steps from e: same
+ * flattening of the readback and the EQUAL store at every configuration reached, and a fault or stop on one side is
+ * one on the other (itrel). *)
+interactive s1_iter :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- spread{compile1{'e}; fs, m. itrel{l2iter{'n +@ length{'fs}; ('e, 's)}; bmap{'fs; biter{'fs; 'n; ('m, 's)}}}} }
+
+(* THEOREM S1, the step and the stop (the design's clauses; n = 1 B step per source step, lockstep). *)
+interactive s1_step 'c :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} * Store } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- rs1{'fs; 'c; 'd} } -->
+   sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{bstep{'fs; 'd}; d1. rs1{'fs; 'c1; 'd1}; x. void} }
+
+interactive s1_stop 'c :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} * Store } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- rs1{'fs; 'c; 'd} } -->
+   sequent { <H> >- l2step{'c} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- bstep{'fs; 'd} = inr{it} in (BTerm{0} * Store) + unit }
+
+(* The start: R holds between the source after its chain and B's main. *)
+interactive s1_start :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- spread{nm{'e}; fs0, m0. spread{compile1{'e}; fs, m. rs1{'fs; (unname{'fs0; 'm0}, 's); ('m, 's)}}} }
+
+(* Terminality agrees under R, and so do returned values (compared under anfv, as in anf_run). *)
+interactive s1_terminal 'fs :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'd in BTerm{0} * Store } -->
+   sequent { <H> >- rs1{'fs; 'c; 'd} } -->
+   sequent { <H> >- is_terminal{fst{'c}} = is_terminal{fst{'d}} in bool }

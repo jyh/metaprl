@@ -4,3 +4,5 @@ extends Virl2_step
 
 declare cx
 declare cw6
+declare relc{'c; 'd}
+declare itrel{'p; 'q}

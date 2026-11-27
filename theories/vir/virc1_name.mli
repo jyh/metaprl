@@ -24,3 +24,8 @@ declare unnamek{'n; 'fs; 't}
 declare unname{'fs; 't}
 declare tn1
 declare tn2
+declare compile1{'e}
+declare is_flat{'t}
+declare all_flat{'fs}
+declare bmap{'fs; 'p}
+declare rs1{'fs; 'c; 'd}

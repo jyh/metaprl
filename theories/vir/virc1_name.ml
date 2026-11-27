@@ -332,10 +332,15 @@ interactive_rw unnamek_mk {| reduce |} :
       mk_bterm{'d; 'op; map{x. unnamek{'n; 'fs; 'x}; 'st}}}
 
 (* The predicates are booleans (head 196, stated before any proof). *)
-interactive band_fold_wf :
+(* RESTATED before any proof (head 196): an implication whose antecedent is a membership is well-formed only where the
+ * membership holds, so the list induction is stated over squiggle disjunctions, which are always types. *)
+interactive band_fold_sq :
    [wf] sequent { <H> >- 'st in list } -->
-   sequent { <H> >- all_list{'st; t. 'f['t] in bool} } -->
-   sequent { <H> >- list_ind{'st; btrue; a, tl, rr. band{'f['a]; 'rr}} in bool }
+   sequent { <H> >- all_list{'st; t. "or"{('f['t] ~ btrue); ('f['t] ~ bfalse)}} } -->
+   sequent { <H> >- "or"{(list_ind{'st; btrue; a, tl, rr. band{'f['a]; 'rr}} ~ btrue); (list_ind{'st; btrue; a, tl, rr. band{'f['a]; 'rr}} ~ bfalse)} }
+
+interactive nofn_sq : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- "or"{(nofn{'t} ~ btrue); (nofn{'t} ~ bfalse)} }
+interactive nofun_sq : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- "or"{(nofun{'t} ~ btrue); (nofun{'t} ~ bfalse)} }
 
 interactive nofn_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofn{'t} in bool }
 interactive nofun_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofun{'t} in bool }

@@ -331,6 +331,16 @@ interactive_rw unnamek_mk {| reduce |} :
       ifthenelse{beq_int{'n; 0}; mk_bterm{'d; 'op; 'st}; bind{'d; unnamek{'n -@ 1; 'fs; nth{'fs; vdec{hd{'st}}}}}};
       mk_bterm{'d; 'op; map{x. unnamek{'n; 'fs; 'x}; 'st}}}
 
+(* The predicates are booleans (head 196, stated before any proof). *)
+interactive band_fold_wf :
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- all_list{'st; t. 'f['t] in bool} } -->
+   sequent { <H> >- list_ind{'st; btrue; a, tl, rr. band{'f['a]; 'rr}} in bool }
+
+interactive nofn_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofn{'t} in bool }
+interactive nofun_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofun{'t} in bool }
+interactive nmokk_wf {| intro [] |} : [wf] sequent { <H> >- 'n in int } --> [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nmokk{'n; 't} in bool }
+
 (* The kids' nofn fold, read as a list property (head 196, stated before any proof). *)
 interactive nofn_kids :
    [wf] sequent { <H> >- 'st in list{BTerm} } -->

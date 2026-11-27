@@ -408,19 +408,6 @@ interactive_rw subst_bindn_num :
    ('d in nat) --> (1 <= 'd) -->
    subst{bind{'d; 'u}; 'v} <--> bind{'d -@ 1; 'u}
 
-(* N1a: readback commutes with substituting a closed value. *)
-interactive unnamek_subst :
-   [wf] sequent { <H> >- 'n in nat } -->
-   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
-   [wf] sequent { <H> >- 't in BTerm } -->
-   [wf] sequent { <H> >- 'v in BTerm{0} } -->
-   sequent { <H> >- bdepth{'t} >= 1 } -->
-   sequent { <H> >- "assert"{fnok{'t}} } -->
-   sequent { <H> >- "assert"{nofn{'v}} } -->
-   sequent { <H> >- unnamek{'n; 'fs; subst{'t; 'v}} ~ subst{unnamek{'n; 'fs; 't}; 'v} }
-(* RESTATED head 196 before any proof (M-S1b-1): the value has no name, so its readback is itself (unnamek_nofn), and
- * the term's name nodes are well formed (fnok). *)
-
 (* A kid is at least as deep as its node (from cs_nth; head 196, stated before any proof). *)
 interactive cs_kid_ge 'sh :
    [wf] sequent { <H> >- 'd in nat } -->
@@ -439,6 +426,20 @@ interactive vdec_subst_nvz :
    sequent { <H> >- bdepth{'k} >= 1 } -->
    sequent { <H> >- "assert"{nvz{'k}} } -->
    sequent { <H> >- vdec{subst{'k; 'v}} ~ vdec{'k} }
+
+(* N1a: readback commutes with substituting a closed value. *)
+interactive unnamek_subst :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- unnamek{'n; 'fs; subst{'t; 'v}} ~ subst{unnamek{'n; 'fs; 't}; 'v} }
+(* RESTATED head 196 before any proof (M-S1b-1): the value has no name, so its readback is itself (unnamek_nofn), and
+ * the term's name nodes are well formed (fnok).  MOVED head 197 below cs_kid_ge and vdec_subst_nvz, which its proof uses
+ * (a rule cites only rules declared before it); the statement is unchanged. *)
 
 (* fo2fsk on a list (head 196, stated before any proof). *)
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue

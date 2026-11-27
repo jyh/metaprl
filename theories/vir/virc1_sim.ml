@@ -445,6 +445,20 @@ interactive rot_let_step :
    sequent { <H> >- decide{l2step{(mk_bterm{0; let_op; 'T1 :: 'b1 :: mk_bterm{0 +@ 1; let_op; wk{0; 'T} :: 'b2 :: wk{0; 'k} :: nil} :: nil}, 's)};
       c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
 
+(* STEP-PLAN L5, the eff rotation (head 192, stated before any proof): a closed let whose bound is an eff steps by the eff
+ * (effop reads the store before anything moves), and so does its rotation, to the same term and store. *)
+interactive rot_eff_step :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'O in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k2 in BTerm{1} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: mk_bterm{0; eff_op; 'T2 :: 'O :: 'al :: 'k2 :: nil} :: 'k :: nil}, 's)} = inl{('e1, 's1)} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- decide{l2step{(mk_bterm{0; eff_op; 'T2 :: 'O :: 'al :: mk_bterm{0 +@ 1; let_op; wk{0; 'T} :: 'k2 :: wk{0; 'k} :: nil} :: nil}, 's)};
+      c. "and"{(fst{'c} in BTerm{0}); "and"{(anfk{0; fst{'c}} ~ anfk{0; 'e1}); (snd{'c} = 's1 in Store)}}; x. void} }
+
 (* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->

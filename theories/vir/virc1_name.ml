@@ -501,6 +501,20 @@ interactive fo2fsk_nth :
    sequent { <H> >- "assert"{fo2fsk{'k; 'fs}} } -->
    sequent { <H> >- "assert"{fo2ent{'k +@ 'j; nth{'fs; 'j}}} }
 
+(* Readback is stable in the fuel once the fuel reaches the bound of the names (head 197, stated before any proof): the
+ * naming lemma reads a call's body back at fuel |fs| - 1 on one side and |fs| on the other.  Entry j names only
+ * functions below j (fo2ent's fnlt, M-S1b-2 (b)), so fuel j + 1 reads name j back whole. *)
+interactive unnamek_stable :
+   [wf] sequent { <H> >- 'fs in list{BTerm} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- 'm <= length{'fs} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- 'm <= 'n } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{fnlt{'m; 't}} } -->
+   sequent { <H> >- unnamek{'n; 'fs; 't} ~ unnamek{'m; 'fs; 't} }
+
 (************************************************************************
  * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named
  * run returns the source's value; a program that returns a function is REJECTED.

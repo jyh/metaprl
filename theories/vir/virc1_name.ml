@@ -402,6 +402,13 @@ interactive bex_kids :
    sequent { <H> >- "assert"{bnot{bexists_list{'st; x. bnot{'f['x]}}}} } -->
    sequent { <H> >- all_list{'st; t. "assert"{'f['t]}} }
 
+(* The converse, over BTerm kids (head 198, stated before any proof): a property of every kid is the kids' fold. *)
+interactive bex_kids_intro :
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   [wf] sequent { <H>; x: BTerm >- 'f['x] in bool } -->
+   sequent { <H> >- all_list{'st; t. "assert"{'f['t]}} } -->
+   sequent { <H> >- "assert"{bnot{bexists_list{'st; x. bnot{'f['x]}}}} }
+
 interactive is_fname_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- is_fname{'t} in bool }
 (* head 197, stated before any proof: nmokk_wf's call clause reads is_fname of a kid. *)
 interactive nofn_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- nofn{'t} in bool }

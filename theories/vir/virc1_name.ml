@@ -480,6 +480,27 @@ interactive unnamek_subst :
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue
 interactive_rw fo2fsk_cons {| reduce |} : fo2fsk{'k; 'a :: 'l} <--> band{fo2ent{'k; 'a}; fo2fsk{'k +@ 1; 'l}}
 
+(* fo2ent and the table test are booleans, and entry j of a table that passes fo2fsk passes fo2ent at k + j (head 197,
+ * stated before any proof): the naming lemma reads entry k's facts from fo2fs, and the list induction's motive needs the
+ * two wf facts.  k in nat, since fname{k} is a name only there (fname_bt). *)
+interactive fo2ent_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- fo2ent{'k; 'a} in bool }
+
+interactive fo2fsk_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm} } -->
+   sequent { <H> >- fo2fsk{'k; 'fs} in bool }
+
+interactive fo2fsk_nth :
+   [wf] sequent { <H> >- 'fs in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- 'j < length{'fs} } -->
+   sequent { <H> >- "assert"{fo2fsk{'k; 'fs}} } -->
+   sequent { <H> >- "assert"{fo2ent{'k +@ 'j; nth{'fs; 'j}}} }
+
 (************************************************************************
  * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named
  * run returns the source's value; a program that returns a function is REJECTED.

@@ -492,6 +492,62 @@ interactive wk_wk :
    sequent { <H> >- 'd <= 'e } -->
    sequent { <H> >- wk{'e +@ 1; wk{'d; 'x}} ~ wk{'d; wk{'e; 'x}} }
 
+(* L6b plumbing (head 193, stated before any proof): anf keeps a term's depth; a weakening at or below a rotation's depth
+ * passes through the rotated term (wk_wk at its inner let); and the atom default's map leaf (anf_map_subst's form). *)
+interactive_rw anfk_bdepth :
+   ('k in int) --> ('t in BTerm) -->
+   bdepth{anfk{'k; 't}} <--> bdepth{'t}
+
+interactive rot_let_wk :
+   [wf] sequent { <H> >- 'e in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   sequent { <H> >- 'e <= 'd } -->
+   sequent { <H> >- wk{'e; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}} ~
+      mk_bterm{'d +@ 1; let_op; wk{'e; 'a} :: wk{'e; 'b} ::
+         mk_bterm{('d +@ 1) +@ 1; let_op; wk{'d +@ 1; wk{'e; 'ty}} :: wk{'e; 'c} :: wk{'d +@ 1; wk{'e; 'e2}} :: nil} :: nil} }
+
+interactive rot_eff_wk :
+   [wf] sequent { <H> >- 'e in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'x} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   sequent { <H> >- 'e <= 'd } -->
+   sequent { <H> >- wk{'e; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'x :: wk{'d; 'e2} :: nil} :: nil}} ~
+      mk_bterm{'d +@ 1; eff_op; wk{'e; 'a} :: wk{'e; 'b} :: wk{'e; 'c} ::
+         mk_bterm{('d +@ 1) +@ 1; let_op; wk{'d +@ 1; wk{'e; 'ty}} :: wk{'e; 'x} :: wk{'d +@ 1; wk{'e; 'e2}} :: nil} :: nil} }
+
+interactive anf_map_wk 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'e in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- 'e <= 'd } -->
+   sequent { <H> >- mu{mk_bterm{'d; 'op; 'st}} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => ('e <= bdepth{'t} => all k: int. anfk{'k; wk{'e; 't}} ~ wk{'e; anfk{'k; 't}})) } -->
+   sequent { <H> >- mk_bterm{'d +@ 1; 'op; map{x. anfk{1; 'x}; map{x. wk{'e; 'x}; 'st}}} ~ wk{'e; mk_bterm{'d; 'op; map{x. anfk{1; 'x}; 'st}}} }
+
 (* L6b: anfk commutes with a weakening at or above the term's own depth (rotations by wk_wk). mu induction. *)
 interactive anf_wk :
    [wf] sequent { <H> >- 'j in int } -->

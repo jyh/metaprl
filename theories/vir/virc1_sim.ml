@@ -124,6 +124,49 @@ interactive_rw aeval_mk_rw :
 interactive_rw aeval_lam_rw : ('d in nat) --> ('L in list) --> aeval{mk_bterm{'d; lam_op; 'L}} <--> inl{mk_bterm{'d; lam_op; 'L}}
 interactive_rw aeval_fix_rw : ('d in nat) --> ('L in list) --> aeval{mk_bterm{'d; fix_op; 'L}} <--> inl{mk_bterm{'d; fix_op; 'L}}
 
+(* aeval's prim case, by level (head 190): the rest node (level 3) and the args node (level 2), each with the mu-IH
+ * below its own node as a premise (the mu_ih_kids form: mu{node} <= m+1, the IH at <= m); aeval_anfk1's prim leaf applies prim_args after one case split on the op node. *)
+interactive prim_rest 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'w in BTerm } -->
+   sequent { <H> >- mu{'b} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => aeval{anfk{1; 't}} = decide{aeval{'t}; v. inl{anfk{1; 'v}}; x. inr{it}} in BTerm + unit) } -->
+   sequent { <H> >- dest_bterm{anfk{1; 'b}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; interp{'p; anfk{1; 'w}; anfk{1; 'w}};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{aeval{hd{'as2}}; v2. interp{'p; anfk{1; 'w}; 'v2}; x. inr{it}}; inr{it}}}}
+      = decide{dest_bterm{'b; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'w; 'w};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{aeval{hd{'as2}}; v2. interp{'p; 'w; 'v2}; x. inr{it}}; inr{it}}}}; v. inl{anfk{1; 'v}}; x. inr{it}}
+      in BTerm + unit }
+
+interactive prim_args 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- mu{'a} <= 'm +@ 1 } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => aeval{anfk{1; 't}} = decide{aeval{'t}; v. inl{anfk{1; 'v}}; x. inr{it}} in BTerm + unit) } -->
+   sequent { <H> >- dest_bterm{anfk{1; 'a}; l2, r2. inr{it}; d2, c1, as1.
+            ifthenelse{is_same_op{'c1; cons_op};
+            decide{aeval{hd{'as1}}; v1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{aeval{hd{'as2}}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}}; inr{it}}}
+      = decide{dest_bterm{'a; l2, r2. inr{it}; d2, c1, as1.
+            ifthenelse{is_same_op{'c1; cons_op};
+            decide{aeval{hd{'as1}}; v1.
+               dest_bterm{hd{tl{'as1}}; l3, r3. inr{it}; d3, c2, as2.
+                  ifthenelse{is_same_op{'c2; nil_op}; interp{'p; 'v1; 'v1};
+                  ifthenelse{is_same_op{'c2; cons_op};
+                     decide{aeval{hd{'as2}}; v2. interp{'p; 'v1; 'v2}; x. inr{it}}; inr{it}}}};
+               x. inr{it}}; inr{it}}}; v. inl{anfk{1; 'v}}; x. inr{it}}
+      in BTerm + unit }
+
 (* The general form, at every term: by mu induction (aeval recurses into a grandchild and a great-grandchild). *)
 interactive aeval_anfk1 :
    [wf] sequent { <H> >- 't in BTerm } -->

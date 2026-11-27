@@ -410,8 +410,10 @@ interactive cs_kid_ge 'sh :
    [wf] sequent { <H> >- 'sh in list{nat} } -->
    [wf] sequent { <H> >- 'st in list{BTerm} } -->
    sequent { <H> >- compatible_shapes{'d; 'sh; 'st} } -->
-   [wf] sequent { <H> >- 'i in Index{'st} } -->
+   [wf] sequent { <H> >- 'i in nat } -->
+   sequent { <H> >- 'i < length{'st} } -->
    sequent { <H> >- 'd <= bdepth{nth{'st; 'i}} }
+(* RESTATED head 196 before any proof: the index as two plain facts (an Index membership hypothesis has no elim). *)
 
 (* A variable-free kid keeps its index under substitution (the fact M-S1b-1 needs). *)
 interactive vdec_subst_nvz :

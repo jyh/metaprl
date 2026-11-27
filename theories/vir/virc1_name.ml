@@ -501,6 +501,13 @@ interactive fo2fsk_nth :
    sequent { <H> >- "assert"{fo2fsk{'k; 'fs}} } -->
    sequent { <H> >- "assert"{fo2ent{'k +@ 'j; nth{'fs; 'j}}} }
 
+(* An entry that passes fo2ent names only functions below its index (head 197, stated before any proof). *)
+interactive fo2ent_fnlt :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- "assert"{fo2ent{'k; 'a}} } -->
+   sequent { <H> >- "assert"{fnlt{'k; 'a}} }
+
 (* Readback is stable in the fuel once the fuel reaches the bound of the names (head 197, stated before any proof): the
  * naming lemma reads a call's body back at fuel |fs| - 1 on one side and |fs| on the other.  Entry j names only
  * functions below j (fo2ent's fnlt, M-S1b-2 (b)), so fuel j + 1 reads name j back whole. *)

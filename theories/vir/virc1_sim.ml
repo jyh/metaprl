@@ -641,6 +641,19 @@ interactive anf_let_idem :
  * value aeval2 or effop returns is one. *)
 define unfold_vatom : vatom{'v} <--> dest_bterm{'v; l, r. btrue; d, op, st. bnot{is_eop{'op}}}
 
+(* head 194, stated before its proof: vatom is a boolean on BTerm (effop_vd's wf premises and anf_step need it). *)
+interactive venc_bt_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- venc{'i} in BTerm }
+
+interactive capv_bt_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- capv{'p} in BTerm }
+
+interactive vatom_wf {| intro [] |} :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- vatom{'v} in bool }
+
 interactive atom_mk :
    [wf] sequent { <H> >- 'd in nat } -->
    [wf] sequent { <H> >- 'op in Operator } -->
@@ -720,6 +733,7 @@ interactive vd_ite :
 interactive vd_dec 'A :
    [wf] sequent { <H> >- 'A Type } -->
    [wf] sequent { <H> >- 'X in 'A + unit } -->
+   [wf] sequent { <H>; v: 'A + unit >- decide{decide{'v; u. 'P['u]; w. inr{it}}; rs. 'R['rs]; x. btrue} in bool } -->
    sequent { <H>; u: 'A >- "assert"{decide{'P['u]; rs. 'R['rs]; x. btrue}} } -->
    sequent { <H> >- "assert"{decide{decide{'X; u. 'P['u]; w. inr{it}}; rs. 'R['rs]; x. btrue}} }
 

@@ -391,6 +391,17 @@ interactive unnamek_nofn :
    sequent { <H> >- nofn{'t} = btrue in bool } -->
    sequent { <H> >- unnamek{'n; 'fs; 't} ~ 't }
 
+(* The same under r outer binders: N1a's var case, where subst{var{0; r}; v} = bind{r; v} (subst_var0).  Head 197,
+ * stated before any proof.  NARROWED from BANK-196's general commutation unnamek{n; fs; bind{r; t}} ~
+ * bind{r; unnamek{n; fs; t}}, whose name case needs vdec{bind{r; x}} ~ vdec{x} (a second induction): N1a uses it
+ * only on a value with no name. *)
+interactive unnamek_bindn_nofn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- unnamek{'n; 'fs; bind{'r; 't}} ~ bind{'r; 't} }
+
 (* N1a: readback commutes with substituting a closed value. *)
 interactive unnamek_subst :
    [wf] sequent { <H> >- 'n in nat } -->

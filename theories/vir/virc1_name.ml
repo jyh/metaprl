@@ -672,6 +672,32 @@ interactive bstep_other :
    sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
    sequent { <H> >- bstep{'fs; (mk_bterm{0; 'op; 'st}, 's)} ~ inr{it} }
 
+(* ns_eff's atoms (head 198, stated before any proof): aeval2_eop / aeval2_unname's shapes for argev, and readback keeps the
+ * head of a term nmokk accepts (the eff node's operator kid is read only by its head). *)
+interactive argev_eop :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_eop{'op}} } -->
+   sequent { <H> >- argev{mk_bterm{'d; 'op; 'st}} ~ inr{it} }
+
+interactive argev_unname :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- "assert"{nmokk{length{'fs}; 'a}} } -->
+   sequent { <H> >- argev{unnamek{'n; 'fs; 'a}} ~ argev{'a} }
+
+interactive head_unname :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- "assert"{nmokk{length{'fs}; 'a}} } -->
+   sequent { <H> >- dest_bterm{unnamek{'n; 'fs; 'a}; l, r. inr{it}; d, o, st. 'F['o]} ~ dest_bterm{'a; l, r. inr{it}; d, o, st. 'F['o]} }
+
 interactive ns_ret :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
    sequent { <H> >- "assert"{fo2fs{'fs}} } -->

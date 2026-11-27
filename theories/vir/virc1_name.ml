@@ -25,7 +25,9 @@ define unfold_fname_op : fname_op <--> operator[(l2_fname{it}):op]
 define unfold_fname : fname{'k} <--> mk_term{fname_op; venc{'k} :: nil}
 
 define unfold_is_fname : is_fname{'t} <--> dest_bterm{'t; l, r. bfalse; d, op, st. is_same_op{'op; fname_op}}
-define unfold_fidx : fidx{'t} <--> dest_bterm{'t; l, r. 0; d, op, st. vdec{hd{'st}}}
+define unfold_fidx : fidx{'t} <--> dest_bterm{'t; l, r. 0; d, op, st. list_ind{'st; 0; h, tl, r1. vdec{'h}}}
+(* RESTATED head 198 (M-S1b-3), before any proof but fidx_mk's (re-proved): total, by list_ind (nmokk's shape), so B's step is
+ * typed on every closed term; vdec{hd{nil}} is not.  Unchanged on a name node, which has one kid. *)
 
 (* No lam/fix node anywhere; no fname node anywhere. *)
 define unfold_nofun : nofun{'t} <-->
@@ -308,7 +310,8 @@ interactive_rw is_fname_mk {| reduce |} :
 
 interactive_rw fidx_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
-   fidx{mk_bterm{'d; 'op; 'st}} <--> vdec{hd{'st}}
+   fidx{mk_bterm{'d; 'op; 'st}} <--> list_ind{'st; 0; h, tl, r1. vdec{'h}}
+(* RESTATED head 198 with fidx (M-S1b-3). *)
 
 (* nmk: the chain step (a let whose bound expression is ret of a lam or fix atom), and the stop cases.
  * The four cases with a boolean premise are NOT in the reduce resource: nmk_chain and nmk_let_retv share a redex, and
@@ -656,6 +659,16 @@ interactive bapp0_wf :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'v in BTerm{0} } -->
    sequent { <H> >- bapp{'fs; 'k; 'v} in BTerm{0} + unit }
+
+interactive fidx_wf {| intro [] |} :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- fidx{'t} in int }
+
+(* l2step0_aux's shape (virl2_tot.ml:87), for bstep (head 198, stated before any proof). *)
+interactive bstep0_aux :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- bdepth{'t} = 0 in nat => all s: Store. bstep{'fs; ('t, 's)} in (BTerm{0} * Store) + unit }
 
 interactive bstep0_wf :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->

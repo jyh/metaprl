@@ -47,6 +47,17 @@ define unfold_nmokk : nmokk{'n; 't} <-->
          band{is_fname{hd{'st}}; band{lt_bool{fidx{hd{'st}}; 'n}; 'h hd{tl{'st}}}};
          bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}}} 't
 
+(* FINDING M-S1b-1 (head 196, before any proof of N1a): a name node's index is read from its kid by vdec, and a kid that
+ * holds a variable changes its index under substitution, so readback does not commute with subst on such terms.
+ * compile1 and bstep never make one (every name is the closed fname{k} substituted in), so the B invariant gains fnok:
+ * every name node's kid has no variable node (nvz). *)
+define unfold_nvz : nvz{'t} <-->
+   fix{h. lambda{t. dest_bterm{'t; l, r. bfalse; d, op, st. bnot{bexists_list{'st; x. bnot{'h 'x}}}}}} 't
+
+define unfold_fnok : fnok{'t} <-->
+   fix{h. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+      band{ifthenelse{is_same_op{'op; fname_op}; nvz{hd{'st}}; btrue}; bnot{bexists_list{'st; x. bnot{'h 'x}}}}}}} 't
+
 (* The head chain: let f <- ret v in rest, v a lam or fix atom, is lifted to fs as v, and fname{k} replaces f in rest. *)
 define unfold_nmk : nmk{'k; 'e} <-->
    fix{f. lambda{k. lambda{e. dest_bterm{'e; l, r. (nil, 'e); d, op, st.
@@ -76,7 +87,7 @@ define unfold_fo2fsk : fo2fsk{'k; 'fs} <-->
 define unfold_fo2fs : fo2fs{'fs} <--> fo2fsk{0; 'fs}
 
 (* The invariant of a B term over fs: no function value, and names in range and only in call position. *)
-define unfold_binv : binv{'fs; 't} <--> band{nofun{'t}; nmokk{length{'fs}; 't}}
+define unfold_binv : binv{'fs; 't} <--> band{nofun{'t}; band{nmokk{length{'fs}; 't}; fnok{'t}}}
 
 (* THE ACCEPTANCE TEST (C2 (a)). *)
 define unfold_fo2 : fo2{'e} <--> band{nofn{'e}; spread{nm{'e}; fs, m. band{fo2fs{'fs}; binv{'fs; 'm}}}}
@@ -366,7 +377,19 @@ interactive unnamek_subst :
    [wf] sequent { <H> >- 't in BTerm } -->
    [wf] sequent { <H> >- 'v in BTerm{0} } -->
    sequent { <H> >- bdepth{'t} >= 1 } -->
-   sequent { <H> >- unnamek{'n; 'fs; subst{'t; 'v}} ~ subst{unnamek{'n; 'fs; 't}; unnamek{'n; 'fs; 'v}} }
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- unnamek{'n; 'fs; subst{'t; 'v}} ~ subst{unnamek{'n; 'fs; 't}; 'v} }
+(* RESTATED head 196 before any proof (M-S1b-1): the value has no name, so its readback is itself (unnamek_nofn), and
+ * the term's name nodes are well formed (fnok). *)
+
+(* A variable-free kid keeps its index under substitution (the fact M-S1b-1 needs). *)
+interactive vdec_subst_nvz :
+   [wf] sequent { <H> >- 'k in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'k} >= 1 } -->
+   sequent { <H> >- "assert"{nvz{'k}} } -->
+   sequent { <H> >- vdec{subst{'k; 'v}} ~ vdec{'k} }
 
 (* fo2fsk on a list (head 196, stated before any proof). *)
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue

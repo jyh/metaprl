@@ -29,3 +29,5 @@ declare is_flat{'t}
 declare all_flat{'fs}
 declare bmap{'fs; 'p}
 declare rs1{'fs; 'c; 'd}
+declare nvz{'t}
+declare fnok{'t}

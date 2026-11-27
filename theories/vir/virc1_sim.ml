@@ -636,6 +636,63 @@ interactive anf_let_idem :
    [wf] sequent { <H> >- 'k in BTerm{1} } -->
    sequent { <H> >- anfk{0; mk_bterm{0; let_op; anfk{1; 'T} :: 'X :: anfk{0; 'k} :: nil}} ~ anfk{0; mk_bterm{0; let_op; 'T :: 'X :: 'k :: nil}} }
 
+(* STEP-PLAN L7 (head 193, stated before any proof): the atom facts anf_step's value cases need. An atom is a term whose head
+ * is no expression op (a variable counts); anf treats it the same at both sorts (S1-F7 (a)), it is never rotated, and every
+ * value aeval2 or effop returns is one. *)
+define unfold_vatom : vatom{'v} <--> dest_bterm{'v; l, r. btrue; d, op, st. bnot{is_eop{'op}}}
+
+interactive atom_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{bnot{is_eop{'op}}} } -->
+   sequent { <H> >- anfk{0; mk_bterm{'d; 'op; 'st}} ~ anfk{1; mk_bterm{'d; 'op; 'st}} }
+
+interactive vatom_anfk :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- "assert"{vatom{'v}} } -->
+   sequent { <H> >- anfk{0; 'v} ~ anfk{1; 'v} }
+
+interactive vatom_rotk :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- "assert"{vatom{'v}} } -->
+   sequent { <H> >- "assert"{bnot{rotk{'v}}} }
+
+interactive vatom_anfk1 :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- vatom{anfk{1; 'v}} ~ vatom{'v} }
+
+interactive aeval2_vatom 'a :
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   sequent { <H> >- aeval2{'a} = inl{'v} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{vatom{'v}} }
+
+interactive effop_vatom 'o 'vs 's :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- effop{'o; 'vs; 's} = inl{'rs} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- "assert"{vatom{fst{'rs}}} }
+
+(* L7d: a closed let whose bound is not terminal steps by congruence on its bound. *)
+interactive l2step_let_nt :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   sequent { <H> >- "assert"{bnot{is_terminal{'x}}} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: 'x :: 'k :: nil}, 's)} ~
+      decide{l2step{('x, 's)}; c1. inl{(mk_term{let_op; 'T :: fst{'c1} :: 'k :: nil}, snd{'c1})}; x. inr{it}} }
+
+(* L7e *)
+interactive is_true_anfk1 :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- is_true{anfk{1; 'v}} ~ is_true{'v} }
+
+interactive is_false_anfk1 :
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- is_false{anfk{1; 'v}} ~ is_false{'v} }
+
 (* THE SIMULATION (S1 part 2), modulo anf. *)
 interactive anf_step :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->

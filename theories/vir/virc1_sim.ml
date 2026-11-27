@@ -304,6 +304,60 @@ interactive effop_anfk1 :
    [wf] sequent { <H> >- 'vs in list{BTerm} } -->
    sequent { <H> >- effop{'o; map{x. anfk{1; 'x}; 'vs}; 's} ~ effop{'o; 'vs; 's} }
 
+(* STEP-PLAN L4 (head 191, stated before any proof): app_val of flattened atoms flattens to the source's result. lam: L0 on
+ * the body; fix: L0 twice, f itself an atom (a fix node takes the atom branch at either sort). Plumbing: app_val at a node
+ * and a variable, the kid lists anfk{1} gives a lam/fix node keep their shapes, the bodies' depths, the fix atom fact, and
+ * rotk is blind to anfk{1}. *)
+interactive_rw app_val_mk_rw :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   app_val{mk_bterm{'d; 'op; 'st}; 'v} <-->
+   ifthenelse{is_same_op{'op; lam_op}; inl{subst{hd{tl{'st}}; 'v}};
+   ifthenelse{is_same_op{'op; fix_op}; inl{subst{subst{hd{tl{tl{'st}}}; mk_bterm{'d; 'op; 'st}}; 'v}}; inr{it}}}
+
+interactive_rw app_val_var_rw : ('l in nat) --> ('r in nat) --> app_val{var{'l; 'r}; 'v} <--> inr{it}
+
+interactive cs_lam_anfk1 :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{lam_op}; 'st} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{lam_op}; anfk{1; hd{'st}} :: anfk{0; hd{tl{'st}}} :: nil} }
+
+interactive cs_fix_anfk1 :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{fix_op}; 'st} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{fix_op}; anfk{1; hd{'st}} :: anfk{1; hd{tl{'st}}} :: anfk{0; hd{tl{tl{'st}}}} :: nil} }
+
+interactive lam_body_depth :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{lam_op}; 'st} } -->
+   sequent { <H> >- bdepth{hd{tl{'st}}} = 'd +@ 1 in int }
+
+interactive fix_body_depth :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{fix_op}; 'st} } -->
+   sequent { <H> >- bdepth{hd{tl{tl{'st}}}} = 'd +@ 2 in int }
+
+interactive fix_atom :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{fix_op}; 'st} } -->
+   sequent { <H> >- anfk{0; mk_bterm{'d; fix_op; 'st}} ~ anfk{1; mk_bterm{'d; fix_op; 'st}} }
+
+interactive rotk_anfk1 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- rotk{anfk{1; 't}} ~ rotk{'t} }
+
+interactive app_val_anfk1 :
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- anfk{0; 'v} ~ anfk{1; 'v} } -->
+   sequent { <H> >- anfk{1; 'v} in BTerm{0} } -->
+   sequent { <H> >- "assert"{bnot{rotk{'v}}} } -->
+   sequent { <H> >- decide{app_val{anfk{1; 'f}; anfk{1; 'v}}; e. inl{anfk{0; 'e}}; x. inr{it}} ~ decide{app_val{'f; 'v}; e. inl{anfk{0; 'e}}; x. inr{it}} }
+
 (* FINDING M-S1-1 (head 185, 11-25, BEFORE any proof of this file): the syntactic lockstep
  * statement head 184 wrote here,
  *    l2step{(e, s)} = inl{(e1, s1)}  ==>  l2step{(anf{e}, s)} = inl{(anf{e1}, s1)},

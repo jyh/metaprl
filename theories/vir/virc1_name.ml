@@ -123,10 +123,12 @@ define unfold_brun : brun{'fs; 'n; 'c} <-->
 (* Readback: fname{j} at depth d becomes the source function value, lifted by d binders.  n bounds the recursion
  * through the table; entry j names only functions below j (fo2fs), so n = length{fs} suffices. *)
 define unfold_unnamek : unnamek{'n; 'fs; 't} <-->
-   fix{u. lambda{n. lambda{t0. fix{h. lambda{t. dest_bterm{'t; l, r. 't; d, op, st.
+   fix{u. lambda{n. lambda{t. dest_bterm{'t; l, r. 't; d, op, st.
       ifthenelse{is_same_op{'op; fname_op};
          ifthenelse{beq_int{'n; 0}; 't; bind{'d; ('u ('n -@ 1)) nth{'fs; vdec{hd{'st}}}}};
-         mk_bterm{'d; 'op; map{x. 'h 'x; 'st}}}}}} 't0}}} 'n 't
+         mk_bterm{'d; 'op; map{x. ('u 'n) 'x; 'st}}}}}}} 'n 't
+(* RESTATED head 196 before any proof that uses it: one fix over (n, t), anfk's shape (the nested-fix form could not
+ * refold its one-unrolling equation).  The meaning is unchanged. *)
 
 define unfold_unname : unname{'fs; 't} <--> unnamek{length{'fs}; 'fs; 't}
 
@@ -318,6 +320,32 @@ interactive_rw bstep_if_rw :
    decide{aeval2{'a}; v. ifthenelse{is_true{'v}; inl{('b1, 's)}; ifthenelse{is_false{'v}; inl{('b2, 's)}; inr{it}}}; x. inr{it}}
 
 interactive_rw bstep_var : ('l in nat) --> ('r in nat) --> bstep{'fs; (var{'l; 'r}, 's)} <--> inr{it}
+
+(* N0' readback equations and N1a (head 196, stated before any proof). *)
+interactive_rw unnamek_var {| reduce |} : ('l in nat) --> ('r in nat) --> unnamek{'n; 'fs; var{'l; 'r}} <--> var{'l; 'r}
+
+interactive_rw unnamek_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   unnamek{'n; 'fs; mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{is_same_op{'op; fname_op};
+      ifthenelse{beq_int{'n; 0}; mk_bterm{'d; 'op; 'st}; bind{'d; unnamek{'n -@ 1; 'fs; nth{'fs; vdec{hd{'st}}}}}};
+      mk_bterm{'d; 'op; map{x. unnamek{'n; 'fs; 'x}; 'st}}}
+
+(* A term with no name reads back to itself. *)
+interactive unnamek_nofn :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nofn{'t} = btrue in bool } -->
+   sequent { <H> >- unnamek{'n; 'fs; 't} ~ 't }
+
+(* N1a: readback commutes with substituting a closed value. *)
+interactive unnamek_subst :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- unnamek{'n; 'fs; subst{'t; 'v}} ~ subst{unnamek{'n; 'fs; 't}; unnamek{'n; 'fs; 'v}} }
 
 (* fo2fsk on a list (head 196, stated before any proof). *)
 interactive_rw fo2fsk_nil {| reduce |} : fo2fsk{'k; nil} <--> btrue

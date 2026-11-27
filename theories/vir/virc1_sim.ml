@@ -933,6 +933,87 @@ interactive anf_stuck_other :
    sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
    sequent { <H> >- l2step{(anfk{0; mk_bterm{0; 'op; 'st}}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
 
+(* STEP-PLAN head 195, anf_stuck's IH half (stated before any proof): stf is simf's inr twin; anf_stf is proved by mu
+ * induction with anf_sim's frame, dispatching the let case to anf_stuck_let (the IH a premise). *)
+define unfold_stf : stf{'e; 's} <-->
+   decide{l2step{('e, 's)}; c0. "true"; x. (l2step{(anfk{0; 'e}, 's)} = inr{it} in (BTerm{0} * Store) + unit)}
+
+interactive anfd_let_nle :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'op1 in Operator } -->
+   [wf] sequent { <H> >- 'st1 in list{BTerm} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op1}; 'st1} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op1; let_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op1; eff_op}}} } -->
+   sequent { <H> >- anfk{0; mk_bterm{0; let_op; 'T :: mk_bterm{0; 'op1; 'st1} :: 'k :: nil}} ~
+      mk_bterm{0; let_op; anfk{1; 'T} :: anfk{0; mk_bterm{0; 'op1; 'st1}} :: anfk{0; 'k} :: nil} }
+
+interactive anfk0_nt :
+   [wf] sequent { <H> >- 'op1 in Operator } -->
+   [wf] sequent { <H> >- 'st1 in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op1}; 'st1} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op1; let_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op1; eff_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op1; ret_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_terminal{anfk{0; mk_bterm{0; 'op1; 'st1}}}}} }
+
+interactive rot_let_stuck :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b2 in BTerm{1} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: mk_bterm{0; let_op; 'T1 :: 'b1 :: 'b2 :: nil} :: 'k :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T1 :: 'b1 :: mk_bterm{0 +@ 1; let_op; wk{0; 'T} :: 'b2 :: wk{0; 'k} :: nil} :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
+
+interactive rot_eff_stuck :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'T2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'O in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k2 in BTerm{1} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: mk_bterm{0; eff_op; 'T2 :: 'O :: 'al :: 'k2 :: nil} :: 'k :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2step{(mk_bterm{0; eff_op; 'T2 :: 'O :: 'al :: mk_bterm{0 +@ 1; let_op; wk{0; 'T} :: 'k2 :: wk{0; 'k} :: nil} :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
+
+interactive anf_stuck_via 'R :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 'R in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- anfk{0; 'e} ~ anfk{0; 'R} } -->
+   sequent { <H> >- l2step{('R, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- stf{'R; 's} } -->
+   sequent { <H> >- l2step{(anfk{0; 'e}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
+
+interactive anf_stuck_let_cong :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{bnot{is_terminal{'b}}} } -->
+   sequent { <H> >- "assert"{bnot{is_terminal{anfk{0; 'b}}}} } -->
+   sequent { <H> >- anfk{0; mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}} ~ mk_bterm{0; let_op; anfk{1; 'T} :: anfk{0; 'b} :: anfk{0; 'k} :: nil} } -->
+   sequent { <H> >- stf{'b; 's} } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2step{(anfk{0; mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
+
+interactive anf_stuck_let :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- all ee: BTerm{0}. (mu{'ee} < mu{mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}} => all ss: Store. stf{'ee; 'ss}) } -->
+   sequent { <H> >- l2step{(mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}, 's)} = inr{it} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2step{(anfk{0; mk_bterm{0; let_op; 'T :: 'b :: 'k :: nil}}, 's)} = inr{it} in (BTerm{0} * Store) + unit }
+
+interactive anf_stf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- stf{'e; 's} }
+
 interactive anf_stuck :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    [wf] sequent { <H> >- 's in Store } -->

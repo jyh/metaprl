@@ -235,6 +235,17 @@ interactive_rw nmokk_var {| reduce |} : ('l in nat) --> ('r in nat) --> nmokk{'n
 interactive_rw is_fname_var {| reduce |} : ('l in nat) --> ('r in nat) --> is_fname{var{'l; 'r}} <--> bfalse
 interactive_rw nmk_var {| reduce |} : ('l in nat) --> ('r in nat) --> nmk{'k; var{'l; 'r}} <--> (nil, var{'l; 'r})
 
+interactive_rw nvz_var {| reduce |} : ('l in nat) --> ('r in nat) --> nvz{var{'l; 'r}} <--> bfalse
+interactive_rw fnok_var {| reduce |} : ('l in nat) --> ('r in nat) --> fnok{var{'l; 'r}} <--> btrue
+
+interactive_rw nvz_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   nvz{mk_bterm{'d; 'op; 'st}} <--> bnot{bexists_list{'st; x. bnot{nvz{'x}}}}
+
+interactive_rw fnok_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   fnok{mk_bterm{'d; 'op; 'st}} <--> band{ifthenelse{is_same_op{'op; fname_op}; nvz{hd{'st}}; btrue}; bnot{bexists_list{'st; x. bnot{fnok{'x}}}}}
+
 interactive_rw nofun_mk {| reduce |} :
    ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
    nofun{mk_bterm{'d; 'op; 'st}} <-->

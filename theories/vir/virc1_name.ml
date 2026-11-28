@@ -1604,6 +1604,12 @@ interactive vdec_anfk1 :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- vdec{anfk{1; 't}} ~ vdec{'t} }
 
+(* wk keeps every node's op, so vdec (which reads only the num ops) is blind to it: unnamek_wk's and fnlt_wk's name case. *)
+interactive vdec_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- vdec{wk{'d; 't}} ~ vdec{'t} }
+
 interactive anfk_fname :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'd in nat } -->

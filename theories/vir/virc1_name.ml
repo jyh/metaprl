@@ -1783,6 +1783,12 @@ interactive fnok_wk :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- fnok{wk{'d; 't}} = fnok{'t} in bool }
 
+(* nmokk's call clause reads is_fname of the head (head 206, stated before any proof). *)
+interactive is_fname_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- is_fname{wk{'d; 't}} = is_fname{'t} in bool }
+
 interactive nmokk_wk :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'd in nat } -->

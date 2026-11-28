@@ -1396,6 +1396,36 @@ define unfold_sok : sok{'k; 't} <-->
    ifthenelse{is_same_op{'op; fix_op}; band{('h 1) hd{'st}; band{('h 1) hd{tl{'st}}; ('h 0) hd{tl{tl{'st}}}}};
       bnot{bexists_list{'st; x. bnot{('h 1) 'x}}}}}}}}}}}}}}} 'k 't
 
+(* (F)'s plumbing (head 202, stated before any proof): the folds on a variable and on a node, and their typing.  The _mk forms
+ * are nofn_mk's shape; the wf rules go by the shape of each op (anf_wf's leaves), since the folds read kids by hd. *)
+interactive_rw is_flat_var {| reduce |} : ('l in nat) --> ('r in nat) --> is_flat{var{'l; 'r}} <--> btrue
+interactive_rw is_flat_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   is_flat{mk_bterm{'d; 'op; 'st}} <-->
+   band{ifthenelse{is_same_op{'op; let_op};
+           dest_bterm{hd{tl{'st}}; l1, r1. btrue; d1, op1, st1. bnot{bor{is_same_op{'op1; let_op}; is_same_op{'op1; eff_op}}}};
+           btrue};
+        bnot{bexists_list{'st; x. bnot{is_flat{'x}}}}}
+interactive is_flat_wf {| intro [] |} : [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- is_flat{'t} in bool }
+interactive_rw sok_var {| reduce |} : ('l in nat) --> ('r in nat) --> sok{'k; var{'l; 'r}} <--> btrue
+interactive_rw sok_mk {| reduce |} :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> (compatible_shapes{'d; shape{'op}; 'st}) -->
+   sok{'k; mk_bterm{'d; 'op; 'st}} <-->
+   ifthenelse{beq_int{'k; 1};
+      ifthenelse{is_same_op{'op; let_op}; bfalse;
+      ifthenelse{is_same_op{'op; lam_op}; band{sok{1; hd{'st}}; sok{0; hd{tl{'st}}}};
+      ifthenelse{is_same_op{'op; fix_op}; band{sok{1; hd{'st}}; band{sok{1; hd{tl{'st}}}; sok{0; hd{tl{tl{'st}}}}}};
+         bnot{bexists_list{'st; x. bnot{sok{1; 'x}}}}}}};
+   ifthenelse{is_same_op{'op; let_op}; band{sok{1; hd{'st}}; band{sok{0; hd{tl{'st}}}; sok{0; hd{tl{tl{'st}}}}}};
+   ifthenelse{is_same_op{'op; eff_op}; band{sok{1; hd{'st}}; band{sok{1; hd{tl{'st}}}; band{sok{1; hd{tl{tl{'st}}}}; sok{0; hd{tl{tl{tl{'st}}}}}}}};
+   ifthenelse{is_same_op{'op; if_op}; band{sok{1; hd{'st}}; band{sok{0; hd{tl{'st}}}; sok{0; hd{tl{tl{'st}}}}}};
+   ifthenelse{is_same_op{'op; ret_op}; sok{1; hd{'st}};
+   ifthenelse{is_same_op{'op; app_op}; band{sok{1; hd{'st}}; sok{1; hd{tl{'st}}}};
+   ifthenelse{is_same_op{'op; lam_op}; band{sok{1; hd{'st}}; sok{0; hd{tl{'st}}}};
+   ifthenelse{is_same_op{'op; fix_op}; band{sok{1; hd{'st}}; band{sok{1; hd{tl{'st}}}; sok{0; hd{tl{tl{'st}}}}}};
+      bnot{bexists_list{'st; x. bnot{sok{1; 'x}}}}}}}}}}}}
+interactive sok_wf {| intro [] |} : [wf] sequent { <H> >- 'k in int } --> [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- sok{'k; 't} in bool }
+
 (* B configurations read back to L2 configurations. *)
 define unfold_bmap : bmap{'fs; 'p} <--> decide{'p; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}}
 

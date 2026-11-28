@@ -1434,6 +1434,13 @@ interactive bex_map_eq :
    sequent { <H> >- all_list{'l; x. 'P['f['x]] = 'P['x] in bool} } -->
    sequent { <H> >- bexists_list{map{x. 'f['x]; 'l}; y. 'P['y]} = bexists_list{'l; y. 'P['y]} in bool }
 
+(* The same fold under a squiggle premise (head 204, stated before any proof): sok_subst_fname's all-kids arm maps
+ * subst{x; fname{j}}, which is a BTerm only at depth >= 1, so bex_map_eq's x: BTerm >- f[x] in BTerm cannot be met. *)
+interactive bex_map_sq :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   sequent { <H> >- all_list{'l; x. 'P['f['x]] ~ 'P['x]} } -->
+   sequent { <H> >- bexists_list{map{x. 'f['x]; 'l}; y. 'P['y]} ~ bexists_list{'l; y. 'P['y]} }
+
 (* flat_anf's helpers (head 203, stated before any proof): sok is blind to wk (the weakening of the rotations keeps every op and
  * every kid's position), and is_flat's let-check on a kid is bnot{rotk{kid}}, which anfk0_rotk discharges. *)
 interactive sok_wk :

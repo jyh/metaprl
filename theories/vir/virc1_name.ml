@@ -856,6 +856,27 @@ interactive effop_nofun :
    [wf] sequent { <H> >- 's in Store } -->
    sequent { <H> >- "assert"{decide{effop{'o; 'vs; 's}; rs. nofun{fst{'rs}}; x. btrue}} }
 
+(* n outer binders change no operator, so the op-reading predicates survive bind{r; t} (head 199, stated before any
+ * proof): the substitution lemmas' variable case is subst{var0; v} = bind{r; v} (subst_var0), N1a's shape
+ * (unnamek_bindn_nofn).  A substituted value is closed, nofn and an atom, so fnok and nmokk of bind{r; v} follow from
+ * nofn (nofn_fnok; nmokk at an atom's head is nofn): no fnok/fnlt/nmokk transport is owed. *)
+interactive nofn_bindn :
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- "assert"{nofn{bind{'r; 't}}} }
+
+interactive nofun_bindn :
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofun{'t}} } -->
+   sequent { <H> >- "assert"{nofun{bind{'r; 't}}} }
+
+interactive nofn_fnok :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- "assert"{fnok{'t}} }
+
 interactive nofun_subst :
    [wf] sequent { <H> >- 't in BTerm } -->
    [wf] sequent { <H> >- 'v in BTerm{0} } -->

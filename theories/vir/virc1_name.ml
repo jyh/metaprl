@@ -1591,6 +1591,15 @@ interactive flat_out :
 (* N5's support (head 204, stated before any proof; design: s1b/STEP-PLAN.md head 204).  Readback looks a name up by vdec of
  * its kid, and vdec reads only the num ops along a numeral's spine, which anfk at sort 1 keeps (it keeps every node's op at
  * sort 1); and anfk maps a name node's kids at sort 1 whatever the sort (a name is no let, eff, if, ret, app, lam or fix). *)
+(* virl2_sem.ml:3236's vdec_mk, local to this module (Virl2_sem is not an ancestor; head 204, stated before any proof). *)
+interactive_rw vdec_mkn :
+   ('d in nat) --> ('op in Operator) --> ('st in list{BTerm}) --> compatible_shapes{'d; shape{'op}; 'st} -->
+   vdec{mk_bterm{'d; 'op; 'st}} <-->
+      ifthenelse{is_same_op{'op; num_b0_op}; 2 *@ vdec{hd{'st}};
+      ifthenelse{is_same_op{'op; num_b1_op}; (2 *@ vdec{hd{'st}}) +@ 1;
+      ifthenelse{is_same_op{'op; num_neg_op}; (- vdec{hd{'st}});
+      0}}}
+
 interactive vdec_anfk1 :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- vdec{anfk{1; 't}} ~ vdec{'t} }

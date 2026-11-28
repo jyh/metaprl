@@ -1261,6 +1261,41 @@ interactive fnlt_subst_fname :
    sequent { <H> >- "assert"{fnok{'t}} } -->
    sequent { <H> >- "assert"{fnlt{'k; subst{'t; fname{'j}}}} }
 
+(* chain_k's step, factored (head 202, stated before any proof; an internal choice, taken on a branch): the let node's kid
+ * facts, and one let-ret step of a lam/fix atom read back.  L2 binds the atom's readback (aeval2_fun) and the source
+ * substitutes the name; the two agree because the name reads back to the table entry |pre|, which is the atom
+ * (unnamek_subst_fname, unnamek_fname, nth_of_append, unnamek_stable at fo2fsk_nth's bound). *)
+interactive chain_kids :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'r in BTerm{1} } -->
+   sequent { <H> >- "assert"{fnok{mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'v :: nil} :: 'r :: nil}}} } -->
+   sequent { <H> >- "assert"{fnlt{'k; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'v :: nil} :: 'r :: nil}}} } -->
+   sequent { <H> >- "assert"{band{fnok{'r}; band{fnlt{'k; 'T}; band{fnlt{'k; 'v}; fnlt{'k; 'r}}}}} }
+
+interactive chain_step 'gs :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'pre in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'gs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'sv in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op}; 'sv} } -->
+   [wf] sequent { <H> >- mk_bterm{0; 'op; 'sv} in BTerm{0} } -->
+   [wf] sequent { <H> >- 'r in BTerm{1} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- "assert"{bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}} } -->
+   sequent { <H> >- 'fs = append{'pre; mk_bterm{0; 'op; 'sv} :: 'gs} in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fnok{'r}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'T}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; mk_bterm{0; 'op; 'sv}}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'r}} } -->
+   sequent { <H> >- l2iter{'n +@ 1; (unname{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; mk_bterm{0; 'op; 'sv} :: nil} :: 'r :: nil}}, 's)}
+      = l2iter{'n; (unname{'fs; subst{'r; fname{length{'pre}}}}, 's)} in (BTerm{0} * Store) + unit }
+
 (* THE CHAIN, generalized over the stage: from x at stage |pre| (its names below |fs|, well formed), L2 runs |gs| steps from
  * x's readback to main's, where nmk{|pre|; x} = (gs, m) and the table is pre followed by gs. *)
 interactive chain_k :

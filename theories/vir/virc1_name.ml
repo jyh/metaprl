@@ -1610,6 +1610,13 @@ interactive vdec_wk :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- vdec{wk{'d; 't}} ~ vdec{'t} }
 
+(* fnlt is blind to wk (sok_wk's shape; the name test reads vdec, blind by vdec_wk): N5's rotation arms keep fnlt. *)
+interactive fnlt_wk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- fnlt{'k; wk{'d; 't}} = fnlt{'k; 't} in bool }
+
 interactive anfk_fname :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'd in nat } -->

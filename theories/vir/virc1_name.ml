@@ -1588,6 +1588,20 @@ interactive flat_out :
    sequent { <H> >- sok{0; 'e} = btrue in bool } -->
    sequent { <H> >- spread{compile1{'e}; fs, m. "and"{(is_flat{'m} = btrue in bool); (all_flat{'fs} = btrue in bool)}} }
 
+(* N5's support (head 204, stated before any proof; design: s1b/STEP-PLAN.md head 204).  Readback looks a name up by vdec of
+ * its kid, and vdec reads only the num ops along a numeral's spine, which anfk at sort 1 keeps (it keeps every node's op at
+ * sort 1); and anfk maps a name node's kids at sort 1 whatever the sort (a name is no let, eff, if, ret, app, lam or fix). *)
+interactive vdec_anfk1 :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- vdec{anfk{1; 't}} ~ vdec{'t} }
+
+interactive anfk_fname :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{fname_op}; 'st} } -->
+   sequent { <H> >- anfk{'k; mk_bterm{'d; fname_op; 'st}} ~ mk_bterm{'d; fname_op; map{x. anfk{1; 'x}; 'st}} }
+
 (* (N5) anf commutes with readback. *)
 interactive anf_unname :
    [wf] sequent { <H> >- 'k in int } -->

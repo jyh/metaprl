@@ -1551,6 +1551,14 @@ interactive sok_fname :
    [wf] sequent { <H> >- 'j in int } -->
    sequent { <H> >- sok{'k; fname{'j}} ~ btrue }
 
+(* sok is blind to outer binders (bind{n; .} keeps every op and kid position): sok_subst_fname's variable case is the
+ * lifted name bind{r; fname{j}} (head 203, stated before any proof). *)
+interactive sok_bindn :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- sok{'k; bind{'n; 't}} = sok{'k; 't} in bool }
+
 interactive sok_subst_fname :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->

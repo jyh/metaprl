@@ -901,6 +901,25 @@ interactive fnok_subst :
    sequent { <H> >- "assert"{nofn{'v}} } -->
    sequent { <H> >- "assert"{fnok{subst{'t; 'v}}} }
 
+interactive nofn_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- "assert"{nofn{subst{'t; 'v}}} }
+
+(* A name's kid holds no variable (fnok), so its index is unchanged (vdec_subst_nvz); the value holds no name. *)
+interactive fnlt_subst :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{fnlt{'k; 't}} } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- "assert"{fnlt{'k; subst{'t; 'v}}} }
+
 (* fnok keeps a name's kid a numeral, so substitution cannot change a name's index (fnlt). *)
 interactive nmokk_subst :
    [wf] sequent { <H> >- 'n in int } -->

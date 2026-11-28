@@ -1148,17 +1148,19 @@ interactive spine_wf :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- spine{'t} in nat }
 
+(* spine_let and spine_subst_fname RESTATED head 201 before any proof: squiggles (the proof unrolls the left side once and
+ * unfolds the right, unnamek_mk's shape; the uses rewrite by them). *)
 interactive spine_let :
    [wf] sequent { <H> >- 'T in BTerm{0} } -->
    [wf] sequent { <H> >- 'b in BTerm{0} } -->
    [wf] sequent { <H> >- 'r in BTerm{1} } -->
-   sequent { <H> >- spine{mk_bterm{0; let_op; 'T :: 'b :: 'r :: nil}} = 1 +@ spine{'r} in int }
+   sequent { <H> >- spine{mk_bterm{0; let_op; 'T :: 'b :: 'r :: nil}} ~ 1 +@ spine{'r} }
 
 interactive spine_subst_fname :
    [wf] sequent { <H> >- 't in BTerm } -->
    [wf] sequent { <H> >- 'j in nat } -->
    sequent { <H> >- bdepth{'t} >= 1 } -->
-   sequent { <H> >- spine{subst{'t; fname{'j}}} = spine{'t} in int }
+   sequent { <H> >- spine{subst{'t; fname{'j}}} ~ spine{'t} }
 
 interactive_rw nmk_unfold :
    nmk{'k; 'e} <-->

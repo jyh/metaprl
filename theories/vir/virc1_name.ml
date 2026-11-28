@@ -798,6 +798,115 @@ interactive name_step :
    sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
    sequent { <H> >- l2step{(unname{'fs; 't}, 's)} = decide{bstep{'fs; ('t, 's)}; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}} in (BTerm{0} * Store) + unit }
 
+(* N2'S SUPPORT (head 199, stated before any proof).  B's step builds three kinds of term: subst{k; value} (a let of a ret,
+ * an eff), a let around the bound's step (the congruence), and a call's body with its argument (subst{body; v} for a lam,
+ * subst{subst{body; fname j}; v} for a fix).  binv is preserved by each when the value holds no name and no function and is
+ * an atom (nofn, nofun, vatom: aeval2's and effop's results are all three); a table body enters at its own bound j or j + 1
+ * (fo2ent), so nmokk must be monotone in its bound.  The substitution lemmas use N1a's motive (any depth >= 1).  The atom
+ * condition is written as vatom's body (virc1_sim does not declare vatom in its interface; unfold_vatom bridges). *)
+interactive nmokk_mono 'k :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'k2 in int } -->
+   sequent { <H> >- 'k <= 'k2 } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nmokk{'k; 't}} } -->
+   sequent { <H> >- "assert"{nmokk{'k2; 't}} }
+
+interactive vencn_nofun :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- nofun{vencn{'n}} ~ btrue }
+
+interactive venc_nofun :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- nofun{venc{'i}} ~ btrue }
+
+interactive vbool_nofun :
+   [wf] sequent { <H> >- 'b in bool } -->
+   sequent { <H> >- nofun{vbool{'b}} ~ btrue }
+
+interactive_rw venc_nofun_rw : ('i in int) --> nofun{venc{'i}} <--> btrue
+interactive_rw vbool_nofun_rw : ('b in bool) --> nofun{vbool{'b}} <--> btrue
+
+interactive capv_nofun :
+   [wf] sequent { <H> >- 'p in int } -->
+   sequent { <H> >- "assert"{nofun{capv{'p}}} }
+
+interactive unit_nofun :
+   sequent { <H> >- "assert"{nofun{a_unit}} }
+
+interactive interp_nofun :
+   [wf] sequent { <H> >- 'p in Operator } -->
+   [wf] sequent { <H> >- 'v1 in BTerm } -->
+   [wf] sequent { <H> >- 'v2 in BTerm } -->
+   sequent { <H> >- "assert"{decide{interp{'p; 'v1; 'v2}; v. nofun{'v}; x. btrue}} }
+
+interactive aeval_nofun :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofun{'t}} } -->
+   sequent { <H> >- "assert"{decide{aeval{'t}; v. nofun{'v}; x. btrue}} }
+
+interactive aeval2_nofun :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofun{'t}} } -->
+   sequent { <H> >- "assert"{decide{aeval2{'t}; v. nofun{'v}; x. btrue}} }
+
+interactive effop_nofun :
+   [wf] sequent { <H> >- 'o in Operator } -->
+   [wf] sequent { <H> >- 'vs in list{BTerm} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{decide{effop{'o; 'vs; 's}; rs. nofun{fst{'rs}}; x. btrue}} }
+
+interactive nofun_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{nofun{'t}} } -->
+   sequent { <H> >- "assert"{nofun{'v}} } -->
+   sequent { <H> >- "assert"{nofun{subst{'t; 'v}}} }
+
+interactive fnok_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- "assert"{fnok{subst{'t; 'v}}} }
+
+(* fnok keeps a name's kid a numeral, so substitution cannot change a name's index (fnlt). *)
+interactive nmokk_subst :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{nmokk{'n; 't}} } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- "assert"{dest_bterm{'v; l, r. btrue; d, op, st. bnot{is_eop{'op}}}} } -->
+   sequent { <H> >- "assert"{nmokk{'n; subst{'t; 'v}}} }
+
+interactive binv_subst :
+   [wf] sequent { <H> >- 'fs in list } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{binv{'fs; 't}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- "assert"{nofun{'v}} } -->
+   sequent { <H> >- "assert"{dest_bterm{'v; l, r. btrue; d, op, st. bnot{is_eop{'op}}}} } -->
+   sequent { <H> >- "assert"{binv{'fs; subst{'t; 'v}}} }
+
+(* binv_kids' converse at an expression node that is not a call. *)
+interactive binv_node :
+   [wf] sequent { <H> >- 'fs in list } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{is_eop{'op}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; app_op}}} } -->
+   sequent { <H> >- all_list{'st; t. "assert"{binv{'fs; 't}}} } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{'d; 'op; 'st}}} }
+
 (* (N2) bstep preserves the invariant. *)
 interactive binv_step :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->

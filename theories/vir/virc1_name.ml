@@ -1426,6 +1426,18 @@ interactive_rw sok_mk {| reduce |} :
       bnot{bexists_list{'st; x. bnot{sok{1; 'x}}}}}}}}}}}}
 interactive sok_wf {| intro [] |} : [wf] sequent { <H> >- 'k in int } --> [wf] sequent { <H> >- 't in BTerm } --> sequent { <H> >- sok{'k; 't} in bool }
 
+(* flat_anf's helpers (head 203, stated before any proof): sok is blind to wk (the weakening of the rotations keeps every op and
+ * every kid's position), and is_flat's let-check on a kid is bnot{rotk{kid}}, which anfk0_rotk discharges. *)
+interactive sok_wk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- sok{'k; wk{'d; 't}} = sok{'k; 't} in bool }
+
+interactive flat_ck_rotk :
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   sequent { <H> >- dest_bterm{'x; l1, r1. btrue; d1, op1, st1. bnot{bor{is_same_op{'op1; let_op}; is_same_op{'op1; eff_op}}}} ~ bnot{rotk{'x}} }
+
 (* B configurations read back to L2 configurations. *)
 define unfold_bmap : bmap{'fs; 'p} <--> decide{'p; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}}
 

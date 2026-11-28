@@ -1107,6 +1107,15 @@ interactive biter_inv :
    sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
    sequent { <H> >- decide{biter{'fs; 'n; ('t, 's)}; c. "and"{(fst{'c} in BTerm{0}); "and"{(snd{'c} in Store); (binv{'fs; fst{'c}} = btrue in bool)}}; x. "true"} }
 
+(* The readback of a closed binv term is closed (head 201, stated before any proof): unnamek_wf at the fuel |fs|, its fnlt
+ * premise from binv's nmokk conjunct by nmokk_fnlt.  name_iter's base and its terminal case type their readback with it. *)
+interactive unname0_wf :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- unname{'fs; 't} in BTerm{0} }
+
 (* (N4) THE NAMED RUN: n steps of B and of L2 from the readback agree, configuration by configuration, and so
  * do the returned values (a returned atom holds no name, by binv). *)
 interactive name_iter :

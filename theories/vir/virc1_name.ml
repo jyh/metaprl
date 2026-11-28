@@ -1617,6 +1617,20 @@ interactive fnlt_wk :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- fnlt{'k; wk{'d; 't}} = fnlt{'k; 't} in bool }
 
+(* Readback commutes with wk (N5's rotation arms; head 205, stated before any proof): wk keeps every op, so U maps the same
+ * kids; at a name node U reads the same index (vdec_wk) and lifts the closed readback of the entry by one more binder
+ * (wk_bind_lo, which asks d <= the node's depth: the rotations weaken a let's type at its own depth and its body one deeper).
+ * fo2fs and fnlt are unnamek_wf's premises, so the entry's readback is typed. *)
+interactive unnamek_wk :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- 'd <= bdepth{'t} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 't}} } -->
+   sequent { <H> >- unnamek{'n; 'fs; wk{'d; 't}} ~ wk{'d; unnamek{'n; 'fs; 't}} }
+
 interactive anfk_fname :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'd in nat } -->

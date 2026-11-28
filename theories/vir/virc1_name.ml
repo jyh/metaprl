@@ -2172,6 +2172,13 @@ interactive nmokk_let 'm :
    sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nmokk{'q; 't} = btrue in bool => nmokk{'q; anfk{'j; 't}} = btrue in bool)) } -->
    sequent { <H> >- nmokk{'q; anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
 
+(* A name node stays a name node under anf (anfk_fname); nmokk_anfk's call clause (head 207, stated before any proof). *)
+interactive is_fname_anfk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{is_fname{'t}} } -->
+   sequent { <H> >- "assert"{is_fname{anfk{'k; 't}}} }
+
 (* anf keeps them (anf_wf's mu frame): a name node stays a name node with its kids anf'd at sort 1 (anfk_fname); the defaults
  * map anfk over the kids and keep the op; a rotation moves the kids (two of them weakened) without changing any. *)
 interactive nvz_anfk :
@@ -2199,18 +2206,18 @@ interactive fnok_anfk :
    sequent { <H> >- "assert"{fnok{anfk{'k; 't}}} }
 
 interactive fnlt_anfk :
-   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'q in int } -->
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
-   sequent { <H> >- "assert"{fnlt{'j; 't}} } -->
-   sequent { <H> >- "assert"{fnlt{'j; anfk{'k; 't}}} }
+   sequent { <H> >- "assert"{fnlt{'q; 't}} } -->
+   sequent { <H> >- "assert"{fnlt{'q; anfk{'k; 't}}} }
 
 interactive nmokk_anfk :
-   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'q in int } -->
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
-   sequent { <H> >- "assert"{nmokk{'n; 't}} } -->
-   sequent { <H> >- "assert"{nmokk{'n; anfk{'k; 't}}} }
+   sequent { <H> >- "assert"{nmokk{'q; 't}} } -->
+   sequent { <H> >- "assert"{nmokk{'q; anfk{'k; 't}}} }
 
 (* A table entry stays one under anf at sort 1 (a lam/fix keeps its op; its body is anf'd at sort 0, and a fix body's
  * substituted self name commutes with anf: anf_subst1, the name a fixed atom of anf at sort 1 that no rotation fires on). *)

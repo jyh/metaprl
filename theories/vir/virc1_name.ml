@@ -1373,21 +1373,46 @@ define unfold_is_flat : is_flat{'t} <-->
 
 define unfold_all_flat : all_flat{'fs} <--> bnot{bexists_list{'fs; x. bnot{is_flat{'x}}}}
 
+(* FINDING M-S1b-4 (head 202, before any proof of (F)): flat_anf and flat_out as first stated are FALSE.  anfk's sort-1 arm
+ * (atoms and types) maps every op but lam and fix through unchanged, so a let node at sort 1 keeps a let or eff in its bound
+ * position: t = let(T; let(T1; b1; r1); r) gives is_flat{anfk{1; t}} = bfalse, and at sort 0 a let whose type kid T holds
+ * such a node gives the same through anfk{1; T}; fo2 says nothing about lets at sort 1.  RESTATED before any proof: (F)
+ * holds of well-sorted terms.  sok{k; t} follows anfk's own sort routing: at sort 1 a let node is refused, lam and fix send
+ * their body to sort 0 and their types to sort 1, any other node sends its kids to sort 1; at sort 0 (any k but 1) each node
+ * sends its kids to the sorts anfk gives them.  Theorem S1 does not use (F), so nothing proved changes. *)
+define unfold_sok : sok{'k; 't} <-->
+   fix{h. lambda{k. lambda{t. dest_bterm{'t; l, r. btrue; d, op, st.
+   ifthenelse{beq_int{'k; 1};
+      ifthenelse{is_same_op{'op; let_op}; bfalse;
+      ifthenelse{is_same_op{'op; lam_op}; band{('h 1) hd{'st}; ('h 0) hd{tl{'st}}};
+      ifthenelse{is_same_op{'op; fix_op}; band{('h 1) hd{'st}; band{('h 1) hd{tl{'st}}; ('h 0) hd{tl{tl{'st}}}}};
+         bnot{bexists_list{'st; x. bnot{('h 1) 'x}}}}}};
+   ifthenelse{is_same_op{'op; let_op}; band{('h 1) hd{'st}; band{('h 0) hd{tl{'st}}; ('h 0) hd{tl{tl{'st}}}}};
+   ifthenelse{is_same_op{'op; eff_op}; band{('h 1) hd{'st}; band{('h 1) hd{tl{'st}}; band{('h 1) hd{tl{tl{'st}}}; ('h 0) hd{tl{tl{tl{'st}}}}}}};
+   ifthenelse{is_same_op{'op; if_op}; band{('h 1) hd{'st}; band{('h 0) hd{tl{'st}}; ('h 0) hd{tl{tl{'st}}}}};
+   ifthenelse{is_same_op{'op; ret_op}; ('h 1) hd{'st};
+   ifthenelse{is_same_op{'op; app_op}; band{('h 1) hd{'st}; ('h 1) hd{tl{'st}}};
+   ifthenelse{is_same_op{'op; lam_op}; band{('h 1) hd{'st}; ('h 0) hd{tl{'st}}};
+   ifthenelse{is_same_op{'op; fix_op}; band{('h 1) hd{'st}; band{('h 1) hd{tl{'st}}; ('h 0) hd{tl{tl{'st}}}}};
+      bnot{bexists_list{'st; x. bnot{('h 1) 'x}}}}}}}}}}}}}}} 'k 't
+
 (* B configurations read back to L2 configurations. *)
 define unfold_bmap : bmap{'fs; 'p} <--> decide{'p; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}}
 
 (* The S1 relation R (S1-F1 (a)): same flattening of the readback, EQUAL stores, and the B invariant. *)
 define unfold_rs1 : rs1{'fs; 'c; 'd} <--> "and"{relc{'c; (unname{'fs; fst{'d}}, snd{'d})}; (binv{'fs; fst{'d}} = btrue in bool)}
 
-(* (F) anf's output is flat, at every sort. *)
+(* (F) anf's output is flat, at every sort, for a well-sorted input (RESTATED head 202, M-S1b-4). *)
 interactive flat_anf :
    [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- sok{'k; 't} = btrue in bool } -->
    sequent { <H> >- is_flat{anfk{'k; 't}} = btrue in bool }
 
 interactive flat_out :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- sok{0; 'e} = btrue in bool } -->
    sequent { <H> >- spread{compile1{'e}; fs, m. "and"{(is_flat{'m} = btrue in bool); (all_flat{'fs} = btrue in bool)}} }
 
 (* (N5) anf commutes with readback. *)

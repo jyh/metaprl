@@ -1213,6 +1213,36 @@ interactive l2iter_shift :
    sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
    sequent { <H> >- l2iter{'n +@ 1; 'c} = l2iter{'n; 'c1} in (BTerm{0} * Store) + unit }
 
+(* THE LIFTED NAME (head 202, stated before any proof): fnok_subst_fname / fnlt_subst_fname's variable case is
+ * subst{var0; fname{j}} = bind{r; fname{j}} (subst_var0), a name node whose one kid is the lifted numeral bind{r; venc{j}}.
+ * A numeral holds no variable (vencn_nvz / venc_nvz: vencn_nofn's shapes), binders keep that (nvz_bindn: nofn_bindn's
+ * shape, the variable case a contradiction), so the lifted name is fnok, and below k when j is (vdec_bindn, vdec_venc_sq). *)
+interactive vencn_nvz :
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- nvz{vencn{'n}} ~ btrue }
+
+interactive venc_nvz :
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- nvz{venc{'i}} ~ btrue }
+
+interactive nvz_bindn :
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nvz{'t}} } -->
+   sequent { <H> >- "assert"{nvz{bind{'r; 't}}} }
+
+interactive fnok_bindn_fname :
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- "assert"{fnok{bind{'r; fname{'j}}}} }
+
+interactive fnlt_bindn_fname :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- 'j < 'k } -->
+   sequent { <H> >- "assert"{fnlt{'k; bind{'r; fname{'j}}}} }
+
 (* A name substituted for the bound variable keeps the name nodes well formed and, if it is below k, below k. *)
 interactive fnok_subst_fname :
    [wf] sequent { <H> >- 't in BTerm } -->

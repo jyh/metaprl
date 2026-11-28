@@ -974,6 +974,80 @@ interactive binv_node :
    sequent { <H> >- all_list{'st; t. "assert"{binv{'fs; 't}}} } -->
    sequent { <H> >- "assert"{binv{'fs; mk_bterm{'d; 'op; 'st}}} }
 
+(* (N2) binv_step by cases (head 200, stated before any proof): nsf / ns_*'s twins for the invariant.  bsf reads binv off
+ * the step's result; binv_step takes its typing conjuncts from bstep0_wf.  Same premises as ns_*, so name_step's dispatch
+ * (gen_name.py) proves binv_step from them. *)
+define unfold_bsf : bsf{'fs; 't; 's} <-->
+   decide{bstep{'fs; ('t, 's)}; c. (binv{'fs; fst{'c}} = btrue in bool); x. "true"}
+
+interactive bs_ret :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'a :: nil} :: 'k :: nil}}} } -->
+   sequent { <H> >- bsf{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'a :: nil} :: 'k :: nil}; 's} }
+
+interactive bs_app :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'f in BTerm{0} } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; app_op; 'f :: 'v :: nil}}} } -->
+   sequent { <H> >- bsf{'fs; mk_bterm{0; app_op; 'f :: 'v :: nil}; 's} }
+
+interactive bs_if :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'a in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b1 in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b2 in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}}} } -->
+   sequent { <H> >- bsf{'fs; mk_bterm{0; if_op; 'a :: 'b1 :: 'b2 :: nil}; 's} }
+
+interactive bs_eff :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'O in BTerm{0} } -->
+   [wf] sequent { <H> >- 'al in BTerm{0} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}}} } -->
+   sequent { <H> >- bsf{'fs; mk_bterm{0; eff_op; 'T :: 'O :: 'al :: 'k :: nil}; 's} }
+
+interactive bs_let_cong :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'op1 in Operator } -->
+   [wf] sequent { <H> >- 'st1 in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op1}; 'st1} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op1; ret_op}}} } -->
+   [wf] sequent { <H> >- 'k in BTerm{1} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; 'op1; 'st1} :: 'k :: nil}}} } -->
+   sequent { <H> >- all ss: Store. bsf{'fs; mk_bterm{0; 'op1; 'st1}; 'ss} } -->
+   sequent { <H> >- bsf{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; 'op1; 'st1} :: 'k :: nil}; 's} }
+
+interactive bs_other :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{0; shape{'op}; 'st} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; let_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; app_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; if_op}}} } -->
+   sequent { <H> >- "assert"{bnot{is_same_op{'op; eff_op}}} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; 'op; 'st}}} } -->
+   sequent { <H> >- bsf{'fs; mk_bterm{0; 'op; 'st}; 's} }
+
 (* (N2) bstep preserves the invariant. *)
 interactive binv_step :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->

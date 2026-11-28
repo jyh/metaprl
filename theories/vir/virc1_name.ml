@@ -1795,6 +1795,383 @@ interactive nmokk_wk :
    [wf] sequent { <H> >- 't in BTerm } -->
    sequent { <H> >- nmokk{'k; wk{'d; 't}} = nmokk{'k; 't} in bool }
 
+(* P_anfk's let case (head 207, stated before any proof), per P: flat_rot_let / flat_rot_eff / flat_let's shapes with the
+ * mu-IH a premise.  A rotation hands the rotated term to the IH (rot_*_wf types it, rot_*_mu2 bounds it, and P of it
+ * follows from the kids' by P_mk twice + P_wk: at a let or eff node every P here is a fold over the kids); every other
+ * bound keeps the let (anfk_let_def / anfd_let_var) and P of the kids by the IH.  fnlt and nmokk take their bound as 'q. *)
+
+interactive nvz_rot_let 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nvz{'ty} = btrue in bool } -->
+   sequent { <H> >- nvz{'a} = btrue in bool } -->
+   sequent { <H> >- nvz{'b} = btrue in bool } -->
+   sequent { <H> >- nvz{'c} = btrue in bool } -->
+   sequent { <H> >- nvz{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nvz{'t} = btrue in bool => nvz{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nvz{anfk{0; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nvz_rot_eff 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nvz{'ty} = btrue in bool } -->
+   sequent { <H> >- nvz{'a} = btrue in bool } -->
+   sequent { <H> >- nvz{'b} = btrue in bool } -->
+   sequent { <H> >- nvz{'c} = btrue in bool } -->
+   sequent { <H> >- nvz{'e} = btrue in bool } -->
+   sequent { <H> >- nvz{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nvz{'t} = btrue in bool => nvz{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nvz{anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nvz_let 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'j; 1}}} } -->
+   sequent { <H> >- nvz{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nvz{'t} = btrue in bool => nvz{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nvz{anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
+
+interactive nofn_rot_let 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nofn{'ty} = btrue in bool } -->
+   sequent { <H> >- nofn{'a} = btrue in bool } -->
+   sequent { <H> >- nofn{'b} = btrue in bool } -->
+   sequent { <H> >- nofn{'c} = btrue in bool } -->
+   sequent { <H> >- nofn{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nofn{'t} = btrue in bool => nofn{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nofn{anfk{0; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nofn_rot_eff 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nofn{'ty} = btrue in bool } -->
+   sequent { <H> >- nofn{'a} = btrue in bool } -->
+   sequent { <H> >- nofn{'b} = btrue in bool } -->
+   sequent { <H> >- nofn{'c} = btrue in bool } -->
+   sequent { <H> >- nofn{'e} = btrue in bool } -->
+   sequent { <H> >- nofn{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nofn{'t} = btrue in bool => nofn{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nofn{anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nofn_let 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'j; 1}}} } -->
+   sequent { <H> >- nofn{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nofn{'t} = btrue in bool => nofn{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nofn{anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
+
+interactive nofun_rot_let 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nofun{'ty} = btrue in bool } -->
+   sequent { <H> >- nofun{'a} = btrue in bool } -->
+   sequent { <H> >- nofun{'b} = btrue in bool } -->
+   sequent { <H> >- nofun{'c} = btrue in bool } -->
+   sequent { <H> >- nofun{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nofun{'t} = btrue in bool => nofun{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nofun{anfk{0; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nofun_rot_eff 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nofun{'ty} = btrue in bool } -->
+   sequent { <H> >- nofun{'a} = btrue in bool } -->
+   sequent { <H> >- nofun{'b} = btrue in bool } -->
+   sequent { <H> >- nofun{'c} = btrue in bool } -->
+   sequent { <H> >- nofun{'e} = btrue in bool } -->
+   sequent { <H> >- nofun{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nofun{'t} = btrue in bool => nofun{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nofun{anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nofun_let 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'j; 1}}} } -->
+   sequent { <H> >- nofun{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nofun{'t} = btrue in bool => nofun{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nofun{anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
+
+interactive fnok_rot_let 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- fnok{'ty} = btrue in bool } -->
+   sequent { <H> >- fnok{'a} = btrue in bool } -->
+   sequent { <H> >- fnok{'b} = btrue in bool } -->
+   sequent { <H> >- fnok{'c} = btrue in bool } -->
+   sequent { <H> >- fnok{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (fnok{'t} = btrue in bool => fnok{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- fnok{anfk{0; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive fnok_rot_eff 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- fnok{'ty} = btrue in bool } -->
+   sequent { <H> >- fnok{'a} = btrue in bool } -->
+   sequent { <H> >- fnok{'b} = btrue in bool } -->
+   sequent { <H> >- fnok{'c} = btrue in bool } -->
+   sequent { <H> >- fnok{'e} = btrue in bool } -->
+   sequent { <H> >- fnok{'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (fnok{'t} = btrue in bool => fnok{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- fnok{anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive fnok_let 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'j; 1}}} } -->
+   sequent { <H> >- fnok{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (fnok{'t} = btrue in bool => fnok{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- fnok{anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
+
+interactive fnlt_rot_let 'm :
+   [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- fnlt{'q; 'ty} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'a} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'b} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'c} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (fnlt{'q; 't} = btrue in bool => fnlt{'q; anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- fnlt{'q; anfk{0; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive fnlt_rot_eff 'm :
+   [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- fnlt{'q; 'ty} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'a} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'b} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'c} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'e} = btrue in bool } -->
+   sequent { <H> >- fnlt{'q; 'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (fnlt{'q; 't} = btrue in bool => fnlt{'q; anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- fnlt{'q; anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive fnlt_let 'm :
+   [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'j; 1}}} } -->
+   sequent { <H> >- fnlt{'q; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (fnlt{'q; 't} = btrue in bool => fnlt{'q; anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- fnlt{'q; anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
+
+interactive nmokk_rot_let 'm :
+   [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nmokk{'q; 'ty} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'a} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'b} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'c} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nmokk{'q; 't} = btrue in bool => nmokk{'q; anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nmokk{'q; anfk{0; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nmokk_rot_eff 'm :
+   [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- nmokk{'q; 'ty} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'a} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'b} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'c} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'e} = btrue in bool } -->
+   sequent { <H> >- nmokk{'q; 'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nmokk{'q; 't} = btrue in bool => nmokk{'q; anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nmokk{'q; anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive nmokk_let 'm :
+   [wf] sequent { <H> >- 'q in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'j; 1}}} } -->
+   sequent { <H> >- nmokk{'q; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (nmokk{'q; 't} = btrue in bool => nmokk{'q; anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- nmokk{'q; anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
+
 (* anf keeps them (anf_wf's mu frame): a name node stays a name node with its kids anf'd at sort 1 (anfk_fname); the defaults
  * map anfk over the kids and keep the op; a rotation moves the kids (two of them weakened) without changing any. *)
 interactive nvz_anfk :

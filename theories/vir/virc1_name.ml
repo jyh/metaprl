@@ -1672,6 +1672,70 @@ interactive rotk_unnamek :
    sequent { <H> >- "assert"{fnlt{length{'fs}; 't}} } -->
    sequent { <H> >- rotk{unnamek{'n; 'fs; 't}} = rotk{'t} in bool }
 
+(* N5''s two rotation arms, with its mu-IH a premise (head 206, stated before any proof; flat_rot_let's shape): after
+ * anfd_let_let (resp. anfd_let_eff) on both sides, the left is anf of the readback of the rotated term R (unnamek_mk twice,
+ * unnamek_wk on the two weakened kids), and the IH at R closes it (rot_*_mu2 bounds R; fnlt R by fnlt_mk and fnlt_wk). *)
+interactive unname_rot_let 'm :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'ty}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'a}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'b}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'c}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'e2}} } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all k: int. ("assert"{fnlt{length{'fs}; 't}} =>
+      anfk{'k; unnamek{'n; 'fs; 't}} ~ unnamek{'n; map{a. anfk{1; 'a}; 'fs}; anfk{'k; 't}})) } -->
+   sequent { <H> >- anfk{0; mk_bterm{'d; let_op; unnamek{'n; 'fs; 'a} :: unnamek{'n; 'fs; 'b} ::
+         mk_bterm{'d +@ 1; let_op; wk{'d; unnamek{'n; 'fs; 'ty}} :: unnamek{'n; 'fs; 'c} :: wk{'d; unnamek{'n; 'fs; 'e2}} :: nil} :: nil}} ~
+      unnamek{'n; map{a. anfk{1; 'a}; 'fs}; anfk{0; mk_bterm{'d; let_op; 'a :: 'b ::
+         mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} }
+
+interactive unname_rot_eff 'm :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'ty}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'a}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'b}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'c}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'e}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'e2}} } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all k: int. ("assert"{fnlt{length{'fs}; 't}} =>
+      anfk{'k; unnamek{'n; 'fs; 't}} ~ unnamek{'n; map{a. anfk{1; 'a}; 'fs}; anfk{'k; 't}})) } -->
+   sequent { <H> >- anfk{0; mk_bterm{'d; eff_op; unnamek{'n; 'fs; 'a} :: unnamek{'n; 'fs; 'b} :: unnamek{'n; 'fs; 'c} ::
+         mk_bterm{'d +@ 1; let_op; wk{'d; unnamek{'n; 'fs; 'ty}} :: unnamek{'n; 'fs; 'e} :: wk{'d; unnamek{'n; 'fs; 'e2}} :: nil} :: nil}} ~
+      unnamek{'n; map{a. anfk{1; 'a}; 'fs}; anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c ::
+         mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} }
+
 (* N5' (head 205, stated before any proof; s1b/STEP-PLAN "N5 DESIGN (head 204)"): anf commutes with readback for every term
  * whose names are in range, against the anf'd table.  The invariant is fnlt, not nmokk: the name case applies the IH (on the
  * fuel n) to a TABLE ENTRY, a lam/fix whose body calls names, which nmokk forbids inside an atom.  Proof plan: induction on n,

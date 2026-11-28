@@ -2244,6 +2244,16 @@ interactive compile_inv :
    sequent { <H> >- fo2{'e} = btrue in bool } -->
    sequent { <H> >- spread{compile1{'e}; fs, m. "and"{('fs in list{BTerm{0}}); "and"{('m in BTerm{0}); "and"{(fo2fs{'fs} = btrue in bool); (binv{'fs; 'm} = btrue in bool)}}}} }
 
+(* Runs compose (virl2_adeq's iter_add, which is not an ancestor here): a run continues from where it stopped.  s1_iter's
+ * source side: the chain's |fs| steps, then n more (head 207, stated before any proof). *)
+interactive l2iter_add :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- l2iter{'n; 'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2iter{'n +@ 'm; 'c} = l2iter{'m; 'c1} in (BTerm{0} * Store) + unit }
+
 (* THEOREM S1, the run (config level): n B steps from main are related by R to n + |fs| source steps from e: same
  * flattening of the readback and the EQUAL store at every configuration reached, and a fault or stop on one side is
  * one on the other (itrel). *)

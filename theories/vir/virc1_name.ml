@@ -974,6 +974,21 @@ interactive binv_node :
    sequent { <H> >- all_list{'st; t. "assert"{binv{'fs; 't}}} } -->
    sequent { <H> >- "assert"{binv{'fs; mk_bterm{'d; 'op; 'st}}} }
 
+(* bs_app's call leaf (head 200, stated before any proof): a call through the table returns a body that keeps binv.  The
+ * entry passes fo2ent (fo2fsk_nth), which gives its body's nofun / nmokk{j} (lam) or nmokk{j + 1} of the name-substituted
+ * body (fix) / fnok; nmokk_mono lifts the bound to |fs|; binv_subst substitutes the closed nofn, nofun atom argument. *)
+interactive bapp_binv 'j 'v :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- "assert"{nofun{'v}} } -->
+   sequent { <H> >- "assert"{dest_bterm{'v; l, r. btrue; d, op, st. bnot{is_eop{'op}}}} } -->
+   sequent { <H> >- bapp{'fs; 'j; 'v} = inl{'e} in BTerm{0} + unit } -->
+   sequent { <H> >- "assert"{binv{'fs; 'e}} }
+
 (* (N2) binv_step by cases (head 200, stated before any proof): nsf / ns_*'s twins for the invariant.  bsf reads binv off
  * the step's result; binv_step takes its typing conjuncts from bstep0_wf.  Same premises as ns_*, so name_step's dispatch
  * (gen_name.py) proves binv_step from them. *)

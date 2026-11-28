@@ -885,6 +885,14 @@ interactive nofun_subst :
    sequent { <H> >- "assert"{nofun{'v}} } -->
    sequent { <H> >- "assert"{nofun{subst{'t; 'v}}} }
 
+(* A name's kid holds no variable (nvz), so substitution keeps it so: fnok_subst's name case. *)
+interactive nvz_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{nvz{'t}} } -->
+   sequent { <H> >- "assert"{nvz{subst{'t; 'v}}} }
+
 interactive fnok_subst :
    [wf] sequent { <H> >- 't in BTerm } -->
    [wf] sequent { <H> >- 'v in BTerm{0} } -->

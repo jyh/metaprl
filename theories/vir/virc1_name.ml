@@ -1661,6 +1661,21 @@ interactive anfk_ent 'j :
    sequent { <H> >- fo2ent{'j; 'a} = btrue in bool } -->
    sequent { <H> >- anfk{'k; 'a} ~ anfk{1; 'a} }
 
+(* N5' (head 205, stated before any proof; s1b/STEP-PLAN "N5 DESIGN (head 204)"): anf commutes with readback for every term
+ * whose names are in range, against the anf'd table.  The invariant is fnlt, not nmokk: the name case applies the IH (on the
+ * fuel n) to a TABLE ENTRY, a lam/fix whose body calls names, which nmokk forbids inside an atom.  Proof plan: induction on n,
+ * then mu (anf_wf's frame); name n >= 1: anf_bindn, the n-IH at the entry, anfk_fname + vdec_anfk1 + nth_map2, anfk_ent;
+ * other nodes: unnamek_mk keeps the op, so anfk_mk takes the same arm (a let's name kid reads back to a lam/fix, never let/eff);
+ * rotations: the mu-IH at the rotated term, unnamek_wk and fnlt_wk.  anf_unname follows by nmokk_fnlt. *)
+interactive anf_unname_fnlt :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 't}} } -->
+   sequent { <H> >- anfk{'k; unnamek{'n; 'fs; 't}} ~ unnamek{'n; map{a. anfk{1; 'a}; 'fs}; anfk{'k; 't}} }
+
 (* (N5) anf commutes with readback. *)
 interactive anf_unname :
    [wf] sequent { <H> >- 'k in int } -->

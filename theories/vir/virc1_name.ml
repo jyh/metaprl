@@ -1175,17 +1175,10 @@ interactive_rw nmk_unfold :
                (nil, 'e)}};
          (nil, 'e)}}
 
-interactive nmk_split :
-   [wf] sequent { <H> >- 'k in nat } -->
-   [wf] sequent { <H> >- 'x in BTerm{0} } -->
-   sequent { <H> >- (nmk{'k; 'x} ~ (nil, 'x)) or
-      (exst T: BTerm{0}. exst v: BTerm{0}. exst r: BTerm{1}. exst ov: Operator. exst sv: list{BTerm}.
-         "and"{('x ~ mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'v :: nil} :: 'r :: nil});
-         "and"{('v ~ mk_bterm{0; 'ov; 'sv});
-         "and"{compatible_shapes{0; shape{'ov}; 'sv};
-         "and"{"assert"{bor{is_same_op{'ov; lam_op}; is_same_op{'ov; fix_op}}};
-               (nmk{'k; 'x} ~ spread{nmk{'k +@ 1; subst{'r; fname{'k}}}; fs, m. ('v :: 'fs, 'm)})}}}}) }
-
+(* nmk_split WITHDRAWN head 201 before any proof (probes p194-p197): its conclusion put squiggles under "or" and "exst", and in
+ * this ITT ('t ~ 's) Type holds only when 't ~ 's does (itt_squiggle squiggleType), so neither the or-introduction nor the
+ * exst-introduction is well formed.  nmk0_wf and chain_k do the three-level case split (let, ret, lam/fix) inline instead,
+ * from one generator (s1b/gen_iter.py). *)
 interactive nmk0_wf :
    [wf] sequent { <H> >- 'k in nat } -->
    [wf] sequent { <H> >- 'x in BTerm{0} } -->

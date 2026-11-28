@@ -6,3 +6,4 @@ declare cx
 declare cw6
 declare relc{'c; 'd}
 declare itrel{'p; 'q}
+declare vatom{'v}

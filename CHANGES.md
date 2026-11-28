@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## 1.1.0 (2026-11-28): unit tests and the fixes they found
 
 ### Fixed through libmojave 1.1.1
 

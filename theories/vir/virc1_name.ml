@@ -1085,6 +1085,28 @@ interactive name_terminal :
    sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
    sequent { <H> >- is_terminal{unname{'fs; 't}} = is_terminal{'t} in bool }
 
+(* N4'S SUPPORT (head 201, stated before any proof): biter's one-step unfolding (l2iter_succ1's twin), its typing
+ * (l2iter0_wf's twin, by bstep0_wf), and the invariant it keeps (binv_step iterated).  name_iter's induction reads
+ * biter_inv at m to call name_step and name_terminal on the m-th configuration; name_run reads it at the returned atom. *)
+interactive_rw biter_succ1 :
+   ('n in nat) -->
+   biter{'fs; 'n +@ 1; 'c} <--> decide{biter{'fs; 'n; 'c}; c1. ifthenelse{is_terminal{fst{'c1}}; inl{'c1}; bstep{'fs; 'c1}}; x. inr{it}}
+
+interactive biter0_wf :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   sequent { <H> >- biter{'fs; 'n; 'c} in (BTerm{0} * Store) + unit }
+
+interactive biter_inv :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- decide{biter{'fs; 'n; ('t, 's)}; c. "and"{(fst{'c} in BTerm{0}); "and"{(snd{'c} in Store); (binv{'fs; fst{'c}} = btrue in bool)}}; x. "true"} }
+
 (* (N4) THE NAMED RUN: n steps of B and of L2 from the readback agree, configuration by configuration, and so
  * do the returned values (a returned atom holds no name, by binv). *)
 interactive name_iter :

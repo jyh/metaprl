@@ -1438,6 +1438,24 @@ interactive flat_ck_rotk :
    [wf] sequent { <H> >- 'x in BTerm } -->
    sequent { <H> >- dest_bterm{'x; l1, r1. btrue; d1, op1, st1. bnot{bor{is_same_op{'op1; let_op}; is_same_op{'op1; eff_op}}}} ~ bnot{rotk{'x}} }
 
+(* A boolean fold over a mapped list is the fold of the composite (sok_wk's all-kids arm); and a node is flat when its
+ * let-check holds and every kid is flat (flat_anf's leaves, so the induction never unfolds is_flat). *)
+interactive bex_map_eq :
+   [wf] sequent { <H> >- 'l in list{BTerm} } -->
+   [wf] sequent { <H>; x: BTerm >- 'f['x] in BTerm } -->
+   [wf] sequent { <H>; x: BTerm >- 'P['x] in bool } -->
+   sequent { <H> >- all_list{'l; x. 'P['f['x]] = 'P['x] in bool} } -->
+   sequent { <H> >- bexists_list{map{x. 'f['x]; 'l}; y. 'P['y]} = bexists_list{'l; y. 'P['y]} in bool }
+
+interactive flat_mk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{'op}; 'st} } -->
+   sequent { <H>; "assert"{is_same_op{'op; let_op}} >- "assert"{bnot{rotk{hd{tl{'st}}}}} } -->
+   sequent { <H> >- all_list{'st; x. "assert"{is_flat{'x}}} } -->
+   sequent { <H> >- is_flat{mk_bterm{'d; 'op; 'st}} = btrue in bool }
+
 (* B configurations read back to L2 configurations. *)
 define unfold_bmap : bmap{'fs; 'p} <--> decide{'p; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}}
 

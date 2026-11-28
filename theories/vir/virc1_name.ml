@@ -1194,12 +1194,13 @@ interactive nm_wf :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- spread{nm{'e}; fs, m. "and"{('fs in list{BTerm{0}}); ('m in BTerm{0})}} }
 
-(* A lam or fix node evaluates to itself (aeval's op_case reads the whole term, so the core dest_bterm needs no kid typing). *)
+(* A closed term whose head is lam or fix evaluates to itself.  RESTATED head 201 before any proof (probes p186-p187): on a
+ * node with untyped kids reduceC's eta step (subterms_lemma) owes the kids in list{BTerm}; on a closed TERM, bterm_cases
+ * supplies them, and the head test reads the operator only, so chain_k proves it of a readback with no kid typing. *)
 interactive aeval2_fun :
-   [wf] sequent { <H> >- 'op in Operator } -->
-   [wf] sequent { <H> >- 'st in list } -->
-   sequent { <H> >- "assert"{bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}} } -->
-   sequent { <H> >- aeval2{mk_bterm{0; 'op; 'st}} ~ inl{mk_bterm{0; 'op; 'st}} }
+   [wf] sequent { <H> >- 'w in BTerm{0} } -->
+   sequent { <H> >- "assert"{dest_bterm{'w; l, r. bfalse; d, op, st. bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}}} } -->
+   sequent { <H> >- aeval2{'w} ~ inl{'w} }
 
 (* A closed name reads back to its table entry, one fuel lower. *)
 interactive unnamek_fname :

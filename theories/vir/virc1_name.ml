@@ -1457,6 +1457,70 @@ interactive flat_mk :
    sequent { <H> >- all_list{'st; x. "assert"{is_flat{'x}}} } -->
    sequent { <H> >- is_flat{mk_bterm{'d; 'op; 'st}} = btrue in bool }
 
+(* flat_anf's let case, with its mu-IH a premise (stated before any proof): a let at the expression sort is flat after anf.
+ * The two rotations hand the rotated term to the IH (rot_*_wf types it, rot_*_mu2 bounds it, and its sok follows from the
+ * kids' through sok_wk); every other bound keeps the let (anfk_let_def), whose let-check anfk0_rotk discharges. *)
+interactive flat_rot_let 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (((1 +@ mu{'a}) +@ (2 *@ mu{'b})) +@ mu{'c}))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- sok{1; 'ty} = btrue in bool } -->
+   sequent { <H> >- sok{1; 'a} = btrue in bool } -->
+   sequent { <H> >- sok{0; 'b} = btrue in bool } -->
+   sequent { <H> >- sok{0; 'c} = btrue in bool } -->
+   sequent { <H> >- sok{0; 'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (sok{'j; 't} = btrue in bool => is_flat{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- is_flat{anfk{0; mk_bterm{'d; let_op; 'a :: 'b :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'c :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive flat_rot_eff 'm :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   [wf] sequent { <H> >- 'b in BTerm } -->
+   [wf] sequent { <H> >- 'c in BTerm } -->
+   [wf] sequent { <H> >- 'e in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   sequent { <H> >- bdepth{'ty} = 'd in int } -->
+   sequent { <H> >- bdepth{'a} = 'd in int } -->
+   sequent { <H> >- bdepth{'b} = 'd in int } -->
+   sequent { <H> >- bdepth{'c} = 'd in int } -->
+   sequent { <H> >- bdepth{'e} = 'd +@ 1 in int } -->
+   sequent { <H> >- bdepth{'e2} = 'd +@ 1 in int } -->
+   [wf] sequent { <H> >- 'm in nat } -->
+   sequent { <H> >- ((1 +@ mu{'ty}) +@ (2 *@ (1 +@ (mu{'a} +@ (mu{'b} +@ (mu{'c} +@ (mu{'e} +@ 0))))))) +@ mu{'e2} <= 'm +@ 1 } -->
+   sequent { <H> >- sok{1; 'ty} = btrue in bool } -->
+   sequent { <H> >- sok{1; 'a} = btrue in bool } -->
+   sequent { <H> >- sok{1; 'b} = btrue in bool } -->
+   sequent { <H> >- sok{1; 'c} = btrue in bool } -->
+   sequent { <H> >- sok{0; 'e} = btrue in bool } -->
+   sequent { <H> >- sok{0; 'e2} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (sok{'j; 't} = btrue in bool => is_flat{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- is_flat{anfk{0; mk_bterm{'d; eff_op; 'a :: 'b :: 'c :: mk_bterm{'d +@ 1; let_op; wk{'d; 'ty} :: 'e :: wk{'d; 'e2} :: nil} :: nil}}} = btrue in bool }
+
+interactive flat_let 'm :
+   [wf] sequent { <H> >- 'm in nat } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'ty in BTerm } -->
+   [wf] sequent { <H> >- 'x in BTerm } -->
+   [wf] sequent { <H> >- 'e2 in BTerm } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- compatible_shapes{'d; shape{let_op}; 'ty :: 'x :: 'e2 :: nil} } -->
+   sequent { <H> >- mu{mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} <= 'm +@ 1 } -->
+   sequent { <H> >- "assert"{bnot{beq_int{'j; 1}}} } -->
+   sequent { <H> >- sok{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}} = btrue in bool } -->
+   sequent { <H> >- all t: BTerm. (mu{'t} <= 'm => all j: int. (sok{'j; 't} = btrue in bool => is_flat{anfk{'j; 't}} = btrue in bool)) } -->
+   sequent { <H> >- is_flat{anfk{'j; mk_bterm{'d; let_op; 'ty :: 'x :: 'e2 :: nil}}} = btrue in bool }
+
 (* B configurations read back to L2 configurations. *)
 define unfold_bmap : bmap{'fs; 'p} <--> decide{'p; c. inl{(unname{'fs; fst{'c}}, snd{'c})}; x. inr{it}}
 

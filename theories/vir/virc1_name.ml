@@ -920,6 +920,25 @@ interactive fnlt_subst :
    sequent { <H> >- "assert"{nofn{'v}} } -->
    sequent { <H> >- "assert"{fnlt{'k; subst{'t; 'v}}} }
 
+(* Substituting a closed value keeps a name a name (subst_mk_num keeps the head): nmokk_subst's call case (head 200,
+ * stated before any proof). *)
+interactive is_fname_subst :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'v in BTerm{0} } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{is_fname{'t}} } -->
+   sequent { <H> >- "assert"{is_fname{subst{'t; 'v}}} }
+
+(* r binders over a nofn atom: an atom's head is no expression op, so not app_op, and nmokk there is nofn (nofn_bindn):
+ * nmokk_subst's variable case, subst{var0; v} = bind{r; v} (head 200, stated before any proof). *)
+interactive nmokk_bindn_atom :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'r in nat } -->
+   [wf] sequent { <H> >- 'v in BTerm } -->
+   sequent { <H> >- "assert"{dest_bterm{'v; l, r. btrue; d, op, st. bnot{is_eop{'op}}}} } -->
+   sequent { <H> >- "assert"{nofn{'v}} } -->
+   sequent { <H> >- "assert"{nmokk{'n; bind{'r; 'v}}} }
+
 (* fnok keeps a name's kid a numeral, so substitution cannot change a name's index (fnlt). *)
 interactive nmokk_subst :
    [wf] sequent { <H> >- 'n in int } -->

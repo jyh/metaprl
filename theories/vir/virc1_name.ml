@@ -1434,12 +1434,16 @@ interactive bex_map_eq :
    sequent { <H> >- all_list{'l; x. 'P['f['x]] = 'P['x] in bool} } -->
    sequent { <H> >- bexists_list{map{x. 'f['x]; 'l}; y. 'P['y]} = bexists_list{'l; y. 'P['y]} in bool }
 
-(* The same fold under a squiggle premise (head 204, stated before any proof): sok_subst_fname's all-kids arm maps
- * subst{x; fname{j}}, which is a BTerm only at depth >= 1, so bex_map_eq's x: BTerm >- f[x] in BTerm cannot be met. *)
-interactive bex_map_sq :
+(* The same fold when 'f is typed only on the list's own kids (head 204, RESTATED before any proof): sok_subst_fname's
+ * all-kids arm maps subst{x; fname{j}}, a BTerm only at depth >= 1, so bex_map_eq's x: BTerm >- f[x] in BTerm cannot be
+ * met; the mapped list's typing stands in for it.  The first form (a squiggle premise, bex_map_sq, 1b8d38cae) had no
+ * induction motive: a squiggle is a type only when it holds, so it cannot sit in an antecedent.  Proved per index. *)
+interactive bex_map_eqk :
    [wf] sequent { <H> >- 'l in list{BTerm} } -->
-   sequent { <H> >- all_list{'l; x. 'P['f['x]] ~ 'P['x]} } -->
-   sequent { <H> >- bexists_list{map{x. 'f['x]; 'l}; y. 'P['y]} ~ bexists_list{'l; y. 'P['y]} }
+   [wf] sequent { <H> >- map{x. 'f['x]; 'l} in list{BTerm} } -->
+   [wf] sequent { <H>; x: BTerm >- 'P['x] in bool } -->
+   sequent { <H> >- all_list{'l; x. 'P['f['x]] = 'P['x] in bool} } -->
+   sequent { <H> >- bexists_list{map{x. 'f['x]; 'l}; y. 'P['y]} = bexists_list{'l; y. 'P['y]} in bool }
 
 (* flat_anf's helpers (head 203, stated before any proof): sok is blind to wk (the weakening of the rotations keeps every op and
  * every kid's position), and is_flat's let-check on a kid is bnot{rotk{kid}}, which anfk0_rotk discharges. *)

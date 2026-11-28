@@ -974,6 +974,12 @@ interactive binv_node :
    sequent { <H> >- all_list{'st; t. "assert"{binv{'fs; 't}}} } -->
    sequent { <H> >- "assert"{binv{'fs; mk_bterm{'d; 'op; 'st}}} }
 
+(* A name holds no function value (its one kid is a numeral): bapp_binv's fix leaf substitutes fname{j} (nofun_subst's value
+ * premise; head 200, stated before any proof). *)
+interactive fname_nofun :
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- "assert"{nofun{fname{'k}}} }
+
 (* bs_app's call leaf (head 200, stated before any proof): a call through the table returns a body that keeps binv.  The
  * entry passes fo2ent (fo2fsk_nth), which gives its body's nofun / nmokk{j} (lam) or nmokk{j + 1} of the name-substituted
  * body (fix) / fnok; nmokk_mono lifts the bound to |fs|; binv_subst substitutes the closed nofn, nofun atom argument. *)

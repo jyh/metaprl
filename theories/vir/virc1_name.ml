@@ -1624,6 +1624,21 @@ interactive anfk_fname :
    sequent { <H> >- compatible_shapes{'d; shape{fname_op}; 'st} } -->
    sequent { <H> >- anfk{'k; mk_bterm{'d; fname_op; 'st}} ~ mk_bterm{'d; fname_op; map{x. anfk{1; 'x}; 'st}} }
 
+(* A lam or fix node is anf'd alike at every sort (the table entry's case of N5; anfd_lam0's shape, for every k and for fix). *)
+interactive anfk_lamk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{lam_op}; 'st} } -->
+   sequent { <H> >- anfk{'k; mk_bterm{'d; lam_op; 'st}} ~ anfk{1; mk_bterm{'d; lam_op; 'st}} }
+
+interactive anfk_fixk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 'st in list{BTerm} } -->
+   sequent { <H> >- compatible_shapes{'d; shape{fix_op}; 'st} } -->
+   sequent { <H> >- anfk{'k; mk_bterm{'d; fix_op; 'st}} ~ anfk{1; mk_bterm{'d; fix_op; 'st}} }
+
 (* (N5) anf commutes with readback. *)
 interactive anf_unname :
    [wf] sequent { <H> >- 'k in int } -->

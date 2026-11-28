@@ -1116,6 +1116,17 @@ interactive unname0_wf :
    sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
    sequent { <H> >- unname{'fs; 't} in BTerm{0} }
 
+(* The returned value reads back to itself (head 201, stated before any proof): rv (virc1_sim's value reader, l2run's and
+ * brun's body; declared in virc1_sim's interface for this) of a closed binv term's readback is rv of the term.  A name node
+ * is no binv term; a ret's kid keeps binv (binv_kids), so its readback has the same aeval2 (aeval2_unname).  name_run
+ * rewrites the L2 side's value by it and types it by rv0_wf. *)
+interactive name_retval :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 't in BTerm{0} } -->
+   sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- rv{unname{'fs; 't}} ~ rv{'t} }
+
 (* (N4) THE NAMED RUN: n steps of B and of L2 from the readback agree, configuration by configuration, and so
  * do the returned values (a returned atom holds no name, by binv). *)
 interactive name_iter :

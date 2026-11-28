@@ -1661,6 +1661,17 @@ interactive anfk_ent 'j :
    sequent { <H> >- fo2ent{'j; 'a} = btrue in bool } -->
    sequent { <H> >- anfk{'k; 'a} ~ anfk{1; 'a} }
 
+(* unnamek keeps rotk (head 205, stated before any proof; N5''s let arm: both sides take the same rotation, or both the
+ * default).  A variable stays a variable; a non-name node keeps its op (unnamek_mk); a name at fuel 0 is itself, and at fuel
+ * >= 1 reads back to the lift of a table entry, which fo2ent makes a lam or fix node (bindn_mk_rw keeps its op): never let/eff. *)
+interactive rotk_unnamek :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- "assert"{fo2fs{'fs}} } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 't}} } -->
+   sequent { <H> >- rotk{unnamek{'n; 'fs; 't}} = rotk{'t} in bool }
+
 (* N5' (head 205, stated before any proof; s1b/STEP-PLAN "N5 DESIGN (head 204)"): anf commutes with readback for every term
  * whose names are in range, against the anf'd table.  The invariant is fnlt, not nmokk: the name case applies the IH (on the
  * fuel n) to a TABLE ENTRY, a lam/fix whose body calls names, which nmokk forbids inside an atom.  Proof plan: induction on n,

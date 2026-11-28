@@ -2219,10 +2219,16 @@ interactive nmokk_anfk :
    sequent { <H> >- "assert"{nmokk{'q; 't}} } -->
    sequent { <H> >- "assert"{nmokk{'q; anfk{'k; 't}}} }
 
+(* A name is a fixed point of anf at every sort (anfk_fname; its numeral kid by venc_anfk1_rw); head 207, before any proof. *)
+interactive anfk_fname_id :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- anfk{'k; fname{'j}} ~ fname{'j} }
+
 (* A table entry stays one under anf at sort 1 (a lam/fix keeps its op; its body is anf'd at sort 0, and a fix body's
  * substituted self name commutes with anf: anf_subst1, the name a fixed atom of anf at sort 1 that no rotation fires on). *)
 interactive fo2ent_anfk1 :
-   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'j in nat } -->
    [wf] sequent { <H> >- 'a in BTerm } -->
    sequent { <H> >- fo2ent{'j; 'a} = btrue in bool } -->
    sequent { <H> >- fo2ent{'j; anfk{1; 'a}} = btrue in bool }

@@ -572,6 +572,16 @@ interactive nmokk_fnlt :
    sequent { <H> >- "assert"{nmokk{'k; 't}} } -->
    sequent { <H> >- "assert"{fnlt{'k; 't}} }
 
+(* fnlt is monotone in its bound (head 199, stated before any proof): ns_app types a call's table entry, which fo2ent bounds
+ * by its own index j, at fuel |fs| - 1 >= j, and unnamek_wf asks fnlt{|fs|; t}.  'k is a rule argument (premises only). *)
+interactive fnlt_mono 'k :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'k2 in int } -->
+   sequent { <H> >- 'k <= 'k2 } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{fnlt{'k; 't}} } -->
+   sequent { <H> >- "assert"{fnlt{'k2; 't}} }
+
 interactive unnamek_wf :
    [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
    sequent { <H> >- "assert"{fo2fs{'fs}} } -->

@@ -776,18 +776,8 @@ interactive ns_other :
    sequent { <H> >- "assert"{binv{'fs; mk_bterm{0; 'op; 'st}}} } -->
    sequent { <H> >- nsf{'fs; mk_bterm{0; 'op; 'st}; 's} }
 
-(* THE NAMING STATEMENTS, MOVED head 198 below their support (a rule cites only rules declared above it); text unchanged. *)
-(* nm's output is a table of closed atoms and a closed main. *)
-interactive nm_wf :
-   [wf] sequent { <H> >- 'e in BTerm{0} } -->
-   sequent { <H> >- spread{nm{'e}; fs, m. "and"{('fs in list{BTerm{0}}); ('m in BTerm{0})}} }
-
-(* (C) THE CHAIN: the source runs through its head chain in |fs| steps to the readback of main, store unchanged. *)
-interactive chain_run :
-   [wf] sequent { <H> >- 'e in BTerm{0} } -->
-   [wf] sequent { <H> >- 's in Store } -->
-   sequent { <H> >- fo2{'e} = btrue in bool } -->
-   sequent { <H> >- spread{nm{'e}; fs, m. l2iter{length{'fs}; ('e, 's)} = inl{(unname{'fs; 'm}, 's)} in (BTerm{0} * Store) + unit} }
+(* THE NAMING STATEMENTS, MOVED head 198 below their support (a rule cites only rules declared above it); text unchanged.
+ * nm_wf and chain_run MOVED head 201 below the chain's support (after name_run / fo2_inv); their texts are unchanged. *)
 
 (* (N1) THE NAMING LEMMA: readback is a LOCKSTEP bisimulation of bstep{fs} and l2step. *)
 interactive name_step :
@@ -1147,11 +1137,130 @@ interactive name_run :
    sequent { <H> >- binv{'fs; 't} = btrue in bool } -->
    sequent { <H> >- l2run{'n; (unname{'fs; 't}, 's)} = brun{'fs; 'n; ('t, 's)} in BTerm{0} + unit }
 
+(* THE CHAIN'S SUPPORT (head 201, stated before any proof; design: s1b/STEP-PLAN.md head 201).  Chain terms hold lam/fix
+ * atoms, so binv fails on them and name_step does not apply: a chain step is L2's let-ret rule and N1b.  nmk recurses on
+ * subst{body; fname{k}}, not on a subterm, so its typing goes by the LET SPINE (the lets along the body kid), which a name
+ * substitution keeps.  nmk_split is nmk's one unrolling read as a case split, for nmk0_wf and chain_k alike. *)
+define unfold_spine : spine{'t} <-->
+   fix{g. lambda{t. dest_bterm{'t; l, r. 0; d, op, st. ifthenelse{is_same_op{'op; let_op}; 1 +@ ('g hd{tl{tl{'st}}}); 0}}}} 't
+
+interactive spine_wf :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- spine{'t} in nat }
+
+interactive spine_let :
+   [wf] sequent { <H> >- 'T in BTerm{0} } -->
+   [wf] sequent { <H> >- 'b in BTerm{0} } -->
+   [wf] sequent { <H> >- 'r in BTerm{1} } -->
+   sequent { <H> >- spine{mk_bterm{0; let_op; 'T :: 'b :: 'r :: nil}} = 1 +@ spine{'r} in int }
+
+interactive spine_subst_fname :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- spine{subst{'t; fname{'j}}} = spine{'t} in int }
+
+interactive_rw nmk_unfold :
+   nmk{'k; 'e} <-->
+   dest_bterm{'e; l, r. (nil, 'e); d, op, st.
+      ifthenelse{is_same_op{'op; let_op};
+         dest_bterm{hd{tl{'st}}; l1, r1. (nil, 'e); d1, op1, st1.
+            ifthenelse{is_same_op{'op1; ret_op};
+               dest_bterm{hd{'st1}; l2, r2. (nil, 'e); d2, op2, st2.
+                  ifthenelse{bor{is_same_op{'op2; lam_op}; is_same_op{'op2; fix_op}};
+                     spread{nmk{'k +@ 1; subst{hd{tl{tl{'st}}}; fname{'k}}}; fs, m. (hd{'st1} :: 'fs, 'm)};
+                     (nil, 'e)}};
+               (nil, 'e)}};
+         (nil, 'e)}}
+
+interactive nmk_split :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   sequent { <H> >- (nmk{'k; 'x} ~ (nil, 'x)) or
+      (exst T: BTerm{0}. exst v: BTerm{0}. exst r: BTerm{1}. exst ov: Operator. exst sv: list{BTerm}.
+         "and"{('x ~ mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; 'v :: nil} :: 'r :: nil});
+         "and"{('v ~ mk_bterm{0; 'ov; 'sv});
+         "and"{compatible_shapes{0; shape{'ov}; 'sv};
+         "and"{"assert"{bor{is_same_op{'ov; lam_op}; is_same_op{'ov; fix_op}}};
+               (nmk{'k; 'x} ~ spread{nmk{'k +@ 1; subst{'r; fname{'k}}}; fs, m. ('v :: 'fs, 'm)})}}}}) }
+
+interactive nmk0_wf :
+   [wf] sequent { <H> >- 'k in nat } -->
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   sequent { <H> >- nmk{'k; 'x} in list{BTerm{0}} * BTerm{0} }
+
+(* nm's output is a table of closed atoms and a closed main (MOVED head 201 from above nsf; text unchanged). *)
+interactive nm_wf :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- spread{nm{'e}; fs, m. "and"{('fs in list{BTerm{0}}); ('m in BTerm{0})}} }
+
+(* A lam or fix node evaluates to itself (aeval's op_case reads the whole term, so the core dest_bterm needs no kid typing). *)
+interactive aeval2_fun :
+   [wf] sequent { <H> >- 'op in Operator } -->
+   [wf] sequent { <H> >- 'st in list } -->
+   sequent { <H> >- "assert"{bor{is_same_op{'op; lam_op}; is_same_op{'op; fix_op}}} } -->
+   sequent { <H> >- aeval2{mk_bterm{0; 'op; 'st}} ~ inl{mk_bterm{0; 'op; 'st}} }
+
+(* A closed name reads back to its table entry, one fuel lower. *)
+interactive unnamek_fname :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'k in nat } -->
+   sequent { <H> >- 'n >= 1 } -->
+   sequent { <H> >- unnamek{'n; 'fs; fname{'k}} ~ unnamek{'n -@ 1; 'fs; nth{'fs; 'k}} }
+
+(* The first step, then the rest (l2iter_succ1 steps at the end). *)
+interactive l2iter_shift :
+   [wf] sequent { <H> >- 'n in nat } -->
+   [wf] sequent { <H> >- 'c in BTerm{0} * Store } -->
+   [wf] sequent { <H> >- 'c1 in BTerm{0} * Store } -->
+   sequent { <H> >- is_terminal{fst{'c}} = bfalse in bool } -->
+   sequent { <H> >- l2step{'c} = inl{'c1} in (BTerm{0} * Store) + unit } -->
+   sequent { <H> >- l2iter{'n +@ 1; 'c} = l2iter{'n; 'c1} in (BTerm{0} * Store) + unit }
+
+(* A name substituted for the bound variable keeps the name nodes well formed and, if it is below k, below k. *)
+interactive fnok_subst_fname :
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{fnok{subst{'t; fname{'j}}}} }
+
+interactive fnlt_subst_fname :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- 'j < 'k } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- "assert"{fnlt{'k; 't}} } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{fnlt{'k; subst{'t; fname{'j}}}} }
+
+(* THE CHAIN, generalized over the stage: from x at stage |pre| (its names below |fs|, well formed), L2 runs |gs| steps from
+ * x's readback to main's, where nmk{|pre|; x} = (gs, m) and the table is pre followed by gs. *)
+interactive chain_k :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'pre in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'x in BTerm{0} } -->
+   sequent { <H> >- "assert"{fnok{'x}} } -->
+   sequent { <H> >- "assert"{fnlt{length{'fs}; 'x}} } -->
+   sequent { <H> >- spread{nmk{length{'pre}; 'x}; gs, m. ('fs = append{'pre; 'gs} in list{BTerm{0}}) =>
+      (l2iter{length{'gs}; (unname{'fs; 'x}, 's)} = inl{(unname{'fs; 'm}, 's)} in (BTerm{0} * Store) + unit)} }
+
 (* fo2 yields the invariants that N1-N4 assume. *)
 interactive fo2_inv :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- fo2{'e} = btrue in bool } -->
    sequent { <H> >- spread{nm{'e}; fs, m. "and"{(fo2fs{'fs} = btrue in bool); (binv{'fs; 'm} = btrue in bool)}} }
+
+(* (C) THE CHAIN: the source runs through its head chain in |fs| steps to the readback of main, store unchanged (MOVED head 201
+ * from above nsf, below its support; text unchanged). *)
+interactive chain_run :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   sequent { <H> >- fo2{'e} = btrue in bool } -->
+   sequent { <H> >- spread{nm{'e}; fs, m. l2iter{length{'fs}; ('e, 's)} = inl{(unname{'fs; 'm}, 's)} in (BTerm{0} * Store) + unit} }
 
 (************************************************************************
  * TEST PINS (head 196, stated before any proof): a recursive function called once is ACCEPTED and its named

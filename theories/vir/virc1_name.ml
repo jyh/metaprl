@@ -1639,6 +1639,14 @@ interactive anfk_fixk :
    sequent { <H> >- compatible_shapes{'d; shape{fix_op}; 'st} } -->
    sequent { <H> >- anfk{'k; mk_bterm{'d; fix_op; 'st}} ~ anfk{1; mk_bterm{'d; fix_op; 'st}} }
 
+(* A table entry passes fo2ent only as a lam or fix node, so it is anf'd alike at every sort (N5's name case). *)
+interactive anfk_ent 'j :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- fo2ent{'j; 'a} = btrue in bool } -->
+   sequent { <H> >- anfk{'k; 'a} ~ anfk{1; 'a} }
+
 (* (N5) anf commutes with readback. *)
 interactive anf_unname :
    [wf] sequent { <H> >- 'k in int } -->

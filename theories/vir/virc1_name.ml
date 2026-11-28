@@ -1296,6 +1296,17 @@ interactive chain_step 'gs :
    sequent { <H> >- l2iter{'n +@ 1; (unname{'fs; mk_bterm{0; let_op; 'T :: mk_bterm{0; ret_op; mk_bterm{0; 'op; 'sv} :: nil} :: 'r :: nil}}, 's)}
       = l2iter{'n; (unname{'fs; subst{'r; fname{length{'pre}}}}, 's)} in (BTerm{0} * Store) + unit }
 
+(* chain_k's leaf (head 202, stated before any proof): x is no chain head, so no step is taken and x is main. *)
+interactive chain_nil :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   [wf] sequent { <H> >- 's in Store } -->
+   [wf] sequent { <H> >- 'p in list{BTerm{0}} } -->
+   [wf] sequent { <H> >- 'y in BTerm{0} } -->
+   sequent { <H> >- nmk{length{'p}; 'y} ~ (nil, 'y) } -->
+   sequent { <H> >- spread{nmk{length{'p}; 'y}; gs, mm. (('fs = append{'p; 'gs} in list{BTerm{0}}) => ("assert"{fnok{'y}} =>
+      ("assert"{fnlt{length{'fs}; 'y}} => (l2iter{length{'gs}; (unname{'fs; 'y}, 's)} = inl{(unname{'fs; 'mm}, 's)} in (BTerm{0} * Store) + unit))))} }
+
 (* THE CHAIN, generalized over the stage: from x at stage |pre| (its names below |fs|, well formed), L2 runs |gs| steps from
  * x's readback to main's, where nmk{|pre|; x} = (gs, m) and the table is pre followed by gs. *)
 interactive chain_k :

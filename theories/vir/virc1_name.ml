@@ -1534,6 +1534,37 @@ interactive flat_anf :
    sequent { <H> >- sok{'k; 't} = btrue in bool } -->
    sequent { <H> >- is_flat{anfk{'k; 't}} = btrue in bool }
 
+(* flat_out's support (head 203, stated before any proof): the naming pass keeps every sort.  A name node is well-sorted at
+ * every sort (its one kid is a numeral, and numerals are atoms); a name substituted for the bound variable keeps sok (the
+ * variable's position keeps its sort, and sok{k; var} is btrue as sok{k; fname{j}} is); so along the head chain the lifted
+ * atoms are well-sorted at sort 1 and the body stays well-sorted at sort 0 (chain_k's frame). *)
+interactive sok_vencn :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'n in nat } -->
+   sequent { <H> >- sok{'k; vencn{'n}} ~ btrue }
+
+interactive sok_venc :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'i in int } -->
+   sequent { <H> >- sok{'k; venc{'i}} ~ btrue }
+
+interactive sok_fname :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'j in int } -->
+   sequent { <H> >- sok{'k; fname{'j}} ~ btrue }
+
+interactive sok_subst_fname :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   [wf] sequent { <H> >- 'j in nat } -->
+   sequent { <H> >- bdepth{'t} >= 1 } -->
+   sequent { <H> >- sok{'k; subst{'t; fname{'j}}} = sok{'k; 't} in bool }
+
+interactive sok_inv :
+   [wf] sequent { <H> >- 'e in BTerm{0} } -->
+   sequent { <H> >- sok{0; 'e} = btrue in bool } -->
+   sequent { <H> >- spread{nm{'e}; fs, m. "and"{all_list{'fs; x. "assert"{sok{1; 'x}}}; (sok{0; 'm} = btrue in bool)}} }
+
 interactive flat_out :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->
    sequent { <H> >- fo2{'e} = btrue in bool } -->

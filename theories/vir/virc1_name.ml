@@ -1761,6 +1761,87 @@ interactive anf_unname :
    sequent { <H> >- nmokk{length{'fs}; 't} = btrue in bool } -->
    sequent { <H> >- anfk{'k; unnamek{'n; 'fs; 't}} ~ unnamek{'n; map{a. anfk{1; 'a}; 'fs}; anfk{'k; 't}} }
 
+(* compile_inv's support (head 206, stated before any proof; s1b/STEP-PLAN head 206).  The predicates are blind to wk (fnlt_wk's
+ * shape: wk keeps every op, and maps the kids), so the rotations' weakened kids keep them. *)
+interactive nvz_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nvz{wk{'d; 't}} = nvz{'t} in bool }
+
+interactive nofn_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nofn{wk{'d; 't}} = nofn{'t} in bool }
+
+interactive nofun_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nofun{wk{'d; 't}} = nofun{'t} in bool }
+
+interactive fnok_wk :
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- fnok{wk{'d; 't}} = fnok{'t} in bool }
+
+interactive nmokk_wk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 'd in nat } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- nmokk{'k; wk{'d; 't}} = nmokk{'k; 't} in bool }
+
+(* anf keeps them (anf_wf's mu frame): a name node stays a name node with its kids anf'd at sort 1 (anfk_fname); the defaults
+ * map anfk over the kids and keep the op; a rotation moves the kids (two of them weakened) without changing any. *)
+interactive nvz_anfk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nvz{'t}} } -->
+   sequent { <H> >- "assert"{nvz{anfk{'k; 't}}} }
+
+interactive nofn_anfk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofn{'t}} } -->
+   sequent { <H> >- "assert"{nofn{anfk{'k; 't}}} }
+
+interactive nofun_anfk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nofun{'t}} } -->
+   sequent { <H> >- "assert"{nofun{anfk{'k; 't}}} }
+
+interactive fnok_anfk :
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{fnok{'t}} } -->
+   sequent { <H> >- "assert"{fnok{anfk{'k; 't}}} }
+
+interactive fnlt_anfk :
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{fnlt{'j; 't}} } -->
+   sequent { <H> >- "assert"{fnlt{'j; anfk{'k; 't}}} }
+
+interactive nmokk_anfk :
+   [wf] sequent { <H> >- 'n in int } -->
+   [wf] sequent { <H> >- 'k in int } -->
+   [wf] sequent { <H> >- 't in BTerm } -->
+   sequent { <H> >- "assert"{nmokk{'n; 't}} } -->
+   sequent { <H> >- "assert"{nmokk{'n; anfk{'k; 't}}} }
+
+(* A table entry stays one under anf at sort 1 (a lam/fix keeps its op; its body is anf'd at sort 0, and a fix body's
+ * substituted self name commutes with anf: anf_subst1, the name a fixed atom of anf at sort 1 that no rotation fires on). *)
+interactive fo2ent_anfk1 :
+   [wf] sequent { <H> >- 'j in int } -->
+   [wf] sequent { <H> >- 'a in BTerm } -->
+   sequent { <H> >- fo2ent{'j; 'a} = btrue in bool } -->
+   sequent { <H> >- fo2ent{'j; anfk{1; 'a}} = btrue in bool }
+
+interactive fo2fs_anf :
+   [wf] sequent { <H> >- 'fs in list{BTerm{0}} } -->
+   sequent { <H> >- fo2fs{'fs} = btrue in bool } -->
+   sequent { <H> >- fo2fs{map{a. anfk{1; 'a}; 'fs}} = btrue in bool }
+
 (* compile1 keeps the invariants that the naming lemma assumes. *)
 interactive compile_inv :
    [wf] sequent { <H> >- 'e in BTerm{0} } -->

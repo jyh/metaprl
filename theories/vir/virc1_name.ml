@@ -1535,18 +1535,16 @@ interactive flat_anf :
    sequent { <H> >- is_flat{anfk{'k; 't}} = btrue in bool }
 
 (* flat_out's support (head 203, stated before any proof): the naming pass keeps every sort.  A name node is well-sorted at
- * every sort (its one kid is a numeral, and numerals are atoms); a name substituted for the bound variable keeps sok (the
+ * every sort (its one kid is a numeral, read at sort 1 from any sort: sok_venc is stated there); a name substituted for the bound variable keeps sok (the
  * variable's position keeps its sort, and sok{k; var} is btrue as sok{k; fname{j}} is); so along the head chain the lifted
  * atoms are well-sorted at sort 1 and the body stays well-sorted at sort 0 (chain_k's frame). *)
 interactive sok_vencn :
-   [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'n in nat } -->
-   sequent { <H> >- sok{'k; vencn{'n}} ~ btrue }
+   sequent { <H> >- sok{1; vencn{'n}} ~ btrue }
 
 interactive sok_venc :
-   [wf] sequent { <H> >- 'k in int } -->
    [wf] sequent { <H> >- 'i in int } -->
-   sequent { <H> >- sok{'k; venc{'i}} ~ btrue }
+   sequent { <H> >- sok{1; venc{'i}} ~ btrue }
 
 interactive sok_fname :
    [wf] sequent { <H> >- 'k in int } -->

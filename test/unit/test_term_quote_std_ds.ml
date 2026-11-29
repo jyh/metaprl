@@ -12,7 +12,7 @@
    term_ds).  term_ds cannot build the quoted variable term_std makes
    (var[@, v:x]): its make_term refuses a var operator that does not look
    like a variable, so unquote_term's own refusal of a quoted variable or
-   sequent (term_op_ds.ml, "not implementes") is unreachable from here. *)
+   sequent (term_op_ds.ml, "not implemented") is unreachable from here. *)
 open Term_sig
 let v = Lm_symbol.add
 module S (R : Refiner_sig.RefinerSig) = struct

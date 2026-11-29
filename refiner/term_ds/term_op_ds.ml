@@ -696,7 +696,7 @@ struct
    let unquote_term t = match get_core t with
       Term { term_op = { op_name = opname; op_params = Quote::params }; term_terms = bterms } ->
          if Opname.eq opname var_opname || Opname.eq opname sequent_opname then
-            raise (Invalid_argument "Term_op_ds.unquote_term: support for variables and sequents not implementes");
+            raise (Invalid_argument "Term_op_ds.unquote_term: support for variables and sequents not implemented");
          { free_vars = VarsDelayed;
            core = Term
             { term_op = { op_name = opname; op_params = params }; term_terms = bterms }

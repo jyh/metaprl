@@ -54,7 +54,7 @@ dest_xparam on base_grammar's terms:
   i:l            MLevel max(0, i)
   x:"cls"        MToken x
   x:a!b          MToken x
-  3:<int>        refused: Invalid_argument("not a paramater")
+  3:<int>        refused: Invalid_argument("not a parameter")
   f:op           Operator
   not a param    refused: RefineError dest_xparam_exp
   xparam{zz}     refused: RefineError dest_xparam_exp

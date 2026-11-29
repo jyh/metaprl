@@ -18,7 +18,7 @@
  * a45cd0437): a parameter cast to a kind (xparam{p; kinds}, the kinds the
  * hypotheses of an xlist_sequent), an operator (xparam_term), and terms
  * that are no parameter.  Pinned as found: a kind that is not a string is
- * refused as "not a paramater" (so spelled), and dest_xparam's own
+ * refused as "not a parameter", and dest_xparam's own
  * refusal is named dest_xparam_exp.
  *
  * The expected file is the output of the code.  Before the fix that

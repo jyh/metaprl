@@ -229,7 +229,11 @@ _EMPLOYER = ["lo" + "ca", "ho" + "ll", "pcc-" + "bios", "safe_" + "dav1d", "safe
 # vir ADDED 2026-10-31 (the Verification IR campaign tree, O95, born 2026-10-31 at council; local-only, no remote yet; the fleet
 #   map lists it private; scrub-roots-census UNWATCHED 8 pairs → 0). Three letters inside common words (virtual, environment)
 #   ⇒ qualified forms only, and the qualified form's trailing boundary keeps `.../claude/virtual` out.
-_LOCALONLY = ["ho" + "me", "soc" + "ial", "con" + "tent", "stu" + "dio", "jag" + "uar", "tu" + "tor", "v" + "ir"]
+_LOCALONLY = ["ho" + "me", "soc" + "ial", "con" + "tent", "stu" + "dio", "jag" + "uar", "tu" + "tor"]
+# vir MOVED 2026-11-29 from _LOCALONLY to _BAREONLY: jyh/vir is PUBLIC since 2026-11-01 (the fleet map), so a path into its
+#   checkout is a path into a public repo (declared out of scope above), like every other public tree. Its history was
+#   rewritten for the flip and the pre-rewrite history is private, so its BARE-REPOSITORY form stays watched.
+_BAREONLY = ["v" + "ir"]
 _PRIVATE_PROJ = ["soc" + "ial-run", "si" + "la", "mor" + "pho", "eman" + "uensis", "ver" + "so"]
 # ⛔⛔ ROW XK (2026-09-24) — A PRIVATE TREE THAT IS A *FAMILY*, WATCHED BY PATTERN, NEVER BY LIST. The Captain,
 #   council 2026-09-23, "Yes (a)": the benchmark harness tree and every worktree of it are a PRIVATE RECORD. Its
@@ -259,9 +263,9 @@ _BUS = "FLEET" + r"\.md"
 #   AUTHORITY for this list; when a tree is born or turns private there, it belongs here.
 #   ⇒ EDIT ALL THREE OF THESE TOGETHER WITH THE ROOTS ABOVE. A reconcile that moves the list and
 #     not the date leaves the next reader trusting a stale stamp -- which is this row's own defect.
-ROOTS_RECONCILED = "2026-10-31"
+ROOTS_RECONCILED = "2026-11-29"
 ROOTS_OWNER = "evidence (PM)"
-ROOTS_REMEASURE_DUE = "2026-11-30"
+ROOTS_REMEASURE_DUE = "2026-12-29"
 
 _ROOTS = [_SEAT] + _EMPLOYER + _PRIVATE_PROJ
 _ROOT_ALT = "|".join(_ROOTS + _FAMILY_RE)   # ROW XK: the family joins as a PATTERN
@@ -292,7 +296,7 @@ _ROOT_ALT = "|".join(_ROOTS + _FAMILY_RE)   # ROW XK: the family joins as a PATT
 # ROW VD: the ordinary-word trees are PART OF THE SET the digest certifies, or two copies that differ only in
 #   them would print the same digest and read as reconciled. Marked "~" so no bare root can collide.
 # ROW XK: the family is part of the certified set too, marked "*" so no literal root can collide.
-ROOTS_DIGEST = hashlib.sha256("|".join(sorted(_ROOTS) + sorted("~" + w for w in _LOCALONLY)
+ROOTS_DIGEST = hashlib.sha256("|".join(sorted(_ROOTS) + sorted("~" + w for w in _LOCALONLY) + sorted("^" + w for w in _BAREONLY)
                                        + sorted("*" + f for f in _FAMILY)).encode()).hexdigest()[:10]
 
 # ⛔ THE DURABLE LOCAL TIER (born 2026-08-25) IS A PRIVATE ROOT WHOSE NAME IS AN
@@ -319,7 +323,7 @@ _LOCAL_BAREREPO = _LOCALWORD + _BS + ".git"
 _LOCALONLY_ALT = "|".join(_LOCALONLY)
 _LOCALONLY_QUALIFIED = (_FLEETPARENT + _SEPCLASS + "(?:" + _LOCALONLY_ALT + ")"
                         + "(?:[/" + _BS + _BS + "]|" + _BS + "b)")
-_LOCALONLY_BAREREPO = "(?<![A-Za-z0-9_.-])(?:" + _LOCALONLY_ALT + ")" + _BS + ".git"
+_LOCALONLY_BAREREPO = "(?<![A-Za-z0-9_.-])(?:" + "|".join(_LOCALONLY + _BAREONLY) + ")" + _BS + ".git"
 # The backup volume that holds it is itself a private-record location.
 _BACKUPVOL = ("Volumes" + _SEPCLASS + "Content[ _]HD" + _SEPCLASS
               + "Salt" + "works")
@@ -829,9 +833,8 @@ def self_test() -> int:
         ("tu-tutor", "see projects/claude/" + "tut" + "or" + "/log/x.md"),
         ("tu-tutor-bs", "see projects" + chr(92) + "claude" + chr(92) + "tut" + "or" + chr(92) + "x.md"),
         ("tu-tutor-repo", "pushed to Saltworks/" + "tut" + "or" + ".git"),
-        # 2026-10-31: vir (the Verification IR tree), qualified forms only. Split differently from `_LOCALONLY`.
-        ("vi-vir", "see projects/claude/" + "vi" + "r" + "/frozen/x.lean"),
-        ("vi-vir-bs", "see projects" + chr(92) + "claude" + chr(92) + "vi" + "r" + chr(92) + "x.md"),
+        # 2026-11-29: vir is PUBLIC; only its bare-repository form (the pre-rewrite history) is watched. Split differently
+        #   from `_BAREONLY`.
         ("vi-vir-repo", "pushed to Saltworks/" + "vi" + "r" + ".git"),
         ("vd-run", "receipts in ~/" + "so" + "cial-run" + "/receipts.tsv"),
         # ROW XK (2026-09-24): the family, the bare tree and three real worktree shapes. Split differently from
@@ -906,6 +909,9 @@ def self_test() -> int:
         ("vi-c-dir", "docs/" + "vir" + "/x.md nests a PUBLIC dir"),
         ("vi-c-prefix", "see projects/claude/" + "vir" + "tual/x.md, a different tree"),
         ("vi-c-repo-suffix", "pushed to Saltworks/en" + "vir" + ".git"),
+        # 2026-11-29: vir is PUBLIC, so a path into its checkout must pass, like a path into any public repo.
+        ("vi-c-public-path", "see projects/claude/" + "vir" + "/frozen/x.lean"),
+        ("vi-c-public-path-bs", "see projects" + chr(92) + "claude" + chr(92) + "vir" + chr(92) + "x.md"),
         # ROW XK: the PUBLIC benchmark repo, and the family name in prose, must never fire.
         ("xk-c-public", "see " + "saltbench" + "/harness/systems-v3/x.md"),
         ("xk-c-prose", "the " + "saltbench-sys" + "tems" + " harness runs the cells"),

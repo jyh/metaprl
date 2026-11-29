@@ -1,5 +1,16 @@
 # Changes
 
+## Unreleased
+
+### Fixed
+
+- Two refusal messages are spelled correctly: a parameter cast to a kind that
+  is not a string is refused as `not a parameter` (it read `paramater`), and
+  `Term_op_ds.unquote_term` refuses a quoted variable or sequent as `not
+  implemented` (it read `implementes`). The first is pinned by
+  `test_term_grammar_params`; no test reaches the second, since term_ds cannot
+  build a quoted variable (see `test_term_quote_std_ds`).
+
 ## 1.1.0 (2026-11-28): unit tests and the fixes they found
 
 ### Fixed through libmojave 1.1.1

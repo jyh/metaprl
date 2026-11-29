@@ -562,7 +562,7 @@ struct
       else if is_string_term xparam_id_opname t then
          SW_Word (dest_string_term xparam_id_opname t)
       else
-         Stdpp.raise_with_loc loc (Invalid_argument "not a paramater")
+         Stdpp.raise_with_loc loc (Invalid_argument "not a parameter")
 
    let dest_xparam_type loc t =
       List.map (dest_xparam_string loc) (hyps t)

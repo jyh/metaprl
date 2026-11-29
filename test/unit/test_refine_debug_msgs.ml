@@ -7,9 +7,9 @@
    in a null refiner; the conditional rewrite  k --> c if q  is then applied
    through crwtactic at the conclusion of  >- k.  Its stderr lines are
    printed as they come, so the expected file pins them.
-   Pinned as found: delayed_cond_rewrite's message names
-   "add_delayed_cond_rewrite" and create_ml_cond_rewrite's names
-   "add_ml_cond_rewrite"; the other three name their own function. *)
+   Each message names its own function.  delayed_cond_rewrite's and
+   create_ml_cond_rewrite's once read "add_delayed_cond_rewrite" and
+   "add_ml_cond_rewrite"; this test pinned them first. *)
 open Refiner.Refiner
 open Refiner.Refiner.Term
 open Refiner.Refiner.TermMan

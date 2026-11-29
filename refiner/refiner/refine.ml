@@ -1958,7 +1958,7 @@ struct
    let delayed_cond_rewrite build name params subgoals redex contractum extf =
       IFDEF VERBOSE_EXN THEN
          if !debug_refine then
-            eprintf "Refiner.add_delayed_cond_rewrite: %s%t" name eflush
+            eprintf "Refiner.delayed_cond_rewrite: %s%t" name eflush
       END;
       let check_ext = function
          { ext_goal = {mseq_goal = goal; mseq_assums = goal_assums; _}; ext_subgoals = []; _ }
@@ -1986,7 +1986,7 @@ struct
    let create_ml_cond_rewrite build name rw =
       IFDEF VERBOSE_EXN THEN
          if !debug_refine then
-            eprintf "Refiner.add_ml_cond_rewrite: %s%t" name eflush
+            eprintf "Refiner.create_ml_cond_rewrite: %s%t" name eflush
       END;
       let opname = mk_opname name build.build_opname in
       let crw addrs params vars (sent : sentinal) (bvars : SymbolSet.t) t =

@@ -129,7 +129,7 @@ struct
     | h::t ->
          h::(rstack_downgrade v t)
     | [] ->
-         raise (Invalid_argument "Rewrite_util.rstack_upgrade: internal error")
+         raise (Invalid_argument "Rewrite_util.rstack_downgrade: internal error")
 
    (*
     * Check the arity of a variable.

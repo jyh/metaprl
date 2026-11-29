@@ -10,6 +10,16 @@
   implemented` (it read `implementes`). The first is pinned by
   `test_term_grammar_params`; no test reaches the second, since term_ds cannot
   build a quoted variable (see `test_term_quote_std_ds`).
+- Five messages name the function that prints or raises them. With `refine`
+  debugging on, `Refine`'s `delayed_cond_rewrite` and `create_ml_cond_rewrite`
+  print their own names (they printed `add_delayed_cond_rewrite` and
+  `add_ml_cond_rewrite`). The redex printer shows an `RWSOFreeVarsContext` as
+  such (it printed `RWSOContext`). `Rewrite_util.rstack_downgrade`'s internal
+  error names `rstack_downgrade` (it named `rstack_upgrade`). `Term_man_ds`'s
+  `so_vars_term` fails as `so_vars` (it failed as `context_vars`). The first
+  three are pinned by `test_refine_debug_msgs` and `test_rewrite_restricts`.
+  No test reaches the last two: the downgrade's empty-stack arm is an internal
+  error, and `get_core` never returns the core that `so_vars_term` refuses.
 
 ## 1.1.0 (2026-11-28): unit tests and the fixes they found
 

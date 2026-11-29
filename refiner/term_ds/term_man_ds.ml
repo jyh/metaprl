@@ -734,7 +734,7 @@ struct
                so_vars_term_list vars ts
        | Hashed _
        | Subst _ ->
-            fail_core "context_vars"
+            fail_core "so_vars"
 
    and so_vars_term_list vars tl =
       List.fold_left so_vars_term vars tl

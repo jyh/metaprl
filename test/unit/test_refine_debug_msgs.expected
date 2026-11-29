@@ -17,9 +17,9 @@ Refiner.create_ml_rewrite: mlkc
   create_cond_rewrite
 Refiner.create_cond_rewrite: ckc
   delayed_cond_rewrite
-Refiner.add_delayed_cond_rewrite: ckc
+Refiner.delayed_cond_rewrite: ckc
   create_ml_cond_rewrite
-Refiner.add_ml_cond_rewrite: mlckc
+Refiner.create_ml_cond_rewrite: mlckc
   crwtactic (k --> c if q) at the conclusion of >- k
 crwtactic applied to Arg: Perv!xnil
 Hyps:

@@ -190,7 +190,7 @@ Terms:
  Goals:
     RWSOVar (6, 4)
 
-    RWSOContext (<0; 5>: 0, 0, [])
+    RWSOFreeVarsContext (<0; 5>: 0, 0, [])
     RWComposite Rr!g
        Bterm 0()
           RWSOFreeVarsVar (1, ) <0; 2; 5> []
@@ -221,7 +221,7 @@ Terms:
 
     RWComposite Rr!lam
     Bterm 1(stack:0 (default y))
-       RWSOContext (<1; 6>0: 0, 1, [])
+       RWSOFreeVarsContext (<1; 6>0: 0, 1, [])
           RWComposite Rr!g
              Bterm 0()
                 RWSOFreeVarsVar (2, ) <1; 3; 6> [0]
@@ -257,7 +257,7 @@ Terms:
     Bterm 0()
        RWComposite Rr!lam
           Bterm 1(stack:1 (default y))
-             RWSOContext (<2; 7>1: 0, 2, [])
+             RWSOFreeVarsContext (<2; 7>1: 0, 2, [])
                 RWComposite Rr!g
                    Bterm 0()
                       RWSOFreeVarsVar (3, ) <2; 4; 7> [1]

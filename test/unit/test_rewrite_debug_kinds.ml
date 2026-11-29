@@ -26,10 +26,11 @@
      a sequent context instance (wrap_context_instances); neither is
      built here.  The Void and ITerm stack items are not produced by
      these cases; why was not measured.
-   Found and not changed: the RWSOFreeVarsContext arm prints the label
-   "RWSOContext"; rstack_downgrade's failure message names
-   rstack_upgrade; and its FreeFOVarInstance arm turns the entry into a
-   pattern, as rstack_upgrade's does. *)
+   Found: the RWSOFreeVarsContext arm printed the label "RWSOContext",
+   and rstack_downgrade's failure message named rstack_upgrade.  Both now
+   name their own (test_rewrite_restricts pins the first; no test reaches
+   the second).  Not changed: rstack_downgrade's FreeFOVarInstance arm
+   turns the entry into a pattern, as rstack_upgrade's does. *)
 open Term_sig
 open Refiner.Refiner
 open Refiner.Refiner.TermType

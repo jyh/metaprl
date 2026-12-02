@@ -187,6 +187,9 @@ def self_id() -> str:
 # `commit` or `config` that inherits them acts on THAT repository or index, whatever directory it was pointed at. So the
 # self-test runs with every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch
 # repository is planted in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The
+# victim's own build is proven the same way: an OUTER repository, written by hand (no git call, so no guard of its own), is
+# planted in GIT_DIR first and must be byte-identical too, so that deleting the build's guard (env=clean) writes it and reds
+# the self-test, with no caller of CI's own. GIT_INDEX_FILE is planted beside it only to shadow the caller's index. The
 # functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. LIMIT: the
 # victim proves the drop for git calls that read `os.environ` while the body runs. An environment copied at import, or
 # bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
@@ -218,6 +221,14 @@ def _git_free_self_test(body):
     saved = {k: v for k, v in os.environ.items() if k.startswith("GIT_")}
     tmp = tempfile.mkdtemp(prefix="selftest-victim-")
     try:
+        outer = os.path.join(tmp, "outer")
+        os.makedirs(os.path.join(outer, ".git", "objects"))
+        os.makedirs(os.path.join(outer, ".git", "refs", "heads"))
+        with open(os.path.join(outer, ".git", "HEAD"), "w", encoding="utf-8") as fh:
+            fh.write("ref: refs/heads/main\n")
+        outer_before = digest(outer)
+        os.environ["GIT_DIR"] = os.path.join(outer, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(outer, ".git", "index")
         victim = os.path.join(tmp, "victim")
         os.makedirs(victim)
         with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
@@ -243,6 +254,7 @@ def _git_free_self_test(body):
             rc = body()
         finally:
             changed = digest(victim) != before
+            wrote_outer = digest(outer) != outer_before
             for k in [k for k in os.environ if k.startswith("GIT_")]:
                 del os.environ[k]
             os.environ.update(saved)
@@ -250,8 +262,15 @@ def _git_free_self_test(body):
                 print("SELF-TEST FAIL: the self-test WROTE to the repository GIT_DIR named (the planted victim is not "
                       "byte-identical after the body): a git call of the self-test inherited the caller's GIT_* variables",
                       flush=True)
-        return (rc or 1) if changed else rc
+            if wrote_outer:
+                print("SELF-TEST FAIL: the self-test WROTE to the OUTER repository planted before the victim's build "
+                      "(not byte-identical after the body): a git call of the victim's build inherited the caller's "
+                      "GIT_* variables", flush=True)
+        return (rc or 1) if changed or wrote_outer else rc
     finally:
+        for k in [k for k in os.environ if k.startswith("GIT_")]:
+            del os.environ[k]
+        os.environ.update(saved)
         shutil.rmtree(tmp, ignore_errors=True)
 
 

@@ -99,8 +99,12 @@ trap cleanup EXIT
 # on THAT repository or index. So every GIT_* variable but the identity ones is
 # dropped before the first git call, and the drop is proven on a victim: a
 # scratch repository is planted in GIT_DIR and GIT_INDEX_FILE, the drop runs
-# again, and the victim must be byte-identical at the verdict. (This block is
-# the same text in both provers.)
+# again, and the victim must be byte-identical at the verdict. The FIRST drop,
+# which guards the victim's own build, is proven the same way: an OUTER
+# repository, written by hand (no git call, so no guard of its own), is exported
+# in GIT_DIR and GIT_INDEX_FILE before it and must be byte-identical at the
+# verdict too (GIT_INDEX_FILE is exported only to shadow the caller's index).
+# (This block is the same text in both provers.)
 drop_git_env() {
   for _gv in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
     case "$_gv" in
@@ -114,6 +118,16 @@ victim_sum() {
   (cd "$VICTIM" && find . -type f | LC_ALL=C sort | while IFS= read -r _vf; do
      printf '%s ' "$_vf"; cksum < "$_vf"; done) | cksum
 }
+OUTER="$SBX/outer"
+mkdir -p "$OUTER/.git/objects" "$OUTER/.git/refs/heads" && printf 'ref: refs/heads/main\n' > "$OUTER/.git/HEAD" \
+  || { note "FAIL: the OUTER repository could not be written, so the first drop is unproven"; exit 2; }
+outer_sum() {
+  (cd "$OUTER" && find . | LC_ALL=C sort | while IFS= read -r _of; do
+     printf '%s ' "$_of"; if [ -f "$_of" ]; then cksum < "$_of"; else echo; fi; done) | cksum
+}
+OUTER_BEFORE=$(outer_sum)
+GIT_DIR="$OUTER/.git"; GIT_INDEX_FILE="$OUTER/.git/index"
+export GIT_DIR GIT_INDEX_FILE
 drop_git_env
 VICTIM="$SBX/victim"
 git init -q "$VICTIM" \
@@ -219,6 +233,8 @@ mv "$SBX/gate_scan.py.hidden" "$W/.githooks/gate_scan.py"
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
   || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
+[ "$(outer_sum)" = "$OUTER_BEFORE" ] \
+  || bad "the prover WROTE to the OUTER repository planted before the first drop: a git call before the victim's export inherited GIT_*"
 
 note ""
 if [ "$fail" -eq 0 ]; then

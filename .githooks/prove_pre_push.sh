@@ -136,6 +136,40 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# ---- the prover's git environment --------------------------------------------
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an
+# absolute path under `git commit -a` and in a linked worktree), and in a linked
+# worktree GIT_DIR as well; any caller can export either. `git -C <sandbox>`
+# does not override them: every init, config, commit and push below would act
+# on THAT repository or index. So every GIT_* variable but the identity ones is
+# dropped before the first git call, and the drop is proven on a victim: a
+# scratch repository is planted in GIT_DIR and GIT_INDEX_FILE, the drop runs
+# again, and the victim must be byte-identical at the verdict. (This block is
+# the same text in both provers.)
+drop_git_env() {
+  for _gv in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
+    case "$_gv" in
+      GIT_AUTHOR_NAME|GIT_AUTHOR_EMAIL|GIT_AUTHOR_DATE) ;;
+      GIT_COMMITTER_NAME|GIT_COMMITTER_EMAIL|GIT_COMMITTER_DATE) ;;
+      *) unset "$_gv" ;;
+    esac
+  done
+}
+victim_sum() {
+  (cd "$VICTIM" && find . -type f | LC_ALL=C sort | while IFS= read -r _vf; do
+     printf '%s ' "$_vf"; cksum < "$_vf"; done) | cksum
+}
+drop_git_env
+VICTIM="$SBX/victim"
+git init -q "$VICTIM" \
+  && git -C "$VICTIM" -c user.name=victim -c user.email=victim@example.invalid -c commit.gpgsign=false \
+       commit -q --allow-empty -m "the victim's only commit" \
+  || { note "FAIL: the victim repository could not be built, so the prover's git environment is unproven"; exit 2; }
+VICTIM_BEFORE=$(victim_sum)
+GIT_DIR="$VICTIM/.git"; GIT_INDEX_FILE="$VICTIM/.git/index"
+export GIT_DIR GIT_INDEX_FILE
+drop_git_env
+
 REMOTE="$SBX/remote.git"
 W="$SBX/work"
 git init -q --bare "$REMOTE"
@@ -680,6 +714,10 @@ if [ -f "$CERT_GATE" ]; then
 else
   note "ARM 23/23b SKIPPED: this repository has no certificates' import gate (not covered)"
 fi
+
+# The victim planted beside the sandbox must be untouched (see "the prover's git environment").
+[ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
+  || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
 
 note ""
 if [ "$fail" -eq 0 ]; then

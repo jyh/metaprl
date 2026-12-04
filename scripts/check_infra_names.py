@@ -25,10 +25,22 @@ before the tree scan is trusted.
 
 WHAT IT DOES NOT DO
 -------------------
-It does not scan commit MESSAGES. History carried one such message at the time this
-gate was written; whether that history is rewritten before the flip is the owner's
-decision (PUBLISH-CHECKLIST.md), and a gate that reds on a decision not yet taken is
-a gate that gets abandoned.
+--tree and --history do not scan commit MESSAGES: what the default branch's history
+already carries is the owner's decision (PUBLISH-CHECKLIST.md), and a gate that reds on
+a decision not yet taken is a gate that gets abandoned. --range DOES read them (next
+section), because a message it reads is not yet history.
+
+THE MESSAGE ARM (2026-12-04)
+----------------------------
+Until this section existed this gate read added LINES and PATHS only, so a commit message
+naming a host passed every arm and reached the public history through a green CI: measured
+on 2026-12-03 as 6 of 26 messages on a branch bound for a public PR, with every gate green.
+--range now reads every commit message in the range, the SUBJECT (its first line) and the
+BODY (every later line), with the same needles and the same case-folding as the line arm.
+A finding names the commit (12 hex) and the part, never the text. There is no baseline and
+no exemption by position: a name in a trailer, key or value, is a finding. A single-ref
+range (no `..`) reads every message reachable from it. The remedy is to reword the
+message before the push.
 
 PORTED TO salt 2026-10-07 BY THE HELM (154th head) UNDER COUNCIL 2026-10-07 RULING 3, his words "ratchet only is
 fine": salt's tree carries infrastructure names today (26 lines in 6 files at the port, all documentation and
@@ -630,6 +642,7 @@ def _self_test_paths(failures: list) -> str:
             _self_test_git_rc(failures, pathlib.Path(tmp), contextlib, io)
             _self_test_git(failures, pathlib.Path(tmp), p_bad, d_bad, p_ren, d_ren, leaks, contextlib, io)
             _self_test_write_merge(failures, pathlib.Path(tmp), contextlib, io)
+            _self_test_messages(failures, pathlib.Path(tmp), contextlib, io)
     except _FixtureError as e:
         failures.append(f"the scratch-repo fixture FAILED at {e} -- the path arms did NOT run (never a pass)")
     except Exception as e:  # the type only: a message could carry a fixture path
@@ -644,7 +657,69 @@ def _self_test_paths(failures: list) -> str:
             "so do a missing object under --range, --history and --history --write-baseline (which writes nothing) "
             "and a non-repository under --tree, --history, --range and the CLI; an empty VALID range still passes, "
             "as do a ref or HEAD that shares a tracked file's name; a shallow clone under --history still refuses "
-            "by name with exit 1")
+            "by name with exit 1; the MESSAGE arm: a name in a commit subject, in a body and in a trailer (its key "
+            "and its value) each fails --range naming the commit and SUBJECT or BODY, never the text; the same "
+            "message with a role word passes; a single-ref range reads every reachable message")
+
+
+def _self_test_messages(failures, tmp, contextlib, io) -> None:
+    """THE MESSAGE ARM (2026-12-04): --range reads every commit message in the range, subject and body. Every planted
+    name is ASSEMBLED from FORBIDDEN (this file scans itself), and no failure text carries a fixture message."""
+    repo = tmp / "m"
+    repo.mkdir()
+    nohooks = tmp / "no-hooks-m"
+
+    def git(*args) -> str:
+        return _fixture_git(repo, nohooks, *args)
+
+    def commit(msg: str) -> str:
+        git("commit", "-q", "--no-verify", "--allow-empty", "-m", msg)
+        return git("rev-parse", "HEAD")
+
+    def drive(rev_range: str):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = range_mode(rev_range, cwd=str(repo))
+        return rc, buf.getvalue()
+
+    git("init", "-q")
+    (repo / "README.md").write_bytes(b"a readme\n")
+    git("add", "-A")
+    c0 = commit("the base commit")
+    host, account = FORBIDDEN[1], FORBIDDEN[4]
+    cases = (
+        ("a name in the SUBJECT", "built the image on " + host.capitalize() + " last night", "SUBJECT"),
+        ("a name in the BODY", "a clean subject\n\nthe run went to " + host.upper() + " and back", "BODY"),
+        ("a name in a trailer VALUE", "a clean subject\n\nCo-Authored-By: someone <x@" + account + ".example.invalid>",
+         "BODY"),
+        ("a name in a trailer KEY", "a clean subject\n\n" + host.capitalize() + "-Run: yes", "BODY"),
+    )
+    prev = c0
+    planted = []
+    for label, msg, part in cases:
+        if not names_in(msg):
+            failures.append(f"CONTROL: the message fixture for {label} carries no declared name, so its arm is vacuous")
+        c = commit(msg)
+        planted.append(c)
+        rc, out = drive(f"{prev}..{c}")
+        if rc != 1:
+            failures.append(f"the MESSAGE arm: {label} must fail --range with exit 1, got exit {rc}")
+        if f"commit {c[:12]}" not in out or part not in out:
+            failures.append(f"the MESSAGE arm: {label} must be named by its commit and as {part}")
+        if names_in(out):
+            failures.append(f"the MESSAGE arm: the report for {label} LEAKS a declared name")
+        prev = c
+    # the role-word twin of the subject case passes, and the OK line names the message count
+    c = commit("built the image on the run box last night")
+    rc, out = drive(f"{prev}..{c}")
+    if rc != 0 or "MESSAGE ARM: 1 commit message(s), 0 new" not in out:
+        failures.append(f"the MESSAGE arm: the role-word twin must pass with its message counted, got exit {rc}")
+    # a single-ref range (no `..`) reads every reachable message: the four planted commits, nothing else
+    rc, out = drive(c)
+    named = sum(1 for p in planted if f"commit {p[:12]}" in out)
+    if rc != 1 or named != len(planted) or f"commit {c0[:12]}" in out or f"commit {c[:12]}" in out:
+        failures.append(f"the MESSAGE arm: a single-ref range must name exactly the {len(planted)} planted commits "
+                        f"(named {named}, exit {rc})")
 
 
 def _fixture_git(cwd, nohooks, *args) -> str:
@@ -1451,6 +1526,43 @@ def history_mode(write: bool, cwd=None, baseline=None) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# THE MESSAGE ARM (2026-12-04; the docstring's THE MESSAGE ARM section says why). --range reads every commit
+# message the range adds: the SUBJECT (its first line) and the BODY (the rest), trailers included, with the same
+# needles as the line arm. A finding names the commit and the part, never the text. No baseline, no exemption.
+# ---------------------------------------------------------------------------
+MESSAGE_LABEL = "an infrastructure name (account or host) in its commit message"
+
+
+def range_messages(lo: str, hi: str, cwd=None) -> list:
+    """(sha, message) for every commit the range adds, oldest first. A single-ref range (lo is the empty tree) reads
+    every commit reachable from hi. Through _git, so a range git cannot read raises: never an empty pass."""
+    revs = [hi] if lo == EMPTY_TREE else [f"{lo}..{hi}"]
+    out = _git(["log", "--reverse", "--format=%H%x1f%B%x1e", "--end-of-options"] + revs + ["--"], cwd, raw=True)
+    rows = []
+    for rec in out.decode("utf-8", "replace").split("\x1e"):
+        rec = rec.lstrip("\n")
+        if rec:
+            sha, _, msg = rec.partition("\x1f")
+            rows.append((sha, msg))
+    return rows
+
+
+def message_hits(messages) -> list:
+    """(sha, part) for each commit whose SUBJECT (the first line) or BODY (every later line) carries a declared name."""
+    found = []
+    for sha, msg in messages:
+        subject, _, body = msg.partition("\n")
+        for part, text in (("SUBJECT", subject), ("BODY", body)):
+            if names_in(text):
+                found.append((sha, part))
+    return found
+
+
+def message_finding_line(sha: str, part: str) -> str:
+    return f"  commit {sha[:12]}: {MESSAGE_LABEL} {part}"
+
+
 def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
     """The arm CI runs on a push: what THIS delta adds, against nothing."""
     lo, hi = rev_range.split("..", 1) if ".." in rev_range else (EMPTY_TREE, rev_range)
@@ -1460,6 +1572,8 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
         _git(["rev-parse", "--verify", "--end-of-options", end + "^{tree}"], cwd)
     rows = added_rows(lo, hi, cwd)
     paths = added_paths(lo, hi, cwd)
+    messages = range_messages(lo, hi, cwd)
+    msg_found = message_hits(messages)
     found = scan_with_lines(rows)
     # the ratchet's one allowance at the delta: an added line byte-identical to a baselined line of the SAME
     # file (a verbatim move or re-add). An edited line hashes anew and is NEW. The path arm's twin: an added
@@ -1471,16 +1585,23 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
         print(finding_line(rel, i))
     for p in path_found:
         print(path_finding_line(p))
+    for sha, part in msg_found:
+        print(message_finding_line(sha, part))
     if found:
         print(f"FAIL: {len(found)} NEW infrastructure-name occurrence(s) added by {rev_range} "
               f"(ratchet: an edited line that keeps a name is new; drop the name from the line)")
     if path_found:
         print(f"FAIL: {len(path_found)} PATH(s) added or renamed to by {rev_range} carry an infrastructure name "
               f"(named by digest above). Rename the file before it is pushed: a path is history once it is.")
-    if found or path_found:
+    if msg_found:
+        print(f"FAIL: {len({s for s, _ in msg_found})} commit MESSAGE(s) in {rev_range} carry an infrastructure name "
+              f"(named by commit above). Reword each before it is pushed (amend, or rebase and reword): a pushed "
+              f"message is history.")
+    if found or path_found or msg_found:
         return 1
     print(f"check_infra_names --range {rev_range}: OK ({len(rows)} added lines, 0 new occurrences;"
-          f" PATH ARM: {len(paths)} added or renamed path(s), 0 new)")
+          f" PATH ARM: {len(paths)} added or renamed path(s), 0 new;"
+          f" MESSAGE ARM: {len(messages)} commit message(s), 0 new)")
     return 0
 
 
@@ -1502,7 +1623,7 @@ def main() -> int:
     ap.add_argument("--history", action="store_true",
                     help="ratchet: added lines of EVERY commit in history vs the committed baseline")
     ap.add_argument("--range", default=None,
-                    help="scan the added lines of a git revision range (the push arm)")
+                    help="scan the added lines, added paths and commit messages of a git revision range (the push arm)")
     ap.add_argument("--tree", action="store_true",
                     help="ratchet: every tracked text file vs scripts/infra_names_baseline.tsv (the default)")
     ap.add_argument("--write-baseline", action="store_true",

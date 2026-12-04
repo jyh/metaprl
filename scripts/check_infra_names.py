@@ -40,7 +40,8 @@ BODY (every later line), with the same needles and the same case-folding as the 
 A finding names the commit (12 hex) and the part, never the text. There is no baseline and
 no exemption by position: a name in a trailer, key or value, is a finding. A single-ref
 range (no `..`) reads every message reachable from it. The remedy is to reword the
-message before the push.
+message before the push. Messages are read with `git log -z`: no byte a message can hold splits a record
+(a 0x1e did, until 2026-12-04).
 
 PORTED TO salt 2026-10-07 BY THE HELM (154th head) UNDER COUNCIL 2026-10-07 RULING 3, his words "ratchet only is
 fine": salt's tree carries infrastructure names today (26 lines in 6 files at the port, all documentation and
@@ -1543,9 +1544,12 @@ def range_messages(lo: str, hi: str, cwd=None) -> list:
     """(sha, message) for every commit the range adds, oldest first. A single-ref range (lo is the empty tree) reads
     every commit reachable from hi. Through _git, so a range git cannot read raises: never an empty pass."""
     revs = [hi] if lo == EMPTY_TREE else [f"{lo}..{hi}"]
-    out = _git(["log", "--reverse", "--format=%H%x1f%B%x1e", "--end-of-options"] + revs + ["--"], cwd, raw=True)
+    # `-z`: records end in NUL, which no commit message can hold (kent's LOW 1, 2026-12-04: a reader that split on 0x1e
+    #   never scanned the text after a 0x1e byte a message carried). The sha and the message split at the FIRST 0x1f, after
+    #   the 40 hex, so a 0x1f inside a message stays in the message.
+    out = _git(["log", "-z", "--reverse", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
     rows = []
-    for rec in out.decode("utf-8", "replace").split("\x1e"):
+    for rec in out.decode("utf-8", "replace").split("\x00"):
         rec = rec.lstrip("\n")
         if rec:
             sha, _, msg = rec.partition("\x1f")

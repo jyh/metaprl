@@ -693,6 +693,11 @@ def _self_test_messages(failures, tmp, contextlib, io) -> None:
         ("a name in a trailer VALUE", "a clean subject\n\nCo-Authored-By: someone <x@" + account + ".example.invalid>",
          "BODY"),
         ("a name in a trailer KEY", "a clean subject\n\n" + host.capitalize() + "-Run: yes", "BODY"),
+        # kent's LOW 1 (@126,381,798): a 0x1e byte is legal in a message, and a reader that SPLITS on it never scans the
+        #   text after it. And his NOTE 1: a name deep in the body, so a body read cut short cannot pass this self-test.
+        ("a name after a 0x1e BYTE", "a clean subject\n\nfirst part\x1esecond part ran on " + host.capitalize(), "BODY"),
+        ("a name DEEP in the BODY", "a clean subject\n\n" + "".join("line %d is clean\n" % i for i in range(1, 7))
+         + "line 7 ran on " + host.upper(), "BODY"),
     )
     prev = c0
     planted = []

@@ -630,6 +630,7 @@ def _self_test_paths(failures: list) -> str:
             _self_test_git_rc(failures, pathlib.Path(tmp), contextlib, io)
             _self_test_git(failures, pathlib.Path(tmp), p_bad, d_bad, p_ren, d_ren, leaks, contextlib, io)
             _self_test_write_merge(failures, pathlib.Path(tmp), contextlib, io)
+            _self_test_messages(failures, pathlib.Path(tmp), contextlib, io)
     except _FixtureError as e:
         failures.append(f"the scratch-repo fixture FAILED at {e} -- the path arms did NOT run (never a pass)")
     except Exception as e:  # the type only: a message could carry a fixture path
@@ -644,7 +645,69 @@ def _self_test_paths(failures: list) -> str:
             "so do a missing object under --range, --history and --history --write-baseline (which writes nothing) "
             "and a non-repository under --tree, --history, --range and the CLI; an empty VALID range still passes, "
             "as do a ref or HEAD that shares a tracked file's name; a shallow clone under --history still refuses "
-            "by name with exit 1")
+            "by name with exit 1; the MESSAGE arm: a name in a commit subject, in a body and in a trailer (its key "
+            "and its value) each fails --range naming the commit and SUBJECT or BODY, never the text; the same "
+            "message with a role word passes; a single-ref range reads every reachable message")
+
+
+def _self_test_messages(failures, tmp, contextlib, io) -> None:
+    """THE MESSAGE ARM (2026-12-04): --range reads every commit message in the range, subject and body. Every planted
+    name is ASSEMBLED from FORBIDDEN (this file scans itself), and no failure text carries a fixture message."""
+    repo = tmp / "m"
+    repo.mkdir()
+    nohooks = tmp / "no-hooks-m"
+
+    def git(*args) -> str:
+        return _fixture_git(repo, nohooks, *args)
+
+    def commit(msg: str) -> str:
+        git("commit", "-q", "--no-verify", "--allow-empty", "-m", msg)
+        return git("rev-parse", "HEAD")
+
+    def drive(rev_range: str):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = range_mode(rev_range, cwd=str(repo))
+        return rc, buf.getvalue()
+
+    git("init", "-q")
+    (repo / "README.md").write_bytes(b"a readme\n")
+    git("add", "-A")
+    c0 = commit("the base commit")
+    host, account = FORBIDDEN[1], FORBIDDEN[4]
+    cases = (
+        ("a name in the SUBJECT", "built the image on " + host.capitalize() + " last night", "SUBJECT"),
+        ("a name in the BODY", "a clean subject\n\nthe run went to " + host.upper() + " and back", "BODY"),
+        ("a name in a trailer VALUE", "a clean subject\n\nCo-Authored-By: someone <x@" + account + ".example.invalid>",
+         "BODY"),
+        ("a name in a trailer KEY", "a clean subject\n\n" + host.capitalize() + "-Run: yes", "BODY"),
+    )
+    prev = c0
+    planted = []
+    for label, msg, part in cases:
+        if not names_in(msg):
+            failures.append(f"CONTROL: the message fixture for {label} carries no declared name, so its arm is vacuous")
+        c = commit(msg)
+        planted.append(c)
+        rc, out = drive(f"{prev}..{c}")
+        if rc != 1:
+            failures.append(f"the MESSAGE arm: {label} must fail --range with exit 1, got exit {rc}")
+        if f"commit {c[:12]}" not in out or part not in out:
+            failures.append(f"the MESSAGE arm: {label} must be named by its commit and as {part}")
+        if names_in(out):
+            failures.append(f"the MESSAGE arm: the report for {label} LEAKS a declared name")
+        prev = c
+    # the role-word twin of the subject case passes, and the OK line names the message count
+    c = commit("built the image on the run box last night")
+    rc, out = drive(f"{prev}..{c}")
+    if rc != 0 or "MESSAGE ARM: 1 commit message(s), 0 new" not in out:
+        failures.append(f"the MESSAGE arm: the role-word twin must pass with its message counted, got exit {rc}")
+    # a single-ref range (no `..`) reads every reachable message: the four planted commits, nothing else
+    rc, out = drive(c)
+    named = sum(1 for p in planted if f"commit {p[:12]}" in out)
+    if rc != 1 or named != len(planted) or f"commit {c0[:12]}" in out or f"commit {c[:12]}" in out:
+        failures.append(f"the MESSAGE arm: a single-ref range must name exactly the {len(planted)} planted commits "
+                        f"(named {named}, exit {rc})")
 
 
 def _fixture_git(cwd, nohooks, *args) -> str:

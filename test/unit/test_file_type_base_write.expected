@@ -1,0 +1,6 @@
+save "hello"                               saved                                            on disk: magic 0x111 version 5, 35 bytes
+find_file                                  hello                                            on disk: magic 0x111 version 5, 35 bytes
+save a value output_value refuses          raised Invalid_argument: output_value: functional value on disk: magic 0x111 version 5, 35 bytes
+find_file after the failed save            hello                                            on disk: magic 0x111 version 5, 35 bytes
+save "again"                               saved                                            on disk: magic 0x111 version 5, 35 bytes
+find_file                                  again                                            on disk: magic 0x111 version 5, 35 bytes

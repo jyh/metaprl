@@ -146,17 +146,30 @@ module MakeSingletonCombo (Info : FileTypeInfoSig) :
              | Not_found ->
                   raise (Bad_magic filename)
 
+         (*
+          * The value goes to a sibling file, renamed over filename only once
+          * it is all out.  output_value can raise (a closure in the value),
+          * and writing filename itself would leave the 8-byte header in place
+          * of the old file, which no later load can read.
+          *)
          let write magics magic versions filename info =
             let _ = check magics magic filename in
-            let outx = open_out_bin filename in
-               try
-                  output_binary_int outx (List.nth magics magic);
-                  output_binary_int outx (List.hd versions);
-                  output_value outx (info : t);
-                  close_out outx
-               with
+            let tmp = filename ^ ".tmp" in
+            let remove_tmp () = try Sys.remove tmp with Sys_error _ -> () in
+            let outx = open_out_gen [Open_wronly; Open_creat; Open_trunc; Open_binary] 0o666 tmp in
+               (try
+                   output_binary_int outx (List.nth magics magic);
+                   output_binary_int outx (List.hd versions);
+                   output_value outx (info : t);
+                   close_out outx
+                with
+                   exn ->
+                      close_out_noerr outx;
+                      remove_tmp ();
+                      raise exn);
+               try Sys.rename tmp filename with
                   exn ->
-                     close_out outx;
+                     remove_tmp ();
                      raise exn
 
          let read magics versions filename =

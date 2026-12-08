@@ -232,6 +232,25 @@ interactive_rw substl_merge1 {| normalize_simple |} : <:xrewrite<
    bind{m +@ 1; x. substl{e; x}}
 >>
 
+doc <:doc<
+   Two binders (the reflection of a two-binder term, such as a
+   two-binder @tt[fix] term).  A full-prefix list of functions extended by its next
+   element, and the two-binder sibling of @tt[substl_merge1].
+>>
+interactive_rw lof_append_last : <:xrewrite<
+   n in nat -->
+   append{lof{k. lof_nth{x; k}; n}; [lof_nth{x; n}]}
+   <-->
+   lof{k. lof_nth{x; k}; n +@ 1}
+>>
+
+interactive_rw substl_merge2 {| normalize_simple |} : <:xrewrite<
+   m in nat -->
+   bind{m +@ 2; x. substl{substl{substl{e; nth_prefix{nth_prefix{x; m +@ 1}; m}}; [hd{nth_suffix{nth_prefix{x; m +@ 1}; m}}]}; [hd{nth_suffix{tl{x}; m}}]}}
+   <-->
+   bind{m +@ 2; x. substl{e; x}}
+>>
+
 interactive_rw hd_nth_suffix_nth_prefix {| normalize_simple |} : <:xrewrite<
    n in nat -->
    s in nat -->

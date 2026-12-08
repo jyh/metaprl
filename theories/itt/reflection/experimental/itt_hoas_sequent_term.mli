@@ -59,6 +59,13 @@ declare sequent [vsequent{'arg}] { Term : Term >- Term } : Term
 (*
  * ML code.
  *)
+
+(*
+ * Exported so that the reflected-rule wf pass
+ * (Itt_hoas_sequent_proof.provableRuleT) can apply it.
+ *)
+val unfold_hyp_term : conv
+
 topval fold_hyp_term : conv
 topval fold_hyp_context : conv
 topval fold_bterm_of_vterm : conv

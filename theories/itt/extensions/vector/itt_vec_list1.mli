@@ -63,6 +63,12 @@ topval reduce_vlist_left : conv
 topval reduce_vlistC : conv
 topval reduce_vflattenC : conv
 
+(*
+ * One step of the split, exported so that the reflected-rule wf pass
+ * (Itt_hoas_sequent_proof.provableRuleT) can apply it.
+ *)
+val reduce_vflatten_left : conv
+
 topval squash_vlistC : conv
 
 (*!

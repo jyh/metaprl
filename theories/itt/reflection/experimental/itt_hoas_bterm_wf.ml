@@ -425,12 +425,34 @@ let proofRuleAuxWFT =
    thenT proofRule2T
    thenT proofRule3T
 
+let proofRuleMainT =
+   proofRuleAuxWFT
+   thenT forwardChainT
+   thenT autoT
+
+(*
+ * A term with a two-binder subterm leaves goals over
+ * bind{m +@ 2; x. substl{substl{substl{e; ...}; [...]}; [...]}}: three nested
+ * substitutions that no wf rule matches.  The substl_merge2 rewrite merges them
+ * into one, and the main tactic runs again; it also runs again on a leaf the
+ * merge does not touch, since the leaves of one pass are new goals for the next
+ * (the hand proofs of two-binder rules needed both).  This pass runs only
+ * on the goals the main tactic leaves open, so a proof that the main tactic
+ * completes is unchanged.  A round that changes nothing fails (progressT) and
+ * ends the pass, and the rounds are bounded, so the pass terminates.
+ *)
+let rec merge_rounds n =
+   if n <= 0 then
+      idT
+   else
+      progressT (tryT (rw (higherC substl_merge2) 0 ttca) thenT tryT proofRuleMainT)
+      thenT tryT (merge_rounds (n - 1))
+
 let proofRuleWFT =
    withExcludeOptionT jprover_selector (
    withAllowOptionT relax_term (
-      proofRuleAuxWFT
-      thenT forwardChainT
-      thenT autoT))
+      proofRuleMainT
+      thenT tryT (merge_rounds 4)))
 
 (************************************************************************
  * Depth wf.

@@ -192,6 +192,35 @@ let declare_simple_term opname =
    in
       t, shape_normal, quote
 
+(*
+ * A logic's default_extract is the term the filter supplies as the
+ * extract of a prim rule that names none (Filter_parse, rule_body),
+ * and the reflection carries rule statements only, never extracts.
+ * Itt_hoas_base_theory declares one and is reflected first, so its
+ * reflection already has term_default_extract, unfold_term_default_extract
+ * and wf_term_default_extract.  A logic that declares its own (as
+ * Pmn_core_judgments does) would get a second item under each of those
+ * names; the sentinel finds the inherited one under the shared name, so
+ * the logic's wf theorem fails "check_sentinal" and can never be proved.
+ * Such a default_extract is declared, but not reflected.
+ *
+ * The test is on the term itself, so the interface and the implementation
+ * decide alike: the interface half's cache does not hold the inherited
+ * term_ opnames, the implementation half's does (measured 2026-12).
+ *)
+let reflection_base_theory = "itt_hoas_base_theory"
+
+let is_inherited_default_extract quote =
+   match Opname.dest_opname quote.ty_opname with
+      "default_extract" :: modname :: _ ->
+         let inherited = Latin1_case.uncapitalize modname <> reflection_base_theory in
+            if !debug_filter_reflect then
+               eprintf "Filter_reflect.is_inherited_default_extract: %s: %b@." (**)
+                  (string_of_opname quote.ty_opname) inherited;
+            inherited
+    | _ ->
+         false
+
 (************************************************************************
  * Signature conversion.
  *
@@ -287,14 +316,17 @@ let add_declare info loc sc quote =
    SigFilterCache.declare_term info sc quote;
    copy_sig_item info loc (DeclareTerm (sc, quote));
 
-   try
-      (* Declare all the sequent checking terms *)
-      let cases, _, _ = dest_ty_sequent_cases quote.ty_type in
-         add_declare_sequent info loc quote cases
-   with
-      RefineError _ ->
-         (* Declare the type checking term *)
-         add_declare_simple info loc sc quote
+   if is_inherited_default_extract quote then
+      ()
+   else
+      try
+         (* Declare all the sequent checking terms *)
+         let cases, _, _ = dest_ty_sequent_cases quote.ty_type in
+            add_declare_sequent info loc quote cases
+      with
+         RefineError _ ->
+            (* Declare the type checking term *)
+            add_declare_simple info loc sc quote
 
 (*
  * Translate the interface.
@@ -994,7 +1026,10 @@ let compile_str_item info theorems rules item loc =
          (* Treat them both as declarations *)
          StrFilterCache.declare_term info.info_cache sc t;
          copy_str_item info loc item;
-         theorems, add_declare info rules loc t
+         if is_inherited_default_extract t then
+            theorems, rules
+         else
+            theorems, add_declare info rules loc t
     | DeclareTypeClass (sc, opname, ty_term, ty_parent) ->
          (*
           * A class extending Term is used through its terms directly.  A class

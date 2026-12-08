@@ -91,7 +91,15 @@ let elimRuleT =
    thenMT provableSequent_elim 2 
    thenMT dT 8
    thenMT proofCheckElimT 8
-   (* XXX: incomplete *)
+   (*
+    * The parent cases close here: the elimination rule's premise for a
+    * parent logic is the induction step for a step of the parent.  The
+    * census (editor/ml/tests/proof_census.expected) records what is left.
+    * elim_pmn_core_logic is incomplete.  In its sa_trans_tvar case the
+    * second-order variable T depends on <H> and <J> but not on the
+    * hypothesis X between them.  No lemma here closes the well-formedness
+    * of T re-indexed past X.
+    *)
    thenT withExcludeOptionT jprover_selector proofRuleWFT
    thenT tryT Itt_hoas_sequent_term.sequentWFLeafT
 

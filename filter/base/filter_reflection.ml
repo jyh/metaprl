@@ -1398,7 +1398,7 @@ let mk_infer_scalar_hyps info fv hyps arity =
  *)
 let mk_infer_wf_premise info h_v fv socvars v (b, cargs, arity) =
    let _, c_hyps = mk_infer_wf_context info h_v socvars [] [] cargs in
-   let vars, hyps = mk_infer_scalar_hyps info fv (List.rev c_hyps) arity in
+   let vars, hyps = mk_infer_scalar_hyps info fv c_hyps arity in
    let hyps = SeqHyp.of_list hyps in
 
    (* The depth of the term *)

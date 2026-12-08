@@ -320,6 +320,139 @@ let unused_tail t =
          raise (RefineError ("Itt_hoas_sequent_term_wf.unused_tail", StringTermError ("sequent is fully dependent", t)));
       SeqHyp.length hyps - i + 1
 
+(*
+ * Substitution under a vector binding: a body instantiated at terms is the
+ * body bound by one more hypothesis per term, each binding then replaced
+ * by its term under the same binders.  The instance is an argument, so the
+ * redex compiles.
+ *)
+interactive_rw vbind_subst1 Perv!bind{x. 'e['x]} 'v : <:xrewrite<
+   vbind{| <J> >- e[v] |}
+   <-->
+   bind{length{vlist{| <J> |}}; y. substl{substl{vbind{| <J>; x: "it" >- e[x] |}; y}; [substl{vbind{| <J> >- v |}; y}]}}
+>>
+
+interactive_rw vbind_subst2 Perv!bind{x1. Perv!bind{x2. 'e['x1; 'x2]}} 'v1 'v2 : <:xrewrite<
+   vbind{| <J> >- e[v1; v2] |}
+   <-->
+   bind{length{vlist{| <J> |}}; y. substl{substl{substl{vbind{| <J>; x1: "it"; x2: "it" >- e[x1; x2] |}; y}; [substl{vbind{| <J> >- v1 |}; y}]}; [substl{vbind{| <J> >- v2 |}; y}]}}
+>>
+
+(*
+ * A two-binder subterm (the body of a fix, as reflection writes it in a fixpoint
+ * application rule: bind{2; l. e[hd{nth_prefix{l; 1}}; hd{nth_suffix{l; 1}}]}) is
+ * its body bound by two more hypotheses; the two projections then reduce.
+ *)
+interactive_rw coalesce_vbind_bind2 : <:xrewrite<
+   vbind{| <J> >- bind{2; l. e[l]} |}
+   <-->
+   vbind{| <J>; x1: "it"; x2: "it" >- e[[x1; x2]] |}
+>>
+
+interactive_rw hd_nth_prefix_two : <:xrewrite<
+   hd{nth_prefix{[a; b]; 1}}
+   <-->
+   a
+>>
+
+interactive_rw hd_nth_suffix_two : <:xrewrite<
+   hd{nth_suffix{[a; b]; 1}}
+   <-->
+   b
+>>
+
+(*
+ * A three-subterm operator term of depth n, substituted at the n bound
+ * variables, as the first of two terms substituted into e (the fix of a fixpoint
+ * application rule): the substitution moves into the subterms, and the third
+ * subterm, two bindings deeper, is written the way a reflected rule writes
+ * a two-binder body.  The conditions name no bound variable, so the
+ * rewrite applies under the binder y.
+ *)
+interactive_rw bind_substl2_mk_bterm3 : <:xrewrite<
+   n in nat -->
+   s1 in BTerm{n} -->
+   s2 in BTerm{n} -->
+   s3 in BTerm{n +@ 2} -->
+   bind{n; y. substl{substl{substl{e; y}; [substl{mk_bterm{n; op; [s1; s2; s3]}; y}]}; [w[y]]}}
+   <-->
+   bind{n; y. substl{substl{substl{e; y}; [mk_bterm{0; op; [substl{s1; y}; substl{s2; y}; bind{2; l. substl{substl{substl{s3; y}; [hd{nth_prefix{l; 1}}]}; [hd{nth_suffix{l; 1}}]}}]}]}; [w[y]]}}
+>>
+
+(*
+ * The conversion applies to vbind{| <J> >- e[a] |} and vbind{| <J> >- e[a1; a2] |}
+ * when some argument is not a variable, and fails otherwise.
+ *)
+let var_x1 = Lm_symbol.add "x1"
+let var_x2 = Lm_symbol.add "x2"
+
+let vbind_subst_conv t =
+   let _, c = dest_vbind_term t in
+   let () =
+      if not (is_so_var_term c) then
+         raise (RefineError ("Itt_hoas_sequent_term_wf.vbind_subst", StringTermError ("not a second-order instance", c)))
+   in
+   let v, cvars, args = dest_so_var c in
+   let () =
+      if List.for_all is_var_term args then
+         raise (RefineError ("Itt_hoas_sequent_term_wf.vbind_subst", StringTermError ("every argument is a variable", c)))
+   in
+   let fv = free_vars_set c in
+      match args with
+         [a] ->
+            let x = maybe_new_var_set var_x1 fv in
+            let e = mk_bind1_term x (mk_so_var_term v cvars [mk_var_term x]) in
+               vbind_subst1 e a
+       | [a1; a2] ->
+            let x1 = maybe_new_var_set var_x1 fv in
+            let x2 = maybe_new_var_set var_x2 (SymbolSet.add fv x1) in
+            let e = mk_bind1_term x1 (mk_bind1_term x2 (mk_so_var_term v cvars [mk_var_term x1; mk_var_term x2])) in
+               vbind_subst2 e a1 a2
+       | _ ->
+            raise (RefineError ("Itt_hoas_sequent_term_wf.vbind_subst", StringTermError ("not one or two arguments", c)))
+
+let vbind_substC = termC vbind_subst_conv
+
+(* progressC: higherC succeeds unchanged where nothing matches, which would end an orelseT chain *)
+let vbind_substT = rw (progressC (higherC vbind_substC)) 0
+
+let vbind_bind2C = coalesce_vbind_bind2 thenC tryC (higherC hd_nth_prefix_two) thenC tryC (higherC hd_nth_suffix_two)
+
+let vbind_bind2T = rw (progressC (higherC vbind_bind2C)) 0
+
+(*
+ * When the rewrite makes the two sides one term, the goal is that term's
+ * membership; its rules are applied by name (no intro lookup reaches it).
+ * A fix argument (a fixpoint application) needs two more steps first: its two-binder
+ * body coalesced, and the substitution at the bound variables moved into
+ * its subterms (bind_substl2_mk_bterm3).  The membership rule's fourth
+ * premise is then the fix term bound by the n binders, which normalizes
+ * to an operator term.
+ *)
+let bind_substl2_mk_bterm3T =
+   rw (progressC (higherC bind_substl2_mk_bterm3)) 0
+   thenMT (bindSubstlLastWFT
+           thenLT [idT; idT; idT; tryT (rw (higherC Itt_hoas_normalize.normalizeBTermC) 0); idT])
+
+(*
+ * After vbind_substT the fix is still vbind{| <J> >- mk_bterm{0; ...} |}:
+ * the vbind moves into the subterms first (normalizeBTermSimpleC, and
+ * reduceC for the depth 0 +@ n).  Every step on the main goal only; a
+ * failure anywhere leaves the goal to bindSubstlLastWFT as before.
+ *)
+let vbind_substFixT =
+   rw (Itt_hoas_normalize.normalizeBTermSimpleC thenC reduceC) 0
+   thenMT vbind_bind2T
+   thenMT bind_substl2_mk_bterm3T
+
+let vbind_substEqT =
+   vbind_substT
+   thenT tryT (vbind_substFixT orelseT bindSubstlLastWFT)
+
+let resource intro +=
+   [<:xterm< vbind{| <J> >- e1 |} = bind{n; y. substl{substl{vbind{| <K> >- e |}; y}; [w]}} in BTerm >>, wrap_intro vbind_substEqT;
+    <:xterm< vbind{| <J> >- e1 |} = bind{n; y. substl{substl{substl{vbind{| <K> >- e |}; y}; [w1]}; [w2]}} in BTerm >>, wrap_intro vbind_substEqT]
+
 let vbind_split_tac p =
    let t_concl, t, _ = dest_equal (concl p) in
    let i = unused_tail t in
@@ -334,8 +467,8 @@ let vbind_split_tac p =
 let vbind_splitT = funT vbind_split_tac
 
 let resource intro +=
-   [<:xterm< vbind{| <J> >- e |} in BTerm >>, wrap_intro vbind_splitT;
-    <:xterm< vbind{| <J> >- e |} in BTerm{n} >>, wrap_intro vbind_splitT]
+   [<:xterm< vbind{| <J> >- e |} in BTerm >>, wrap_intro (vbind_splitT orelseT (vbind_substT thenT tryT bindSubstlLastWFT) orelseT vbind_bind2T);
+    <:xterm< vbind{| <J> >- e |} in BTerm{n} >>, wrap_intro (vbind_splitT orelseT (vbind_substT thenT tryT bindSubstlLastWF2T) orelseT vbind_bind2T)]
 
 (*
  * Depth rewrite.
@@ -348,7 +481,7 @@ let reduce_depth_vbind_split_conv t =
 let reduce_depth_vbind_splitC = termC reduce_depth_vbind_split_conv
 
 let resource reduce +=
-   [<:xterm< bdepth{vbind{| <J> >- e |}} >>, wrap_reduce reduce_depth_vbind_splitC]
+   [<:xterm< bdepth{vbind{| <J> >- e |}} >>, wrap_reduce (reduce_depth_vbind_splitC orelseC addrC [Subterm 1] vbind_substC orelseC addrC [Subterm 1] vbind_bind2C)]
 
 (************************************************************************
  * More splitting.

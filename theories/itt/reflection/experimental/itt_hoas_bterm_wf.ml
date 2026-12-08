@@ -344,6 +344,110 @@ interactive_rw reduce_bdepth_bind_subst_nth_prefix {| reduce |} : <:xrule<
    bdepth{e} -@ m +@ n
 >>
 
+(*
+ * Substitution of terms for bindings.  The step rules of a reflected logic
+ * instantiate a binder at a term (e2[v], e[fix ...; v]), so their reflections
+ * hold bind{n; x. substl{substl{e; x}; [w[x]]}}.  The general form: k terms,
+ * each a BTerm of depth n under the same n binders, substituted for the
+ * first k bindings of e (the theorem Aleksey stated above, in lof form).
+ *)
+interactive_rw reduce_substl_bindn_lof : <:xrule<
+   n in nat -->
+   substl{bind{n; x. e[x]}; list_of_fun{i. f[i]; n}}
+   <-->
+   e[list_of_fun{i. f[i]; n}]
+>>
+
+interactive bind_weaken_wf : <:xrule<
+   "wf" : <H> >- n in nat -->
+   "wf" : <H> >- q in nat -->
+   "wf" : <H> >- bind{n; x. g[x]} in BTerm{n} -->
+   "aux" : <H> >- d = n +@ q in nat -->
+   <H> >- bind{n; x. bind{q; y. g[x]}} in BTerm{d}
+>>
+
+interactive bind_substl_lof_wf : <:xrule<
+   "wf" : <H> >- n in nat -->
+   "wf" : <H> >- k in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- k <= bdepth{e} -->
+   "wf" : <H>; i: nat; i < k >- bind{n; x. f[i; x]} in BTerm{n} -->
+   "aux" : <H> >- d = bdepth{e} -@ k +@ n in nat -->
+   <H> >- bind{n; x. substl{e; lof{i. f[i; x]; k}}} in BTerm{d}
+>>
+
+(*
+ * One term substituted for binding n of e (e2[v]).
+ *)
+interactive bind_substl_last_wf2 {| intro [] |} : <:xrule<
+   "wf" : <H> >- n in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} >= n +@ 1 -->
+   "wf" : <H> >- bind{n; x. w[x]} in BTerm{n} -->
+   "aux" : <H> >- d = bdepth{e} -@ 1 in nat -->
+   <H> >- bind{n; x. substl{substl{e; x}; [w[x]]}} in BTerm{d}
+>>
+
+interactive bind_substl_last_wf {| intro [] |} : <:xrule<
+   "wf" : <H> >- n in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} >= n +@ 1 -->
+   "wf" : <H> >- bind{n; x. w[x]} in BTerm{n} -->
+   <H> >- bind{n; x. substl{substl{e; x}; [w[x]]}} in BTerm
+>>
+
+interactive_rw reduce_bdepth_bind_substl_last {| reduce |} : <:xrule<
+   n in nat -->
+   e in BTerm -->
+   bdepth{e} >= n +@ 1 -->
+   bind{n; x. w[x]} in BTerm{n} -->
+   bdepth{bind{n; x. substl{substl{e; x}; [w[x]]}}}
+   <-->
+   bdepth{e} -@ 1
+>>
+
+(*
+ * Two terms, for bindings n and n + 1 of e (e[fix ...; v]).
+ *)
+interactive bind_substl_last2_wf2 {| intro [] |} : <:xrule<
+   "wf" : <H> >- n in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} >= n +@ 2 -->
+   "wf" : <H> >- bind{n; x. w1[x]} in BTerm{n} -->
+   "wf" : <H> >- bind{n; x. w2[x]} in BTerm{n} -->
+   "aux" : <H> >- d = bdepth{e} -@ 2 in nat -->
+   <H> >- bind{n; x. substl{substl{substl{e; x}; [w1[x]]}; [w2[x]]}} in BTerm{d}
+>>
+
+interactive bind_substl_last2_wf {| intro [] |} : <:xrule<
+   "wf" : <H> >- n in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} >= n +@ 2 -->
+   "wf" : <H> >- bind{n; x. w1[x]} in BTerm{n} -->
+   "wf" : <H> >- bind{n; x. w2[x]} in BTerm{n} -->
+   <H> >- bind{n; x. substl{substl{substl{e; x}; [w1[x]]}; [w2[x]]}} in BTerm
+>>
+
+interactive_rw reduce_bdepth_bind_substl_last2 {| reduce |} : <:xrule<
+   n in nat -->
+   e in BTerm -->
+   bdepth{e} >= n +@ 2 -->
+   bind{n; x. w1[x]} in BTerm{n} -->
+   bind{n; x. w2[x]} in BTerm{n} -->
+   bdepth{bind{n; x. substl{substl{substl{e; x}; [w1[x]]}; [w2[x]]}}}
+   <-->
+   bdepth{e} -@ 2
+>>
+
+(*
+ * The well-formedness rules above, by name, for a tactic that has just
+ * produced one of these terms (a more specific intro pattern elsewhere
+ * can hide them from the intro resource).
+ *)
+let bindSubstlLastWFT = bind_substl_last2_wf orelseT bind_substl_last_wf
+
+let bindSubstlLastWF2T = bind_substl_last2_wf2 orelseT bind_substl_last_wf2
+
 (************************************************************************
  * Tactics.
  *)
@@ -433,7 +537,8 @@ let proofRuleMainT =
 (*
  * A term with a two-binder subterm leaves goals over
  * bind{m +@ 2; x. substl{substl{substl{e; ...}; [...]}; [...]}}: three nested
- * substitutions that no wf rule matches.  The substl_merge2 rewrite merges them
+ * substitutions that no wf rule matches.  The substl_merge2 rewrite (and
+ * substl_merge3, the same merge in a coalesced bind's order) merges them
  * into one, and the main tactic runs again; it also runs again on a leaf the
  * merge does not touch, since the leaves of one pass are new goals for the next
  * (the hand proofs of two-binder rules needed both).  This pass runs only
@@ -445,7 +550,7 @@ let rec merge_rounds n =
    if n <= 0 then
       idT
    else
-      progressT (tryT (rw (higherC substl_merge2) 0 ttca) thenT tryT proofRuleMainT)
+      progressT (tryT (rw (higherC (substl_merge2 orelseC substl_merge3)) 0 ttca) thenT tryT proofRuleMainT)
       thenT tryT (merge_rounds (n - 1))
 
 let proofRuleWFT =

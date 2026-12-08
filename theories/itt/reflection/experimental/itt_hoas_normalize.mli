@@ -43,6 +43,7 @@ val process_normalize_simple_resource_rw_annotation : (term * conv) rw_annotatio
  * exported so that the wf tactic (Itt_hoas_bterm_wf.proofRuleWFT) can apply it.
  *)
 val substl_merge2 : conv
+val substl_merge3 : conv
 
 (*
  * Normalize the term.

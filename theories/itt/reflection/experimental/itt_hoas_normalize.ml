@@ -251,6 +251,18 @@ interactive_rw substl_merge2 {| normalize_simple |} : <:xrewrite<
    bind{m +@ 2; x. substl{e; x}}
 >>
 
+doc <:doc<
+   The same merge in the order a coalesced bind produces: a two-binder
+   subterm under the @tt[n] binders of an instantiated step rule (a
+   fixpoint application).
+>>
+interactive_rw substl_merge3 {| normalize_simple |} : <:xrewrite<
+   m in nat -->
+   bind{m +@ 2; x. substl{substl{substl{e; nth_prefix{x; m}}; [hd{nth_prefix{nth_suffix{x; m}; 1}}]}; [hd{nth_suffix{nth_suffix{x; m}; 1}}]}}
+   <-->
+   bind{m +@ 2; x. substl{e; x}}
+>>
+
 interactive_rw hd_nth_suffix_nth_prefix {| normalize_simple |} : <:xrewrite<
    n in nat -->
    s in nat -->

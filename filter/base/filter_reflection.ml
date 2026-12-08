@@ -1718,6 +1718,66 @@ let mk_elim_goal info einfo t_logic =
       mk_sequent_term seq
 
 (*
+ * The premise for a parent logic: the induction step of
+ * Itt_hoas_proof_ind.provableSequent_elim for a step of the PARENT, in the
+ * case premises' shape (the conclusion's context <H>; u; x; <J[u; x]> is
+ * kept and a fresh v is added).  The parent's rules are cases like this
+ * logic's own: C holds after a parent step whose premises satisfy C.
+ * For base_theory, whose one rule is the axiom meta_axiom, it is the
+ * hypothesis case.
+ *
+ * (Until 2026-12 this premise was mk_elim_goal on the parent, which
+ * re-binds u and x and re-instantiates <J[u; x]> at them.  A J that
+ * pins u makes that premise vacuous, and the rule is then false.)
+ *)
+let mk_elim_parent_assum info einfo t_logic parent =
+   let { elim_h_v      = h_v;
+         elim_j_v      = j_v;
+         elim_u_v      = u_v;
+         elim_u_ty     = u_ty;
+         elim_v_v      = v_v;
+         elim_x_v      = x_v;
+         elim_hyp_v    = hyp_v;
+         elim_concl_v  = concl_v;
+         elim_all_vars = all_vars
+       } = einfo
+   in
+   let premises_v, all_vars = maybe_new_var var_premises all_vars in
+   let premise_v, all_vars  = maybe_new_var var_premise all_vars in
+   let witness_v, all_vars  = maybe_new_var var_witness all_vars in
+   let w1_v, all_vars       = maybe_new_var var_w all_vars in
+   let w2_v, all_vars       = maybe_new_var var_w all_vars in
+   let w3_v, _              = maybe_new_var var_w all_vars in
+   let a_v_t        = mk_so_var_term hyp_v [h_v] [mk_var_term v_v] in
+   let c_v_t        = mk_so_var_term concl_v [j_v; h_v] [mk_var_term v_v] in
+   let t_BTerm      = Reflect.mk_BTerm_term info in
+   let t_premises   = mk_var_term premises_v in
+   let t_premise    = mk_var_term premise_v in
+   let hyps =
+      [Context    (h_v, [], []);
+       Hypothesis (u_v,        u_ty);
+       Hypothesis (x_v,        Reflect.mk_ProvableSequent_term info t_logic (mk_so_var_term hyp_v [h_v] [mk_var_term u_v]));
+       Context    (j_v, [h_v], [mk_var_term u_v; mk_var_term x_v]);
+       Hypothesis (v_v,        u_ty);
+       Hypothesis (premises_v, Reflect.mk_ty_list_term info t_BTerm);
+       Hypothesis (witness_v,  Reflect.mk_ProofStepWitness_term info);
+       Hypothesis (w1_v,       Reflect.mk_SimpleStep_term info t_premises a_v_t (mk_var_term witness_v) parent);
+       Hypothesis (w2_v,       Reflect.mk_all_list_term info premise_v t_premises (Reflect.mk_Provable_term info t_logic t_premise));
+       Hypothesis (w3_v,       Reflect.mk_all_list_term info premise_v t_premises (**)
+                      (Reflect.mk_all_term info v_v u_ty (**)
+                          (Reflect.mk_implies_term info (**)
+                              (Reflect.mk_equal_term info a_v_t t_premise t_BTerm)
+                              c_v_t)))]
+   in
+   let seq =
+      { sequent_args  = Reflect.mk_sequent_arg_term info;
+        sequent_hyps  = SeqHyp.of_list hyps;
+        sequent_concl = c_v_t
+      }
+   in
+      [], mk_sequent_term seq
+
+(*
  * Build the elim info, which is basically just the variable names.
  *
  * NOTE: make sure all the calls to new_var have distinct x
@@ -1751,7 +1811,7 @@ let mk_elim_thm info t_logic rules parents =
 
    (* Build the premises *)
    let wf_assum = mk_elim_wf_assum info einfo t_logic in
-   let parent_premises = List.map (fun parent -> [], mk_elim_goal info einfo parent) parents in
+   let parent_premises = List.map (mk_elim_parent_assum info einfo t_logic) parents in
    let rule_premises = List.map (mk_elim_assum info einfo t_logic) rules in
    let goal = mk_elim_goal info einfo t_logic in
       einfo.elim_h_v, zip_mlabeled (wf_assum :: (parent_premises @ rule_premises)) goal

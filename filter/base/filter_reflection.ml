@@ -1434,12 +1434,17 @@ let mk_infer_wf_premise info h_v fv socvars v (b, cargs, arity) =
       mk_normal_sequent_term info h_v t
 
 (*
- * Build all the well-formedness premises.
+ * Build all the well-formedness premises: one for each socvar in socvars.
+ * The contexts of a socvar are looked up in socvars_all, the socvars of
+ * the whole rule.  When only the goal's socvars get premises, a context
+ * that also occurs in a premise is not in socvars, and the lookup raised
+ * Not_found (a step rule whose body e2<|H|> occurs only in
+ * the goal, while H occurs in every premise).
  *)
-let mk_infer_wf_premises info h_v fv socvars =
+let mk_infer_wf_premises info h_v fv socvars_all socvars =
    let premises =
       SymbolTable.fold (fun premises v vinfo ->
-            let premise = ["wf"], mk_infer_wf_premise info h_v fv socvars v vinfo in
+            let premise = ["wf"], mk_infer_wf_premise info h_v fv socvars_all v vinfo in
                premise :: premises) [] socvars
    in
       List.rev premises
@@ -1554,7 +1559,8 @@ let mk_intro_thm info t_logic provable_kind t params =
    let sublogic_premise = ["aux"], mk_normal_sequent_term info h_v t_sublogic in
 
    (* Add the well-formedness subgoals *)
-   let wf_premises = mk_infer_wf_premises info h_v fv socvars in
+   let socvars_all = SymbolTable.fold SymbolTable.add socvars_premises socvars_goal in
+   let wf_premises = mk_infer_wf_premises info h_v fv socvars_all socvars in
    let core_premises = wf_premises @ premises in
 
    (*
@@ -1579,7 +1585,6 @@ let mk_intro_thm info t_logic provable_kind t params =
    let mt = zip_mlabeled premises t_goal in
 
    (* Collect information about all socvars, for the proof witness *)
-   let socvars_all = SymbolTable.fold SymbolTable.add socvars_premises socvars_goal in
    let socvars_info = mk_infer_socvars_info socvars_all in
       socvars_info, mt, params
 

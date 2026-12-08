@@ -246,6 +246,33 @@ let add_declare_simple info loc sc t =
    let name, _ = dst_opname t.ty_opname in
       add_simple_term info loc ("term_" ^ name)
 
+(*
+ * A typeclass whose parent is a sort of the same module
+ * (declare typeclass A -> B, both declared here) is a subclass, and
+ * the reflected logic gets a rule term_sub_A from A to B (2026-12).
+ * A parent outside the module (Term, Perv!Judgment) gives none.
+ *)
+let local_subclass_parent opname ty_parent =
+   match ty_parent with
+      ParentExtends parent ->
+         let _, child_path = Opname.dst_opname opname in
+         let _, parent_path = Opname.dst_opname parent in
+            if Opname.eq child_path parent_path then
+               Some parent
+            else
+               None
+    | ParentNone
+    | ParentInclude _ ->
+         None
+
+let add_declare_subclass info loc opname ty_parent =
+   match local_subclass_parent opname ty_parent with
+      Some _ ->
+         let name, _ = Opname.dst_opname opname in
+            add_simple_term info loc ("term_sub_" ^ name)
+    | None ->
+         ()
+
 let add_declare_sequent info loc quote cases =
    let name, _ = Opname.dst_opname quote.ty_opname in
    let _ =
@@ -292,7 +319,8 @@ let compile_sig_item (info : SigFilterCache.info) ((item : StrFilterCache.str_el
          add_declare info loc sc t
     | DeclareTypeClass (sc, opname, ty_term, ty_parent) as item ->
          SigFilterCache.declare_typeclass info sc opname ty_term ty_parent;
-         copy_sig_item info loc item
+         copy_sig_item info loc item;
+         add_declare_subclass info loc opname ty_parent
     | DeclareType (sc, ty_term, ty_parent) as item ->
          SigFilterCache.declare_type info sc ty_term ty_parent;
          copy_sig_item info loc item
@@ -593,6 +621,27 @@ let add_declare_simple info rules loc quote =
       }
    in
       add_define info rules loc item
+
+(*
+ * A subclass declaration adds the subsumption rule term_sub_<class>.
+ *)
+let add_declare_subclass info rules loc opname ty_parent =
+   match local_subclass_parent opname ty_parent with
+      Some parent ->
+         let name, _ = Opname.dst_opname opname in
+         let ty_child = mk_term (mk_op opname []) [] in
+         let ty_parent = mk_term (mk_op parent []) [] in
+         let mt = Filter_reflection.mk_subclass_check_thm info.info_parse_info ty_child ty_parent in
+         let item =
+            { ref_rule_name      = "term_sub_" ^ name;
+              ref_rule_resources = no_resources;
+              ref_rule_params    = [];
+              ref_rule_term      = mt
+            }
+         in
+            add_define info rules loc item
+    | None ->
+         rules
 
 (*
  * Add a sequent declaration.
@@ -947,10 +996,13 @@ let compile_str_item info theorems rules item loc =
          copy_str_item info loc item;
          theorems, add_declare info rules loc t
     | DeclareTypeClass (sc, opname, ty_term, ty_parent) ->
-         (* Type declarations can be ignored -- we just use the terms directly *)
+         (*
+          * A class extending Term is used through its terms directly.  A class
+          * extending a sort of this module is a subclass: add its rule.
+          *)
          StrFilterCache.declare_typeclass info.info_cache sc opname ty_term ty_parent;
          copy_str_item info loc item;
-         theorems, rules
+         theorems, add_declare_subclass info rules loc opname ty_parent
     | DeclareType (sc, ty_term, ty_parent) ->
          (* Type declarations can be ignored -- we just use the terms directly *)
          StrFilterCache.declare_type info.info_cache sc ty_term ty_parent;

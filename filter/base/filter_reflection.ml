@@ -1221,6 +1221,27 @@ let mk_type_check_thm info quote =
       zip_mimplies premises goal
 
 (*
+ * A subclass rule.  A sort declared as a subclass of another sort of
+ * the same logic (declare typeclass A -> B) gets the rule
+ *    meta_type{| <H> >- meta_member{b1; A} |} -->
+ *    meta_type{| <H> >- meta_member{b1; B} |}
+ * Without it the reflected logic proves no judgment at B of a term
+ * declared at A (for example numerals declared as a subclass of atoms).
+ *)
+let mk_subclass_check_thm info ty_child ty_parent =
+   let q_arg = Reflect.mk_meta_type_term info in
+   let h_v = var_H in
+   let t = mk_so_var_term (Lm_symbol.make "b" 1) [h_v] [] in
+   let mk_seq ty =
+      mk_sequent_term (**)
+         { sequent_args  = q_arg;
+           sequent_hyps  = SeqHyp.singleton (Context (h_v, [], []));
+           sequent_concl = Reflect.mk_meta_member_term info t ty
+         }
+   in
+      zip_mimplies [mk_seq ty_child] (mk_seq ty_parent)
+
+(*
  * Sequent conclusion-only type-check theorem.
  *)
 let mk_sequent_concl_check_thm info quote ty_concl ty_seq =

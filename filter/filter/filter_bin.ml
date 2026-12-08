@@ -216,6 +216,17 @@ let compile_reflect_str name =
       StrFilterCache.save new_info () (OnlySuffixes ["cmoz"])
    in
 
+   (*
+    * Filter_prog.extract_str names the theory's refiner after the source
+    * file, which it reads from Filter_util.source_file or else from the
+    * items' locations.  Reflected items have no source location (they are
+    * built at Filter_util.dummy_loc), so without this the refiner was named
+    * "<dummy>": no reflected rule was found under [rule; module], each one
+    * was expanded with the default refiner, and its dependencies could not
+    * be computed.
+    *)
+   let () = Filter_util.source_file := new_base ^ ".ml" in
+
    (* Get the ML items *)
    let items =
       Filter_prog.extract_str (**)

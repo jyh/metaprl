@@ -261,6 +261,80 @@ interactive sequent_bterm_equal2 {| intro [] |} : <:xrule<
 >>
 
 (************************************************************************
+ * A bind over a sequent term.
+ *)
+doc <:doc<
+   The step term of a reflected sequent judgment states the well-formedness of
+   a bind over the core form of a sequent term whose hypotheses are a map over
+   a context list.  The bind moves inside: the depth grows by the number of
+   bindings, and each hypothesis and the conclusion are bound.
+>>
+interactive_rw bind_sequent_bterm_append_map : <:xrewrite<
+   n in nat -->
+   d in nat -->
+   l in list -->
+   bind{n; x. sequent_bterm{d; append{map{z. g[z; x]; l}; []}; c[x]}}
+   <-->
+   sequent_bterm{d +@ n; map{z. bind{n; x. g[z; x]}; l}; bind{n; x. c[x]}}
+>>
+
+doc <:doc<
+   The conclusion of a reflected sequent's step term is laid out with the
+   later context first (contexts in the order of its second-order variable,
+   then its argument), so its bind over the earlier context and the
+   hypothesis is a block swap of a << BTerm >>.
+>>
+interactive bind_substl_swap1_wf {| intro [] |} : <:xrule<
+   "wf" : <H> >- k in nat -->
+   "wf" : <H> >- m in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} = m +@ k +@ 1 in nat -->
+   "aux" : <H> >- d = m +@ k +@ 1 in nat -->
+   <H> >- bind{k +@ 1; x. bind{m; y. substl{e; append{append{y; nth_prefix{x; k}}; cons{lof_nth{x; k}; []}}}}} in BTerm{d}
+>>
+
+interactive bind_substl_swap2_wf {| intro [] |} : <:xrule<
+   "wf" : <H> >- k in nat -->
+   "wf" : <H> >- m in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} = m +@ k +@ 1 in nat -->
+   "aux" : <H> >- d = k +@ (1 +@ m) in nat -->
+   <H> >- bind{k; x. bind{1 +@ m; l. substl{e; append{append{nth_suffix{l; 1}; x}; cons{lof_nth_prefix{i. lof_nth{l; i}; 0; 1 +@ m; 1}; []}}}}} in BTerm{d}
+>>
+
+doc <:doc<
+   The same swap at the level of a vector binding (after
+   @tt[vbind_swap]): the later context's $m$ bindings, then the earlier
+   context's $k$, over a << BTerm >> bound in the natural order.
+>>
+interactive bind_substl_swap3_wf {| intro [] |} : <:xrule<
+   "wf" : <H> >- k in nat -->
+   "wf" : <H> >- m in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} = k +@ m in nat -->
+   "aux" : <H> >- d = m +@ k in nat -->
+   <H> >- bind{m; x. bind{k; y. substl{e; append{y; x}}}} in BTerm{d}
+>>
+
+interactive bind_substl_swap3_bterm_wf {| intro [] |} : <:xrule<
+   "wf" : <H> >- k in nat -->
+   "wf" : <H> >- m in nat -->
+   "wf" : <H> >- e in BTerm -->
+   "aux" : <H> >- bdepth{e} = k +@ m in nat -->
+   <H> >- bind{m; x. bind{k; y. substl{e; append{y; x}}}} in BTerm
+>>
+
+interactive_rw reduce_bdepth_bind_substl_swap3 : <:xrewrite<
+   k in nat -->
+   m in nat -->
+   e in BTerm -->
+   bdepth{e} = k +@ m in nat -->
+   bdepth{bind{m; x. bind{k; y. substl{e; append{y; x}}}}}
+   <-->
+   m +@ k
+>>
+
+(************************************************************************
  * Inversion.
  *)
 doc <:doc<

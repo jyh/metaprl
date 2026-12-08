@@ -30,6 +30,7 @@ extends Itt_hoas_sequent_term
 extends Itt_hoas_normalize
 extends Itt_hoas_bterm_wf
 extends Itt_hoas_relax
+extends Itt_hoas_sequent_bterm
 
 doc docoff
 
@@ -57,16 +58,16 @@ interactive_rw reduce_length_vlist_single {| reduce |} : <:xrewrite<
    1
 >>
 
-interactive_rw reduce_length_vlist_hyp : <:xrewrite<
-   length{vlist{| <J>; x: A |}}
-   <-->
-   length{vlist{| <J> |}} +@ 1
->>
-
 interactive_rw reduce_length_vlist_context 'J : <:xrewrite<
    length{vlist{| <J>; <K> |}}
    <-->
    length{vlist{| <J> |}} +@ length{hyp_context{| <J> >- hyplist{| <K> |} |}}
+>>
+
+interactive_rw reduce_length_vlist_hyp : <:xrewrite<
+   length{vlist{| <J>; x: A |}}
+   <-->
+   length{vlist{| <J> |}} +@ 1
 >>
 
 let rec reduce_length_vlist_hyps len hyps =
@@ -339,6 +340,123 @@ interactive_rw vbind_subst2 Perv!bind{x1. Perv!bind{x2. 'e['x1; 'x2]}} 'v1 'v2 :
 >>
 
 (*
+ * A substitution under a vector binding, by a list that does not depend
+ * on its binders, is the binding substituted by its own variables first.
+ * The reverse form splits the binding at the list's
+ * binders.
+ *)
+interactive_rw vbind_substl_append : <:xrewrite<
+   vbind{| <J> >- substl{e; l<||>} |}
+   <-->
+   bind{length{vlist{| <J> |}}; d. substl{vbind{| <J> >- e |}; append{d; l}}}
+>>
+
+interactive_rw vbind_substl_append_rev0 : <:xrewrite<
+   bind{length{vlist{| <J> |}}; d. substl{vbind{| <J> >- e |}; append{d; l<||>}}}
+   <-->
+   vbind{| <J> >- substl{e; l} |}
+>>
+
+interactive_rw vbind_substl_append_rev : <:xrewrite<
+   bind{length{vlist{| <J> |}}; d. substl{vbind{| <J>; <K> >- e |}; append{d; l<||>}}}
+   <-->
+   vbind{| <J> >- substl{vbind{| <K> >- e |}; l} |}
+>>
+
+(*
+ * Hypotheses that do not depend on a context have as many entries listed
+ * under it as on their own.
+ *)
+interactive_rw length_hyp_context_vlist : <:xrewrite<
+   length{hyp_context{| <L> >- hyplist{| <K<||> > |} |}}
+   <-->
+   length{vlist{| <K> |}}
+>>
+
+(*
+ * vbind_swap below with the later context's length counted on its own.
+ *)
+interactive_rw vbind_swap_vlist 'K : <:xrewrite<
+   vbind{| <K>; <L<||> > >- e<|K,L|> |}
+   <-->
+   bind{length{vlist{| <K> |}}; d. bind{length{vlist{| <L> |}}; g. substl{vbind{| <L>; <K<||> > >- e |}; append{g; d}}}}
+>>
+
+(*
+ * Two blocks of binders in the other order: the conclusion
+ * of a reflected sequent's step term binds its later context <K> before
+ * the earlier context <L>; it is the binding in the natural order with
+ * its variables substituted.
+ *)
+interactive_rw vbind_swap 'K : <:xrewrite<
+   vbind{| <K>; <L<||> > >- e<|K,L|> |}
+   <-->
+   bind{length{hyp_context{| <L> >- hyplist{| <K<||> > |} |}}; d. bind{length{vlist{| <L> |}}; g. substl{vbind{| <L>; <K<||> > >- e |}; append{g; d}}}}
+>>
+
+(*
+ * The swapped binding substituted back: a term bound with the
+ * later block of m variables first, substituted at the later block j and at
+ * the earlier block h written as its first g variables and its last one, is
+ * the term bound in the natural order.  sws_body is the identity at lists of
+ * known length (list_of_fun forms, so each premise is about numbers only);
+ * reduce_bind_swap_snoc is the same under the two binders.
+ *)
+interactive_rw sws_body : <:xrewrite<
+   g in nat -->
+   m in nat -->
+   substl{bind{m +@ (g +@ 1); d. substl{e; append{nth_suffix{d; m}; nth_prefix{d; m}}}};
+          append{append{list_of_fun{i. nth{j; i}; m}; nth_prefix{list_of_fun{i. nth{h; i}; g +@ 1}; g}};
+                 [lof_nth{list_of_fun{i. nth{h; i}; g +@ 1}; g}]}}
+   <-->
+   substl{e; append{list_of_fun{i. nth{h; i}; g +@ 1}; list_of_fun{i. nth{j; i}; m}}}
+>>
+
+interactive_rw reduce_bind_swap_snoc : <:xrewrite<
+   g in nat -->
+   m in nat -->
+   bind{g +@ 1; h. bind{m; j. substl{bind{m +@ (g +@ 1); d. substl{e; append{nth_suffix{d; m}; nth_prefix{d; m}}}};
+                                    append{append{j; nth_prefix{h; g}}; [lof_nth{h; g}]}}}}
+   <-->
+   bind{g +@ 1 +@ m; l. substl{e; l}}
+>>
+
+(*
+ * The same for the step's conclusion side (the new hypothesis bound first):
+ * the earlier block h (g variables) and the later block l (one more, then
+ * m), the later context substituted from l's suffix, then h, then l's head.
+ *)
+interactive_rw sws2_body : <:xrewrite<
+   g in nat -->
+   m in nat -->
+   substl{bind{m +@ (g +@ 1); d. substl{e; append{nth_suffix{d; m}; nth_prefix{d; m}}}};
+          append{append{nth_suffix{list_of_fun{i. nth{l; i}; 1 +@ m}; 1}; list_of_fun{i. nth{h; i}; g}};
+                 [lof_nth_prefix{i1. lof_nth{list_of_fun{i. nth{l; i}; 1 +@ m}; i1}; 0; 1 +@ m; 1}]}}
+   <-->
+   substl{e; append{list_of_fun{i. nth{h; i}; g}; list_of_fun{i. nth{l; i}; 1 +@ m}}}
+>>
+
+(*
+ * vbind_sequent_bterm_hyp_context with an inner context L in the context
+ * list (the step's conclusion side, after its new hypothesis is split off).
+ *)
+interactive_rw vbind_sequent_bterm_hyp_context2 : <:xrewrite<
+   d in nat -->
+   vbind{| <K> >- sequent_bterm{d<||>; hyp_context{| <L<||> > >- hyplist{| <J> |} |}; C} |}
+   <-->
+   sequent_bterm{d +@ length{vlist{| <K> |}}; hyp_context{| <K>; <L<||> > >- hyplist{| <J> |} |}; vbind{| <K> >- C |}}
+>>
+
+interactive_rw reduce_bind_swap_cons : <:xrewrite<
+   g in nat -->
+   m in nat -->
+   bind{g; h. bind{1 +@ m; l. substl{bind{m +@ (g +@ 1); d. substl{e; append{nth_suffix{d; m}; nth_prefix{d; m}}}};
+                                      append{append{nth_suffix{l; 1}; h}; [lof_nth_prefix{i1. lof_nth{l; i1}; 0; 1 +@ m; 1}]}}}}
+   <-->
+   bind{g +@ (1 +@ m); v. substl{e; v}}
+>>
+
+(*
  * A two-binder subterm (the body of a fix, as reflection writes it in a fixpoint
  * application rule: bind{2; l. e[hd{nth_prefix{l; 1}}; hd{nth_suffix{l; 1}}]}) is
  * its body bound by two more hypotheses; the two projections then reduce.
@@ -418,7 +536,71 @@ let vbind_substT = rw (progressC (higherC vbind_substC)) 0
 
 let vbind_bind2C = coalesce_vbind_bind2 thenC tryC (higherC hd_nth_prefix_two) thenC tryC (higherC hd_nth_suffix_two)
 
+(*
+ * vbind_swap where the vbind binds a context before a context its
+ * arguments name (a reflected sequent's step term lays its
+ * conclusion out with the later context first).  The split is the first
+ * position, after some context, of a context that context names; the
+ * conversion fails on any other term.
+ *)
+let vbind_swap_index t =
+   if not (is_vbind_term t) then
+      raise (RefineError ("Itt_hoas_sequent_term_wf.vbind_swap", StringTermError ("not a vbind", t)));
+   let hyps, _ = dest_vbind_term t in
+   let len = SeqHyp.length hyps in
+   let rec position v i =
+      if i = len then
+         None
+      else
+         match SeqHyp.get hyps i with
+            Context (v', _, _) when Lm_symbol.eq v' v ->
+               Some i
+          | Context _
+          | Hypothesis _ ->
+               position v (succ i)
+   in
+   let rec search j best =
+      if j = len then
+         best
+      else
+         let best =
+            match SeqHyp.get hyps j with
+               Context (_, conts, _) ->
+                  List.fold_left (fun best c ->
+                        match position c (succ j), best with
+                           Some k, Some b when k < b -> Some k
+                         | Some k, None -> Some k
+                         | _ -> best) best conts
+             | Hypothesis _ ->
+                  best
+         in
+            search (succ j) best
+   in
+      match search 0 None with
+         Some k ->
+            succ k
+       | None ->
+            raise (RefineError ("Itt_hoas_sequent_term_wf.vbind_swap", StringTermError ("no context binds one it names", t)))
+
+let vbindSwapC = termC (fun t -> vbind_swap (vbind_swap_index t))
+
 let vbind_bind2T = rw (progressC (higherC vbind_bind2C)) 0
+
+(*
+ * A vbind whose earlier context's arguments name a later context (a
+ * reflected step term's conclusion): vbind_swap puts it in
+ * the natural order under two binds, where SWAP3 gives its membership and
+ * its depth.  The last fallback of the vbind intro and depth entries.
+ *)
+let vbindSwapBTermT =
+   rw (progressC (higherC vbindSwapC)) 0
+   thenT Itt_hoas_sequent_bterm.bind_substl_swap3_bterm_wf
+   thenT tryT (rw reduceC (-1))
+   thenT tryT (rw reduceC 0)
+   thenT tryT (completeT autoT)
+
+let vbindSwapDepthC =
+   addrC [Subterm 1] vbindSwapC thenC Itt_hoas_sequent_bterm.reduce_bdepth_bind_substl_swap3
 
 (*
  * When the rewrite makes the two sides one term, the goal is that term's
@@ -467,7 +649,7 @@ let vbind_split_tac p =
 let vbind_splitT = funT vbind_split_tac
 
 let resource intro +=
-   [<:xterm< vbind{| <J> >- e |} in BTerm >>, wrap_intro (vbind_splitT orelseT (vbind_substT thenT tryT bindSubstlLastWFT) orelseT vbind_bind2T);
+   [<:xterm< vbind{| <J> >- e |} in BTerm >>, wrap_intro (vbind_splitT orelseT (vbind_substT thenT tryT bindSubstlLastWFT) orelseT vbind_bind2T orelseT vbindSwapBTermT);
     <:xterm< vbind{| <J> >- e |} in BTerm{n} >>, wrap_intro (vbind_splitT orelseT (vbind_substT thenT tryT bindSubstlLastWF2T) orelseT vbind_bind2T)]
 
 (*
@@ -481,7 +663,7 @@ let reduce_depth_vbind_split_conv t =
 let reduce_depth_vbind_splitC = termC reduce_depth_vbind_split_conv
 
 let resource reduce +=
-   [<:xterm< bdepth{vbind{| <J> >- e |}} >>, wrap_reduce (reduce_depth_vbind_splitC orelseC addrC [Subterm 1] vbind_substC orelseC addrC [Subterm 1] vbind_bind2C)]
+   [<:xterm< bdepth{vbind{| <J> >- e |}} >>, wrap_reduce (reduce_depth_vbind_splitC orelseC addrC [Subterm 1] vbind_substC orelseC addrC [Subterm 1] vbind_bind2C orelseC vbindSwapDepthC)]
 
 (************************************************************************
  * More splitting.

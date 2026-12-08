@@ -678,7 +678,7 @@ let add_declare_subclass info rules loc opname ty_parent =
 (*
  * Add a sequent declaration.  The wf theorems of its concl and step terms
  * leave a bind over sequent_bterm{0; vsequent{...}} that proofRuleWFT does
- * not normalize; sequentWFLeafT (Itt_hoas_sequent_proof) closes them.
+ * not normalize; sequentWFLeafT (Itt_hoas_sequent_term) closes them.
  *)
 let sequent_wf_tail = " thenT tryT sequentWFLeafT"
 

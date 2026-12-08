@@ -5176,8 +5176,8 @@ pmn_core_logic t_tapp primitive
 pmn_core_logic t_sub primitive
 pmn_core_terms_test2 test1 incomplete 0
 pmn_core_logic_test test_ref incomplete 0
-pmn_core_terms_test tyExp_left incomplete 6
-reflect_pmn_core_logic_test2 top_is_top incomplete 5
+pmn_core_terms_test tyExp_left complete 6
+reflect_pmn_core_logic_test2 top_is_top complete 7
 tptp_derive applyIntro complete 6
 tptp_derive independentApplyIntro complete 6
 tptp t_atomic complete 1

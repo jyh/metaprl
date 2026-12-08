@@ -613,7 +613,7 @@ let define_thm info loc name params mterm s res =
  * We need to add a rule for well-formedness of the reflected
  * version.
  *)
-let add_define info rules loc item =
+let add_define ?(wf_tail = "") info rules loc item =
    let { ref_rule_name = name;
          ref_rule_term = def;
          ref_rule_params = params
@@ -635,7 +635,7 @@ let add_define info rules loc item =
    let mt = Filter_reflection.mk_rule_wf_thm info.info_parse_info t_rule in
    let res = intro_resources loc in
    let mt = parse_rule info loc name_wf mt [] in
-   let tac = Printf.sprintf "rwh unfold_%s 0 thenT proofRuleWFT" name in
+   let tac = Printf.sprintf "rwh unfold_%s 0 thenT proofRuleWFT%s" name wf_tail in
    let () = define_thm info loc name_wf [] mt tac res in
       (loc, item) :: rules
 
@@ -676,8 +676,12 @@ let add_declare_subclass info rules loc opname ty_parent =
          rules
 
 (*
- * Add a sequent declaration.
+ * Add a sequent declaration.  The wf theorems of its concl and step terms
+ * leave a bind over sequent_bterm{0; vsequent{...}} that proofRuleWFT does
+ * not normalize; sequentWFLeafT (Itt_hoas_sequent_proof) closes them.
  *)
+let sequent_wf_tail = " thenT tryT sequentWFLeafT"
+
 let add_declare_sequent info rules loc quote cases ty_concl ty_seq =
    let name, _ = Opname.dst_opname quote.ty_opname in
 
@@ -690,7 +694,7 @@ let add_declare_sequent info rules loc quote cases ty_concl ty_seq =
         ref_rule_term      = mt
       }
    in
-   let rules = add_define info rules loc item in
+   let rules = add_define ~wf_tail:sequent_wf_tail info rules loc item in
 
    (* Add another step rule for each of the cases *)
    let rules, _ =
@@ -703,7 +707,7 @@ let add_declare_sequent info rules loc quote cases ty_concl ty_seq =
                  ref_rule_term      = mt
                }
             in
-            let rules = add_define info rules loc item in
+            let rules = add_define ~wf_tail:sequent_wf_tail info rules loc item in
                rules, succ index) (rules, 1) cases
    in
       rules

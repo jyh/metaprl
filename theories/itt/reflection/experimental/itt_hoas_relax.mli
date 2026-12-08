@@ -49,6 +49,13 @@ topval relaxT : tactic -> tactic
 topval doNotRelaxT : tactic -> tactic
 
 (*
+ * Exported for Itt_hoas_sequent_term_wf's closers of a step term's intro
+ * theorem leaves.
+ *)
+val subterms_lemma : conv
+val bindn_eta_relax : conv
+
+(*
  * The type << Bind{'n} >> is the type of terms with
  * binding depth at least << 'n >>.  The type << Bind{0} >>
  * is the same as << top >>.

@@ -84,6 +84,26 @@ topval forward_bsequent_wf : int -> tactic
 topval sequentWFLeafT : tactic
 
 (*
+ * Closers of sequent wf leaves whose proofs rest on lemmas of theories that
+ * extend this one (Itt_hoas_sequent_term_wf: the leaves of a step term's
+ * intro theorem).  An entry is keyed on the leaf's conclusion;
+ * sequentWFLeafT tries the matching entries last, each under completeT.
+ *)
+resource (term * tactic, tactic) sequent_wf_leaf
+
+(*
+ * Exported for those closers.
+ *)
+val reduce_bsequent_start : conv
+val unfold_vsequent : conv
+val bind_sequent_bterm_vflatten_map : conv
+val bind_sequent_bterm_vflatten_cons_map : conv
+val bind_bind1_substl_snoc : conv
+val vbind_sequent_bterm_hyp_context : conv
+val reduce_vflatten_hyp_context_singleton : conv
+val vbind_vsequent_hyp_context_forward : int -> tactic
+
+(*
  * Terms.
  *)
 val is_vsequent_term : term -> bool

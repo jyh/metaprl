@@ -755,6 +755,346 @@ interactive hyp_depths_forward1 {| forward [ForwardPrec forward_trivial_prec] |}
 let resource forward_subst +=
    [<:xterm< bdepth{vbind{| <J> >- e1 |}} = length{e2} in nat >>, ()]
 
+(************************************************************************
+ * The wf leaves of a step term's intro theorem.
+ *)
+
+(*
+ * In the intro theorem of a declared sequent's step term, provableRuleT
+ * leaves the wf goals its swapped bindings and its new hypothesis make
+ * (the step rule's context and conclusion in the generator's
+ * layout):
+ *    (A)  vbind{| <K> >- bsequent{arg}{| x: T; <J[x]> >- C[x] |} |} in BTerm
+ *    (E4) vbind{| <K>; x >- bsequent{arg}{| <J[x]> >- C[x] |} |} = bind{..} in BTerm
+ *    (E5) vbind{| <K> >- bsequent{arg}{| x: T; <J[x]> >- C[x] |} |} = bind{..} in BTerm
+ * A closer rewrites the BTerm goal one step at a time; the other goals a
+ * step makes (a conditional rewrite's premises: typings, and arithmetic
+ * over the lengths of contexts) are closed as they appear, so the next step
+ * sees only the BTerm goal.  autoT then leaves the hypothesis list in CVar,
+ * the conclusion in BTerm{d} and a depth; each is closed from the premise's
+ * sequent term by the composite forward rule.  A closer completes its goal
+ * or fails.
+ *)
+
+(*
+ * Folds over the subterms of a term that are outside any binder: each is
+ * in the scope of the sequent whose conclusion the term is.  (A context's
+ * arguments count as free variables, so free_vars_set is no test of that.)
+ *)
+let rec fold_unbound_subterms f acc t =
+   let acc = f acc t in
+      if is_var_term t || is_so_var_term t || is_context_term t || is_sequent_term t then
+         acc
+      else
+         List.fold_left (fun acc bt ->
+               let { bvars = bvars; bterm = t } = dest_bterm bt in
+                  if bvars = [] then
+                     fold_unbound_subterms f acc t
+                  else
+                     acc) acc (dest_term t).term_terms
+
+(*
+ * The lengths in the conclusion, each stated as a nat when autoT proves it,
+ * so that arithmetic knows them to be non-negative.
+ *)
+let lengthsNatT =
+   funT (fun p ->
+         let lens =
+            fold_unbound_subterms (fun lens t ->
+                  if is_length_term t && not (List.exists (alpha_equal t) lens) then
+                     t :: lens
+                  else
+                     lens) [] (Sequent.concl p)
+         in
+            List.fold_left (fun tac t ->
+                  tryT (assertT (mk_equal_term << nat >> t t) thenLT [completeT autoT; idT]) thenT tac) idT lens)
+
+(*
+ * Each way completes the goal or fails; the last is reduceC first, then the
+ * others on whatever goals are left.
+ *)
+let leafArithT =
+   firstT [completeT autoT;
+           completeT (Itt_int_arith.arithT ttca);
+           completeT (lengthsNatT thenT Itt_int_arith.arithT ttca);
+           completeT (tryT (completeT autoT)
+                      thenT tryT (rw reduceC 0)
+                      thenT tryT (completeT autoT)
+                      thenT tryT (completeT (Itt_int_arith.arithT ttca))
+                      thenT tryT (completeT (lengthsNatT thenT Itt_int_arith.arithT ttca)))]
+
+(*
+ * Replace an integer subterm a by b, where a = b is arithmetic.
+ *)
+let sqSubstIntT a b =
+   sqSubstT (mk_squiggle_term a b) 0
+   thenLT [completeT (Itt_sqsimple.sqsimple_sq Itt_int_base.int_term thenT leafArithT); idT]
+
+(*
+ * (k + m) - k and k + (m - k) as m, for a number k.
+ *)
+let plus_minus_cancel t =
+   if Itt_int_base.is_sub_term t then
+      let a, k = Itt_int_base.dest_sub t in
+         if Itt_int_base.is_number_term k && Itt_int_base.is_add_term a then
+            let k', m = Itt_int_base.dest_add a in
+               if alpha_equal k k' then Some m else None
+         else
+            None
+   else if Itt_int_base.is_add_term t then
+      let k, b = Itt_int_base.dest_add t in
+         if Itt_int_base.is_number_term k && Itt_int_base.is_sub_term b then
+            let m, k' = Itt_int_base.dest_sub b in
+               if alpha_equal k k' then Some m else None
+         else
+            None
+   else
+      None
+
+let plusMinusT =
+   funT (fun p ->
+         let pairs =
+            fold_unbound_subterms (fun pairs t ->
+                  if not (List.exists (fun (u, _) -> alpha_equal u t) pairs) then
+                     match plus_minus_cancel t with
+                        Some m -> (t, m) :: pairs
+                      | None -> pairs
+                  else
+                     pairs) [] (Sequent.concl p)
+         in
+            List.fold_left (fun tac (t, m) -> sqSubstIntT t m thenT tac) idT pairs)
+
+let leafSideT =
+   firstT [completeT leafArithT;
+           completeT (progressT plusMinusT thenT leafArithT);
+           completeT (rw reduceC 0 thenT progressT plusMinusT thenT leafArithT);
+           funT (fun p ->
+                 raise (RefineError ("Itt_hoas_sequent_term_wf.leafSideT", StringTermError ("not closed", Sequent.concl p))))]
+
+let is_bterm_goal p =
+   let t = Sequent.concl p in
+      is_equal_term t && (let ty, _, _ = dest_equal t in is_BTerm_term ty)
+
+(*
+ * A step on the BTerm goal; every other goal it makes is closed.
+ *)
+let leafStepT tac =
+   tac thenT funT (fun p -> if is_bterm_goal p then idT else leafSideT)
+
+(*
+ * append{[x]; l} as x :: l.
+ *)
+let append_nil_conv t =
+   if is_append_term t && Itt_list.is_nil_term (fst (dest_append t)) then
+      reduceTopC
+   else
+      raise (RefineError ("Itt_hoas_sequent_term_wf.appendSingletonC", StringTermError ("not nil appended", t)))
+
+let append_singleton_conv t =
+   let is_singleton l =
+      Itt_list.is_cons_term l && Itt_list.is_nil_term (snd (Itt_list.dest_cons l))
+   in
+      if is_append_term t && is_singleton (fst (dest_append t)) then
+         reduceTopC thenC tryC (addrC [Subterm 2] (termC append_nil_conv))
+      else
+         raise (RefineError ("Itt_hoas_sequent_term_wf.appendSingletonC", StringTermError ("not a singleton appended", t)))
+
+let appendSingletonC = termC append_singleton_conv
+
+(*
+ * The two sides of an equality differing first in an integer subterm (outside
+ * binders): the left one is replaced by the right one, at most n times.
+ *)
+let is_int_term t =
+   Itt_int_base.is_add_term t || Itt_int_base.is_sub_term t || Itt_int_base.is_number_term t || is_length_term t
+
+let rec int_diff t1 t2 =
+   if alpha_equal t1 t2 then
+      None
+   else if is_int_term t1 && is_int_term t2 then
+      Some (t1, t2)
+   else if is_var_term t1 || is_var_term t2 || is_so_var_term t1 || is_so_var_term t2
+           || is_context_term t1 || is_context_term t2 || is_sequent_term t1 || is_sequent_term t2
+           || not (Opname.eq (opname_of_term t1) (opname_of_term t2))
+   then
+      None
+   else
+      let rec search bts1 bts2 =
+         match bts1, bts2 with
+            bt1 :: bts1, bt2 :: bts2 ->
+               let { bvars = vars1; bterm = s1 } = dest_bterm bt1 in
+               let { bvars = vars2; bterm = s2 } = dest_bterm bt2 in
+               let diff =
+                  if vars1 = [] && vars2 = [] then
+                     int_diff s1 s2
+                  else
+                     None
+               in
+                  (match diff with
+                      Some _ -> diff
+                    | None -> search bts1 bts2)
+          | _ ->
+               None
+      in
+      let bts1 = (dest_term t1).term_terms in
+      let bts2 = (dest_term t2).term_terms in
+         if List.length bts1 = List.length bts2 then
+            search bts1 bts2
+         else
+            None
+
+let rec align_tac n p =
+   let t = Sequent.concl p in
+      if n = 0 || not (is_equal_term t) then
+         idT
+      else
+         let _, l, r = dest_equal t in
+            match int_diff l r with
+               Some (a, b) ->
+                  sqSubstIntT a b thenT funT (fun p -> if is_bterm_goal p then align_tac (n - 1) p else idT)
+             | None ->
+                  idT
+
+let alignIntT = funT (align_tac 4)
+
+(*
+ * The leaves autoT leaves.  A CVar depth is first put in the form the
+ * forward rule gives it (no 0 +, the number last).
+ *)
+let cvar_opname = opname_of_term << CVar{'d} >>
+
+let rec canon_depth d =
+   if Itt_int_base.is_add_term d then
+      let a, b = Itt_int_base.dest_add d in
+         if Itt_int_base.is_number_term a && Lm_num.is_zero (Itt_int_base.dest_number a) then
+            canon_depth b
+         else if Itt_int_base.is_number_term a && not (Itt_int_base.is_number_term b) then
+            Itt_int_base.mk_add_term (canon_depth b) a
+         else
+            Itt_int_base.mk_add_term (canon_depth a) (canon_depth b)
+   else
+      d
+
+let leafFwdAuxT =
+   tryT (completeT (rw reduceC 0 thenT autoT)) thenT tryT (completeT Itt_omega.omegaT)
+
+let leaf_cvar_tac p =
+   let t = Sequent.concl p in
+   let ty =
+      if is_equal_term t then
+         let ty, _, _ = dest_equal t in
+            ty
+      else
+         t
+   in
+      if not (Opname.eq (opname_of_term ty) cvar_opname) then
+         raise (RefineError ("Itt_hoas_sequent_term_wf.leafCVarT", StringTermError ("not a CVar goal", t)));
+      let d = one_subterm ty in
+      let d' = canon_depth d in
+      let mainT = rwh Itt_hoas_sequent.unfold_CVar 0 thenT dT 0 thenT autoT in
+      let fwdT = onSomeHypT (fun i -> Itt_hoas_sequent_term.vbind_vsequent_hyp_context_forward i thenLT [leafFwdAuxT; mainT]) in
+         if alpha_equal d d' then
+            fwdT
+         else
+            sqSubstIntT d d' thenT fwdT
+
+let leafCVarT = funT leaf_cvar_tac
+
+let leaf_bterm2_tac p =
+   let t = Sequent.concl p in
+      if not (is_equal_term t && (let ty, _, _ = dest_equal t in is_BTerm2_term ty)) then
+         raise (RefineError ("Itt_hoas_sequent_term_wf.leafBTerm2T", StringTermError ("not a BTerm{d} goal", t)));
+      let mainT =
+         rw reduceC (-1)
+         thenT tryT (rw (addrC [Subterm 1] unfold_BTerm2) 0 thenT dT 0)
+         thenT tryT (completeT autoT)
+         thenT tryT (completeT (bterm2_forward (-1) thenT tryT (dT 0) thenT tryT (completeT (Itt_int_arith.arithT ttca))))
+      in
+         tryT (rw (higherC Itt_int_base.add_Id2C) 0 thenT tryT (completeT autoT))
+         thenT onSomeHypT (fun i -> Itt_hoas_sequent_term.vbind_vsequent_hyp_context_forward i thenLT [leafFwdAuxT; mainT])
+
+let leafBTerm2T = funT leaf_bterm2_tac
+
+let introLeavesT =
+   autoT
+   thenT tryT (firstT [completeT leafCVarT; completeT leafBTerm2T; completeT leafArithT])
+
+(*
+ * The steps.  The first ones are those of sequentWFLeafT, as one block: a
+ * later one applies to an earlier one's premises too, and the premises are
+ * closed after the block.  A step that need not apply is tried inside
+ * leafStepT, so a premise it makes that is not closed fails the closer.
+ *)
+let closeSidesT =
+   funT (fun p -> if is_bterm_goal p then idT else leafSideT)
+
+let introStartBlockT =
+   tryT (rw (higherC Itt_hoas_sequent_term.reduce_bsequent_start thenC reduceC) 0)
+   thenT tryT (rw (higherC Itt_hoas_sequent_term.unfold_vsequent thenC reduceC) 0)
+   thenT tryT (rw Itt_hoas_normalize.normalizeBTermC 0)
+
+let introStartT =
+   introStartBlockT thenT closeSidesT
+
+let introSwapBlockT =
+   rw (progressC (higherC vbindSwapC)) 0
+   thenT introStartBlockT
+   thenT tryT (rw (higherC (Itt_hoas_sequent_term.bind_sequent_bterm_vflatten_map
+                            orelseC Itt_hoas_sequent_term.bind_sequent_bterm_vflatten_cons_map)) 0)
+   thenT tryT (rw (higherC Itt_hoas_sequent_term.bind_bind1_substl_snoc) 0)
+
+let introSwapStartT =
+   introSwapBlockT
+   thenT closeSidesT
+   thenT leafStepT (rw (higherC Itt_hoas_sequent_term.vbind_sequent_bterm_hyp_context) 0)
+   thenT leafStepT (tryT (rw (higherC reduce_vbind_merge) 0))
+   thenT leafStepT (rw (higherC Itt_hoas_relax.subterms_lemma) 0)
+   thenT leafStepT (rw (higherC reduce_length_vlist_hyp) 0)
+
+(* The new hypothesis's type joins the step's hypothesis list, and the vbind goes in. *)
+let introFlattenPushT =
+   leafStepT (rw (higherC reduce_vflatten_left) 0)
+   thenT leafStepT (tryT (rw (higherC Itt_hoas_sequent_term.reduce_vflatten_hyp_context_singleton) 0))
+   thenT leafStepT (rw (higherC Itt_hoas_sequent_term.unfold_hyp_term) 0)
+   thenT leafStepT (tryT (rw (higherC reduce_vbind_nil) 0))
+   thenT leafStepT (rw (higherC appendSingletonC) 0)
+   thenT leafStepT (rw (higherC Itt_hoas_sequent_bterm.reduce_sequent_bterm_core_cons) 0)
+   thenT leafStepT (rw (higherC Itt_hoas_normalize.vbind_of_mk_bterm2) 0)
+   thenT leafStepT (rw (higherC vbind_sequent_bterm_hyp_context2) 0)
+   thenT leafStepT (rw (higherC reduce_vbind_merge) 0)
+
+(* (E4) *)
+let introStepSnocT =
+   introSwapStartT
+   thenT leafStepT (rw (higherC reduce_bind_swap_snoc) 0)
+   thenT leafStepT (rw (higherC Itt_hoas_relax.bindn_eta_relax) 0)
+   thenT introLeavesT
+
+(* (E5) *)
+let introConsMidT =
+   leafStepT (rw (higherC reduce_bind_swap_cons) 0)
+   thenT leafStepT (rw (higherC Itt_hoas_relax.bindn_eta_relax) 0)
+
+let introStepConsT =
+   introSwapStartT
+   thenT introConsMidT
+   thenT introFlattenPushT
+   thenT alignIntT
+   thenT introLeavesT
+
+(* (A) *)
+let introHypT =
+   introStartT
+   thenT introFlattenPushT
+   thenT introLeavesT
+
+let stepIntroLeafT =
+   firstT [completeT introStepSnocT; completeT introStepConsT; completeT introHypT]
+
+let resource sequent_wf_leaf += [
+   << vbind{| <K> >- bsequent{'arg}{| <J> >- 'C |} |} = 'e in BTerm >>, stepIntroLeafT
+]
+
 (*
  * -*-
  * Local Variables:

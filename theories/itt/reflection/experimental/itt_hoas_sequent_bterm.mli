@@ -86,6 +86,12 @@ val cvar_is_cvar_relax0 : tactic
 val bind_substl_swap3_bterm_wf : tactic
 val reduce_bdepth_bind_substl_swap3 : conv
 
+(*
+ * Exported for Itt_hoas_sequent_term_wf's closers of a step term's intro
+ * theorem leaves.
+ *)
+val reduce_sequent_bterm_core_cons : conv
+
 
 (*
  * -*-

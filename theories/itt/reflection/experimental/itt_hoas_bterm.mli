@@ -94,6 +94,12 @@ val is_BTerm_term : term -> bool
 val is_BTerm2_term : term -> bool
 
 (*
+ * Exported for Itt_hoas_sequent_term_wf's closers of a step term's intro
+ * theorem leaves.
+ *)
+val bterm2_forward : int -> tactic
+
+(*
  * -*-
  * Local Variables:
  * End:

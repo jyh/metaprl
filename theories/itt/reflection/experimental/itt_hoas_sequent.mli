@@ -72,6 +72,12 @@ topval unfold_is_sequent : conv
 topval unfold_Sequent : conv
 
 (*
+ * Exported for Itt_hoas_sequent_term_wf's closers of a step term's intro
+ * theorem leaves.
+ *)
+val unfold_CVar : conv
+
+(*
  * Tactics.
  *)
 val is_beq_sequent_term : term -> bool

@@ -42,6 +42,13 @@ topval vbind_substT : tactic
 topval vbindSwapC : conv
 
 (*
+ * Closes a wf leaf of a step term's intro theorem (completes it or fails);
+ * also the sequent_wf_leaf entry for those leaves.
+ *)
+topval stepIntroLeafT : tactic
+
+
+(*
  * -*-
  * Local Variables:
  * Fill-column: 100

@@ -46,6 +46,12 @@ val substl_merge2 : conv
 val substl_merge3 : conv
 
 (*
+ * Exported for Itt_hoas_sequent_term_wf's closers of a step term's intro
+ * theorem leaves.
+ *)
+val vbind_of_mk_bterm2 : conv
+
+(*
  * Normalize the term.
  *)
 topval normalizeBTermC : conv

@@ -727,6 +727,28 @@ let stepContextLeafT =
    in
       completeT (onSomeHypT (fun i -> vbind_vsequent_hyp_context_forward i thenLT [auxT; mainT]))
 
+(*
+ * Closers of sequent wf leaves whose proofs rest on lemmas of theories that
+ * extend this one (Itt_hoas_sequent_term_wf: the leaves of a step term's
+ * intro theorem, whose bindings are swapped).  An entry is keyed on the
+ * leaf's conclusion; the matching entries are tried in turn, each under
+ * completeT.
+ *)
+let extract_sequent_wf_leaf_data tbl =
+   funT (fun p ->
+      let t = Sequent.concl p in
+         match Term_match_table.lookup_bucket tbl Term_match_table.select_all t with
+            Some tacs ->
+               firstT (List.map completeT tacs)
+          | None ->
+               raise (RefineError ("Itt_hoas_sequent_term.sequentWFLeafT", StringTermError ("no leaf closer for", t))))
+
+let resource (term * tactic, tactic) sequent_wf_leaf =
+   Term_match_table.table_resource_info extract_sequent_wf_leaf_data
+
+let sequentWFLeafTableT =
+   funT (fun p -> get_resource_arg p get_sequent_wf_leaf_resource)
+
 let sequentWFLeafT =
    completeT (progressT (tryT (rw (higherC reduce_bsequent_start thenC reduceC) 0)
                          thenT tryT (rw (higherC unfold_vsequent thenC reduceC) 0))
@@ -735,6 +757,7 @@ let sequentWFLeafT =
               thenT tryT (rw (higherC bind_bind1_substl_snoc) 0)
               thenT Itt_hoas_bterm_wf.proofRuleWFT)
    orelseT stepContextLeafT
+   orelseT sequentWFLeafTableT
 
 let forward_sequent_bterm = {
    forward_loc = (LOCATION);

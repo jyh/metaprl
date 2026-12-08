@@ -1522,10 +1522,22 @@ let mk_intro_thm info t_logic provable_kind t params =
    in
    let params = List.rev params in
 
-   (* The only socvars we care about are those in the goal, but not in a premise *)
+   (*
+    * The well-formedness premises.  In a logic of sequents only the socvars
+    * in the goal but in no premise need one: provable_forwardT on a
+    * ProvableSequent premise makes the others BTerms.  In a logic of
+    * judgments the premises are ProvableJudgment, which provableRuleStartT
+    * splits only after it has reduced them, and the forward facts it can
+    * reach do not reach a socvar under a hypothesis (hyp_term) or a dummy
+    * binder, so every socvar gets one, as in an axiom.
+    *)
    let socvars =
-      SymbolTable.fold (fun socvars v _ ->
-            SymbolTable.remove socvars v) socvars_goal socvars_premises
+      match provable_kind with
+         ProvableJudgment ->
+            SymbolTable.fold SymbolTable.add socvars_premises socvars_goal
+       | ProvableSequent ->
+            SymbolTable.fold (fun socvars v _ ->
+                  SymbolTable.remove socvars v) socvars_goal socvars_premises
    in
 
    (* Add the Provable predicates *)

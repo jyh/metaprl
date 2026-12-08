@@ -1545,9 +1545,16 @@ let mk_intro_thm info t_logic provable_kind t params =
    let wf_premises = mk_infer_wf_premises info h_v fv socvars in
    let core_premises = wf_premises @ premises in
 
-   (* Add the IsJudgment premise if this rule is an axiom *)
+   (*
+    * Add the IsJudgment premise: the conclusion is a judgment of the logic.
+    * Until 2026 only an axiom had it; a rule with premises then stated
+    * ProvableJudgment of its conclusion with nothing that makes the
+    * conclusion a judgment.  It is a well-formedness
+    * premise of every ProvableJudgment rule, as in the poplmark test
+    * rule top_is_top.
+    *)
    let core_premises =
-      if provable_kind = ProvableJudgment && premises = [] then
+      if provable_kind = ProvableJudgment then
          (["wf"], mk_is_judgment_premise info h_v t_logic goal) :: core_premises
       else
          core_premises

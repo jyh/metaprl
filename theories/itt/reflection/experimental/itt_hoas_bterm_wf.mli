@@ -32,6 +32,8 @@ open Basic_tactics
  * Push the bind into the term.
  *)
 topval bindWFT : tactic
+topval bindSubstlLastWFT : tactic
+topval bindSubstlLastWF2T : tactic
 topval proofRuleAuxWFT : tactic
 topval proofRuleWFT : tactic
 

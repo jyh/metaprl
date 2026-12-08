@@ -192,6 +192,35 @@ let declare_simple_term opname =
    in
       t, shape_normal, quote
 
+(*
+ * A logic's default_extract is the term the filter supplies as the
+ * extract of a prim rule that names none (Filter_parse, rule_body),
+ * and the reflection carries rule statements only, never extracts.
+ * Itt_hoas_base_theory declares one and is reflected first, so its
+ * reflection already has term_default_extract, unfold_term_default_extract
+ * and wf_term_default_extract.  A logic that declares its own (as
+ * Pmn_core_judgments does) would get a second item under each of those
+ * names; the sentinel finds the inherited one under the shared name, so
+ * the logic's wf theorem fails "check_sentinal" and can never be proved.
+ * Such a default_extract is declared, but not reflected.
+ *
+ * The test is on the term itself, so the interface and the implementation
+ * decide alike: the interface half's cache does not hold the inherited
+ * term_ opnames, the implementation half's does (measured 2026-12).
+ *)
+let reflection_base_theory = "itt_hoas_base_theory"
+
+let is_inherited_default_extract quote =
+   match Opname.dest_opname quote.ty_opname with
+      "default_extract" :: modname :: _ ->
+         let inherited = Latin1_case.uncapitalize modname <> reflection_base_theory in
+            if !debug_filter_reflect then
+               eprintf "Filter_reflect.is_inherited_default_extract: %s: %b@." (**)
+                  (string_of_opname quote.ty_opname) inherited;
+            inherited
+    | _ ->
+         false
+
 (************************************************************************
  * Signature conversion.
  *
@@ -246,6 +275,33 @@ let add_declare_simple info loc sc t =
    let name, _ = dst_opname t.ty_opname in
       add_simple_term info loc ("term_" ^ name)
 
+(*
+ * A typeclass whose parent is a sort of the same module
+ * (declare typeclass A -> B, both declared here) is a subclass, and
+ * the reflected logic gets a rule term_sub_A from A to B (2026-12).
+ * A parent outside the module (Term, Perv!Judgment) gives none.
+ *)
+let local_subclass_parent opname ty_parent =
+   match ty_parent with
+      ParentExtends parent ->
+         let _, child_path = Opname.dst_opname opname in
+         let _, parent_path = Opname.dst_opname parent in
+            if Opname.eq child_path parent_path then
+               Some parent
+            else
+               None
+    | ParentNone
+    | ParentInclude _ ->
+         None
+
+let add_declare_subclass info loc opname ty_parent =
+   match local_subclass_parent opname ty_parent with
+      Some _ ->
+         let name, _ = Opname.dst_opname opname in
+            add_simple_term info loc ("term_sub_" ^ name)
+    | None ->
+         ()
+
 let add_declare_sequent info loc quote cases =
    let name, _ = Opname.dst_opname quote.ty_opname in
    let _ =
@@ -260,14 +316,17 @@ let add_declare info loc sc quote =
    SigFilterCache.declare_term info sc quote;
    copy_sig_item info loc (DeclareTerm (sc, quote));
 
-   try
-      (* Declare all the sequent checking terms *)
-      let cases, _, _ = dest_ty_sequent_cases quote.ty_type in
-         add_declare_sequent info loc quote cases
-   with
-      RefineError _ ->
-         (* Declare the type checking term *)
-         add_declare_simple info loc sc quote
+   if is_inherited_default_extract quote then
+      ()
+   else
+      try
+         (* Declare all the sequent checking terms *)
+         let cases, _, _ = dest_ty_sequent_cases quote.ty_type in
+            add_declare_sequent info loc quote cases
+      with
+         RefineError _ ->
+            (* Declare the type checking term *)
+            add_declare_simple info loc sc quote
 
 (*
  * Translate the interface.
@@ -292,7 +351,8 @@ let compile_sig_item (info : SigFilterCache.info) ((item : StrFilterCache.str_el
          add_declare info loc sc t
     | DeclareTypeClass (sc, opname, ty_term, ty_parent) as item ->
          SigFilterCache.declare_typeclass info sc opname ty_term ty_parent;
-         copy_sig_item info loc item
+         copy_sig_item info loc item;
+         add_declare_subclass info loc opname ty_parent
     | DeclareType (sc, ty_term, ty_parent) as item ->
          SigFilterCache.declare_type info sc ty_term ty_parent;
          copy_sig_item info loc item
@@ -553,7 +613,7 @@ let define_thm info loc name params mterm s res =
  * We need to add a rule for well-formedness of the reflected
  * version.
  *)
-let add_define info rules loc item =
+let add_define ?(wf_tail = "") info rules loc item =
    let { ref_rule_name = name;
          ref_rule_term = def;
          ref_rule_params = params
@@ -575,7 +635,7 @@ let add_define info rules loc item =
    let mt = Filter_reflection.mk_rule_wf_thm info.info_parse_info t_rule in
    let res = intro_resources loc in
    let mt = parse_rule info loc name_wf mt [] in
-   let tac = Printf.sprintf "rwh unfold_%s 0 thenT proofRuleWFT" name in
+   let tac = Printf.sprintf "rwh unfold_%s 0 thenT proofRuleWFT%s" name wf_tail in
    let () = define_thm info loc name_wf [] mt tac res in
       (loc, item) :: rules
 
@@ -595,8 +655,33 @@ let add_declare_simple info rules loc quote =
       add_define info rules loc item
 
 (*
- * Add a sequent declaration.
+ * A subclass declaration adds the subsumption rule term_sub_<class>.
  *)
+let add_declare_subclass info rules loc opname ty_parent =
+   match local_subclass_parent opname ty_parent with
+      Some parent ->
+         let name, _ = Opname.dst_opname opname in
+         let ty_child = mk_term (mk_op opname []) [] in
+         let ty_parent = mk_term (mk_op parent []) [] in
+         let mt = Filter_reflection.mk_subclass_check_thm info.info_parse_info ty_child ty_parent in
+         let item =
+            { ref_rule_name      = "term_sub_" ^ name;
+              ref_rule_resources = no_resources;
+              ref_rule_params    = [];
+              ref_rule_term      = mt
+            }
+         in
+            add_define info rules loc item
+    | None ->
+         rules
+
+(*
+ * Add a sequent declaration.  The wf theorems of its concl and step terms
+ * leave a bind over sequent_bterm{0; vsequent{...}} that proofRuleWFT does
+ * not normalize; sequentWFLeafT (Itt_hoas_sequent_term) closes them.
+ *)
+let sequent_wf_tail = " thenT tryT sequentWFLeafT"
+
 let add_declare_sequent info rules loc quote cases ty_concl ty_seq =
    let name, _ = Opname.dst_opname quote.ty_opname in
 
@@ -609,7 +694,7 @@ let add_declare_sequent info rules loc quote cases ty_concl ty_seq =
         ref_rule_term      = mt
       }
    in
-   let rules = add_define info rules loc item in
+   let rules = add_define ~wf_tail:sequent_wf_tail info rules loc item in
 
    (* Add another step rule for each of the cases *)
    let rules, _ =
@@ -622,7 +707,7 @@ let add_declare_sequent info rules loc quote cases ty_concl ty_seq =
                  ref_rule_term      = mt
                }
             in
-            let rules = add_define info rules loc item in
+            let rules = add_define ~wf_tail:sequent_wf_tail info rules loc item in
                rules, succ index) (rules, 1) cases
    in
       rules
@@ -945,12 +1030,18 @@ let compile_str_item info theorems rules item loc =
          (* Treat them both as declarations *)
          StrFilterCache.declare_term info.info_cache sc t;
          copy_str_item info loc item;
-         theorems, add_declare info rules loc t
+         if is_inherited_default_extract t then
+            theorems, rules
+         else
+            theorems, add_declare info rules loc t
     | DeclareTypeClass (sc, opname, ty_term, ty_parent) ->
-         (* Type declarations can be ignored -- we just use the terms directly *)
+         (*
+          * A class extending Term is used through its terms directly.  A class
+          * extending a sort of this module is a subclass: add its rule.
+          *)
          StrFilterCache.declare_typeclass info.info_cache sc opname ty_term ty_parent;
          copy_str_item info loc item;
-         theorems, rules
+         theorems, add_declare_subclass info rules loc opname ty_parent
     | DeclareType (sc, ty_term, ty_parent) ->
          (* Type declarations can be ignored -- we just use the terms directly *)
          StrFilterCache.declare_type info.info_cache sc ty_term ty_parent;

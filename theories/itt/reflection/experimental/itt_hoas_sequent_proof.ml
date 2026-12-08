@@ -213,6 +213,15 @@ let provable_sequent_opname = opname_of_term provable_sequent_term
 let is_provable_sequent_term = is_dep0_dep0_term provable_sequent_opname
 let dest_provable_sequent_term = dest_dep0_dep0_term provable_sequent_opname
 
+let provable_judgment_term = << ProvableJudgment{'logic; 'seq} >>
+let provable_judgment_opname = opname_of_term provable_judgment_term
+let is_provable_judgment_term = is_dep0_dep0_term provable_judgment_opname
+
+let is_judgment_term = << IsJudgment{'logic; 'seq} >>
+let is_judgment_opname = opname_of_term is_judgment_term
+let is_is_judgment_term = is_dep0_dep0_term is_judgment_opname
+let dest_is_judgment_term = dest_dep0_dep0_term is_judgment_opname
+
 let it_term = << it >>
 let xconcl_term = << xconcl >>
 let vbind_arg_term = << vbind >>
@@ -441,7 +450,7 @@ let proofStepWitnessT = funT dest_proof_step_witness
 let provable_count assums =
    List.fold_left (fun count assum ->
          let t = (explode_sequent assum).sequent_concl in
-            if is_provable_sequent_term t then
+            if is_provable_sequent_term t || is_provable_judgment_term t then
                succ count
             else
                count) 0 assums
@@ -504,10 +513,35 @@ let provableRuleStartT t unfold =
    thenMT simple_step_intro t
    thenMT rw (higherC unfold thenC reduceC) 0
 
-let provableRuleT t unfold =
+(*
+ * Well-formedness leaves that proofRuleWFT leaves open when a rule's
+ * premise binds two or more variables (a two-binder term such as a fixpoint):
+ *    vflatten{| hyp_term{| <J> >- A |}; hyp_term{| <J>; x: A >- B |} |} in list{BTerm}
+ *    hyp_term{| <J> >- A |} in list{BTerm}
+ *    vbind{| >- A |} in BTerm
+ *    vbind{| <J>; x >- A |} = bind{n; y. substl{vbind{| <J> >- A |}; nth_prefix{y; m}}} in BTerm{d}
+ * The last is a premise hypothesis under an earlier binder (fix's x: T1
+ * under f): vbind_bindn_equal proves it in BTerm, but its intro resource
+ * does not match BTerm{d}, so the closer unfolds BTerm{d} to its set type.
+ * Each closer must finish its goal (completeT), so a leaf none of them closes
+ * is left exactly as proofRuleWFT left it.
+ *)
+let provableWFLeafT =
+   firstT [completeT (rw (higherC Itt_vec_list1.reduce_vflatten_left) 0
+                      thenT rw reduceC 0
+                      thenT autoT
+                      thenT (rw (higherC unfold_hyp_term) 0 thenT autoT));
+           completeT (rw (higherC unfold_hyp_term) 0 thenT autoT);
+           completeT ((rw (higherC reduce_vbind_nil) 0 thenT dT 0)
+                      thenLT [autoT; autoT; autoT; rw reduceC 0 thenT dT 0]);
+           completeT (rw (higherC Itt_hoas_bterm.unfold_BTerm2) 0 thenT dT 0 thenT autoT);
+           sequentWFLeafT]
+
+let provableSequentRuleT t unfold =
    provableRuleStartT t unfold
    thenMT proofStepWitnessT
    thenT proofRuleWFT
+   thenT tryT provableWFLeafT
 
 (*
  * Some properties of SubLogic.
@@ -535,6 +569,41 @@ interactive provable_judgment_sub 'logic1 : <:xrule<
    <H> >- ProvableJudgment{logic1; seq} -->
    <H> >- ProvableJudgment{logic2; seq}
 >>
+
+(*
+ * A rule of a logic of judgments states ProvableJudgment{logic; goal}
+ * (= ProvableSequent && IsJudgment).  The ProvableSequent half is
+ * proved as above; the IsJudgment half from an IsJudgment premise
+ * stated in a sublogic (the generator gives every axiom one).
+ * With no such premise the IsJudgment goal is left open.
+ *)
+let is_judgment_assum_tac p =
+   let rec search = function
+      assum :: assums ->
+         let t = (explode_sequent assum).sequent_concl in
+            if is_is_judgment_term t then
+               let logic, _ = dest_is_judgment_term t in
+                  is_judgment_sub logic thenT autoT
+            else
+               search assums
+    | [] ->
+         raise (RefineError ("Itt_hoas_sequent_proof", StringError "no IsJudgment premise"))
+   in
+      search (Sequent.all_assums p)
+
+let isJudgmentAssumT = funT is_judgment_assum_tac
+
+let provable_rule_tac t unfold p =
+   if is_provable_judgment_term (concl p) then
+      rw unfold_ProvableJudgment 0
+      thenT dT 0
+      thenLT [provableSequentRuleT t unfold;
+              tryT (completeT (assumAllT thenT isJudgmentAssumT))]
+   else
+      provableSequentRuleT t unfold
+
+let provableRuleT t unfold =
+   funT (provable_rule_tac t unfold)
 
 (************************************************************************
  * Display.

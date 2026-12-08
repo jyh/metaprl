@@ -1,0 +1,17 @@
+THEORYNAME = itt_reflection_test
+THEORYDESCR = Tests of the reflection compiler
+
+OCAMLDEPFLAGS += -reflect
+
+THEORY_DEPS[] +=
+    meta/extensions
+    itt/core
+    itt/extensions/vector
+    itt/reflection/core
+    itt/reflection/experimental
+    itt/reflection/base
+
+MPFILES[] =
+    subclass_terms
+    reflect_subclass_terms
+    subclass_test

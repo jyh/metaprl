@@ -49,6 +49,18 @@ declare sequent [vbind] { Term : Term >- Term } : Term
  *)
 topval wrapVBindT : tactic
 
+(*
+ * The empty binder, exported so that the reflected-rule wf pass
+ * (Itt_hoas_sequent_proof.provableRuleT) can apply it.
+ *)
+val reduce_vbind_nil : conv
+
+(*
+ * Merging two vbinds; exported for Itt_hoas_sequent_term_wf's closers of a
+ * step term's intro theorem leaves.
+ *)
+val reduce_vbind_merge : conv
+
 val is_vbind_term : term -> bool
 val dest_vbind_term : term -> seq_hyps * term
 

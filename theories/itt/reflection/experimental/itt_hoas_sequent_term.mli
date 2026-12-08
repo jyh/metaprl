@@ -59,6 +59,13 @@ declare sequent [vsequent{'arg}] { Term : Term >- Term } : Term
 (*
  * ML code.
  *)
+
+(*
+ * Exported so that the reflected-rule wf pass
+ * (Itt_hoas_sequent_proof.provableRuleT) can apply it.
+ *)
+val unfold_hyp_term : conv
+
 topval fold_hyp_term : conv
 topval fold_hyp_context : conv
 topval fold_bterm_of_vterm : conv
@@ -67,6 +74,34 @@ topval reduce_bsequent : conv
 topval reduce_vsequent : conv
 
 topval forward_bsequent_wf : int -> tactic
+
+(*
+ * Closes a well-formedness leaf of a reflected sequent judgment's concl or
+ * step term (completes its goal or fails).  The generated wf theorems of a
+ * declared sequent's terms call it after proofRuleWFT; provableRuleT,
+ * elimRuleT and elimProofCheckT end with it.
+ *)
+topval sequentWFLeafT : tactic
+
+(*
+ * Closers of sequent wf leaves whose proofs rest on lemmas of theories that
+ * extend this one (Itt_hoas_sequent_term_wf: the leaves of a step term's
+ * intro theorem).  An entry is keyed on the leaf's conclusion;
+ * sequentWFLeafT tries the matching entries last, each under completeT.
+ *)
+resource (term * tactic, tactic) sequent_wf_leaf
+
+(*
+ * Exported for those closers.
+ *)
+val reduce_bsequent_start : conv
+val unfold_vsequent : conv
+val bind_sequent_bterm_vflatten_map : conv
+val bind_sequent_bterm_vflatten_cons_map : conv
+val bind_bind1_substl_snoc : conv
+val vbind_sequent_bterm_hyp_context : conv
+val reduce_vflatten_hyp_context_singleton : conv
+val vbind_vsequent_hyp_context_forward : int -> tactic
 
 (*
  * Terms.

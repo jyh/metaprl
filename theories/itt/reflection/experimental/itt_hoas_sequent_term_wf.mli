@@ -37,6 +37,16 @@ topval reduce_vbind_varC : conv
 topval vbind_splitT : tactic
 topval reduce_depth_vbind_splitC : conv
 topval vbind_bindn_equalT : tactic
+topval vbind_substC : conv
+topval vbind_substT : tactic
+topval vbindSwapC : conv
+
+(*
+ * Closes a wf leaf of a step term's intro theorem (completes it or fails);
+ * also the sequent_wf_leaf entry for those leaves.
+ *)
+topval stepIntroLeafT : tactic
+
 
 (*
  * -*-

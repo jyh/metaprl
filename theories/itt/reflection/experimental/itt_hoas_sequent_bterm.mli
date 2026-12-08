@@ -79,6 +79,19 @@ topval fold_sequent_of_bterm_core : conv
 val sequent_bterm_forward: int -> tactic
 val cvar_is_cvar_relax0 : tactic
 
+(*
+ * The swapped binding's membership and depth, so that
+ * Itt_hoas_sequent_term_wf's vbind entries can fall back on them.
+ *)
+val bind_substl_swap3_bterm_wf : tactic
+val reduce_bdepth_bind_substl_swap3 : conv
+
+(*
+ * Exported for Itt_hoas_sequent_term_wf's closers of a step term's intro
+ * theorem leaves.
+ *)
+val reduce_sequent_bterm_core_cons : conv
+
 
 (*
  * -*-

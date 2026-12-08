@@ -418,6 +418,67 @@ interactive_rw reduce_vsequent_right : <:xrewrite<
 >>
 
 (*
+ * A vector binding over the core of a sequent term whose hypotheses are a
+ * context list moves inside: the depth grows by the number
+ * of binders, the context list takes them as its prefix, and the
+ * conclusion is bound.
+ *)
+interactive_rw vbind_sequent_bterm_hyp_context : <:xrewrite<
+   d in nat -->
+   vbind{| <K> >- sequent_bterm{d<||>; hyp_context{| >- hyplist{| <J> |} |}; C} |}
+   <-->
+   sequent_bterm{d +@ length{vlist{| <K> |}}; hyp_context{| <K> >- hyplist{| <J> |} |}; vbind{| <K> >- C |}}
+>>
+
+(*
+ * The parts of a well-formed core sequent term at any depth.
+ *)
+interactive sequent_bterm_core_bterm_forward 'H : <:xrule<
+   "wf" : <H>; x: sequent_bterm{d; hyps; concl} in BTerm; <J[x]> >- d in nat -->
+   "wf" : <H>; x: sequent_bterm{d; hyps; concl} in BTerm; <J[x]> >- hyps in CVarRelax{d} -->
+   "wf" : <H>; x: sequent_bterm{d; hyps; concl} in BTerm; <J[x]> >- concl in Bind{d +@ length{hyps}} -->
+   <H>; x: sequent_bterm{d; hyps; concl} in BTerm; <J[x]>; hyps in CVar{d}; concl in BTerm{d +@ length{hyps}} >- C[x] -->
+   <H>; x: sequent_bterm{d; hyps; concl} in BTerm; <J[x]> >- C[x]
+>>
+
+(*
+ * Its relaxed premises, for a context list in the scope of <J> binders
+ * and a conclusion that is a nested vector binding.
+ *)
+interactive hyp_context_relax_vlist : <:xrule<
+   "wf" : <H> >- n = length{vlist{| <J> |}} in nat -->
+   <H> >- hyp_context{| <J> >- hyplist{| <K> |} |} in CVarRelax{n}
+>>
+
+interactive vbind_vbind_in_bind : <:xrule<
+   "wf" : <H> >- n in nat -->
+   "aux" : <H> >- n <= length{vlist{| <J>; <K> |}} -->
+   <H> >- vbind{| <J> >- vbind{| <K> >- e |} |} in Bind{n}
+>>
+
+interactive add_length_nat : <:xrule<
+   "wf" : <H> >- d in nat -->
+   "wf" : <H> >- l in list -->
+   <H> >- d +@ length{l} in nat
+>>
+
+(*
+ * The context list and the conclusion of a well-formed sequent term in the
+ * scope of <K> binders, as the step term of a reflected sequent judgment
+ * leaves it in an intro theorem (its conclusion's context L is the list's
+ * context J with the hypothesis types squashed, so the aux premise holds).
+ *)
+interactive vbind_vsequent_hyp_context_forward 'H : <:xrule<
+   "aux" : <H>; x: vbind{| <K> >- sequent_bterm{0; vsequent{arg}{| hyp_context{| >- hyplist{| <J> |} |} >- vbind{| <L> >- e |} |}} |} in BTerm; <M[x]> >-
+      length{vlist{| <K> |}} +@ length{hyp_context{| <K> >- hyplist{| <J> |} |}} <= length{vlist{| <K>; <L> |}} -->
+   <H>; x: vbind{| <K> >- sequent_bterm{0; vsequent{arg}{| hyp_context{| >- hyplist{| <J> |} |} >- vbind{| <L> >- e |} |}} |} in BTerm; <M[x]>;
+      hyp_context{| <K> >- hyplist{| <J> |} |} in list{BTerm};
+      hyp_depths{length{vlist{| <K> |}}; hyp_context{| <K> >- hyplist{| <J> |} |}};
+      vbind{| <K>; <L> >- e |} in BTerm{length{vlist{| <K> |}} +@ length{hyp_context{| <K> >- hyplist{| <J> |} |}}} >- C[x] -->
+   <H>; x: vbind{| <K> >- sequent_bterm{0; vsequent{arg}{| hyp_context{| >- hyplist{| <J> |} |} >- vbind{| <L> >- e |} |}} |} in BTerm; <M[x]> >- C[x]
+>>
+
+(*
 interactive_rw reduce_bsequent 'J : <:xrewrite<
    bsequent{arg}{| <J>; x: A; <K[x]> >- C[x] |}
    <-->
@@ -590,6 +651,113 @@ let forward_bsequent_wf i =
     bsequent_wf_forward2 i
     thenT rw (addrC [Subterm 2] (tryC reduce_vsequent)) (-1)
     thenT rw (addrC [Subterm 3] (tryC reduce_vsequent)) (-2)
+
+(*
+ * The hypothesis list of a step term's sequent, after unfold_vsequent, is a
+ * one-item vflatten of a map over the context list.
+ *)
+interactive_rw bind_sequent_bterm_vflatten_map : <:xrewrite<
+   n in nat -->
+   d in nat -->
+   l in list -->
+   bind{n; x. sequent_bterm{d; "vflatten"{| map{z. g[z; x]; l} |}; c[x]}}
+   <-->
+   sequent_bterm{d +@ n; map{z. bind{n; x. g[z; x]}; l}; bind{n; x. c[x]}}
+>>
+
+(*
+ * The conclusion side of a step term: the new hypothesis first, then the map.
+ *)
+interactive_rw bind_sequent_bterm_vflatten_cons_map : <:xrewrite<
+   n in nat -->
+   d in nat -->
+   l in list -->
+   bind{n; x. sequent_bterm{d; "vflatten"{| cons{h[x]; []}; map{z. g[z; x]; l} |}; c[x]}}
+   <-->
+   sequent_bterm{d +@ n; cons{bind{n; x. h[x]}; map{z. bind{n; x. g[z; x]}; l}}; bind{n; x. c[x]}}
+>>
+
+(*
+ * A context entry under the step's new hypothesis: n bindings, then one more.
+ *)
+interactive_rw bind_bind1_substl_snoc : <:xrewrite<
+   n in nat -->
+   bind{n; x. bind{1; y. substl{e; append{x; cons{lof_nth{y; 0}; []}}}}}
+   <-->
+   bind{n +@ 1; v. substl{e; v}}
+>>
+
+(*
+ * Well-formedness leaves of a reflected sequent judgment (the terms
+ * term_concl_<s> and term_step_<s>_<i> of a declared sequent):
+ *    bind{n; x. sequent_bterm{0; vsequent{arg}{| <J> >- c |}}} in BTerm
+ * and its depth, or, in an intro theorem, the same under
+ * vbind{| <K> >- bsequent{arg}{| <J> >- c |} |}.  normalizeBTermC does
+ * not reach inside sequent_bterm{d; vsequent{...}}: the closer unfolds the
+ * bsequent and the vsequent, reduces the sequent_bterm to its mk_bterm form,
+ * normalizes, moves a remaining bind inside a sequent term whose hypotheses
+ * are a map (a step term), and finishes with proofRuleWFT (autoT under the
+ * relaxed reductions, depth and arithmetic).  It must make progress with the
+ * unfolding and complete its goal, so a goal it does not close is left as
+ * it was.
+ *)
+(*
+ * In an intro theorem of a step term, the typings of the step rule's
+ * context parameter (its list in CVar, the list's depths) rest on the
+ * premise's sequent term in the scope of the intro's binders
+ * (vbind{| <K> >- sequent_bterm{0; vsequent{...}} |} in BTerm): the
+ * composite forward rule takes its parts; the aux premise and the depth
+ * are lengths of contexts (reduceC, then autoT or omega).  A depth whose
+ * binding has its contexts out of order is reduced on the goal (the
+ * swap entry of Itt_hoas_sequent_term_wf's depth reduction) and closed by
+ * arithmetic.  It must complete its goal.
+ *)
+let stepContextLeafT =
+   let auxT = tryT (completeT (rw reduceC 0 thenT autoT)) thenT tryT (completeT Itt_omega.omegaT) in
+   let depthT =
+      rw reduceC 0
+      thenT tryT (rw reduceC (-1))
+      thenT tryT (completeT autoT)
+      thenT tryT (completeT (Itt_int_arith.arithT ttca))
+   in
+   let mainT =
+      tryT (completeT autoT)
+      thenT tryT (completeT (rw reduceC (-2) thenT autoT))
+      thenT tryT (completeT depthT)
+   in
+      completeT (onSomeHypT (fun i -> vbind_vsequent_hyp_context_forward i thenLT [auxT; mainT]))
+
+(*
+ * Closers of sequent wf leaves whose proofs rest on lemmas of theories that
+ * extend this one (Itt_hoas_sequent_term_wf: the leaves of a step term's
+ * intro theorem, whose bindings are swapped).  An entry is keyed on the
+ * leaf's conclusion; the matching entries are tried in turn, each under
+ * completeT.
+ *)
+let extract_sequent_wf_leaf_data tbl =
+   funT (fun p ->
+      let t = Sequent.concl p in
+         match Term_match_table.lookup_bucket tbl Term_match_table.select_all t with
+            Some tacs ->
+               firstT (List.map completeT tacs)
+          | None ->
+               raise (RefineError ("Itt_hoas_sequent_term.sequentWFLeafT", StringTermError ("no leaf closer for", t))))
+
+let resource (term * tactic, tactic) sequent_wf_leaf =
+   Term_match_table.table_resource_info extract_sequent_wf_leaf_data
+
+let sequentWFLeafTableT =
+   funT (fun p -> get_resource_arg p get_sequent_wf_leaf_resource)
+
+let sequentWFLeafT =
+   completeT (progressT (tryT (rw (higherC reduce_bsequent_start thenC reduceC) 0)
+                         thenT tryT (rw (higherC unfold_vsequent thenC reduceC) 0))
+              thenT tryT (rw normalizeBTermC 0)
+              thenT tryT (rw (higherC (bind_sequent_bterm_vflatten_map orelseC bind_sequent_bterm_vflatten_cons_map)) 0)
+              thenT tryT (rw (higherC bind_bind1_substl_snoc) 0)
+              thenT Itt_hoas_bterm_wf.proofRuleWFT)
+   orelseT stepContextLeafT
+   orelseT sequentWFLeafTableT
 
 let forward_sequent_bterm = {
    forward_loc = (LOCATION);

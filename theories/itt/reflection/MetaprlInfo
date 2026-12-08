@@ -2,6 +2,7 @@ DIRS[] =
     core
     experimental
     base
+    test
 #    obsolete
 
 VirtualTheory($(DIRS))

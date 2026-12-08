@@ -39,6 +39,19 @@ val process_pre_normalize_simple_resource_rw_annotation : (term * conv) rw_annot
 val process_normalize_simple_resource_rw_annotation : (term * conv) rw_annotation_processor
 
 (*
+ * The two-binder merge (a bind of depth m+2 over three nested substitutions),
+ * exported so that the wf tactic (Itt_hoas_bterm_wf.proofRuleWFT) can apply it.
+ *)
+val substl_merge2 : conv
+val substl_merge3 : conv
+
+(*
+ * Exported for Itt_hoas_sequent_term_wf's closers of a step term's intro
+ * theorem leaves.
+ *)
+val vbind_of_mk_bterm2 : conv
+
+(*
  * Normalize the term.
  *)
 topval normalizeBTermC : conv

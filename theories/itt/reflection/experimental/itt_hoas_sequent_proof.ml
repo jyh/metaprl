@@ -534,7 +534,8 @@ let provableWFLeafT =
            completeT (rw (higherC unfold_hyp_term) 0 thenT autoT);
            completeT ((rw (higherC reduce_vbind_nil) 0 thenT dT 0)
                       thenLT [autoT; autoT; autoT; rw reduceC 0 thenT dT 0]);
-           completeT (rw (higherC Itt_hoas_bterm.unfold_BTerm2) 0 thenT dT 0 thenT autoT)]
+           completeT (rw (higherC Itt_hoas_bterm.unfold_BTerm2) 0 thenT dT 0 thenT autoT);
+           sequentWFLeafT]
 
 let provableSequentRuleT t unfold =
    provableRuleStartT t unfold

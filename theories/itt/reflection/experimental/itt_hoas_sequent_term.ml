@@ -591,6 +591,24 @@ let forward_bsequent_wf i =
     thenT rw (addrC [Subterm 2] (tryC reduce_vsequent)) (-1)
     thenT rw (addrC [Subterm 3] (tryC reduce_vsequent)) (-2)
 
+(*
+ * Well-formedness leaves of a reflected sequent judgment (the terms
+ * term_concl_<s> and term_step_<s>_<i> of a declared sequent):
+ *    bind{n; x. sequent_bterm{0; vsequent{arg}{| <J> >- c |}}} in BTerm
+ * and its depth, or, in an intro theorem, the same under
+ * vbind{| <K> >- bsequent{arg}{| <J> >- c |} |}.  normalizeBTermC does
+ * not reach inside sequent_bterm{d; vsequent{...}}: the closer unfolds the
+ * bsequent and the vsequent, reduces the sequent_bterm to its mk_bterm form,
+ * normalizes, and finishes with autoT.  It must make progress with the
+ * unfolding and complete its goal, so a goal it does not close is left as
+ * it was.
+ *)
+let sequentWFLeafT =
+   completeT (progressT (tryT (rw (higherC reduce_bsequent_start thenC reduceC) 0)
+                         thenT tryT (rw (higherC unfold_vsequent thenC reduceC) 0))
+              thenT tryT (rw normalizeBTermC 0)
+              thenT autoT)
+
 let forward_sequent_bterm = {
    forward_loc = (LOCATION);
    forward_prec = forward_normal_prec ;

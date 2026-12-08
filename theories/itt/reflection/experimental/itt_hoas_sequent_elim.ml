@@ -93,6 +93,7 @@ let elimRuleT =
    thenMT proofCheckElimT 8
    (* XXX: incomplete *)
    thenT withExcludeOptionT jprover_selector proofRuleWFT
+   thenT tryT Itt_hoas_sequent_term.sequentWFLeafT
 
 let elimRuleStartT =
    provableSequent_elim 2 ta
@@ -123,6 +124,7 @@ let elimProofCheckT unfold =
    thenMT dT (-4) thenMT dT (-4) thenMT dT (-5)
    thenMT rwcAll reduceC 1
    thenT withExcludeOptionT jprover_selector proofRuleWFT
+   thenT tryT Itt_hoas_sequent_term.sequentWFLeafT
 
 (*
  * -*-

@@ -76,6 +76,14 @@ topval reduce_vsequent : conv
 topval forward_bsequent_wf : int -> tactic
 
 (*
+ * Closes a well-formedness leaf of a reflected sequent judgment's concl or
+ * step term (completes its goal or fails).  The generated wf theorems of a
+ * declared sequent's terms call it after proofRuleWFT; provableRuleT,
+ * elimRuleT and elimProofCheckT end with it.
+ *)
+topval sequentWFLeafT : tactic
+
+(*
  * Terms.
  *)
 val is_vsequent_term : term -> bool

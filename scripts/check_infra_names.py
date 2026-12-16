@@ -145,6 +145,7 @@ FORBIDDEN = [
     "salt" + "forge",           # an account, added 2026-09-12 on the Captain's order at council
     "kat" + "mai",              # the run box, RENAMED 2026-09-25 from the first stem (which stays: it is an account too)
     "oto" + "rongo",            # the NAS the private bare repositories moved to (O54 S3, 2026-10-24; the helm's ruling 15:11); not a roster box
+    "pu" + "ma",                # a new fleet NAS host, added 2026-12-16 (the helm's order); not a roster box
 ]
 
 # ⛔ THE ONE THAT CANNOT BE A BARE SUBSTRING, AND THE REASON IS NOT A TECHNICALITY.
@@ -170,11 +171,11 @@ FORBIDDEN = [
 #   The count is printed on every run so a reader can compare it against the fleet map rather than
 #   trusting a date. Reconciled against the fleet roster on the date below -- its box column and its
 #   account column. Adding a box or an account means editing BOTH lines, deliberately.
-DECLARED_NAMES = 11
-DECLARED_RECONCILED = "2026-10-24"   # the NAS name was added by ruling, not from the roster (the roster has no NAS row): the other ten were reconciled 2026-10-07
+DECLARED_NAMES = 12
+DECLARED_RECONCILED = "2026-12-16"   # the two NAS names were added by ruling, not from the roster (the roster has no NAS row), 2026-10-24 and 2026-12-16: the other ten were reconciled 2026-10-07
 
 # THE RECONCILIATION ITSELF, WRITTEN OUT, so a reader can check COMPLETENESS without re-deriving it.
-# The roster carries 6 ACCOUNTS and 4 BOXES -- 10 entities, covered by the 10 stems above because two
+# The roster carries 6 ACCOUNTS and 4 BOXES -- 10 entities, covered by 10 of the stems above because two
 # stems each cover a box and an account that share a word. (Since 2026-09-25 the run box has its own
 # stem; the first stem stays for the account that shares its old word, and for the tree's history.) Entity -> the stem that catches it:
 #
@@ -188,6 +189,7 @@ DECLARED_RECONCILED = "2026-10-24"   # the NAS name was added by ruling, not fro
 #     box      yu-kon           -> its own stem       box  ke-nai   -> its own stem
 #     box      kat-mai          -> its own stem       box  jao-quin -> its own stem
 #     (the run box, named <the box word> until 2026-09-25; that stem still catches the old name)
+#     The other 2 stems are the two NAS hosts: not roster entities, added by ruling (2026-10-24, 2026-12-16).
 #
 # ⛔ THIS TABLE IS A SNAPSHOT OF A FILE THAT LIVES ELSEWHERE AND MOVES, exactly like the roots list
 #   in the private-paths gate. It is written down not because it stays true but because a reader who

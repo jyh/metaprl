@@ -83,6 +83,56 @@ print(eval(expr, mod.__dict__))
 PYEOF
 }
 
+# ---- this proof's own output is scanned before it is printed -----------------
+# A CI log on a public repository is public. From 2026-10-15 ARM 22's receipt PRINTED the listed name it
+# had proved absent, in every run, and the run was green. So the proof runs as a child, and what it says
+# reaches the log only through the gate's own list: a listed name is printed as <name N>, N its index in
+# FORBIDDEN, and is a FAILURE of the proof. If the output cannot be scanned it is withheld, exit 2.
+# LIMIT: the infrastructure names only; the prover names no other gate's word in a receipt by convention.
+show_scanned() { # <file> -> the file with every listed name as <name N>; 0 none, 1 some, 3 could not scan
+  "$PY" - "$INFRA_GATE" "$1" <<'PYEOF'
+import re, sys, types
+try:
+    mod = types.ModuleType("_gate_under_proof")
+    mod.__file__ = sys.argv[1]
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        exec(compile(fh.read(), sys.argv[1], "exec"), mod.__dict__)
+    names = list(mod.FORBIDDEN)
+    with open(sys.argv[2], encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    assert names and text
+except Exception:
+    sys.exit(3)
+hits = 0
+for i in sorted(range(len(names)), key=lambda k: -len(names[k])):
+    text, n = re.subn(re.escape(names[i]), "<name %d>" % i, text, flags=re.I)
+    hits += n
+sys.stdout.buffer.write(text.encode("utf-8", "replace"))
+sys.exit(1 if hits else 0)
+PYEOF
+}
+if [ "${1:-}" != --scanned ]; then
+  OWN=$(mktemp -d) || { note "FAIL: mktemp -d"; exit 2; }
+  trap 'rm -rf -- "${OWN:?}"' EXIT
+  # the scan can go red: a planted line carrying a listed name must come back by index, never in clear
+  read_const "$INFRA_GATE" '"planted: " + FORBIDDEN[1]' > "$OWN/plant"
+  show_scanned "$OWN/plant" > "$OWN/plant.out"; prc=$?
+  if [ "$prc" -ne 1 ] || [ "$(cat "$OWN/plant.out")" != "planted: <name 1>" ]; then
+    note "FAIL: the scan of this proof's own output does not catch a planted name (exit $prc)"; exit 2
+  fi
+  sh "$0" --scanned > "$OWN/log" 2>&1; crc=$?
+  show_scanned "$OWN/log" > "$OWN/log.out"; src=$?
+  [ "$src" -eq 3 ] && { note "FAIL: this proof's own output could not be scanned, so it is withheld (the proof's exit was $crc)"; exit 2; }
+  cat "$OWN/log.out"
+  if [ "$src" -ne 0 ]; then
+    note "FAIL own-output: a listed infrastructure name reached this proof's own output (shown above as <name N>, its index in the gate's list)"
+    [ "$crc" -ne 0 ] || crc=1
+  else
+    note "own output: scanned against the gate's list before printing, no listed name"
+  fi
+  exit "$crc"
+fi
+
 PRIVATE_PATH=$(read_const "$PATHS_GATE" '_EMPLOYER[0] + "/notes/x.md"') || PRIVATE_PATH=
 TRAILER_KEY=$(read_const "$TRAILER_GATE" '_SESSION_KEY') || TRAILER_KEY=
 TRAILER_HOST=$(read_const "$TRAILER_GATE" '_HOST.replace(chr(92), "")') || TRAILER_HOST=

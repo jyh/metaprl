@@ -296,12 +296,13 @@ expect_out() { # <label> <fixed string>
   fi
 }
 
-expect_no_out() { # <label> <fixed string>
+expect_no_out() { # <label> <fixed string> [<what to call it in the receipt: REQUIRED when the string is a listed name>]
+  _what=${3:-"\"$2\""}
   if grep -qF -- "$2" "$OUT"; then
-    bad "$1: output carries \"$2\""
+    bad "$1: output carries $_what"
     sed 's/^/         | /' "$OUT"
   else
-    printf '       +   %s: output does not carry "%s"\n' "$1" "$2"
+    printf '       +   %s: output does not carry %s\n' "$1" "$_what"
   fi
 }
 
@@ -689,7 +690,7 @@ if [ -n "${INFRA_WORD:-}" ]; then
     git -C "$W" tag -a tag-ident-ok -m "a clean message" "$IDC"
   run_push 0 green-tag-same-identity origin refs/tags/tag-ident-ok
   expect_out green-tag-same-identity "NOT scanned (already public)"
-  expect_no_out green-tag-same-identity "$INFRA_WORD"
+  expect_no_out green-tag-same-identity "$INFRA_WORD" "the listed name (name 1)"
 
   note "ARM 22b tagger carries a listed word the tagged commit does NOT   expect 1"
   GIT_COMMITTER_NAME="$INFRA_WORD" GIT_COMMITTER_EMAIL="id@example.invalid" \

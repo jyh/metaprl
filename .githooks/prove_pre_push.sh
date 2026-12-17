@@ -114,15 +114,20 @@ PYEOF
 if [ "${1:-}" != --scanned ]; then
   OWN=$(mktemp -d) || { note "FAIL: mktemp -d"; exit 2; }
   trap 'rm -rf -- "${OWN:?}"' EXIT
-  # the scan can go red: a planted line carrying a listed name must come back by index, never in clear
-  read_const "$INFRA_GATE" '"planted: " + FORBIDDEN[1]' > "$OWN/plant"
+  # the scan can go red: a planted line carrying a listed name must come back by index, never in clear, and so must the same
+  #   name UPPER-CASED on a second line (the scan folds case: without it an upper-cased name is printed in clear)
+  read_const "$INFRA_GATE" '"planted: " + FORBIDDEN[1] + "\nPLANTED: " + FORBIDDEN[1].upper()' > "$OWN/plant"
   show_scanned "$OWN/plant" > "$OWN/plant.out"; prc=$?
-  if [ "$prc" -ne 1 ] || [ "$(cat "$OWN/plant.out")" != "planted: <name 1>" ]; then
+  if [ "$prc" -ne 1 ] || [ "$(cat "$OWN/plant.out")" != "$(printf 'planted: <name 1>\nPLANTED: <name 1>')" ]; then
     note "FAIL: the scan of this proof's own output does not catch a planted name (exit $prc)"; exit 2
   fi
   sh "$0" --scanned > "$OWN/log" 2>&1; crc=$?
   show_scanned "$OWN/log" > "$OWN/log.out"; src=$?
   [ "$src" -eq 3 ] && { note "FAIL: this proof's own output could not be scanned, so it is withheld (the proof's exit was $crc)"; exit 2; }
+  # the child's first line goes to STDERR, and it must be in what was scanned: stderr reaches the scan, never the log around it
+  if ! grep -qF "own output: the proof's stderr is captured and scanned" "$OWN/log"; then
+    note "FAIL: this proof's stderr did not reach the scan of its own output (the proof's exit was $crc)"; exit 2
+  fi
   cat "$OWN/log.out"
   if [ "$src" -ne 0 ]; then
     note "FAIL own-output: a listed infrastructure name reached this proof's own output (shown above as <name N>, its index in the gate's list)"
@@ -132,6 +137,7 @@ if [ "${1:-}" != --scanned ]; then
   fi
   exit "$crc"
 fi
+echo "own output: the proof's stderr is captured and scanned" >&2
 
 PRIVATE_PATH=$(read_const "$PATHS_GATE" '_EMPLOYER[0] + "/notes/x.md"') || PRIVATE_PATH=
 TRAILER_KEY=$(read_const "$TRAILER_GATE" '_SESSION_KEY') || TRAILER_KEY=

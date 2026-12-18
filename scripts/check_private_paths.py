@@ -1720,29 +1720,53 @@ def _self_test_inner() -> int:
                 elif not after.startswith(before):
                     failures.append(f"--{kind} --write-baseline must be APPEND-ONLY: the old file must be a byte "
                                     "prefix of the new one (this list does not shrink)")
-        # 12b. NO REFUSING PATH PRINTS THE TEXT IT MATCHED (2026-12-18). Arm 8 reads the formatter alone, so a mode that printed its
-        #      lines BESIDE the report passed, whole or cut. Each mode is run for real on the two planted commits, with its list MISSING
-        #      and with it EMPTY, and the delta scan through main: rc 1, the second commit's finding NAMED (its file or its commit, never
-        #      a bare count), and no piece of a planted line in the output. A failure here names the mode and never the output: the output may hold the text.
-        modes12 = [(v, {"BASELINE": tree_mode, "MSG_BASELINE": messages_mode}.get(v) or history_mode) for v in sorted(saved12)]
-        tip12 = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, encoding="utf-8", check=True).stdout[:8]
-        for var, mode, how in [(v, m, h) for v, m in modes12 for h in ("missing", "empty")] + [("", main, "--range")]:
-            if var:
-                globals()[var] = os.path.join(tmp12, f"{var}-{how}.tsv")
-                if how == "empty":
-                    open(globals()[var], "w", encoding="utf-8", newline="").close()
-            argv12, buf12 = sys.argv, io.StringIO()
-            sys.argv = ["check_private_paths.py", "--range", "HEAD~1..HEAD"]
-            try:
-                with contextlib.redirect_stdout(buf12), contextlib.redirect_stderr(buf12):
-                    rc12 = mode(False) if var else mode()
-            finally:
-                sys.argv = argv12
-            out12 = buf12.getvalue()
-            if rc12 != 1 or not ("f1.md" in out12 or tip12 in out12):
-                failures.append(f"{mode.__name__} ({how}) over a planted finding must refuse it and NAME it (rc {rc12})")
-            if any(piece in out12 for piece in ("see proj", "/tasks/a.md", "/tasks/b.md")):
-                failures.append(f"{mode.__name__} ({how}) must NOT print the text it matched: these logs are public")
+        # 12b. WHAT A REFUSAL PRINTS MUST NOT DEPEND ON THE TEXT IT REFUSED (2026-12-18): these logs are public. A list of needles was
+        #      beaten twice (by the gate's own match, a slice, upper case), so nothing here says what a leak looks like. Every mode runs for
+        #      real over TWO repositories whose private lines have one shape and one length and no word in common, and the two reports must
+        #      be the same lines once commit ids and line digests are masked. Each run must also refuse (rc 1) and NAME what it found: the
+        #      tree its files, a ratchet its commits, the delta both. Each list is MISSING, then EMPTY; the delta goes through main. A
+        #      failure names the mode and never the output. NOT SEEN: a write that goes round sys.stdout and sys.stderr, a single
+        #      character that both lines hold, and a report that only a third finding reaches.
+        q12 = os.path.join(tmp12, "q")
+        os.makedirs(q12)
+        os.chdir(q12)
+        subprocess.run(["git", "init", "-q"], check=True)
+        other12 = ["QF GIX WZ 012345678 ./" + "ver" + "so" + "/QZ/GGXW_WVKZQ/F0.TXT",
+                   "QF GIX WZ 012345678 ./" + "ver" + "so" + "/QZ/GGXW_WVKZQ/F1.TXT"]
+        for i, text in enumerate(other12):
+            with open(f"f{i}.md", "w", encoding="utf-8", newline="") as fh:
+                fh.write(text + "\n")
+            subprocess.run(["git", "add", f"f{i}.md"], check=True)
+            subprocess.run(g12 + ["commit", "-q", "-m", f"c{i} " + text], check=True)
+        if [(len(t), [w for _, w, _ in scan([("x", t)])]) for t in plant12] != [(len(t), [w for _, w, _ in scan([("x", t)])]) for t in other12]:
+            failures.append("the two planted texts must have one length and one shape, or the comparison tests nothing")
+        modes12 = {"BASELINE": "tree_mode", "HISTORY_BASELINE": "history_mode", "HIST_BASELINE": "history_mode", "MSG_BASELINE": "messages_mode"}
+        for name in sorted(n for n in globals() if n.endswith("_mode") and n not in [modes12.get(v) for v in saved12]):
+            failures.append(f"{name} is a mode this arm does not run: give it a planted finding here")
+        for var, name, how in [(v, modes12[v], h) for v in sorted(saved12) for h in ("missing", "empty")] + [("", "main", "--range")]:
+            reports12 = []
+            for repo12, texts in ((r12, plant12), (q12, other12)):
+                os.chdir(repo12)
+                ids12 = subprocess.run(["git", "rev-list", "HEAD"], capture_output=True, text=True, encoding="utf-8", check=True).stdout.split()
+                if var:
+                    globals()[var] = os.path.join(tmp12, f"{var}-{how}.tsv")
+                    if how == "empty":
+                        open(globals()[var], "w", encoding="utf-8", newline="").close()
+                argv12, buf12 = sys.argv, io.StringIO()
+                sys.argv = ["check_private_paths.py", "--range", "HEAD~1..HEAD"]
+                try:
+                    with contextlib.redirect_stdout(buf12), contextlib.redirect_stderr(buf12):
+                        rc12 = globals()[name](False) if var else main()
+                finally:
+                    sys.argv = argv12
+                out12 = buf12.getvalue()
+                need12 = {"tree_mode": ["f0.md", "f1.md"], "main": ["f1.md", ids12[0][:8]]}.get(name, [c[:8] for c in ids12])
+                if rc12 != 1 or [w for w in need12 if w not in out12]:
+                    failures.append(f"{name} ({how}) over a planted finding must refuse it and NAME it (rc {rc12})")
+                mask12 = [c[:7] + "[0-9a-f]*" for c in ids12] + [line_sha(p + t) for i, t in enumerate(texts) for p in ("", f"c{i} ")]
+                reports12.append(sorted(re.sub("|".join(mask12), "#", out12).splitlines()))
+            if reports12[0] != reports12[1]:
+                failures.append(f"{name} ({how}) must NOT print anything of the text it matched: its report changed with the text")
     finally:
         os.chdir(here12)
         globals().update(saved12)

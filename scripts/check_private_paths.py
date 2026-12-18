@@ -1334,14 +1334,57 @@ def _self_test_inner() -> int:
     #    `return set()` leaves them ALL GREEN and silently restores the defect. Driven: a mutant
     #    that did exactly that passed the suite rc 0 before this arm existed.
     #    ⇒ A PREDICATE ARM TESTS THE PREDICATE; ONLY A LOADER ARM TESTS THE LOADER.
-    _saved_baseline = BASELINE
+    # ⛔ AND ONLY A tree_mode ARM TESTS THE LINE THAT CHANGED (2026-12-18). Putting the old `if not base
+    #    and found:` back into tree_mode, or making load_baseline always return None, or dropping the
+    #    `base is None` guard, each left the arms above green. So tree_mode itself is driven: on a planted
+    #    finding and on none with the file missing, on one with it EMPTY, and with ACCEPTED ROWS in it,
+    #    the state a repo with accepted residue runs in. Accepting everything once any row stands, printing
+    #    the red and returning 0, a loader that drops every row, and a finding matched on its file alone, on
+    #    its line alone, or on the two apart, each passed until these runs. Two rows in two files, because one
+    #    row cannot tell the pair (file, line) from its halves.
+    _saved_baseline, _saved_findings = BASELINE, tree_findings
+    _tb = tempfile.mkdtemp(prefix="ppgate-treebase-")
+
+    def _tree_run(found):
+        globals()["tree_findings"] = lambda: found
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = tree_mode(False)
+        except TypeError as e:                   # the missing guard: None - set()
+            return f"raised TypeError: {e}", ""
+        return rc, buf.getvalue()
     try:
-        globals()["BASELINE"] = os.path.join(tempfile.mkdtemp(), "no-such-baseline.tsv")
+        globals()["BASELINE"] = os.path.join(_tb, "baseline.tsv")
         if load_baseline() is not None:
             failures.append("load_baseline must return None when the baseline file is MISSING, "
                             "never set() -- None and empty are different verdicts")
+        one = [("planted.md", "some shape", "a planted line")]
+        rc, out = _tree_run(one)
+        if rc != 1 or "NO BASELINE" not in out or "TREE RATCHET" in out:
+            failures.append(f"tree_mode, MISSING baseline and one finding, must say NO BASELINE, rc 1 (got {rc}, {out[:80]!r})")
+        rc, out = _tree_run([])
+        if rc != 0:
+            failures.append(f"tree_mode, MISSING baseline over a clean tree, must be rc 0 (got {rc}, {out[:80]!r})")
+        open(BASELINE, "w", encoding="utf-8").close()
+        rc, out = _tree_run(one)
+        if rc != 1 or "TREE RATCHET" not in out or "NO BASELINE" in out:
+            failures.append("tree_mode, EMPTY baseline and one finding, must red it as NEW, never as NO BASELINE "
+                            f"(its remedy would accept the finding), rc 1 (got {rc}, {out[:80]!r})")
+        two = one + [("other.md", "some shape", "another planted line")]
+        with open(BASELINE, "w", encoding="utf-8") as fh:
+            fh.write("# a comment\n" + "".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in two))
+        rc, out = _tree_run(two)
+        if rc != 0 or "0 NEW residue" not in out:
+            failures.append(f"tree_mode, two ACCEPTED rows and their findings, must be rc 0 (got {rc}, {out[:80]!r})")
+        for what, line in (("a new line in an accepted FILE", "a new planted line"),
+                           ("an accepted LINE copied into another accepted file", one[0][2])):
+            rc, out = _tree_run(two + [("other.md", "some shape", line)])
+            if rc != 1 or "TREE RATCHET: 1 " not in out:
+                failures.append(f"tree_mode, two ACCEPTED rows and {what}, must red that one, rc 1 (got {rc}, {out[:80]!r})")
     finally:
-        globals()["BASELINE"] = _saved_baseline
+        globals()["BASELINE"], globals()["tree_findings"] = _saved_baseline, _saved_findings
+        shutil.rmtree(_tb, ignore_errors=True)
 
     # 8. EVERY FAIL PATH NAMES ITS FINDINGS (row I(c)). The formatter is shared
     #    by construction — armed and unarmed paths all print finding_lines() —

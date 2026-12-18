@@ -130,8 +130,11 @@ GIT_DIR="$OUTER/.git"; GIT_INDEX_FILE="$OUTER/.git/index"
 export GIT_DIR GIT_INDEX_FILE
 drop_git_env
 VICTIM="$SBX/victim"
+# gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+# objects/maintenance.lock can outlive the commit and be read by VICTIM_BEFORE (a false victim red, 2026-12-04).
 git init -q "$VICTIM" \
   && git -C "$VICTIM" -c user.name=victim -c user.email=victim@example.invalid -c commit.gpgsign=false \
+       -c gc.auto=0 -c maintenance.auto=false \
        commit -q --allow-empty -m "the victim's only commit" \
   || { note "FAIL: the victim repository could not be built, so the prover's git environment is unproven"; exit 2; }
 VICTIM_BEFORE=$(victim_sum)

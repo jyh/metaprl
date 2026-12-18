@@ -1158,8 +1158,10 @@ def _git_free_self_test(body):
         os.makedirs(victim)
         with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
             fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
         g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
-             "-c", "commit.gpgsign=false"]
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
         for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
             r = subprocess.run(g + a, env=clean, capture_output=True)
             if r.returncode != 0:
@@ -1265,6 +1267,65 @@ def _self_test_inner() -> int:
             "[Claude Code](https://" + "claude" + ".com/claude-code)")
     if scan_session(6, "", kept) or scan_session(6, None, None):
         failures.append("Co-Authored-By, the product link and a null body must pass")
+    # ...and open_mode ITSELF, through a fake forge, for the path and session arms: a scan
+    # nobody adds up, or a finding printed over rc 0, passes every check above.
+    arm_gh = globals()["_gh"]
+
+    def drive(*prs, runs=True):
+        def forge(args):
+            if "/pulls?" in args[0]:
+                return [{"number": 21 + i, "title": t, "body": b, "head": {"sha": h, "ref": "x"},
+                         "base": {"ref": "main"}} for i, (t, b) in enumerate(prs)
+                        if "state=open&per_page=100" in args[0]]
+            if not runs:
+                raise RuntimeError("planted: the check-runs cannot be read")
+            return {"check_runs": []} if "/check-runs" in args[0] else {"ahead_by": 0}
+        globals()["_gh"], argv, sys.argv = forge, sys.argv, ["x", "--open", "--repo", "owner/repo"]
+        try:   # through main(): a dispatch that never scans reads as clean
+            return _quiet(main)
+        finally:
+            globals()["_gh"], sys.argv = arm_gh, argv
+    for what, title, body, surface, shape in (
+            ("a session URL in a BODY", "t", "Summary\n\n" + url + "\n", "BODY", "session URL"),
+            ("a session URL in a TITLE", "see " + url, None, "TITLE", "session URL"),
+            ("a session trailer in a BODY", "t", key + ": PLANTED0000\n", "BODY", "a " + key + " trailer")):
+        rc, out = drive((title, body))
+        if rc != 1 or f"PR #21 {surface}: " not in out or shape not in out:
+            failures.append(f"open_mode must RED on {what}, naming the PR, the surface and the shape")
+        if "PLANTED0000" in out:
+            failures.append(f"open_mode must NEVER echo the matched text ({what})")
+    both = "see " + S + "/x/y.md and " + url   # on ONE line: the path finding's own line carries the URL
+    for surface, pr in (("BODY", ("t", both)), ("TITLE", (both, None))):
+        rc, out = drive(pr)
+        if rc != 1 or "private-record path(s)" not in out or "chat-session" not in out:
+            failures.append(f"a {surface} with BOTH a private path and a session URL must report both")
+        if "PLANTED0000" in out or "/x/y" in out:
+            failures.append(f"a {surface} with both on ONE line must echo NEITHER: the path finding withholds its line too")
+    # TWO open PRs that each carry one kind of finding, for each kind: both are counted and both are NAMED. Reading one
+    # PR alone, or keeping one PR's finding alone, loses a name. Again with the check-runs unreadable: a finding does not
+    # wait for the REF-vs-RUN line. One FAIL only, so no other kind's line can stand in for the name.
+    kinds = [("a private path", "see " + S + "/x/y.md", "private-record path(s)"), ("a session URL", url, "chat-session"),
+             ("a refused word", "the " + lane_words()[0] + " notes", "refused word(s)")]
+    if infra is not None:
+        kinds.append(("an infrastructure name", "ran on " + infra.FORBIDDEN[0], "infrastructure name(s)"))
+    for what, text, head in kinds:
+        # ONE clean PR beside one dirty, in both orders: a clean PR neither ends the scan nor clears what was found
+        for n, prs in ((21, (("t", text), ("t", kept))), (22, (("t", kept), ("t", text)))):
+            rc, out = drive(*prs)
+            if rc != 1 or f"PR #{n} BODY" not in out or f": 1 {head}" not in out:
+                failures.append(f"of two open PRs, the one that carries {what}, #{n}, must be found (got rc {rc})")
+        for runs in (True, False):
+            rc, out = drive(("t", text), ("t", text), runs=runs)
+            lost = [n for n in (21, 22) if f"PR #{n} BODY" not in out]
+            if rc != 1 or lost or f": 2 {head}" not in out or out.count("FAIL [pr-gate") != 1:
+                failures.append(f"two open PRs that each carry {what}, check-runs {'read' if runs else 'UNREADABLE'}: "
+                                f"rc 1, both counted and both named (got rc {rc}, not named: {lost})")
+    rc, out = drive(("t", "see " + S + "/x/y.md"))
+    if rc != 1 or "private-record path(s)" not in out or "chat-session" in out:
+        failures.append("open_mode must RED on a private path alone, and name no session finding")
+    rc, out = drive(("t", kept))
+    if rc != 0 or "0 session trailers/URLs" not in out:
+        failures.append("open_mode must stay GREEN on the kept attribution and say what it read")
     # ARM 5b -- the helm's order of 2026-10-18 (flask STATUS § 447): a host or account NAME in a PR TITLE or BODY is
     # caught, the finding names the PR, the surface and the line and NEVER the name, role words and a null body pass, and
     # open_mode itself (not only the scanner) reds on it and stays green on a clean PR. The name is read from the infra
@@ -1422,6 +1483,32 @@ def _self_test_inner() -> int:
                         "ALL of opened, synchronize, reopened and `edited` in its "
                         f"pull_request types (read: {read}) -- `types:` REPLACES the "
                         "defaults, and the remedy this gate prints depends on `edited`")
+    # ...and that list is worth nothing if the job is filtered, made conditional, or no longer scans. Each way of unwiring
+    # is planted in this repository's own workflow, and then the workflow itself is read.
+    step = r"(?m)^( +)(run: python3? scripts/check_pr_descriptions\.py --open)$"
+
+    def unwired(text):
+        lines = [_no_comment(l).rstrip() for l in text.splitlines()]
+        on = lines[lines.index("  pull_request:") + 1:] if "  pull_request:" in lines else []
+        on = on[:next((i for i, l in enumerate(on) if l and not l.startswith("    ")), len(on))]
+        jobs = re.split(r"\n(?=  [\w-]+:\n)", "\n".join(lines).partition("\njobs:\n")[2])
+        runs = [j for j in jobs if re.search(step, j)]
+        return ([f"`{l.strip()}` filters its pull_request trigger" for l in on
+                 if re.match(r"    [\w-]+:", l) and not l.startswith("    types:")]
+                + ([] if runs else ["no job runs `check_pr_descriptions.py --open`"])
+                + ["the job that runs --open, or a step in it, is conditional" for j in runs
+                   if re.search(r"(?m)^ +(- )?(if|continue-on-error):", j)])
+    try:
+        text = pathlib.Path(_WORKFLOW).read_text(encoding="utf-8")
+    except OSError:
+        text = ""                                   # named above as unreadable
+    for what, planted in (("a filter beside the types", text.replace("  pull_request:\n", "  pull_request:\n    branches: [release]\n", 1)),
+                          ("a condition", re.sub(step, r"\1if: github.event_name == 'push'\n\1\2", text)),
+                          ("the --open step commented out", re.sub(step, r"\1# \2", text)),
+                          ("the --open step replaced", re.sub(step, r"\1run: true", text))):
+        if not unwired(planted):
+            failures.append(f"a workflow with {what} must read as unwired")
+    failures += [f"THIS repository's scrub.yml does not read PR prose: {why}" for why in unwired(text)]
     failures += _subject_arms()
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
@@ -1429,7 +1516,7 @@ def _self_test_inner() -> int:
         return 1
     print(f"check_pr_descriptions SELF-TEST [pr-gate {self_id()}] over "
           f"[gate {gate.self_id()}]: OK (title+body arms both directions; "
-          f"session arm both surfaces, never echoed; "
+          f"session arm both surfaces, never echoed; path and session arms driven through open_mode; "
           f"ref_vs_run all five branches; sibling vocabulary reached via import; "
           f"pull_request types read from the workflow's bytes as a SET, comments "
           f"dropped, thirteen planted states; "

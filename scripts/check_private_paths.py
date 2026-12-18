@@ -798,8 +798,10 @@ def _git_free_self_test(body):
         os.makedirs(victim)
         with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
             fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
         g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
-             "-c", "commit.gpgsign=false"]
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
         for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
             r = subprocess.run(g + a, env=clean, capture_output=True)
             if r.returncode != 0:
@@ -1366,13 +1368,13 @@ def _self_test_inner() -> int:
         rc, out = _tree_run([])
         if rc != 0:
             failures.append(f"tree_mode, MISSING baseline over a clean tree, must be rc 0 (got {rc}, {out[:80]!r})")
-        open(BASELINE, "w", encoding="utf-8").close()
+        open(BASELINE, "w", encoding="utf-8", newline="").close()
         rc, out = _tree_run(one)
         if rc != 1 or "TREE RATCHET" not in out or "NO BASELINE" in out:
             failures.append("tree_mode, EMPTY baseline and one finding, must red it as NEW, never as NO BASELINE "
                             f"(its remedy would accept the finding), rc 1 (got {rc}, {out[:80]!r})")
         two = one + [("other.md", "some shape", "another planted line")]
-        with open(BASELINE, "w", encoding="utf-8") as fh:
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
             fh.write("# a comment\n" + "".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in two))
         rc, out = _tree_run(two)
         if rc != 0 or "0 NEW residue" not in out:
@@ -1382,6 +1384,29 @@ def _self_test_inner() -> int:
             rc, out = _tree_run(two + [("other.md", "some shape", line)])
             if rc != 1 or "TREE RATCHET: 1 " not in out:
                 failures.append(f"tree_mode, two ACCEPTED rows and {what}, must red that one, rc 1 (got {rc}, {out[:80]!r})")
+        # an accepted line REPLACED by another leaves its file's COUNT as it was, so a match that counts per file passes
+        rc, out = _tree_run([("planted.md", "some shape", "a swapped line"), two[1]])
+        if rc != 1 or "TREE RATCHET: 1 " not in out:
+            failures.append("tree_mode, an accepted line REPLACED by another in its file, must red the new one, "
+                            f"rc 1 (got {rc}, {out[:80]!r})")
+        # THREE rows, two of them in one file, and a new line in EACH file: both are counted, and the report names those
+        # two and no accepted one. The runs above read the count alone, and never had two new lines or two rows in a file.
+        three = two + [("planted.md", "some shape", "a second planted line")]
+        fresh = [("planted.md", "some shape", "a first new line"), ("other.md", "some shape", "a second new line")]
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write("".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in three))
+        rc, out = _tree_run(three + fresh)
+        if (rc != 1 or "TREE RATCHET: 2 " not in out or "\n".join(finding_lines(fresh)) not in out
+                or any(line_sha(l) in out for _, _, l in three)):
+            failures.append("tree_mode, three ACCEPTED rows and a new line in each file, must red the two new ones and "
+                            f"name no accepted one, rc 1 (got {rc}, {out[:80]!r})")
+        # and a baseline of exactly ONE row, the smallest that can be mistaken for a switch
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write(f"planted.md\t{line_sha(one[0][2])}\tsome shape\n")
+        rc, out = _tree_run(two)
+        if rc != 1 or "TREE RATCHET: 1 " not in out:
+            failures.append("tree_mode, ONE accepted row and a second finding, must red the second, "
+                            f"rc 1 (got {rc}, {out[:80]!r})")
     finally:
         globals()["BASELINE"], globals()["tree_findings"] = _saved_baseline, _saved_findings
         shutil.rmtree(_tb, ignore_errors=True)
@@ -1695,6 +1720,29 @@ def _self_test_inner() -> int:
                 elif not after.startswith(before):
                     failures.append(f"--{kind} --write-baseline must be APPEND-ONLY: the old file must be a byte "
                                     "prefix of the new one (this list does not shrink)")
+        # 12b. NO REFUSING PATH PRINTS THE TEXT IT MATCHED (2026-12-18). Arm 8 reads the formatter alone, so a mode that printed its
+        #      lines BESIDE the report passed, whole or cut. Each mode is run for real on the two planted commits, with its list MISSING
+        #      and with it EMPTY, and the delta scan through main: rc 1, the second commit's finding NAMED (its file or its commit, never
+        #      a bare count), and no piece of a planted line in the output. A failure here names the mode and never the output: the output may hold the text.
+        modes12 = [(v, {"BASELINE": tree_mode, "MSG_BASELINE": messages_mode}.get(v) or history_mode) for v in sorted(saved12)]
+        tip12 = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, encoding="utf-8", check=True).stdout[:8]
+        for var, mode, how in [(v, m, h) for v, m in modes12 for h in ("missing", "empty")] + [("", main, "--range")]:
+            if var:
+                globals()[var] = os.path.join(tmp12, f"{var}-{how}.tsv")
+                if how == "empty":
+                    open(globals()[var], "w", encoding="utf-8", newline="").close()
+            argv12, buf12 = sys.argv, io.StringIO()
+            sys.argv = ["check_private_paths.py", "--range", "HEAD~1..HEAD"]
+            try:
+                with contextlib.redirect_stdout(buf12), contextlib.redirect_stderr(buf12):
+                    rc12 = mode(False) if var else mode()
+            finally:
+                sys.argv = argv12
+            out12 = buf12.getvalue()
+            if rc12 != 1 or not ("f1.md" in out12 or tip12 in out12):
+                failures.append(f"{mode.__name__} ({how}) over a planted finding must refuse it and NAME it (rc {rc12})")
+            if any(piece in out12 for piece in ("see proj", "/tasks/a.md", "/tasks/b.md")):
+                failures.append(f"{mode.__name__} ({how}) must NOT print the text it matched: these logs are public")
     finally:
         os.chdir(here12)
         globals().update(saved12)

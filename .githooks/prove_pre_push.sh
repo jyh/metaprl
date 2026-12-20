@@ -115,17 +115,26 @@ if [ "${1:-}" != --scanned ]; then
   OWN=$(mktemp -d) || { note "FAIL: mktemp -d"; exit 2; }
   trap 'rm -rf -- "${OWN:?}"' EXIT
   # the scan can go red: a planted line carrying a listed name must come back by index, never in clear, and so must the same
-  #   name UPPER-CASED on a second line (the scan folds case: without it an upper-cased name is printed in clear)
-  read_const "$INFRA_GATE" '"planted: " + FORBIDDEN[1] + "\nPLANTED: " + FORBIDDEN[1].upper()' > "$OWN/plant"
+  #   name UPPER-CASED on a second line and Title-cased on a third (the scan folds case: two spellings alone would pass a scan that
+  #   matched just those two). The three spellings must be three, or the case lines prove nothing (a name with no letters).
+  [ "$(read_const "$INFRA_GATE" 'len({FORBIDDEN[1], FORBIDDEN[1].upper(), FORBIDDEN[1].title()})')" = 3 ] || {
+    note "FAIL: the planted name's three spellings are not three, so the case-folding lines would prove nothing"; exit 2; }
+  read_const "$INFRA_GATE" '"planted: " + FORBIDDEN[1] + "\nPLANTED: " + FORBIDDEN[1].upper() + "\nPlanted: " + FORBIDDEN[1].title()' > "$OWN/plant"
   show_scanned "$OWN/plant" > "$OWN/plant.out"; prc=$?
-  if [ "$prc" -ne 1 ] || [ "$(cat "$OWN/plant.out")" != "$(printf 'planted: <name 1>\nPLANTED: <name 1>')" ]; then
+  if [ "$prc" -ne 1 ] || [ "$(cat "$OWN/plant.out")" != "$(printf 'planted: <name 1>\nPLANTED: <name 1>\nPlanted: <name 1>')" ]; then
     note "FAIL: the scan of this proof's own output does not catch a planted name (exit $prc)"; exit 2
   fi
-  sh "$0" --scanned > "$OWN/log" 2>&1; crc=$?
+  # the child's stdout goes to the log as it is; its stderr goes through a pipe that prefixes each line with "2> ". The marker below
+  #   must arrive WITH the prefix, so a marker written to stdout (its `>&2` dropped) does not pass as proof that stderr reaches the scan.
+  #   The child's own exit is kept in a file, because a pipeline's status is its last stage's.
+  { { sh "$0" --scanned 2>&1 1>&3 3>&-; echo "$?" > "$OWN/crc"; } | awk '{ print "2> " $0; fflush() }' 1>&3 3>&-; } 3> "$OWN/log"
+  crc=$(cat "$OWN/crc")
+  case "$crc" in ''|*[!0-9]*) note "FAIL: this proof's own exit could not be read, so its output is withheld"; exit 2 ;; esac
   show_scanned "$OWN/log" > "$OWN/log.out"; src=$?
   [ "$src" -eq 3 ] && { note "FAIL: this proof's own output could not be scanned, so it is withheld (the proof's exit was $crc)"; exit 2; }
-  # the child's first line goes to STDERR, and it must be in what was scanned: stderr reaches the scan, never the log around it
-  if ! grep -qF "own output: the proof's stderr is captured and scanned" "$OWN/log"; then
+  # the child's first line goes to STDERR, and it must be in what was scanned, tagged as stderr: stderr reaches the scan, never the
+  #   log around it, and the line did not reach the scan by way of stdout
+  if ! grep -qF "2> own output: the proof's stderr is captured and scanned" "$OWN/log"; then
     note "FAIL: this proof's stderr did not reach the scan of its own output (the proof's exit was $crc)"; exit 2
   fi
   cat "$OWN/log.out"

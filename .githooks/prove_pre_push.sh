@@ -353,6 +353,31 @@ run_push 0 green-new-branch origin feature
 expect_out green-new-branch "merge-base with origin/"
 git -C "$W" checkout -q main
 
+# ── ARM FR ── row 297 (saltbench #534's ARM 3b, kent's F4 on saltbench #533, the class): a TAG NAMED origin/main on a new branch's
+#   FIRST commit. default_remote_branch's fallback loop named the bare "origin/main", so the tag outranked refs/remotes/origin/main, the
+#   merge-base was that first commit, and the commit, carrying a private path, was never scanned (FR-loop: exit 0 at the old hook, the
+#   branch landed). FR-symref, with origin/HEAD set, passed at the old hook too: `symbolic-ref --short` disambiguates against the tag
+#   and hands back "remotes/origin/main", so that arm is a REGRESSION PIN for the symref path, not a member of the defect.
+for mode in loop symref; do
+  note "ARM FR-$mode  a tag named origin/main on a new branch's first commit  expect 1"
+  [ "$mode" = symref ] && git -C "$W" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
+  git -C "$W" checkout -q -b "decoy-$mode"
+  commit_file "leakfr-$mode.txt" "the record is at $PRIVATE_PATH" "decoy-$mode: the first commit"
+  git -C "$W" tag origin/main
+  commit_file "cleanfr-$mode.txt" "nothing wrong with this line" "decoy-$mode: a clean second commit"
+  run_push 1 "red-decoy-$mode" origin "decoy-$mode"
+  expect_out "red-decoy-$mode" "private-record path"
+  if [ -z "$(remote_tip "decoy-$mode")" ]; then
+    printf '       +   red-decoy-%s: the branch did NOT reach the remote\n' "$mode"
+  else
+    bad "red-decoy-$mode: THE BRANCH REACHED THE REMOTE"
+  fi
+  git -C "$W" tag -d origin/main >/dev/null
+  git -C "$W" checkout -q main
+  git -C "$W" branch -q -D "decoy-$mode"
+  [ "$mode" = symref ] && git -C "$W" symbolic-ref --delete refs/remotes/origin/HEAD
+done
+
 # ── ARM 3b ── a clean force-push that REWINDS the ref (desk ML finding #6). The old
 # remote tip still EXISTS in this clone, so an existence test picks the range
 # `<old tip>..<new tip>`, which is EMPTY, and the gate refuses clean content.

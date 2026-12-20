@@ -605,7 +605,9 @@ def audit_pins(exempt):
         # returned INTACT. A false green on a firewall gate, produced by the
         # adjacent-object trap inside the function written to defend against it.
         found_ref, from_local = None, False
-        for cand, is_local in ((f'origin/{e["ref"]}', False), (e["ref"], True)):
+        # row 292 (kent's F4 on saltbench #533): each candidate by its FULL name. Spelled bare, a tag named origin/<ref> outranked the
+        #   remote-tracking ref and a tag named <ref> the local branch (self-test 4f), the adjacent-object trap one level down.
+        for cand, is_local in ((f'refs/remotes/origin/{e["ref"]}', False), (f'refs/heads/{e["ref"]}', True)):
             if subprocess.run(["git", "rev-parse", "--verify", "--quiet", cand],
                               capture_output=True).returncode == 0:
                 found_ref, from_local = cand, is_local

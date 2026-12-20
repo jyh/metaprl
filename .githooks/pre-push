@@ -204,6 +204,19 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     # refuses "scanned ZERO commits". prove_pre_push.sh ARM 3b drives it.
     RANGE="${remote_sha}..${local_sha}"
     WHY="delta against the remote tip"
+    # row 297 (saltbench #535, row 298 there: the twin of Scrub's row 280): a push that MERGES the default branch into this one.
+    #   remote..local then holds the mainline's own commits, and a line the mainline carries as residue refused a clean branch push
+    #   (prove_pre_push.sh ARM MI). When the merge-base with the default branch is NOT under the remote tip, this push brought the
+    #   mainline in, and what is new is what the branch adds over it. A push to the default branch itself keeps the remote tip (its
+    #   merge-base IS under it).
+    DEF=$(default_remote_branch) || DEF=
+    MB=
+    [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
+    if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ] \
+       && ! git merge-base --is-ancestor "$MB" "$remote_sha" 2>/dev/null; then
+      RANGE="${MB}..${local_sha}"
+      WHY="this push brought $DEF in ($MB is not under the remote tip): what the branch adds over it"
+    fi
   else
     DEF=$(default_remote_branch) || DEF=
     MB=

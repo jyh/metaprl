@@ -118,8 +118,23 @@ jobs:
              && git merge-base --is-ancestor "$BEFORE" HEAD 2>/dev/null \
              && [ "$BEFORE" != "$(git rev-parse HEAD)" ]; then
             RANGE="$BEFORE..HEAD"
-            echo "push delta: $RANGE"
-          elif MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+            # ⛔ A PUSH THAT MERGES THE DEFAULT BRANCH IN (row 280, saltbench #270 2026-12-20): BEFORE..HEAD then holds the mainline's
+            #   own commits, scanned when they landed, and saltbench's delta gate re-flagged lines the mainline's ratchets accept (1,132
+            #   commits, three accepted October lines). When the merge-base with origin/$DEF is NOT under the before-sha, this push
+            #   brought the mainline in, and what is new is what the branch adds over it. Driven: scripts/push_range_test.py.
+            #   row 289 (kent's read of saltbench #532): the REMOTE-TRACKING ref by its full name. "origin/$DEF" is outranked by a tag or local head
+            #   of that name, and a tag on the push's first new commit then hid it from this gate (push_range_test.py).
+            if MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+               && [ "$MB" != "$(git rev-parse HEAD)" ] \
+               && ! git merge-base --is-ancestor "$MB" "$BEFORE" 2>/dev/null; then
+              RANGE="$MB..HEAD"
+              echo "push delta brought origin/$DEF in ($MB is not under the before-sha): what this branch adds over it -> $RANGE"
+            else
+              echo "push delta: $RANGE"
+            fi
+          # row 289 F1 (kent's read of saltbench #533): this arm (a before-sha that is zeros, unreachable, or empty on a pull_request run) names
+          #   the remote-tracking ref in full too; "origin/$DEF" let a tag or local head of that name choose the merge-base here.
+          elif MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ]; then
             RANGE="$MB..HEAD"
             echo "before-sha absent or unreachable: merge-base with origin/$DEF -> $RANGE"
@@ -184,6 +199,11 @@ jobs:
       - run: python scripts/check_pr_descriptions.py --self-test
       # The infrastructure-name gate (council 2026-10-07 ruling 3, "ratchet only"): proves it can fail first.
       - run: python scripts/check_infra_names.py --self-test
+      # The range the two "scan the pushed delta" steps compute, driven on scratch repos from those steps' own bytes (row 280):
+      #   every push shape in its case list, among them an old branch that merges the default branch in and a ref NAMED origin/main
+      #   that must not choose the range, and the two steps must agree.
+      - name: drive the pushed-delta range (scripts/push_range_test.py)
+        run: python scripts/push_range_test.py
       - name: scan the pushed delta
         env:
           BEFORE: ${{ github.event.before }}
@@ -211,8 +231,23 @@ jobs:
              && git merge-base --is-ancestor "$BEFORE" HEAD 2>/dev/null \
              && [ "$BEFORE" != "$(git rev-parse HEAD)" ]; then
             RANGE="$BEFORE..HEAD"
-            echo "push delta: $RANGE"
-          elif MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+            # ⛔ A PUSH THAT MERGES THE DEFAULT BRANCH IN (row 280, saltbench #270 2026-12-20): BEFORE..HEAD then holds the mainline's
+            #   own commits, scanned when they landed, and saltbench's delta gate re-flagged lines the mainline's ratchets accept (1,132
+            #   commits, three accepted October lines). When the merge-base with origin/$DEF is NOT under the before-sha, this push
+            #   brought the mainline in, and what is new is what the branch adds over it. Driven: scripts/push_range_test.py.
+            #   row 289 (kent's read of saltbench #532): the REMOTE-TRACKING ref by its full name. "origin/$DEF" is outranked by a tag or local head
+            #   of that name, and a tag on the push's first new commit then hid it from this gate (push_range_test.py).
+            if MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+               && [ "$MB" != "$(git rev-parse HEAD)" ] \
+               && ! git merge-base --is-ancestor "$MB" "$BEFORE" 2>/dev/null; then
+              RANGE="$MB..HEAD"
+              echo "push delta brought origin/$DEF in ($MB is not under the before-sha): what this branch adds over it -> $RANGE"
+            else
+              echo "push delta: $RANGE"
+            fi
+          # row 289 F1 (kent's read of saltbench #533): this arm (a before-sha that is zeros, unreachable, or empty on a pull_request run) names
+          #   the remote-tracking ref in full too; "origin/$DEF" let a tag or local head of that name choose the merge-base here.
+          elif MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ]; then
             RANGE="$MB..HEAD"
             echo "new branch: merge-base with origin/$DEF -> $RANGE"

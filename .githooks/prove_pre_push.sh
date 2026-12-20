@@ -820,6 +820,101 @@ fi
 [ "$(outer_sum)" = "$OUTER_BEFORE" ] \
   || bad "the prover WROTE to the OUTER repository planted before the first drop: a git call before the victim's export inherited GIT_*"
 
+
+# ── ARM MI ── row 297 (saltbench #535's ARM 23, row 298 there: the pre-push twin of Scrub's row 280): a push that MERGES the default
+#   branch into an older branch. The first arm scanned remote..local, which then holds the mainline's own commits; a line the mainline
+#   carries as accepted residue (here a private path that reached main past this hook, as residue predating a gate does) refused a
+#   clean branch push. What the push adds is what the branch adds over the default branch. MIb is its control: the next ordinary push
+#   keeps the remote tip.
+note "ARM MI  an old branch merges main in; main holds residue        expect 0"
+git -C "$W" checkout -q main
+git -C "$W" checkout -q -b oldmi
+commit_file featmi.txt "nothing wrong with this line" "oldmi: the branch's first commit"
+run_push 0 green-mi-first origin oldmi
+git -C "$W" checkout -q main
+commit_file residuemi.txt "the record is at $PRIVATE_PATH" "main: a line the mainline carries as residue"
+git -C "$W" push -q --no-verify origin main 2>/dev/null || bad "ARM MI fixture: main's residue commit did not reach the remote"
+git -C "$W" fetch -q origin
+git -C "$W" checkout -q oldmi
+git -C "$W" merge -q --no-edit main
+run_push 0 green-mi-merge-in origin oldmi
+expect_out green-mi-merge-in "pre-push OK"
+expect_out green-mi-merge-in "brought"
+note "ARM MIb the next ordinary push on that branch (control)        expect 0"
+commit_file featmib.txt "another clean line" "oldmi: one more commit"
+run_push 0 green-mib-next origin oldmi
+expect_out green-mib-next "delta against the remote tip"
+git -C "$W" checkout -q main
+# ARM MIc -- a branch FAST-FORWARDED along main (its new tip IS on main, so the merge-base is the tip): the remote tip stays the range,
+#   never the empty tip..tip (the `MB != local` clause; without it the hook refused a clean push for scanning zero commits).
+note "ARM MIc a branch fast-forwarded along main (control)          expect 0"
+commit_file mainmic1.txt "a clean mainline line" "main: clean 1"
+run_push 0 green-mic-main1 origin main
+git -C "$W" branch ffmi main
+run_push 0 green-mic-new origin ffmi
+commit_file mainmic2.txt "another clean mainline line" "main: clean 2"
+run_push 0 green-mic-main2 origin main
+git -C "$W" fetch -q origin
+git -C "$W" branch -f ffmi main
+run_push 0 green-mic-ff origin ffmi
+expect_out green-mic-ff "delta against the remote tip"
+# ARM MId -- a TAG NAMED origin/main on the push's first new commit, which carries a private path: the merge-in test reads the
+#   default branch by its full name (default_remote_branch), so the tag cannot make the range start after the leak.
+note "ARM MId a tag named origin/main on a pushed commit that leaks  expect 1"
+git -C "$W" checkout -q ffmi
+commit_file leakmid.txt "the record is at $PRIVATE_PATH" "ffmi: the first new commit"
+git -C "$W" tag origin/main
+commit_file cleanmid.txt "nothing wrong with this line" "ffmi: a clean second commit"
+TIPMID=$(remote_tip ffmi)
+run_push 1 red-mid-decoy origin ffmi
+expect_out red-mid-decoy "private-record path"
+[ "$(remote_tip ffmi)" = "$TIPMID" ] && printf '       +   red-mid-decoy: the remote ref did not move\n' || bad "red-mid-decoy: THE REMOTE REF MOVED"
+git -C "$W" tag -d origin/main >/dev/null
+git -C "$W" checkout -q main
+
+# ── ARM MM ── row 297 (kent's LOW on saltbench #534): the fallback loop's SECOND name, refs/remotes/origin/master, which no arm drove
+#   (dropping it left every arm green). A remote whose default branch is master: the clone has no origin/HEAD and no
+#   refs/remotes/origin/main, so default_remote_branch must reach refs/remotes/origin/master. Without it a new branch takes the
+#   parent-of-oldest arm (MM-new's log line) and a merge-in push scans the mainline's residue (MM-merge-in refused).
+#   ⛔ git 2.48's fetch CREATES refs/remotes/origin/HEAD once the remote's HEAD resolves (remote.<name>.followRemoteHEAD, default
+#   "create"; this sandbox's bare remote's HEAD is master), and the hook then takes master by its symref arm and never reaches the loop:
+#   the first build of this arm passed with master dropped from the loop (measured). So origin/HEAD is removed after every fetch
+#   here and its absence asserted before each push, then put back as it was.
+mm_nohead() {
+  git -C "$W" symbolic-ref --delete refs/remotes/origin/HEAD 2>/dev/null
+  git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD >/dev/null 2>&1 && bad "ARM MM fixture: origin/HEAD is still set, so the loop is not reached"
+  return 0
+}
+note "ARM MM  a master-default remote: a new branch, then a merge-in  expect 0"
+SAVEDHEADMM=$(git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null) || SAVEDHEADMM=
+SAVEDMM=$(git -C "$W" rev-parse refs/remotes/origin/main)
+git -C "$W" push -q --no-verify origin main:master 2>/dev/null || bad "ARM MM fixture: master did not reach the remote"
+git -C "$W" fetch -q origin master:refs/remotes/origin/master
+git -C "$W" update-ref -d refs/remotes/origin/main
+git -C "$W" checkout -q -b oldmm refs/remotes/origin/master
+commit_file featmm.txt "nothing wrong with this line" "oldmm: the branch's first commit"
+mm_nohead
+run_push 0 green-mm-new origin oldmm
+expect_out green-mm-new "merge-base with refs/remotes/origin/master"
+git -C "$W" checkout -q -b mastermm refs/remotes/origin/master
+commit_file residuemm.txt "the record is at $PRIVATE_PATH" "master: a line the mainline carries as residue"
+git -C "$W" push -q --no-verify origin mastermm:master 2>/dev/null || bad "ARM MM fixture: master's residue commit did not reach the remote"
+git -C "$W" fetch -q origin master:refs/remotes/origin/master
+git -C "$W" checkout -q oldmm
+git -C "$W" merge -q --no-edit refs/remotes/origin/master
+mm_nohead
+run_push 0 green-mm-merge-in origin oldmm
+expect_out green-mm-merge-in "brought refs/remotes/origin/master in"
+git -C "$W" checkout -q main
+git -C "$W" branch -q -D oldmm mastermm
+git -C "$W" push -q --no-verify origin :master :oldmm 2>/dev/null
+git -C "$W" update-ref -d refs/remotes/origin/master
+git -C "$W" update-ref refs/remotes/origin/main "$SAVEDMM"
+mm_nohead
+[ -n "$SAVEDHEADMM" ] && git -C "$W" symbolic-ref refs/remotes/origin/HEAD "$SAVEDHEADMM"
+[ -z "$(git -C "$W" for-each-ref refs/remotes/origin/master)" ] && [ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$SAVEDMM" ] \
+  || bad "ARM MM: the sandbox was not restored (refs/remotes/origin/main back, master gone)"
+
 note ""
 if [ "$fail" -eq 0 ]; then
   note "prove_pre_push: PASS -- 3 clean pushes each SUCCEED and print a receipt"

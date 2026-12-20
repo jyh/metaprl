@@ -184,6 +184,11 @@ jobs:
       - run: python scripts/check_pr_descriptions.py --self-test
       # The infrastructure-name gate (council 2026-10-07 ruling 3, "ratchet only"): proves it can fail first.
       - run: python scripts/check_infra_names.py --self-test
+      # The range the two "scan the pushed delta" steps compute, driven on scratch repos from those steps' own bytes (row 280):
+      #   every push shape in its case list, among them an old branch that merges the default branch in and a ref NAMED origin/main
+      #   that must not choose the range, and the two steps must agree.
+      - name: drive the pushed-delta range (scripts/push_range_test.py)
+        run: python scripts/push_range_test.py
       - name: scan the pushed delta
         env:
           BEFORE: ${{ github.event.before }}

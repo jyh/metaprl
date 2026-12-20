@@ -1231,9 +1231,13 @@ def _self_test_inner() -> int:
         #     intact. Driven in BOTH directions, because a precedence rule that
         #     is only tested one way is half a rule.
         div = os.path.join(tmp, "div")
-        for label, local_text, origin_text, want in (
-                ("published intact, local stale", keep + ".", keep, "intact"),
-                ("published DESTROYED, local stale", keep, keep + ".", "drifted")):
+        # row 292 (kent's F4 on saltbench #533, the class): a decoy TAG named origin/<ref> outranked refs/remotes/origin/<ref>, and a tag
+        #   named <ref> outranked the local branch, because both candidates were spelled bare. (decoy, published?) per case.
+        for label, local_text, origin_text, want, decoy, published in (
+                ("published intact, local stale", keep + ".", keep, "intact", None, True),
+                ("published DESTROYED, local stale", keep, keep + ".", "drifted", None, True),
+                ("published intact, a TAG named origin/pres/fix on a destroyed line", keep, keep, "intact", "origin/pres/fix", True),
+                ("no published ref, local intact, a TAG named pres/fix on a destroyed line", keep, keep, "intact", "pres/fix", False)):
             shutil.rmtree(div, ignore_errors=True)
             subprocess.run(["git", "init", "-q", "-b", "trunk", div], capture_output=True)
 
@@ -1253,11 +1257,17 @@ def _self_test_inner() -> int:
 
             dwrite(origin_text)
             d("add", "-A"); d("commit", "-qm", "published")
-            d("update-ref", "refs/remotes/origin/pres/fix",
-              d("rev-parse", "HEAD").stdout.strip())
+            if published:
+                d("update-ref", "refs/remotes/origin/pres/fix",
+                  d("rev-parse", "HEAD").stdout.strip())
             d("checkout", "-q", "-b", "pres/fix")
             dwrite(local_text)
             d("add", "-A"); d("commit", "-qm", "local divergence")
+            if decoy:
+                d("checkout", "-q", "-b", "decoy", "trunk")
+                dwrite(keep + ".")
+                d("add", "-A"); d("commit", "-qm", "a destroyed line, tagged")
+                d("tag", decoy)
             d("checkout", "-q", "trunk")
             dpin = {"repo": "x", "ref": "pres/fix", "file": "docs/R.md",
                     "sha": line_sha(keep)}

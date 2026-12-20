@@ -93,10 +93,13 @@ BASELINE_ARG=
 [ -f "$ROOT/$HISTORY_BASELINE" ] && BASELINE_ARG="$ROOT/$HISTORY_BASELINE"
 
 # origin's default branch, for the base of a ref origin does not yet have.
+# row 297 (saltbench #534, kent's F4 on saltbench #533, the class): FULL ref names. The loop named the bare origin/main, which a tag
+#   or local head of that name outranks: the merge-base was then the decoy's commit and it went unscanned (prove_pre_push.sh ARM
+#   FR-loop). `--short` already disambiguated against a tag; the full name needs no such care, and the two arms hand back one spelling.
 default_remote_branch() {
-  d=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)
+  d=$(git symbolic-ref --quiet refs/remotes/origin/HEAD 2>/dev/null)
   if [ -n "${d:-}" ]; then printf '%s\n' "$d"; return 0; fi
-  for b in origin/main origin/master; do
+  for b in refs/remotes/origin/main refs/remotes/origin/master; do
     if git rev-parse --verify --quiet "$b" >/dev/null 2>&1; then
       printf '%s\n' "$b"; return 0
     fi

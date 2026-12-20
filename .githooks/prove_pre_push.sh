@@ -350,7 +350,7 @@ note "ARM 3  clean push of a brand-new branch (merge-base arm)      expect 0"
 git -C "$W" checkout -q -b feature
 commit_file feat.txt "another seat's bank carries the superseded value" "feature: role-wording only"
 run_push 0 green-new-branch origin feature
-expect_out green-new-branch "merge-base with origin/"
+expect_out green-new-branch "merge-base with refs/remotes/origin/"
 git -C "$W" checkout -q main
 
 # ── ARM FR ── row 297 (saltbench #534's ARM 3b, kent's F4 on saltbench #533, the class): a TAG NAMED origin/main on a new branch's

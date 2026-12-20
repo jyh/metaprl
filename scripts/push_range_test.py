@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# PORTED (row 280's siblings, 2026-12-20) from saltbench main a20fccdc, scripts/push_range_test.py. Every line after these four
-#   is byte-equal to that file's lines 2 on, so each #NNN below is a saltbench pull request; the workflow it reads is this repo's.
-#   Check: tail -n +6 scripts/push_range_test.py | cmp - <(git -C <saltbench> show a20fccdc:scripts/push_range_test.py | tail -n +2)
+# PORTED (row 280's siblings, 2026-12-20) from saltbench main a20fccdc, scripts/push_range_test.py, then PARAMETRISED (row 297,
+#   kent's MED on row 295: no case drove master) by the default branch's NAME: every case runs as scenario("main") and as
+#   scenario("master"). Only branch-name literals, labels and main() differ from a20fccdc's lines 2 on; saltbench's own copy takes
+#   the same change in its row 300, beside prose-lean cases this repo's workflow does not have. Each #NNN below is a saltbench PR.
 #
 """push_range_test.py -- drive the "scan the pushed delta" steps of .github/workflows/scrub.yml on scratch repos.
 
@@ -44,7 +45,7 @@ import os, re, shutil, subprocess, sys, tempfile
 WF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "scrub.yml")
 
 
-def blocks(path):
+def blocks(path, D="main"):
     """The literal run blocks of the steps named 'scan the pushed delta', dedented, in file order."""
     lines = open(path, encoding="utf-8").read().split("\n")
     out = []
@@ -60,7 +61,7 @@ def blocks(path):
                 body.append(lines[k]); k += 1
             bi = min(len(b) - len(b.lstrip()) for b in body if b.strip())
             text = "\n".join(b[bi:] if b.strip() else "" for b in body)
-            out.append(text.replace("${{ github.event.repository.default_branch }}", "main"))
+            out.append(text.replace("${{ github.event.repository.default_branch }}", D))
     return out
 
 
@@ -76,8 +77,9 @@ def commit(cwd, msg, fname, text):
     return git(cwd, "rev-parse", "HEAD")
 
 
-def main():
-    bs = blocks(WF)
+def scenario(D):
+    """Every case below, with the default branch named D (row 297: kent's MED on row 295, no case drove master)."""
+    bs = blocks(WF, D)
     if len(bs) < 2:
         print(f"FAIL: found {len(bs)} 'scan the pushed delta' run block(s) in {WF}; want the two (trailers, private paths)")
         return 2
@@ -92,25 +94,25 @@ def main():
     os.chmod(os.path.join(stub, "python"), 0o755)
     try:
         bare = os.path.join(td, "origin.git"); w = os.path.join(td, "w")
-        git(td, "init", "-q", "--bare", "-b", "main", bare)
+        git(td, "init", "-q", "--bare", "-b", D, bare)
         git(td, "clone", "-q", bare, w)
-        git(w, "checkout", "-q", "-b", "main")
+        git(w, "checkout", "-q", "-b", D)
         c1 = commit(w, "c1", "base.txt", "base")
-        git(w, "push", "-q", "origin", "main")
+        git(w, "push", "-q", "origin", D)
         # the branch: c1 <- f1 <- f2
         git(w, "checkout", "-q", "-b", "feat")
         f1 = commit(w, "f1", "feat.txt", "f1"); f2 = commit(w, "f2", "feat.txt", "f2")
         # the mainline moves on: c1 <- m1 (m1 is what a merge of main brings in)
-        git(w, "checkout", "-q", "main"); m1 = commit(w, "m1", "main.txt", "mainline line, ACCEPTED residue"); git(w, "push", "-q", "origin", "main")
+        git(w, "checkout", "-q", D); m1 = commit(w, "m1", "main.txt", "mainline line, ACCEPTED residue"); git(w, "push", "-q", "origin", D)
         # the branch merges main in: f2 + m1 -> M ; then one more branch commit: M <- f3
-        git(w, "checkout", "-q", "feat"); git(w, "merge", "-q", "--no-edit", "main"); M = git(w, "rev-parse", "HEAD")
+        git(w, "checkout", "-q", "feat"); git(w, "merge", "-q", "--no-edit", D); M = git(w, "rev-parse", "HEAD")
         f3 = commit(w, "f3", "feat.txt", "f3")
         git(w, "fetch", "-q", "origin")
         # row 289 (2): no local default branch, as on a runner that checked out a feature branch; only refs/remotes/origin/main remains.
-        git(w, "checkout", "-q", "--detach", f3); git(w, "branch", "-q", "-D", "main")
+        git(w, "checkout", "-q", "--detach", f3); git(w, "branch", "-q", "-D", D)
         # row 289 F2: the remote-tracking ref as ONE fetch leaves it (a runner's checkout): deleting a ref deletes its reflog, and the
         # fetch writes one entry, the tip. The clone's own pushes had logged c1 and m1, which let `merge-base --fork-point` pass.
-        git(w, "update-ref", "-d", "refs/remotes/origin/main"); git(w, "fetch", "-q", "origin")
+        git(w, "update-ref", "-d", f"refs/remotes/origin/{D}"); git(w, "fetch", "-q", "origin")
         # row 289 F1 (K8): a pull_request run checks out a merge of the PR head into the base tip, first parent the base.
         git(w, "checkout", "-q", "--detach", m1); git(w, "merge", "-q", "--no-ff", "--no-edit", f2); PM = git(w, "rev-parse", "HEAD")
         # row 289 F2 (K13): a root commit with no common history: no reachable before-sha, no merge-base, no parent.
@@ -145,7 +147,7 @@ def main():
 
         def run(label, head, before, want, decoy):
             git(w, "checkout", "-q", "--detach", head)
-            if decoy: git(w, decoy[0], "origin/main", decoy[1])
+            if decoy: git(w, decoy[0], f"origin/{D}", decoy[1])
             got = []
             for n, b in enumerate(bs):
                 log = os.path.join(td, f"py-{n}.log")
@@ -155,19 +157,19 @@ def main():
                 r = subprocess.run(["bash", "-e", "-c", b], cwd=w, env=e, capture_output=True, text=True)
                 rs = sorted(set(re.findall(r"--range (\S+)", open(log).read()))) if os.path.exists(log) else []
                 got.append(f"rc{r.returncode}:{','.join(rs) or '-'}")
-            if decoy: git(w, decoy[0], "-d" if decoy[0] == T else "-D", "origin/main")
+            if decoy: git(w, decoy[0], "-d" if decoy[0] == T else "-D", f"origin/{D}")
             want_s = "rc1:-" if want == "-" else f"rc0:{want}"
             ok = all(g == want_s for g in got)
-            print(f"  {'PASS' if ok else 'FAIL'} {label}: want [{want_s}] got {got}")
+            print(f"  {'PASS' if ok else 'FAIL'} [{D}] {label}: want [{want_s}] got {got}")
             return not ok
 
         def fixture(tip, phase):
             """The premise every case above stands on, checked, so it cannot silently lapse (row 289)."""
-            heads = git(w, "for-each-ref", "--format=%(refname)", "refs/heads/main"); rmain = git(w, "for-each-ref", "--format=%(refname)", "refs/remotes/origin/main")
-            rlog = git(w, "reflog", "show", "--format=%H", "refs/remotes/origin/main").split()
+            heads = git(w, "for-each-ref", "--format=%(refname)", f"refs/heads/{D}"); rmain = git(w, "for-each-ref", "--format=%(refname)", f"refs/remotes/origin/{D}")
+            rlog = git(w, "reflog", "show", "--format=%H", f"refs/remotes/origin/{D}").split()
             decoys = git(w, "for-each-ref", "--format=%(refname)", "refs/tags/origin", "refs/heads/origin")
-            fx = heads == "" and rmain == "refs/remotes/origin/main" and rlog == [tip] and decoys == ""
-            print(f"  {'PASS' if fx else 'FAIL'} ({phase}) the clone holds no local main, holds refs/remotes/origin/main with one reflog entry "
+            fx = heads == "" and rmain == f"refs/remotes/origin/{D}" and rlog == [tip] and decoys == ""
+            print(f"  {'PASS' if fx else 'FAIL'} [{D}] ({phase}) the clone holds no local main, holds refs/remotes/origin/main with one reflog entry "
                   f"(its tip), and no decoy is left ([{heads}] [{rmain}] reflog {len(rlog)} {'tip' if rlog == [tip] else rlog} decoys [{decoys}])")
             return not fx
 
@@ -178,8 +180,8 @@ def main():
         # the tip. The first arm's merge-base is still m1; `merge-base --fork-point` finds none there (m1 is not in a one-fetch
         # reflog) and the range fell back to BEFORE..HEAD, the mainline again: the shape that tells the two apart on the first arm.
         git(w, "checkout", "-q", "--detach", m1); m2 = commit(w, "m2", "main.txt", "mainline moves on")
-        git(w, "push", "-q", "origin", f"{m2}:refs/heads/main")
-        git(w, "update-ref", "-d", "refs/remotes/origin/main"); git(w, "fetch", "-q", "origin")
+        git(w, "push", "-q", "origin", f"{m2}:refs/heads/{D}")
+        git(w, "update-ref", "-d", f"refs/remotes/origin/{D}"); git(w, "fetch", "-q", "origin")
         moved = [
             ("⭐ a push that merges the mainline in, main moved on before the run (row 289)", M, f2, f"{m1}..HEAD", None),
             ("the push after that merge, main moved on (control)", f3, M, f"{M}..HEAD", None),
@@ -191,13 +193,20 @@ def main():
         # positive control of the extraction: the blocks are the workflow's bytes, and they call the scanners
         needle = '--range "$RANGE"'
         passes_range = all(needle in b for b in bs)
-        print(f"  {'PASS' if passes_range else 'FAIL'} the extracted blocks pass $RANGE to a scanner ({len(bs)} blocks)")
+        print(f"  {'PASS' if passes_range else 'FAIL'} [{D}] the extracted blocks pass $RANGE to a scanner ({len(bs)} blocks)")
         fails += not passes_range
-        print(f"push_range_test: {len(cases) + len(moved) + 3 - fails} passed, {fails} failed")
+        print(f"push_range_test [{D}]: {len(cases) + len(moved) + 3 - fails} passed, {fails} failed")
         return 1 if fails else 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
 
+
+
+def main():
+    # row 297 (kent's MED on row 295): the workflow names no branch (DEF comes from the event), so every case runs for both names a
+    #   default branch has in this fleet; a range test written against "main" alone passed a workflow that hardcoded it.
+    rcs = [scenario(D) for D in ("main", "master")]
+    return 2 if 2 in rcs else (1 if 1 in rcs else 0)
 
 if __name__ == "__main__":
     sys.exit(main())

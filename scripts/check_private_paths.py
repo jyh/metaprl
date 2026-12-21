@@ -907,6 +907,10 @@ def _self_test_inner() -> int:
         ("p-cfg", "config lives in ~/.claude-" + "ac" + "count" + "-EXAMPLE/settings.json"),
         ("p-cfg-short", "config lives in ~/.claude-" + "a" + "cct" + "-EXAMPLE/settings.json"),
         ("p-cfg-old", "config lives in ~/.claude-" + "se" + "at" + "-EXAMPLE/settings.json"),
+        # DESK AKY (d): the segment is STRUCTURAL, so any lower-case word must be caught, never only the words a list names. The
+        #   words are NEUTRAL, chosen for no lane; the second only BEGINS with the excepted segment, so the exception must end at its `-`.
+        ("p-cfg-any", "config lives in ~/.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        ("p-cfg-prefix", "config lives in /Users/x/.claude-" + "bench" + "mark" + "-EXAMPLE/projects/x.jsonl"),
         # The bus-citation arm needs A line number, never THAT line number --
         # the anchor below is synthetic for the same reason as ee5a84a's.
         ("p-bus", "as minuted at " + _BUS.replace(chr(92), "") + ":99999"),
@@ -1079,6 +1083,10 @@ def _self_test_inner() -> int:
         ("cut-c-noparent", "the ratio is " + "saltbench-" + "s"),
         ("cut-c-cfgdir", "settings live in ~/.claude"),
         ("cut-c-cfgfile", "see ~/.claude-code"),
+        # DESK AKY (d), the two compliant shapes the structural rule must keep passing: the public benchmark's cell config dir (the one
+        #   excepted segment) and a plugin manifest path (no `-` after the word).
+        ("c-cfg-bench", "the S2-Rust cell runs on ~/.claude-" + "bench" + "-rust"),
+        ("c-cfg-plugin", "the manifest is .claude-" + "plugin" + "/plugin.json"),
         ("cut-c-mark-public", "the clone at /Users/x/projects/claude/salt" + chr(0x2026)),
         ("cut-c-mark-ticks", "see `/Users/x/projects/claude/saltbench`"),
         ("cut-c-mark-paren", "(the dirs are under projects/claude/seats)"),

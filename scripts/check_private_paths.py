@@ -253,7 +253,12 @@ _FAMILY_RE = [f + r"(?:-[A-Za-z0-9_.]+)*" for f in _FAMILY]
 #   segment is KEPT: history still carries it and a scrub gate must see the past too.
 #   ⛔ Assembled from parts, like every other root here: this file must not match its own patterns.
 _CFG_SEGS = ["acc" + "ount", "ac" + "ct", _SEAT]
-_CFGDIR = r"\.claude-(?:" + "|".join(_CFG_SEGS) + r")-[A-Za-z0-9_-]+"
+# ⛔ DESK AKY (d), ruled 2026-12-17: THE SEGMENT IS STRUCTURAL, any lower-case word, `bench` excepted (the public benchmark's own
+#   cell config dir, public since September). A list names only the segments someone thought of, so a segment born later passed this
+#   gate and no list can be complete without writing a private word into a public tree. `_CFG_SEGS` above is kept for the plants' note
+#   below; each of its words is lower-case and still caught. KNOWN LIMITS: a segment holding a digit or a capital passes, and the cut
+#   pattern `_CUT_CFG` still lists the account forms only.
+_CFGDIR = r"\.claude-(?!bench-)[a-z]+-[A-Za-z0-9_-]+"
 _KIT_RE = "Documents" + r"[/" + chr(92)*2 + r"]+" + _SEAT   # separator-agnostic
 _KIT = "Documents/" + _SEAT                                      # display form only
 _BUS = "FLEET" + r"\.md"

@@ -3,6 +3,8 @@
 #   kent's MED on row 295: no case drove master) by the default branch's NAME: every case runs as scenario("main") and as
 #   scenario("master"). Only branch-name literals, labels and main() differ from a20fccdc's lines 2 on; saltbench's own copy takes
 #   the same change in its row 300, beside prose-lean cases this repo's workflow does not have. Each #NNN below is a saltbench PR.
+#   Row 329 (2026-12-22): then the changes of saltbench #548 (it never writes in the caller's repository) and #556 (a branch
+#   fast-forwarded onto the default branch), merged over the lines above.
 #
 """push_range_test.py -- drive the "scan the pushed delta" steps of .github/workflows/scrub.yml on scratch repos.
 
@@ -34,12 +36,18 @@ On the FIRST arm --fork-point still passed every case, because each merge-in cas
 after the merge (m1 <- m2 before the run), where the merge-base is m1, not the tip, and only that case tells the two apart.
 
 Not driven, declared: a push that merges main in AND adds a branch commit in the same push; a merge of a sibling branch that had merged
-main (his note 3 on #532); a branch fast-forwarded to the main tip, which re-scans mainline commits; refs/remotes/origin/<default>
+main (his note 3 on #532); refs/remotes/origin/<default>
 absent on the runner, where the step takes BEFORE..HEAD with its ordinary log line (his note 4; the real actions/checkout ref state is
 not driven by anyone); the prose-lean job's `--base origin/<base_ref>` (scrub.yml, the same name shape, outside these two steps).
 
+ROW 329 (the twin of the pre-push hook's fast-forward case): a branch whose new tip is ALREADY ON the default branch (fast-forwarded along
+it, or cut at one of its commits) adds no commit to the forge, and its range was the mainline's own commits again. Such a push is
+scanned for its NAME only, so every case below also asks that `--ref <the branch>` was called. The default branch's own push is always
+scanned, and so is a run that does not say which ref it is for.
+
 usage: python3 scripts/push_range_test.py [workflow]   (rc 0 all pass, 1 a case failed, 2 the blocks could not be found)
 """
+import hashlib
 import os, re, shutil, subprocess, sys, tempfile
 
 WF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "scrub.yml")
@@ -119,9 +127,11 @@ def scenario(D):
         R0 = git(w, "commit-tree", git(w, "hash-object", "-t", "tree", "-w", "--stdin", inp=""), "-m", "r0")
         Z = "0" * 40
         T, B = "tag", "branch"
+        MAIN = f"refs/heads/{D}"
         cases = [
             # (label, HEAD to check out, BEFORE, the range every check_* call must receive ("-": none, and the step exits 1),
-            #  a decoy ref NAMED origin/main: None, or (tag|branch, the commit it names))
+            #  a decoy ref NAMED origin/main: None, or (tag|branch, the commit it names),
+            #  the pushed ref, GITHUB_REF: refs/heads/feat when the case names none; None: unset). Range "none": no range scan, and rc 0.
             ("ordinary push on a branch", f2, f1, f"{f1}..HEAD", None),
             ("a new branch (before-sha zeros)", f2, Z, f"{c1}..HEAD", None),
             ("a before-sha that is not in the repo", f2, "1" * 40, f"{c1}..HEAD", None),
@@ -129,8 +139,13 @@ def scenario(D):
             ("a no-op push (before == HEAD)", f2, f2, f"{c1}..HEAD", None),
             ("⭐ a push that MERGES the mainline in (row 280)", M, f2, f"{m1}..HEAD", None),
             ("the push after that merge (control: the before-sha again)", f3, M, f"{M}..HEAD", None),
-            ("an ordinary push to the default branch (control)", m1, c1, f"{c1}..HEAD", None),
-            ("a rewritten default branch (the declared tip-only fallback)", m1, "1" * 40, "HEAD~1..HEAD", None),
+            ("an ordinary push to the default branch (control)", m1, c1, f"{c1}..HEAD", None, MAIN),
+            ("a rewritten default branch (the declared tip-only fallback)", m1, "1" * 40, "HEAD~1..HEAD", None, MAIN),
+            # row 329: the new tip is on the default branch. The branch adds no commit; the default branch's own push is read as before.
+            ("⭐ a branch fast-forwarded to the default branch's tip (row 329)", m1, c1, "none", None),
+            ("⭐ a new branch cut at the default branch's tip (row 329)", m1, Z, "none", None),
+            ("the same push in a run that names no ref: read, not skipped (row 329)", m1, c1, f"{c1}..HEAD", None, None),
+            ("a branch whose name ENDS in the default branch's, fast-forwarded (row 329)", m1, c1, "none", None, f"refs/heads/feat/{D}"),
             # row 289 (1): a tag NAMED origin/main on f1, the first commit of a push that adds f1 and f2 over c1. Want BEFORE..HEAD.
             ("⭐ a tag named origin/main on the push's first new commit (row 289)", f2, c1, f"{c1}..HEAD", (T, f1)),
             # row 289 F1: the second arm, reached by a before-sha that is zeros or empty, with the same decoys (kent's K2 K3 K4 K5 K8).
@@ -145,22 +160,29 @@ def scenario(D):
         ]
         fails = 0
 
-        def run(label, head, before, want, decoy):
+        def run(label, head, before, want, decoy, ref="refs/heads/feat"):
             git(w, "checkout", "-q", "--detach", head)
             if decoy: git(w, decoy[0], f"origin/{D}", decoy[1])
-            got = []
+            got, names = [], []
+            short = (ref or "refs/heads/feat")[len("refs/heads/"):]
             for n, b in enumerate(bs):
                 log = os.path.join(td, f"py-{n}.log")
                 if os.path.exists(log): os.remove(log)
-                e = dict(os.environ, BEFORE=before, PYLOG=log, PATH=stub + ":" + os.environ["PATH"], GITHUB_REF_NAME="feat")
-                e.pop("GITHUB_HEAD_REF", None)
+                e = dict(os.environ, BEFORE=before, PYLOG=log, PATH=stub + ":" + os.environ["PATH"], GITHUB_REF_NAME=short)
+                e.pop("GITHUB_HEAD_REF", None); e.pop("GITHUB_REF", None)
+                if ref: e["GITHUB_REF"] = ref
+                # row 292: a child bash sources $BASH_ENV (on this box ~/.bashrc, which puts /opt/homebrew/bin ahead of the stub), so a
+                #   scanner that exists there ran FOR REAL; `python` passed only because Homebrew has none. The runner's shell has neither.
+                e.pop("BASH_ENV", None); e.pop("ENV", None)
                 r = subprocess.run(["bash", "-e", "-c", b], cwd=w, env=e, capture_output=True, text=True)
-                rs = sorted(set(re.findall(r"--range (\S+)", open(log).read()))) if os.path.exists(log) else []
+                calls = open(log).read() if os.path.exists(log) else ""
+                rs = sorted(set(re.findall(r"--range (\S+)", calls))); names += re.findall(r"--ref (\S+)", calls)
                 got.append(f"rc{r.returncode}:{','.join(rs) or '-'}")
             if decoy: git(w, decoy[0], "-d" if decoy[0] == T else "-D", f"origin/{D}")
-            want_s = "rc1:-" if want == "-" else f"rc0:{want}"
-            ok = all(g == want_s for g in got)
-            print(f"  {'PASS' if ok else 'FAIL'} [{D}] {label}: want [{want_s}] got {got}")
+            want_s = {"-": "rc1:-", "none": "rc0:-"}.get(want, f"rc0:{want}")
+            want_n = [] if want == "-" else [short]   # row 329: the branch's name is asked whatever the range is; one step asks it
+            ok = all(g == want_s for g in got) and names == want_n
+            print(f"  {'PASS' if ok else 'FAIL'} [{D}] {label}: want [{want_s}] got {got}" + ("" if names == want_n else f"; the name asked: {names}, want {want_n}"))
             return not ok
 
         def fixture(tip, phase):
@@ -186,6 +208,8 @@ def scenario(D):
             ("⭐ a push that merges the mainline in, main moved on before the run (row 289)", M, f2, f"{m1}..HEAD", None),
             ("the push after that merge, main moved on (control)", f3, M, f"{M}..HEAD", None),
             ("a new branch, main moved on (control)", f2, Z, f"{c1}..HEAD", None),
+            ("⭐ a branch fast-forwarded to a commit under the default branch's tip (row 329)", m1, c1, "none", None),
+            ("the default branch's own push, moved on again before the run (control, row 329)", m1, c1, f"{c1}..HEAD", None, MAIN),
         ]
         for c in moved:
             fails += run(*c)
@@ -202,10 +226,61 @@ def scenario(D):
 
 
 
+def digest(d):
+    """every file under d, by path and bytes"""
+    h = hashlib.sha256()
+    for root, ds, fs in os.walk(d):
+        ds.sort()
+        for f in sorted(fs):
+            q = os.path.join(root, f); h.update(os.path.relpath(q, d).encode() + b"\0")
+            with open(q, "rb") as fh:
+                h.update(fh.read())
+    return h.hexdigest()
+
+
 def main():
     # row 297 (kent's MED on row 295): the workflow names no branch (DEF comes from the event), so every case runs for both names a
     #   default branch has in this fleet; a range test written against "main" alone passed a workflow that hardcoded it.
-    rcs = [scenario(D) for D in ("main", "master")]
+    # row 318: git hands a hook GIT_DIR and GIT_INDEX_FILE, and any caller can export them; a git call here that inherits them builds these
+    #   scratch repositories inside the CALLER's. So a repository is planted under those two names, and it must not change.
+    #   The victim's own build could write there as well, so a second repository, `outer`, stands under the two names while it is built.
+    td = tempfile.mkdtemp(prefix="push-range-victim-")
+    try:
+        return planted(td)
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+
+def build(d, env):
+    for a in (["init", "-q", d], ["-C", d, "-c", "user.name=v", "-c", "user.email=v@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=" + os.devnull,
+                                 "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "--allow-empty", "-m", "the victim's only commit"]):
+        subprocess.run(["git", *a], check=True, env=env, stdout=subprocess.DEVNULL)
+    return digest(d)
+
+
+def planted(td):
+    o, v = os.path.join(td, "outer"), os.path.join(td, "v")
+    outer = build(o, {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "SYSTEMROOT") if k in os.environ})   # nothing of the caller's but these
+    os.environ.update(GIT_DIR=os.path.join(o, ".git"), GIT_INDEX_FILE=os.path.join(o, ".git", "index"))
+    try:
+        before = build(v, {k: x for k, x in os.environ.items() if not k.startswith("GIT_")})
+    except (subprocess.CalledProcessError, OSError) as e:
+        print("FAIL: the victim could not be built under a caller's GIT_DIR:", e)
+        return 1
+    if digest(o) != outer or not os.path.isdir(os.path.join(v, ".git")):
+        print("FAIL: building the victim WROTE to the repository the caller's GIT_DIR named")
+        return 1
+    os.environ.update(GIT_DIR=os.path.join(v, ".git"), GIT_INDEX_FILE=os.path.join(v, ".git", "index"))
+    for k in [k for k in os.environ if k.startswith("GIT_")]:   # THE DROP: every case below sets the GIT_* it needs itself
+        del os.environ[k]
+    try:
+        rcs = [scenario(D) for D in ("main", "master")]
+    except subprocess.CalledProcessError as e:
+        print("FAIL: a git call of a case failed under a caller's GIT_DIR:", e); rcs = [1]
+    if digest(v) != before:
+        print("FAIL: this test WROTE to the repository the caller's GIT_DIR named (the planted victim changed)"); rcs.append(1)
+    else:
+        print("push_range_test: the repository planted in GIT_DIR and GIT_INDEX_FILE is unchanged")
     return 2 if 2 in rcs else (1 if 1 in rcs else 0)
 
 if __name__ == "__main__":

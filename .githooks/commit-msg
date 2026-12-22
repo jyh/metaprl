@@ -37,7 +37,7 @@ if [ -f "$ROOT/$GATE" ]; then
 else
   # A branch cut before the gate landed still has it in reach. The patterns
   # still have exactly one source; this is a read of the same file.
-  for cand in origin/HEAD origin/main origin/master; do
+  for cand in refs/remotes/origin/HEAD refs/remotes/origin/main refs/remotes/origin/master; do
     if git cat-file -e "${cand}:${GATE}" 2>/dev/null; then
       GATE_TMP=$(mktemp) && git show "${cand}:${GATE}" > "$GATE_TMP" 2>/dev/null && GATE_RUN="$GATE_TMP"
       break

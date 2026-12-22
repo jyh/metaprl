@@ -255,13 +255,14 @@ _FAMILY_RE = [f + r"(?:-[A-Za-z0-9_.]+)*" for f in _FAMILY]
 _CFG_SEGS = ["acc" + "ount", "ac" + "ct", _SEAT]
 # ⛔ DESK AKY (d), ruled 2026-12-17: THE SEGMENT IS STRUCTURAL, any lower-case word, `bench` excepted (the public benchmark's own
 #   cell config dir, public since September). A list names only the segments someone thought of, so a segment born later passed this
-#   gate and no list can be complete without writing a private word into a public tree. `_CFG_SEGS` above is kept for the plants' note
-#   below; each of its words is lower-case and still caught. KNOWN LIMITS: a segment holding a digit, a capital, `_` or `.` passes,
-#   and the cut pattern `_CUT_CFG` still lists the account forms only. THE FOLLOW-UP (kent's #1006 read, MED-1): `(?<!anthropic)`, so a
-#   public Bedrock model id (`us.anthropic.claude-<family>-...`) passes; the exception is that word exactly (arm p-cfg-topic). Other
+#   gate and no list can be complete without writing a private word into a public tree. `_CFG_SEGS` above is the second half of
+#   the pattern: its words are refused whatever stands before them. KNOWN LIMITS: a segment holding a digit, a capital, `_` or `.` passes,
+#   and the cut pattern `_CUT_CFG`, in the copies that have one, still lists the account forms only. THE FOLLOW-UP (kent's #1006 read, MED-1): not after the word `anthropic`, so a
+#   public Bedrock model id (`us.anthropic.claude-<family>-...`) passes. THE WORD WHOLE: a letter, digit, `_` or `-` before it makes it another word
+#   (arms p-cfg-phil and p-cfg-hyphen; until 2026-12-21 any word that ended so passed). Other
 #   ordinary names of the same shape (a third-party tool's home dir, a CSS class) are refused too: reword or except one when met,
 #   never list them in advance.
-_CFGDIR = r"(?<!anthropic)\.claude-(?!bench-)[a-z]+-[A-Za-z0-9_-]+"
+_CFGDIR = (r"(?:(?<!(?<![A-Za-z0-9_-])anthropic)\.claude-(?!bench-)[a-z]+|\.claude-(?:" + "|".join(_CFG_SEGS) + r"))-[A-Za-z0-9_-]+")
 _KIT_RE = "Documents" + r"[/" + chr(92)*2 + r"]+" + _SEAT   # separator-agnostic
 _KIT = "Documents/" + _SEAT                                      # display form only
 _BUS = "FLEET" + r"\.md"
@@ -1481,8 +1482,9 @@ def _self_test_inner() -> int:
         failures.append("an empty excerpt prints identity+shape alone, never a blank")
 
     # 8b. A PATH IS READ ONCE, WHATEVER STAGES THE INDEX HOLDS. In the middle of a conflicted merge `git ls-files` names the
-    #     path once for each stage, and the working file was read that many times: every accepted line in it then stood
-    #     two or three times and the ratchet called the extra standings new. Driven on a real conflicted merge.
+    #     path once for each stage, and the working file was read that many times: every line in it then stood two or three times.
+    #     A copy of this gate that COUNTS its baseline rows called the extra ones new and refused the merge (x86lean's); one that tests membership
+    #     printed a count too high. Driven on a real conflicted merge.
     #     A line that truly stands twice in the file must still count twice: it is the PATH that is taken once, not the row.
     tmp8 = tempfile.mkdtemp(prefix="x86lean-ppstage-selftest-")
     here8 = os.getcwd()

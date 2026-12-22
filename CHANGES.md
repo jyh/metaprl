@@ -1276,12 +1276,14 @@ changes make it build and run on a current OCaml again, without changing what
 the theories say.
 
 **What tests this release.** The proof census (`editor/ml/tests/proof_census.sh`,
-below) is its test: on every push it builds every theory in `THEORIES_ALL`
-and replays its stored proofs (264 modules, 5,191 rule statuses) against
-libmojave's master, on OCaml 4.14.4 and 5.4.1, and the Windows workflow does
-the same with MinGW. There are no unit tests of the refiner or of `mllib` yet;
-they are planned after libmojave's test coverage. The gaps are listed under
-"Known not to work" below.
+below) is its test: on every push, CI on Linux builds every theory in
+`THEORIES_ALL` and replays its stored proofs (264 modules, 5,191 rule statuses)
+against libmojave's master, on OCaml 4.14.4 and 5.4.1. The Windows workflow
+(MinGW) does the same every week, and by hand with its `census` input; on a
+push to `master` it builds the default configuration only, without the census.
+There are no unit tests of the refiner or of `mllib` yet; they are planned
+after libmojave's test coverage. The gaps are listed under "Known not to work"
+below.
 
 ### Building
 
@@ -1305,8 +1307,9 @@ they are planned after libmojave's test coverage. The gaps are listed under
   install rule (#38) and stays one `THEORYPATH` entry (#33).
 - Windows with MinGW (#34, #41): the default configuration builds on both
   OCaml versions with ocaml-omake's master branch (OMake 0.10.7 does not build
-  there), measured by a manual workflow, `.github/workflows/windows.yml`, that
-  does not run on pushes. After the build it runs the two shell tests
+  there), measured by manual runs of `.github/workflows/windows.yml`, which
+  also runs on every push to `master` (OCaml 5.4.1 only) and every week (both
+  versions). After the build it runs the two shell tests
   (`toploop_minus.sh`, `old_labels.sh`) through the Windows launcher
   `editor/ml/mp.bat`, and both pass on both OCaml versions (#43). With its
   `census` input it builds every theory and runs the proof census, which

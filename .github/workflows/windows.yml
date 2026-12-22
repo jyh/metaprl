@@ -2,7 +2,7 @@ name: Windows
 
 # Builds MetaPRL on Windows (setup-ocaml) with libmojave's master inside the
 # tree, runs the shell tests through mp.bat, and optionally the proof census.
-# WHEN (decided 2026-10-28, STATUS-mojave row 54; re-read 2026-11-28):
+# WHEN (decided 2026-10-28; re-read 2026-11-28):
 # - every push to master: MinGW, OCaml 5.4.1, the default configuration; a
 #   failure turns the run red (MinGW passes since #41/#43);
 # - weekly (Monday 06:00 UTC): MinGW on both OCaml versions, THEORIES = all,
@@ -32,7 +32,8 @@ name: Windows
 #   in bytecode and, with the native input, in native code (run 40807321856).
 # - MSVC: on 5.4.1 omake does not build (MSVC rejects the OCaml headers'
 #   C11 atomics) on 0.10.7 or master; on 4.14.4 omake builds but camlp5
-#   does not install (conf-pkg-config's shim finds no cygpath.exe).
+#   does not install (conf-pkg-config's shim finds no cygpath.exe). Both legs
+#   failed the same way when last run, 2026-11-19 (run 44460088766).
 on:
   push:
     branches: [master]

@@ -253,7 +253,16 @@ _FAMILY_RE = [f + r"(?:-[A-Za-z0-9_.]+)*" for f in _FAMILY]
 #   segment is KEPT: history still carries it and a scrub gate must see the past too.
 #   ⛔ Assembled from parts, like every other root here: this file must not match its own patterns.
 _CFG_SEGS = ["acc" + "ount", "ac" + "ct", _SEAT]
-_CFGDIR = r"\.claude-(?:" + "|".join(_CFG_SEGS) + r")-[A-Za-z0-9_-]+"
+# ⛔ DESK AKY (d), ruled 2026-12-17: THE SEGMENT IS STRUCTURAL, any lower-case word, `bench` excepted (the public benchmark's own
+#   cell config dir, public since September). A list names only the segments someone thought of, so a segment born later passed this
+#   gate and no list can be complete without writing a private word into a public tree. `_CFG_SEGS` above is the second half of
+#   the pattern: its words are refused whatever stands before them. KNOWN LIMITS: a segment holding a digit, a capital, `_` or `.` passes,
+#   and the cut pattern `_CUT_CFG`, in the copies that have one, still lists the account forms only. THE FOLLOW-UP (kent's #1006 read, MED-1): not after the word `anthropic`, so a
+#   public Bedrock model id (`us.anthropic.claude-<family>-...`) passes. THE WORD WHOLE: a letter, digit, `_` or `-` before it makes it another word
+#   (arms p-cfg-phil and p-cfg-hyphen; until 2026-12-21 any word that ended so passed). Other
+#   ordinary names of the same shape (a third-party tool's home dir, a CSS class) are refused too: reword or except one when met,
+#   never list them in advance.
+_CFGDIR = (r"(?:(?<!(?<![A-Za-z0-9_-])anthropic)\.claude-(?!bench-)[a-z]+|\.claude-(?:" + "|".join(_CFG_SEGS) + r"))-[A-Za-z0-9_-]+")
 _KIT_RE = "Documents" + r"[/" + chr(92)*2 + r"]+" + _SEAT   # separator-agnostic
 _KIT = "Documents/" + _SEAT                                      # display form only
 _BUS = "FLEET" + r"\.md"
@@ -909,6 +918,22 @@ def _self_test_inner() -> int:
         ("p-cfg", "config lives in ~/.claude-" + "ac" + "count" + "-EXAMPLE/settings.json"),
         ("p-cfg-short", "config lives in ~/.claude-" + "a" + "cct" + "-EXAMPLE/settings.json"),
         ("p-cfg-old", "config lives in ~/.claude-" + "se" + "at" + "-EXAMPLE/settings.json"),
+        # DESK AKY (d): the segment is STRUCTURAL, so any lower-case word must be caught, never only the words a list names. The
+        #   words are NEUTRAL, chosen for no lane; the second only BEGINS with the excepted segment, so the exception must end at its `-`.
+        ("p-cfg-any", "config lives in ~/.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        ("p-cfg-prefix", "config lives in /Users/x/.claude-" + "bench" + "mark" + "-EXAMPLE/projects/x.jsonl"),
+        # The follow-up (kent's #1006 read, MED-1 and LOW-2): the Bedrock exception is `anthropic` exactly, so a dir name merely
+        #   ENDING in letters is still caught; and the segment has no length bound, one letter or thirteen.
+        ("p-cfg-topic", "config lives in ~/topic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        # A word that only ENDS in the excepted one is not it, and a listed segment is caught whatever stands before it (a non-author read of
+        #   saltbench #539, 2026-12-21: all five passed, and the three with a listed segment were caught before the exception was added).
+        ("p-cfg-phil", "config lives in ~/phil" + "anthropic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        ("p-cfg-phil-listed", "config lives in ~/phil" + "anthropic.claude-" + "ac" + "count" + "-EXAMPLE/settings.json"),
+        ("p-cfg-hyphen", "config lives in ~/my-anthropic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        ("p-cfg-word-listed", "config lives in ~/anthropic.claude-" + "ac" + "count" + "-EXAMPLE/settings.json"),
+        ("p-cfg-word-short", "config lives in ~/anthropic.claude-" + "a" + "cct" + "-EXAMPLE/settings.json"),
+        ("p-cfg-one", "config lives in ~/.claude-" + "q" + "-EXAMPLE/settings.json"),
+        ("p-cfg-long", "config lives in ~/.claude-" + "constel" + "lation" + "-EXAMPLE/settings.json"),
         # The bus-citation arm needs A line number, never THAT line number --
         # the anchor below is synthetic for the same reason as ee5a84a's.
         ("p-bus", "as minuted at " + _BUS.replace(chr(92), "") + ":99999"),
@@ -1081,6 +1106,13 @@ def _self_test_inner() -> int:
         ("cut-c-noparent", "the ratio is " + "saltbench-" + "s"),
         ("cut-c-cfgdir", "settings live in ~/.claude"),
         ("cut-c-cfgfile", "see ~/.claude-code"),
+        # DESK AKY (d), the two compliant shapes the structural rule must keep passing: the public benchmark's cell config dir (the one
+        #   excepted segment) and a plugin manifest path (no `-` after the word).
+        ("c-cfg-bench", "the S2-Rust cell runs on ~/.claude-" + "bench" + "-rust"),
+        ("c-cfg-plugin", "the manifest is .claude-" + "plugin" + "/plugin.json"),
+        # The follow-up (kent's #1006 read, MED-1): a public Bedrock model id names `anthropic.claude-<family>-...`, any region prefix.
+        ("c-cfg-bedrock", "the model id is us.anthropic.claude-" + "son" + "net" + "-4-5-v1:0"),
+        ("c-cfg-bedrock-bare", "the model id is anthropic.claude-" + "hai" + "ku" + "-4-5-v1:0"),
         ("cut-c-mark-public", "the clone at /Users/x/projects/claude/salt" + chr(0x2026)),
         ("cut-c-mark-ticks", "see `/Users/x/projects/claude/saltbench`"),
         ("cut-c-mark-paren", "(the dirs are under projects/claude/seats)"),
@@ -1460,6 +1492,47 @@ def _self_test_inner() -> int:
         failures.append("the digest line must carry the withheld text's length")
     if len(finding_lines([("x", "w", "")])) != 1:
         failures.append("an empty excerpt prints identity+shape alone, never a blank")
+
+    # 8b. A PATH IS READ ONCE, WHATEVER STAGES THE INDEX HOLDS. In the middle of a conflicted merge `git ls-files` names the
+    #     path once for each stage, and the working file was read that many times: every line in it then stood two or three times.
+    #     A copy of this gate that COUNTS its baseline rows called the extra ones new and refused the merge (x86lean's); one that tests membership
+    #     printed a count too high. Driven on a real conflicted merge.
+    #     A line that truly stands twice in the file must still count twice: it is the PATH that is taken once, not the row.
+    tmp8 = tempfile.mkdtemp(prefix="x86lean-ppstage-selftest-")
+    here8 = os.getcwd()
+    try:
+        def s8(*a):
+            return subprocess.run(["git", "-C", tmp8, *a], capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+        def w8(name, text):
+            with open(os.path.join(tmp8, name), "w", encoding="utf-8", newline="") as fh:
+                fh.write(text)
+        s8("init", "-q", "-b", "trunk")
+        s8("config", "user.email", "selftest@example.invalid")
+        s8("config", "user.name", "selftest")
+        s8("config", "commit.gpgsign", "false")
+        w8("both.md", "base\n")
+        w8("calm.md", "calm\n")
+        s8("add", "-A"); s8("commit", "-qm", "base")
+        s8("checkout", "-qb", "side")
+        w8("both.md", "side\n")
+        s8("commit", "-qam", "side")
+        s8("checkout", "-q", "trunk")
+        w8("both.md", "trunk\n")
+        s8("commit", "-qam", "trunk")
+        s8("merge", "-q", "side")
+        w8("both.md", "once\ntwice\ntwice\n")
+        stages = s8("ls-files", "-z").stdout.split("\0").count("both.md")
+        if stages != 3:
+            failures.append(f"tree_rows selftest: the fixture must hold a conflicted path in 3 stages (it holds {stages})")
+        os.chdir(tmp8)
+        got = sorted(tree_rows())
+        if got != [("both.md", "once"), ("both.md", "twice"), ("both.md", "twice"), ("calm.md", "calm")]:
+            failures.append("tree_rows must read a conflicted path ONCE and keep a line's own standings "
+                            f"(rows read: {got})")
+    finally:
+        os.chdir(here8)
+        shutil.rmtree(tmp8, ignore_errors=True)
 
     # 9. THE HISTORY RATCHET, DRIVEN ON A REAL THROWAWAY REPOSITORY -- and the
     #    two arms that matter are DIFFERENTIAL: they assert that the two-dot
@@ -1910,7 +1983,8 @@ def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
         # Windows: the cwd is on another drive (a self-test scratch repo under C:\\ beside a checkout on D:\\), so this
         #   file cannot be in the scanned tree and there is nothing to exclude (systems, 2026-10-17, measured on jas #503).
         own = None
-    for path in out.split("\0"):
+    # each path ONCE: a conflicted index names it once per stage
+    for path in dict.fromkeys(out.split("\0")):
         if not path or (exclude_self and path == own):
             continue
         try:

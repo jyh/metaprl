@@ -82,17 +82,18 @@ On every push to `master` that workflow builds the default configuration on
 OCaml 5.4.1 and runs the unit tests and its shell tests. Every week, on both
 OCaml versions, it also builds every theory in `THEORIES_ALL` and runs the
 proof census against the Linux expected file; the run of 2026-12-21 matched.
-MSVC does not build (measured 2026-10-28): OMake does not build on OCaml 5.4.1
+MSVC does not build (last tried 2026-11-19): OMake does not build on OCaml 5.4.1
 there, and camlp5 does not install on 4.14.4.
 
 ### Why OMake, not dune
 
 MetaPRL stays on OMake. A port to dune was priced at about 30 to 37
 engineer-days (the build generates code, runs its own filter over every theory
-and writes proof archives), and OMake already builds the tree and runs the
-proof census on Linux and Windows. Two things would reopen the question: if
-OMake stops building from opam on a supported OCaml, or if an opam release of
-MetaPRL is decided.
+and writes proof archives), and OMake already builds the tree on Linux and
+Windows. The proof census is not part of that build: it is a shell script,
+`editor/ml/tests/proof_census.sh`, that CI runs after it. Two things would
+reopen the question: if OMake stops building from opam on a supported OCaml, or
+if an opam release of MetaPRL is decided.
 
 ### The Nuprl-5 library link
 

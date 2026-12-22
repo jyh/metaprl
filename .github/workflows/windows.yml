@@ -234,9 +234,9 @@ jobs:
         if: always()
         working-directory: metaprl
         run: timeout 900 opam exec -- sh editor/ml/tests/install_space.sh
-      # With the census input: every stored proof, compared with the file the
-      # Linux proofs job checks. A difference is a finding to name.
-      - name: replay every stored proof (editor/ml/tests/proof_census.sh)
+      # With the census input: the proofs that the Linux proofs job replays,
+      # compared with the same file. A difference is a finding to name.
+      - name: proof census (editor/ml/tests/proof_census.sh)
         if: ${{ always() && env.CENSUS == 'true' }}
         working-directory: metaprl
         run: |

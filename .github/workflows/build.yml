@@ -10,10 +10,10 @@ name: Build
 # itt/core, COMPILATION_MODE = mixed, so the shell is bytecode); SSL off.
 # A manual run can choose the refiner's sequent sets (SEQ_SET, mk/defaults:
 # Lm_array). The weekly run (Monday 07:00 UTC, an hour after the Windows
-# census) replays every stored proof with SEQ_SET = Lm_splay and skips the
+# census) runs the proof census with SEQ_SET = Lm_splay and skips the
 # build job, so libmojave's Lm_splay_linear_set stays exercised end to end
 # (its defects fixed in libmojave #46 and #56 were found this way). The
-# second weekly run (Tuesday 07:00 UTC) replays every stored proof with
+# second weekly run (Tuesday 07:00 UTC) runs the proof census with
 # TERMS = both: every term operation runs in both term implementations
 # (term_std and term_ds) and any disagreement fails the census, even one
 # that changes no status (proof_census.sh). The two weekly runs change one
@@ -129,13 +129,13 @@ jobs:
           if [ -s "$RUNNER_TEMP/status.txt" ]; then cat "$RUNNER_TEMP/status.txt"; echo "FAIL: the build left untracked or modified files"; exit 1; fi
 
   proofs:
-    # Builds every theory in THEORIES_ALL (native) and replays every stored
-    # proof, comparing each rule's status and rule-box count with
-    # editor/ml/tests/proof_census.expected, on the same exact OCaml
+    # Builds every theory in THEORIES_ALL (native) and replays the proofs of
+    # the modules that editor/ml/tests/proof_census.expected names, comparing
+    # each rule's status and rule-box count with it, on the same exact OCaml
     # versions as the build job: a proof whose replay depends on the
     # compiler (hash or table order inside a tactic) shows as a difference
     # between the two legs.
-    name: replay every stored proof (OCaml ${{ matrix.ocaml }}, THEORIES = all, TERMS = ${{ inputs.terms || (github.event.schedule == '0 7 * * 2' && 'both') || 'ds' }})
+    name: proof census (OCaml ${{ matrix.ocaml }}, THEORIES = all, TERMS = ${{ inputs.terms || (github.event.schedule == '0 7 * * 2' && 'both') || 'ds' }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -170,7 +170,7 @@ jobs:
       - name: build
         working-directory: metaprl
         run: opam exec -- omake -k -j4 --no--progress
-      - name: replay every stored proof (editor/ml/tests/proof_census.sh)
+      - name: proof census (editor/ml/tests/proof_census.sh)
         working-directory: metaprl
         run: opam exec -- sh editor/ml/tests/proof_census.sh
       - name: no rule depends on itself in the grounded check (editor/ml/tests/no_self_dependency.sh)

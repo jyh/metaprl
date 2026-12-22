@@ -1,7 +1,8 @@
 #!/bin/sh
-# Replay every stored proof and compare each rule's status with
-# proof_census.expected. A change that breaks a stored proof, or drops one,
-# shows as a diff. Needs mp built with THEORIES = all.
+# Replay the proofs of the modules that proof_census.expected names and compare
+# each rule's status with that file. A change that breaks one of these proofs,
+# or drops one, shows as a diff. A stored proof (.prla) of any other module is
+# not replayed. Needs mp built with THEORIES = all.
 #
 # Each expected line is "module rule status", where status is "primitive",
 # "complete N" or "incomplete N" (N = rule boxes; 0 means no stored proof).

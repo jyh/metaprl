@@ -1277,7 +1277,7 @@ the theories say.
 
 **What tests this release.** The proof census (`editor/ml/tests/proof_census.sh`,
 below) is its test: on every push it builds every theory in `THEORIES_ALL`
-and replays every stored proof (264 modules, 5,191 rule statuses) against
+and replays its stored proofs (264 modules, 5,191 rule statuses) against
 libmojave's master, on OCaml 4.14.4 and 5.4.1, and the Windows workflow does
 the same with MinGW. There are no unit tests of the refiner or of `mllib` yet;
 they are planned after libmojave's test coverage. The gaps are listed under
@@ -1341,10 +1341,11 @@ they are planned after libmojave's test coverage. The gaps are listed under
 ### Tests
 
 - `editor/ml/tests/old_labels.sh` (#23) and `toploop_minus.sh` (#18).
-- `editor/ml/tests/proof_census.sh` (#29) replays every stored proof, one
-  module per `mp` process, and compares each rule's status and rule-box count
-  with `proof_census.expected`. It checks status, not the proofs' content. It
-  fails on an empty expected file or a run with no statuses (#31).
+- `editor/ml/tests/proof_census.sh` (#29) replays the stored proofs of the
+  modules that `proof_census.expected` names, one module per `mp` process, and
+  compares each rule's status and rule-box count with that file. It checks
+  status, not the proofs' content. It fails on an empty expected file or a run
+  with no statuses (#31).
 - `editor/ml/tests/install_space.sh` (#38) installs to a directory whose name
   contains a space.
 - CI (#25, #29) builds the default configuration on both OCaml versions and

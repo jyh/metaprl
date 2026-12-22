@@ -131,7 +131,7 @@ def scenario(D):
         cases = [
             # (label, HEAD to check out, BEFORE, the range every check_* call must receive ("-": none, and the step exits 1),
             #  a decoy ref NAMED origin/main: None, or (tag|branch, the commit it names),
-            #  the pushed ref, GITHUB_REF: refs/heads/feat when the case names none; None: unset). Range "none": no range scan, and rc 0.
+            #  the pushed ref, GITHUB_REF: refs/heads/feat when the case names none; None: unset; "": set and empty). Range "none": no range scan, and rc 0.
             ("ordinary push on a branch", f2, f1, f"{f1}..HEAD", None),
             ("a new branch (before-sha zeros)", f2, Z, f"{c1}..HEAD", None),
             ("a before-sha that is not in the repo", f2, "1" * 40, f"{c1}..HEAD", None),
@@ -145,6 +145,7 @@ def scenario(D):
             ("⭐ a branch fast-forwarded to the default branch's tip (row 329)", m1, c1, "none", None),
             ("⭐ a new branch cut at the default branch's tip (row 329)", m1, Z, "none", None),
             ("the same push in a run that names no ref: read, not skipped (row 329)", m1, c1, f"{c1}..HEAD", None, None),
+            ("the same push in a run whose ref is EMPTY: read, not skipped (row 329)", m1, c1, f"{c1}..HEAD", None, ""),
             ("a branch whose name ENDS in the default branch's, fast-forwarded (row 329)", m1, c1, "none", None, f"refs/heads/feat/{D}"),
             # row 289 (1): a tag NAMED origin/main on f1, the first commit of a push that adds f1 and f2 over c1. Want BEFORE..HEAD.
             ("⭐ a tag named origin/main on the push's first new commit (row 289)", f2, c1, f"{c1}..HEAD", (T, f1)),
@@ -170,7 +171,7 @@ def scenario(D):
                 if os.path.exists(log): os.remove(log)
                 e = dict(os.environ, BEFORE=before, PYLOG=log, PATH=stub + ":" + os.environ["PATH"], GITHUB_REF_NAME=short)
                 e.pop("GITHUB_HEAD_REF", None); e.pop("GITHUB_REF", None)
-                if ref: e["GITHUB_REF"] = ref
+                if ref is not None: e["GITHUB_REF"] = ref
                 # row 292: a child bash sources $BASH_ENV (on this box ~/.bashrc, which puts /opt/homebrew/bin ahead of the stub), so a
                 #   scanner that exists there ran FOR REAL; `python` passed only because Homebrew has none. The runner's shell has neither.
                 e.pop("BASH_ENV", None); e.pop("ENV", None)
@@ -246,9 +247,35 @@ def main():
     #   The victim's own build could write there as well, so a second repository, `outer`, stands under the two names while it is built.
     td = tempfile.mkdtemp(prefix="push-range-victim-")
     try:
-        return planted(td)
+        return max(planted(td), step_cases(td))
     finally:
         shutil.rmtree(td, ignore_errors=True)
+
+
+def step_cases(td):
+    """ROW 333 (reader-gemini's LOW on x86lean #287): blocks() reads the step it was asked for and no other. A step with no block of its
+    own gives none, so scenario()'s count refuses it (rc 2); it used to hand back the NEXT step's block."""
+    S, N = "      - name: scan the pushed delta\n", "      - name: another step\n        run: |\n          not this one\n"
+    fails, cases = 0, [
+        ("a one-line run, then a step with a block", S + "        run: python one-line.py\n" + N, []),
+        ("a step that only `uses:`, then a step with a block", S + "        uses: some/action@v1\n" + N, []),
+        ("the last step of its job, then a job whose steps stand further left", S + "        run: python one-line.py\n  other:\n    steps:\n" + N.replace("      - ", "    - "), []),
+        ("the last step of the file, with no block", S + "        run: python one-line.py\n", []),
+        ("its own block, under an env and a comment at column 0 (control)",
+         S + "        env:\n          A: b\n# a comment\n\n        run: |\n          one\n            two\n" + N, ["one\n  two"]),
+    ]
+    for label, text, want in cases:
+        p = os.path.join(td, "steps.yml")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("jobs:\n  a:\n    steps:\n" + text)
+        try:
+            got = [b.strip("\n") for b in blocks(p)]
+        except IndexError:
+            got = "IndexError"
+        fails += got != want
+        print(f"  {'PASS' if got == want else 'FAIL'} [steps] {label}: want {want} got {got}")
+    print(f"push_range_test [steps]: {len(cases) - fails} passed, {fails} failed")
+    return 1 if fails else 0
 
 
 def build(d, env):

@@ -36,19 +36,19 @@ omake -j4
 editor/ml/mp -cli    # the MetaPRL shell
 ```
 
-CI builds this on Linux with both OCaml versions and runs the shell tests in
-`editor/ml/tests/`. A second job builds every theory in `THEORIES_ALL` and
-replays every stored proof, comparing each rule's status with
-`editor/ml/tests/proof_census.expected`. At the last update that file records
-5,191 rule statuses in 264 modules: 3,357 rules whose stored proof replays
-complete, 1,265 primitive rules, 532 with no stored proof, and 37 whose stored
+CI builds this on Linux with both OCaml versions, and runs the unit tests and
+the shell tests in `editor/ml/tests/`. A second job builds every theory in
+`THEORIES_ALL` and replays every stored proof, comparing each rule's status
+with `editor/ml/tests/proof_census.expected`. On 2026-12-22 that file recorded
+5,440 rule statuses in 272 modules: 3,612 rules whose stored proof replays
+complete, 1,265 primitive rules, 522 with no stored proof, and 41 whose stored
 proof replays unfinished. It checks status, not the content of the proofs.
 [`CHANGES.md`](./CHANGES.md) lists what changed and what is known not to work.
 
 ### On Windows (MinGW)
 
 MetaPRL also builds and runs on Windows with opam's MinGW toolchain, on both
-OCaml versions. The tested recipe is the manual workflow
+OCaml versions. The tested recipe is the workflow
 [`.github/workflows/windows.yml`](./.github/workflows/windows.yml) (GitHub's
 `windows-latest`); in outline, from opam's Cygwin shell:
 
@@ -63,9 +63,10 @@ cd editor/ml && cmd /c mp.bat   # the MetaPRL shell; mp.bat runs from editor/ml
                                 # (the Windows build is bytecode)
 ```
 
-Run by hand, that workflow builds, runs the two shell tests through
-`mp.bat`, and, with its `census` input, builds every theory and runs the
-proof census, which matches the Linux expected file. MSVC does not build:
+On every push to `master` that workflow builds the default configuration on
+OCaml 5.4.1 and runs the unit tests and its shell tests. Every week, on both
+OCaml versions, it also builds every theory and runs the proof census against
+the Linux expected file; the run of 2026-12-21 matched. MSVC does not build:
 OMake does not build on OCaml 5.4.1 there, and camlp5 does not install on
 4.14.4.
 

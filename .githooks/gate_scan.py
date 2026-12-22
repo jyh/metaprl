@@ -72,7 +72,7 @@ def load_gate(path: str, needs: tuple):
 
 def git(*args: str) -> str:
     return subprocess.run(["git", *args], capture_output=True, text=True,
-                          encoding="utf-8", check=True).stdout
+                          encoding="utf-8", errors="replace", check=True).stdout
 
 
 def show(rows, verb: str) -> None:
@@ -166,9 +166,9 @@ def _identity(header_line: str) -> str:
 
 
 def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
-    """A TAG whose commit origin already has adds no commit to scan; what it adds
-    is the TAG OBJECT, and that carries a message and a tagger line nobody has
-    scanned. Walk the chain (a tag may point at a tag), scan each object's raw
+    """EVERY pushed tag object is read, whether or not origin has its commit: the
+    hook's range arms read commits, and the object carries a name, a message and a
+    tagger line of its own that no commit holds. Walk the chain (a tag may point at a tag), scan each object's raw
     text with the trailer, private-paths and infra-names patterns and its message
     with the subject gate, and name every object scanned. Anything that is not an
     annotated tag, or a chain that does not end at a commit, is 'could not look'.
@@ -198,7 +198,7 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
             print(f"gate_scan: tag object {obj[:10]} read EMPTY -- refusing to call that clean.", file=sys.stderr)
             return 2
         seen.append((obj, raw))
-        nxt = [l.split(None, 1)[1].strip() for l in raw.splitlines() if l.startswith("object ")]
+        nxt = [l.split(None, 1)[1].strip() for l in raw.partition("\n\n")[0].splitlines() if l.startswith("object ")]
         if len(nxt) != 1:
             print(f"gate_scan: tag object {obj[:10]} has no single 'object' header -- refusing.", file=sys.stderr)
             return 2
@@ -234,6 +234,10 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
         bad += [(short, what, ln) for _, what, ln in paths.scan([(short, raw)])]
         if infra is not None:
             bad += [(short, "an infrastructure name", f"line {ln}") for _, ln, _ in infra.scan([(short, raw)])]
+        # The object carries the tag's NAME as well, and it need not be the name of the ref it is pushed to.
+        for name in (l[4:] for l in kept if l.startswith("tag ")):
+            for where, what in subject.subject_scan([(short + " name", name, "subject")]):
+                bad.append((where, what, ""))
         message = raw.split("\n\n", 1)[1] if "\n\n" in raw else ""
         for where, what in subject.subject_scan(subject.message_rows(message, short + " message")):
             bad.append((where, what, ""))
@@ -244,7 +248,7 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
     print(f"gate_scan OK: {len(seen)} tag object(s) -- raw text vs {len(trailers.FORBIDDEN)} trailer shape(s), "
           f"{len(paths.FORBIDDEN)} path shape(s), "
           + ("the infra-name list" if infra is not None else "NO infra-name gate in this repository")
-          + "; message vs the subject gate"
+          + "; name and message vs the subject gate"
           + (f"; {skipped} tagger header(s) equal to the tagged commit's author/committer NOT scanned (already public)"
              if skipped else "")
           + ".")

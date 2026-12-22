@@ -93,10 +93,13 @@ BASELINE_ARG=
 [ -f "$ROOT/$HISTORY_BASELINE" ] && BASELINE_ARG="$ROOT/$HISTORY_BASELINE"
 
 # origin's default branch, for the base of a ref origin does not yet have.
+# row 297 (saltbench #534, kent's F4 on saltbench #533, the class): FULL ref names. The loop named the bare origin/main, which a tag
+#   or local head of that name outranks: the merge-base was then the decoy's commit and it went unscanned (prove_pre_push.sh ARM
+#   FR-loop). `--short` already disambiguated against a tag; the full name needs no such care, and the two arms hand back one spelling.
 default_remote_branch() {
-  d=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)
+  d=$(git symbolic-ref --quiet refs/remotes/origin/HEAD 2>/dev/null)
   if [ -n "${d:-}" ]; then printf '%s\n' "$d"; return 0; fi
-  for b in origin/main origin/master; do
+  for b in refs/remotes/origin/main refs/remotes/origin/master; do
     if git rev-parse --verify --quiet "$b" >/dev/null 2>&1; then
       printf '%s\n' "$b"; return 0
     fi
@@ -201,6 +204,19 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     # refuses "scanned ZERO commits". prove_pre_push.sh ARM 3b drives it.
     RANGE="${remote_sha}..${local_sha}"
     WHY="delta against the remote tip"
+    # row 297 (saltbench #535, row 298 there: the twin of Scrub's row 280): a push that MERGES the default branch into this one.
+    #   remote..local then holds the mainline's own commits, and a line the mainline carries as residue refused a clean branch push
+    #   (prove_pre_push.sh ARM MI). When the merge-base with the default branch is NOT under the remote tip, this push brought the
+    #   mainline in, and what is new is what the branch adds over it. A push to the default branch itself keeps the remote tip (its
+    #   merge-base IS under it).
+    DEF=$(default_remote_branch) || DEF=
+    MB=
+    [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
+    if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ] \
+       && ! git merge-base --is-ancestor "$MB" "$remote_sha" 2>/dev/null; then
+      RANGE="${MB}..${local_sha}"
+      WHY="this push brought $DEF in ($MB is not under the remote tip): what the branch adds over it"
+    fi
   else
     DEF=$(default_remote_branch) || DEF=
     MB=

@@ -1472,6 +1472,46 @@ def _self_test_inner() -> int:
     if len(finding_lines([("x", "w", "")])) != 1:
         failures.append("an empty excerpt prints identity+shape alone, never a blank")
 
+    # 8b. A PATH IS READ ONCE, WHATEVER STAGES THE INDEX HOLDS. In the middle of a conflicted merge `git ls-files` names the
+    #     path once for each stage, and the working file was read that many times: every accepted line in it then stood
+    #     two or three times and the ratchet called the extra standings new. Driven on a real conflicted merge.
+    #     A line that truly stands twice in the file must still count twice: it is the PATH that is taken once, not the row.
+    tmp8 = tempfile.mkdtemp(prefix="x86lean-ppstage-selftest-")
+    here8 = os.getcwd()
+    try:
+        def s8(*a):
+            return subprocess.run(["git", "-C", tmp8, *a], capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+        def w8(name, text):
+            with open(os.path.join(tmp8, name), "w", encoding="utf-8", newline="") as fh:
+                fh.write(text)
+        s8("init", "-q", "-b", "trunk")
+        s8("config", "user.email", "selftest@example.invalid")
+        s8("config", "user.name", "selftest")
+        s8("config", "commit.gpgsign", "false")
+        w8("both.md", "base\n")
+        w8("calm.md", "calm\n")
+        s8("add", "-A"); s8("commit", "-qm", "base")
+        s8("checkout", "-qb", "side")
+        w8("both.md", "side\n")
+        s8("commit", "-qam", "side")
+        s8("checkout", "-q", "trunk")
+        w8("both.md", "trunk\n")
+        s8("commit", "-qam", "trunk")
+        s8("merge", "-q", "side")
+        w8("both.md", "once\ntwice\ntwice\n")
+        stages = s8("ls-files", "-z").stdout.split("\0").count("both.md")
+        if stages != 3:
+            failures.append(f"tree_rows selftest: the fixture must hold a conflicted path in 3 stages (it holds {stages})")
+        os.chdir(tmp8)
+        got = sorted(tree_rows())
+        if got != [("both.md", "once"), ("both.md", "twice"), ("both.md", "twice"), ("calm.md", "calm")]:
+            failures.append("tree_rows must read a conflicted path ONCE and keep a line's own standings "
+                            f"(rows read: {got})")
+    finally:
+        os.chdir(here8)
+        shutil.rmtree(tmp8, ignore_errors=True)
+
     # 9. THE HISTORY RATCHET, DRIVEN ON A REAL THROWAWAY REPOSITORY -- and the
     #    two arms that matter are DIFFERENTIAL: they assert that the two-dot
     #    audit form is BLIND to something this arm catches. An arm that only

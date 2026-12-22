@@ -916,6 +916,11 @@ def _self_test_inner() -> int:
         #   words are NEUTRAL, chosen for no lane; the second only BEGINS with the excepted segment, so the exception must end at its `-`.
         ("p-cfg-any", "config lives in ~/.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
         ("p-cfg-prefix", "config lives in /Users/x/.claude-" + "bench" + "mark" + "-EXAMPLE/projects/x.jsonl"),
+        # The follow-up (kent's #1006 read, MED-1 and LOW-2): the Bedrock exception is `anthropic` exactly, so a dir name merely
+        #   ENDING in letters is still caught; and the segment has no length bound, one letter or thirteen.
+        ("p-cfg-topic", "config lives in ~/topic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        ("p-cfg-one", "config lives in ~/.claude-" + "q" + "-EXAMPLE/settings.json"),
+        ("p-cfg-long", "config lives in ~/.claude-" + "constel" + "lation" + "-EXAMPLE/settings.json"),
         # The bus-citation arm needs A line number, never THAT line number --
         # the anchor below is synthetic for the same reason as ee5a84a's.
         ("p-bus", "as minuted at " + _BUS.replace(chr(92), "") + ":99999"),
@@ -1092,6 +1097,8 @@ def _self_test_inner() -> int:
         #   excepted segment) and a plugin manifest path (no `-` after the word).
         ("c-cfg-bench", "the S2-Rust cell runs on ~/.claude-" + "bench" + "-rust"),
         ("c-cfg-plugin", "the manifest is .claude-" + "plugin" + "/plugin.json"),
+        # The follow-up (kent's #1006 read, MED-1): a public Bedrock model id names `anthropic.claude-<family>-...`, any region prefix.
+        ("c-cfg-bedrock", "the model id is us.anthropic.claude-" + "son" + "net" + "-4-5-v1:0"),
         ("cut-c-mark-public", "the clone at /Users/x/projects/claude/salt" + chr(0x2026)),
         ("cut-c-mark-ticks", "see `/Users/x/projects/claude/saltbench`"),
         ("cut-c-mark-paren", "(the dirs are under projects/claude/seats)"),

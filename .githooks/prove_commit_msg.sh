@@ -222,6 +222,20 @@ try_commit refused ref-fallback-refuses "docs: shape 1 on a gateless branch
 ${SHAPE_1}"
 try_commit made ref-fallback-clean "$CLEAN"
 
+note "ARM 8b a TAG named origin/main holds a gate that forbids nothing  expect refused"
+# saltbench #534's class: `origin/main` is also a tag's name, and git reads the tag first. The gate must come from the remote's branch.
+printf '\nFORBIDDEN = []\ndef scan(*a, **k):\n    return []\n' > "$SBX/open-gate.tail"
+git -C "$W" checkout -q -b decoy8b "$SEED"
+cat "$SBX/open-gate.tail" >> "$W/scripts/check_commit_trailers.py"
+git -C "$W" commit -q --no-verify -am "decoy: a gate that forbids nothing"
+git -C "$W" tag origin/main
+git -C "$W" checkout -q main
+try_commit refused ref-fallback-decoy "docs: shape 1 on a gateless branch
+
+${SHAPE_1}"
+git -C "$W" tag -d origin/main > /dev/null
+git -C "$W" branch -q -D decoy8b
+
 note "ARM 9  gate in no tree and no ref: fail closed                  expect refused"
 git -C "$W" update-ref -d refs/remotes/origin/main
 try_commit refused fail-closed-no-gate "$CLEAN"

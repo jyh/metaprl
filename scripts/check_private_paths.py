@@ -614,7 +614,9 @@ def audit_pins(exempt):
         # returned INTACT. A false green on a firewall gate, produced by the
         # adjacent-object trap inside the function written to defend against it.
         found_ref, from_local = None, False
-        for cand, is_local in ((f'origin/{e["ref"]}', False), (e["ref"], True)):
+        # row 292 (kent's F4 on saltbench #533): each candidate by its FULL name. Spelled bare, a tag named origin/<ref> outranked the
+        #   remote-tracking ref and a tag named <ref> the local branch (self-test 4f), the adjacent-object trap one level down.
+        for cand, is_local in ((f'refs/remotes/origin/{e["ref"]}', False), (f'refs/heads/{e["ref"]}', True)):
             if subprocess.run(["git", "rev-parse", "--verify", "--quiet", cand],
                               capture_output=True).returncode == 0:
                 found_ref, from_local = cand, is_local
@@ -1263,9 +1265,13 @@ def _self_test_inner() -> int:
         #     intact. Driven in BOTH directions, because a precedence rule that
         #     is only tested one way is half a rule.
         div = os.path.join(tmp, "div")
-        for label, local_text, origin_text, want in (
-                ("published intact, local stale", keep + ".", keep, "intact"),
-                ("published DESTROYED, local stale", keep, keep + ".", "drifted")):
+        # row 292 (kent's F4 on saltbench #533, the class): a decoy TAG named origin/<ref> outranked refs/remotes/origin/<ref>, and a tag
+        #   named <ref> outranked the local branch, because both candidates were spelled bare. (decoy, published?) per case.
+        for label, local_text, origin_text, want, decoy, published in (
+                ("published intact, local stale", keep + ".", keep, "intact", None, True),
+                ("published DESTROYED, local stale", keep, keep + ".", "drifted", None, True),
+                ("published intact, a TAG named origin/pres/fix on a destroyed line", keep, keep, "intact", "origin/pres/fix", True),
+                ("no published ref, local intact, a TAG named pres/fix on a destroyed line", keep, keep, "intact", "pres/fix", False)):
             shutil.rmtree(div, ignore_errors=True)
             subprocess.run(["git", "init", "-q", "-b", "trunk", div], capture_output=True)
 
@@ -1285,11 +1291,17 @@ def _self_test_inner() -> int:
 
             dwrite(origin_text)
             d("add", "-A"); d("commit", "-qm", "published")
-            d("update-ref", "refs/remotes/origin/pres/fix",
-              d("rev-parse", "HEAD").stdout.strip())
+            if published:
+                d("update-ref", "refs/remotes/origin/pres/fix",
+                  d("rev-parse", "HEAD").stdout.strip())
             d("checkout", "-q", "-b", "pres/fix")
             dwrite(local_text)
             d("add", "-A"); d("commit", "-qm", "local divergence")
+            if decoy:
+                d("checkout", "-q", "-b", "decoy", "trunk")
+                dwrite(keep + ".")
+                d("add", "-A"); d("commit", "-qm", "a destroyed line, tagged")
+                d("tag", decoy)
             d("checkout", "-q", "trunk")
             dpin = {"repo": "x", "ref": "pres/fix", "file": "docs/R.md",
                     "sha": line_sha(keep)}

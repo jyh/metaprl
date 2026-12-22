@@ -118,9 +118,43 @@ default_remote_branch() {
 # commands that inherit this stdin, and a consumer inside the loop would eat the
 # refs it has not read yet -- silently checking fewer refs than were pushed.
 TMPIN=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
-cleanup() { [ -n "${TMPIN:-}" ] && rm -f -- "$TMPIN"; }
+TIPS=; PUBLIC=
+cleanup() { for t in "${TMPIN:-}" "${TIPS:-}" "${PUBLIC:-}"; do [ -n "$t" ] && rm -f -- "${t:?}"; done; }
 trap cleanup EXIT
 cat > "$TMPIN"
+
+# WHAT ORIGIN HAS NOW, asked ONCE, before any ref is judged (saltbench #560). Every arm below asks "does origin have this commit already?", and each used to
+#   answer from this clone's refs/remotes/origin/*. After a purge those still name the removed commits, so a clone that had not fetched could push
+#   them back: as main, by URL, as another branch, under one clean commit, under a tag (prove_pre_push.sh ARM MIg to MIw). Now:
+#     a commit is public when a tip that origin has NOW reaches it (on_origin);
+#     when origin's default branch no longer holds this clone's copy of it (rewritten, taken back, gone), nothing is pushed before a fetch.
+#   MOVED ON (somebody else pushed) is not that: the new tip is fetched as an object, no ref of this clone is written, and the push goes on.
+#   LIMIT: a commit that only a ref outside refs/heads/ holds at origin (a tag, a pull request) is read again, which refuses too much, never too little.
+TIPS=$(mktemp) && PUBLIC=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
+STALE=
+DEF=$(default_remote_branch) || DEF=
+if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
+  if [ -n "$DEF" ]; then
+    DEFREF=refs/heads/${DEF#refs/remotes/origin/}
+    COPY=$(git rev-parse --verify --quiet "$DEF")
+    TIP=$(awk -v r="$DEFREF" '$2 == r { print $1 }' "$TIPS")
+    if [ "$TIP" != "$COPY" ]; then
+      git cat-file -e "$TIP" 2>/dev/null \
+        || git -c gc.auto=0 -c maintenance.auto=false fetch -q --no-tags --no-write-fetch-head --refmap= origin "$DEFREF" < /dev/null > /dev/null 2>&1
+      git merge-base --is-ancestor "$COPY" "$TIP" 2>/dev/null \
+        || STALE="${DEFREF} on origin is not what this clone last fetched, and does not hold it any more (origin has ${TIP:-no such branch})"
+    fi
+  fi
+elif [ -n "$BRNOTE" ]; then
+  git for-each-ref --format='%(objectname)%09%(refname)' refs/remotes/origin/ > "$TIPS"
+  BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed]"
+else
+  STALE="origin could not be asked what it has now"
+fi
+# "^<sha>" for each of those tips that is a commit of this repository
+cut -f1 "$TIPS" | git cat-file --batch-check='%(objectname) %(objecttype)' | sed -n 's/^\([0-9a-f]*\) commit$/^\1/p' > "$PUBLIC"
+new_to_origin() { { printf '%s\n' "$1"; cat "$PUBLIC"; } | git rev-list --stdin; }   # the commits of $1 that no tip of origin reaches, newest first
+on_origin() { _new=$(new_to_origin "$1") && [ -z "$_new" ]; }
 
 status=0
 seen=0
@@ -137,6 +171,14 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       continue
       ;;
   esac
+
+  if [ -n "$STALE" ]; then
+    echo "pre-push REFUSED: ${STALE}." >&2
+    echo "  ${local_ref:-<ref>} -> ${remote_ref:-<ref>} could publish commits again that were removed there. Run: git fetch --prune origin" >&2
+    echo "  -- then look at what changed, and push: it is read as any other push is." >&2
+    status=1
+    continue
+  fi
 
   # ---- THE REF's NAME, first and for every ref: a merge subject will quote it. Asked further down, it was never asked of a ref whose
   #      commits origin already has (prove_pre_push.sh ARM 25i and 25j).
@@ -189,11 +231,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
           refbad=1
         fi
       fi
-      TDEF=$(default_remote_branch) || TDEF=
       THAS=
-      if [ -n "$TDEF" ] && git merge-base --is-ancestor "$TGT" "$TDEF" 2>/dev/null; then
-        THAS="is already an ancestor of ${TDEF} (public)"
-      elif [ -n "$(git for-each-ref --count=1 --contains "$TGT" refs/remotes/origin/ 2>/dev/null)" ]; then
+      if [ -n "$DEF" ] && git merge-base --is-ancestor "$TGT" "$DEF" 2>/dev/null; then
+        THAS="is already an ancestor of ${DEF} (public)"
+      elif on_origin "$TGT"; then
         THAS="is already on a branch of origin (public)"
       elif [ -n "${remote_sha:-}" ] && [ "$remote_sha" != "$ZERO" ] \
            && RTGT=$(git rev-parse --verify --quiet "${remote_sha}^{commit}" 2>/dev/null) \
@@ -233,18 +274,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     #   (prove_pre_push.sh ARM MI). When the merge-base with the default branch is NOT under the remote tip, this push brought the
     #   mainline in, and what is new is what the branch adds over it. A push to the default branch itself keeps the remote tip (its
     #   merge-base IS under it).
-    DEF=$(default_remote_branch) || DEF=
     MB=
     [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
     # The new tip is ON the default branch (a branch fast-forwarded along it): every commit it gains is public already, and scanning
-    #   them again refused the push for the mainline's own residue (prove_pre_push.sh ARM MIe). NOT when the default branch itself is
-    #   pushed: its remote tip is behind this clone's copy of it only when the remote was taken back (a purge), and a push from a
-    #   clone that has not fetched since would publish the removed commits again (ARM MIg), so that push is read. For the same reason origin
-    #   is asked where its default branch is now, and any other answer than this clone's copy, or none, means the push is read (ARM MIo).
-    #   LIMIT: the removed commits pushed from such a clone as a NEW branch, or under a tag, pass here; Scrub reads the branch.
-    if [ -n "${MB:-}" ] && [ "$MB" = "$(git rev-parse "$local_sha")" ] \
-       && [ "${remote_ref#refs/heads/}" != "${DEF#refs/remotes/origin/}" ] \
-       && [ "$(git ls-remote origin "refs/heads/${DEF#refs/remotes/origin/}" 2>/dev/null | cut -f1)" = "$(git rev-parse "$DEF")" ]; then
+    #   them again refused the push for the mainline's own residue (prove_pre_push.sh ARM MIe).
+    if [ -n "${MB:-}" ] && [ "$MB" = "$(git rev-parse "$local_sha")" ]; then
       if [ "$refbad" -ne 0 ]; then status=1; continue; fi
       echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have (its tip is on $DEF); nothing to scan.${BRNOTE}"
       continue
@@ -255,17 +289,6 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       WHY="this push brought $DEF in ($MB is not under the remote tip): what the branch adds over it"
     fi
   else
-    DEF=$(default_remote_branch) || DEF=
-    # origin's default branch is not where this clone last fetched it: it was REWRITTEN (a purge does that) or is gone, or somebody else pushed. What
-    #   a push over it would bring back cannot be told from here, and this clone's stale copy of it would call the removed commits public
-    #   (prove_pre_push.sh ARM MIj and MIm). Refused until a fetch; the push is then read as any other (MIk).
-    if [ -z "$BRNOTE" ] && [ -n "$DEF" ] && [ "${remote_ref#refs/heads/}" = "${DEF#refs/remotes/origin/}" ] \
-       && [ "${remote_sha:-}" != "$local_sha" ] && [ "${remote_sha:-}" != "$(git rev-parse --verify --quiet "$DEF")" ]; then
-      echo "pre-push REFUSED: ${remote_ref} on origin is not what this clone last fetched (origin has ${remote_sha:-nothing}; zeros: no such branch)." >&2
-      echo "  A push over it could publish commits again that were removed there. Run: git fetch --prune origin -- then look at what changed, and push." >&2
-      status=1
-      continue
-    fi
     MB=
     [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
     if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ]; then
@@ -274,7 +297,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     else
       # The merge-base arm degenerates when the pushed ref IS the default
       # branch's tip, or is an ancestor of it. Bound the new commits directly.
-      NEW=$(git rev-list "$local_sha" --not --remotes=origin 2>/dev/null)
+      if ! NEW=$(new_to_origin "$local_sha"); then
+        echo "pre-push REFUSED: the commits of ${local_ref:-<ref>} that origin lacks could not be listed." >&2
+        status=1
+        continue
+      fi
       if [ -z "${NEW:-}" ]; then
         if [ "$refbad" -ne 0 ]; then status=1; continue; fi
         echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have; nothing to scan.${BRNOTE}"

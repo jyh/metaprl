@@ -256,9 +256,12 @@ _CFG_SEGS = ["acc" + "ount", "ac" + "ct", _SEAT]
 # ⛔ DESK AKY (d), ruled 2026-12-17: THE SEGMENT IS STRUCTURAL, any lower-case word, `bench` excepted (the public benchmark's own
 #   cell config dir, public since September). A list names only the segments someone thought of, so a segment born later passed this
 #   gate and no list can be complete without writing a private word into a public tree. `_CFG_SEGS` above is kept for the plants' note
-#   below; each of its words is lower-case and still caught. KNOWN LIMITS: a segment holding a digit or a capital passes, and the cut
-#   pattern `_CUT_CFG` still lists the account forms only.
-_CFGDIR = r"\.claude-(?!bench-)[a-z]+-[A-Za-z0-9_-]+"
+#   below; each of its words is lower-case and still caught. KNOWN LIMITS: a segment holding a digit, a capital, `_` or `.` passes,
+#   and the cut pattern `_CUT_CFG` still lists the account forms only. THE FOLLOW-UP (kent's #1006 read, MED-1): `(?<!anthropic)`, so a
+#   public Bedrock model id (`us.anthropic.claude-<family>-...`) passes; the exception is that word exactly (arm p-cfg-topic). Other
+#   ordinary names of the same shape (a third-party tool's home dir, a CSS class) are refused too: reword or except one when met,
+#   never list them in advance.
+_CFGDIR = r"(?<!anthropic)\.claude-(?!bench-)[a-z]+-[A-Za-z0-9_-]+"
 _KIT_RE = "Documents" + r"[/" + chr(92)*2 + r"]+" + _SEAT   # separator-agnostic
 _KIT = "Documents/" + _SEAT                                      # display form only
 _BUS = "FLEET" + r"\.md"

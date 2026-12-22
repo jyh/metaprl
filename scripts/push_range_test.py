@@ -4,7 +4,7 @@
 #   scenario("master"). Only branch-name literals, labels and main() differ from a20fccdc's lines 2 on; saltbench's own copy takes
 #   the same change in its row 300, beside prose-lean cases this repo's workflow does not have. Each #NNN below is a saltbench PR.
 #   Row 329 (2026-12-22): then the changes of saltbench #548 (it never writes in the caller's repository) and #556 (a branch
-#   fast-forwarded onto the default branch), merged over the lines above.
+#   fast-forwarded onto the default branch), and #558 (a step with no block of its own gives none), merged over the lines above.
 #
 """push_range_test.py -- drive the "scan the pushed delta" steps of .github/workflows/scrub.yml on scratch repos.
 
@@ -62,7 +62,12 @@ def blocks(path, D="main"):
             ind = len(l) - len(l.lstrip())
             j = i + 1
             while j < len(lines) and not lines[j].strip().startswith("run: |"):
+                t = lines[j].strip()
+                if t and not t.startswith("#") and len(lines[j]) - len(lines[j].lstrip()) <= ind:
+                    j = len(lines)   # row 333: the step has ended (the next step, or the job's end) and it held no block
                 j += 1
+            if j >= len(lines):
+                continue
             run_ind = len(lines[j]) - len(lines[j].lstrip())
             body, k = [], j + 1
             while k < len(lines) and (lines[k].strip() == "" or len(lines[k]) - len(lines[k].lstrip()) > run_ind):

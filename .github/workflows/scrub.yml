@@ -2,7 +2,7 @@ name: Scrub
 
 # PORTED TO metaprl 2026-10-27 from jyh/libmojave (which took it from jyh/salt 9c967dad), unchanged
 # except: salt's two Lean-claim jobs (verification-claims, prose-lean) are not
-# carried -- this repository makes no machine-checked claims -- and the baseline
+# carried -- this repository makes no Lean claims -- and the baseline
 # counts quoted below are metaprl's own. At the port every arm was run over the
 # full history (see the PR for the scan); baselines hold any accepted findings.
 

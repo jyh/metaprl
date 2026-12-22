@@ -353,7 +353,8 @@ remote_tip() { git -C "$REMOTE" rev-parse --verify --quiet "refs/heads/$1" 2>/de
 # (2026-09-13): trailer shape 3 landed, so every later push to main was a
 # non-fast-forward, and git's OWN rejection (exit 1) scored as a hook refusal.
 # Each red arm therefore puts the remote back where it found it.
-restore_remote() { git -C "$REMOTE" update-ref refs/heads/main "$BEFORE_TIP"; }
+# the clone fetches after it: a remote taken back under a clone that has not fetched is ARM MIg's case, and is refused (saltbench #560)
+restore_remote() { git -C "$REMOTE" update-ref refs/heads/main "$BEFORE_TIP"; git -C "$W" fetch -q origin; }
 
 note "prove_pre_push: every arm states its expected exit BEFORE it runs"
 note "  sandbox: $SBX (never the repository under test)"
@@ -913,20 +914,28 @@ expect_out red-mif-own-leak "leakmif.txt"
 [ "$(remote_tip ffmie)" = "$TIPMIF" ] && printf '       +   red-mif-own-leak: the remote ref did not move\n' || bad "red-mif-own-leak: THE REMOTE REF MOVED"
 git -C "$W" checkout -q main
 # ARM MIg -- the remote's DEFAULT branch was taken back past a leaking commit (a purge) and this clone has not fetched since: its
-#   refs/remotes/origin/main still holds the commit. A push of main would publish it again, so main's own push is read.
+#   refs/remotes/origin/main still holds the commit. A push of main would publish it again. It was read until saltbench #560; now origin is asked first.
 note "ARM MIg the remote's main was rewound; a stale clone pushes it  expect 1"
 MAINMIG=$(git -C "$W" rev-parse main)
 git --git-dir="$REMOTE" update-ref refs/heads/main "$(git -C "$W" rev-parse main~1)"
 [ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$MAINMIG" ] || bad "ARM MIg fixture: the tracking ref is not stale"
 run_push 1 red-mig-rewound origin main
-expect_out red-mig-rewound "residuemie.txt"
+expect_out red-mig-rewound "is not what this clone last fetched"
 # ARM MIo -- the same stale clone fast-forwards ANOTHER branch onto the removed commit (a first reader of x86lean #290): "public already" was this
-#   clone's stale copy speaking, so the exit of MIe asks origin first, and where the two differ the push is read.
+#   clone's stale copy speaking. Refused as MIg is.
 note "ARM MIo the same clone fast-forwards another branch onto it      expect 1"
 TIPMIO=$(remote_tip ffmi)
 run_push 1 red-mio-stale-ff origin main:refs/heads/ffmi
-expect_out red-mio-stale-ff "residuemie.txt"
+expect_out red-mio-stale-ff "is not what this clone last fetched"
 [ "$(remote_tip ffmi)" = "$TIPMIO" ] || bad "red-mio-stale-ff: THE PURGED COMMIT IS BACK ON THE REMOTE"
+# ARM MIy -- the plainest way in, no force and no other branch (a first reader of x86lean #290, on the port of saltbench #553): the remote's main was only taken
+#   back, so a clean commit on this clone's main is a fast-forward of it, and the merge-in reading (ARM MI) took the removed commit for the mainline's own.
+note "ARM MIy the same clone pushes main with one clean commit on it    expect 1"
+commit_file cleanmiy.txt "nothing wrong with this line" "main: a clean commit over the purged one"
+run_push 1 red-miy-plain-push origin main
+expect_out red-miy-plain-push "is not what this clone last fetched"
+[ "$(remote_tip main)" = "$(git -C "$W" rev-parse main~2)" ] || bad "red-miy-plain-push: THE PURGED COMMIT IS BACK ON THE REMOTE"
+git -C "$W" reset -q --hard main~1
 git --git-dir="$REMOTE" update-ref refs/heads/main "$MAINMIG"
 # ARM MIj to MIn (a first reader of saltbench #553). A purge does not take the branch back, it REWRITES it: the remote's tip is then no ancestor of this
 #   clone's main, and the push went the other way through the hook, where a stale refs/remotes/origin/main made the leak read as public (MIj).
@@ -940,6 +949,35 @@ if git -C "$W" cat-file -e "$NEWMIJ" 2>/dev/null || [ "$(git -C "$W" rev-parse r
 run_push 1 red-mij-rewritten -f origin main
 expect_out red-mij-rewritten "is not what this clone last fetched"
 [ "$(remote_tip main)" = "$NEWMIJ" ] && printf '       +   red-mij-rewritten: the remote ref did not move\n' || bad "red-mij-rewritten: THE PURGED COMMIT IS BACK ON THE REMOTE"
+# ARM MIp to MIt (saltbench #560; a first reader of saltbench #553 named MIr and MIs, its own LIMIT MIp and MIq): the same stale clone, by every other way in.
+#   Each case had its own exit through the hook, and each exit trusted this clone's copy of origin's refs. A deletion publishes nothing (MIt).
+note "ARM MIp the purged commit as a NEW branch                         expect 1"
+run_push 1 red-mip-new-branch origin main:refs/heads/newmip
+expect_out red-mip-new-branch "is not what this clone last fetched"
+[ -z "$(remote_tip newmip)" ] || bad "red-mip-new-branch: THE PURGED COMMIT IS BACK ON THE REMOTE"
+note "ARM MIq the purged commit under a tag, light and annotated        expect 1"
+git -C "$W" tag lightmiq main; git -C "$W" tag -a -m "a clean note" notemiq main
+for t in lightmiq notemiq; do
+  run_push 1 "red-miq-$t" origin "refs/tags/$t"
+  expect_out "red-miq-$t" "is not what this clone last fetched"
+  git -C "$REMOTE" rev-parse --verify --quiet "refs/tags/$t" >/dev/null && bad "red-miq-$t: THE PURGED COMMIT IS BACK ON THE REMOTE"
+  git -C "$W" tag -d "$t" >/dev/null
+done
+note "ARM MIr an old branch moved over it, one clean commit on top      expect 1"
+git --git-dir="$REMOTE" update-ref refs/heads/oldmir main~1
+git -C "$W" checkout -q -b topmir main
+commit_file topmir.txt "nothing wrong with this line" "topmir: a clean commit over the purged one"
+run_push 1 red-mir-on-top origin topmir:refs/heads/oldmir
+expect_out red-mir-on-top "is not what this clone last fetched"
+[ "$(remote_tip oldmir)" = "$(git -C "$W" rev-parse main~1)" ] || bad "red-mir-on-top: THE PURGED COMMIT IS BACK ON THE REMOTE"
+git -C "$W" checkout -q main
+note "ARM MIs main forced to origin BY ITS URL                          expect 1"
+run_push 1 red-mis-by-url -f "$REMOTE" main
+expect_out red-mis-by-url "is not what this clone last fetched"
+[ "$(remote_tip main)" = "$NEWMIJ" ] || bad "red-mis-by-url: THE PURGED COMMIT IS BACK ON THE REMOTE"
+note "ARM MIt a DELETION from the same clone (control)                  expect 0"
+run_push 0 green-mit-delete origin :refs/heads/oldmir
+[ -z "$(remote_tip oldmir)" ] || bad "green-mit-delete: the branch is still there"
 note "ARM MIk the same push after a fetch: it is read                   expect 1"
 git -C "$W" fetch -q origin
 run_push 1 red-mik-fetched -f origin main
@@ -964,6 +1002,60 @@ git -C "$W" commit -q --no-verify --amend -m "amendmi: second wording"
 run_push 0 green-min-amended -f origin amendmi
 expect_out green-min-amended "1 commit(s) scanned"
 git -C "$W" checkout -q main
+# ARM MIu -- somebody else pushed to main since this clone fetched: MOVED ON, not rewritten. A clean push goes through, and the look at origin leaves
+#   no trace: refs/remotes/origin/main stays (a --force-with-lease means what it meant) and FETCH_HEAD is not written.
+note "ARM MIu main moved on at origin, this clone has not fetched        expect 0"
+ONMIU=$(git --git-dir="$REMOTE" -c user.name=t -c user.email=t@example.invalid commit-tree "main^{tree}" -p main -m "main: somebody else's commit") || ONMIU=
+[ -n "$ONMIU" ] && git --git-dir="$REMOTE" update-ref refs/heads/main "$ONMIU" || bad "ARM MIu fixture: main did not move on"
+git -C "$W" cat-file -e "$ONMIU" 2>/dev/null && bad "ARM MIu fixture: the clone has the new commit already"
+git -C "$W" checkout -q -b onmiu main
+commit_file onmiu.txt "nothing wrong with this line" "onmiu: a clean commit"
+FHMIU=$(git -C "$W" rev-parse --git-path FETCH_HEAD); FHMIU=$(cd "$W" && cksum "$FHMIU" 2>&1)
+run_push 0 green-miu-moved-on origin onmiu
+expect_out green-miu-moved-on "1 commit(s) scanned"
+[ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$MAINMIG" ] || bad "green-miu-moved-on: the hook MOVED refs/remotes/origin/main"
+[ "$(cd "$W" && cksum "$(git rev-parse --git-path FETCH_HEAD)" 2>&1)" = "$FHMIU" ] || bad "green-miu-moved-on: the hook wrote FETCH_HEAD"
+git -C "$W" checkout -q main
+git --git-dir="$REMOTE" update-ref refs/heads/main "$MAINMIG"
+# ARM MIv, MIw -- a leak was removed from ANOTHER branch of origin, and this clone still has the old copy of it: under a tag (MIv), and on a line of
+#   history that never met main (MIw), "a branch of origin has it" was that copy speaking.
+# MIvc is their control: a commit that ANOTHER branch of origin does have now is public, also when origin has a tip this clone has never seen.
+note "ARM MIvc a tag on a commit that another branch of origin has (control) expect 0"
+git --git-dir="$REMOTE" update-ref refs/heads/theirsmiv "$ONMIU"; git -C "$W" tag lightmivc onmiu
+git --git-dir="$REMOTE" update-ref refs/heads/theirsmiv "$(git --git-dir="$REMOTE" -c user.name=t -c user.email=t@example.invalid commit-tree "main^{tree}" -p "$ONMIU" -m "theirsmiv: never fetched here")"
+git -C "$W" cat-file -e "$(remote_tip theirsmiv)" 2>/dev/null && bad "ARM MIvc fixture: the clone has that commit"
+run_push 0 green-mivc-tag origin refs/tags/lightmivc
+expect_out green-mivc-tag "is already on a branch of origin (public)"
+note "ARM MIv a commit removed from another branch, under a tag          expect 1"
+git -C "$W" checkout -q -b gonemiv main
+commit_file leakmiv.txt "the record is at $PRIVATE_PATH" "gonemiv: a leak"
+git -C "$W" push -q --no-verify origin gonemiv 2>/dev/null || bad "ARM MIv fixture: gonemiv did not reach the remote"
+git --git-dir="$REMOTE" update-ref refs/heads/gonemiv main
+[ "$(git -C "$W" rev-parse refs/remotes/origin/gonemiv)" = "$(git -C "$W" rev-parse gonemiv)" ] || bad "ARM MIv fixture: the tracking ref is not stale"
+git -C "$W" tag lightmiv gonemiv
+run_push 1 red-miv-other-branch origin refs/tags/lightmiv
+expect_out red-miv-other-branch "leakmiv.txt"
+note "ARM MIw the same on a history that never met main                  expect 1"
+git -C "$W" checkout -q --orphan orphmiw; git -C "$W" commit -q --no-verify -m "orphmiw: a root"
+commit_file leakmiw.txt "the record is at $PRIVATE_PATH" "orphmiw: a leak"
+git -C "$W" push -q --no-verify origin orphmiw 2>/dev/null || bad "ARM MIw fixture: orphmiw did not reach the remote"
+git --git-dir="$REMOTE" update-ref refs/heads/orphmiw "$(git -C "$W" rev-parse orphmiw~1)"
+run_push 1 red-miw-orphan origin orphmiw:refs/heads/orphmiw-again
+expect_out red-miw-orphan "leakmiw.txt"
+git -C "$W" checkout -q main
+# ARM MIx -- origin cannot be asked. A push to ANOTHER remote goes on by this clone's copy, and its receipt says so.
+note "ARM MIx origin is out of reach, the push goes elsewhere (control)  expect 0"
+git init -q --bare "$SBX/secondmix.git"; git -C "$W" remote set-url origin "$SBX/nowheremix.git"
+run_push 0 green-mix-elsewhere "$SBX/secondmix.git" main
+expect_out green-mix-elsewhere "origin could not be asked"
+run_push 0 green-mix-tag "$SBX/secondmix.git" refs/tags/lightmivc
+expect_out green-mix-tag "is already on a branch of origin (public)"
+#   The push to origin itself is refused then. git asks the remote before it runs the hook, so the hook is driven directly here.
+printf 'refs/heads/main %s refs/heads/main %s\n' "$(git -C "$W" rev-parse main)" "$(git -C "$W" rev-parse main~1)" > "$SBX/ref-line.txt"
+( cd "$W" && sh .githooks/pre-push origin "$SBX/nowheremix.git" < "$SBX/ref-line.txt" ) > "$OUT" 2>&1; rc=$?
+[ "$rc" = 1 ] && printf '  ok   %-22s exit=1 (expected 1)\n' red-mix-origin || bad "red-mix-origin: exit=$rc expected=1"
+expect_out red-mix-origin "origin could not be asked"
+git -C "$W" remote set-url origin "$REMOTE"
 # ARM MIh -- the fast-forward of a branch whose NAME carries a refused word: nothing is scanned, and the name is still asked.
 note "ARM MIh a fast-forward under a refused branch name            expect 1"
 git -C "$W" push -q --no-verify origin "main~2:refs/heads/ff-$KIN_WORD" 2>/dev/null || bad "ARM MIh fixture: the branch did not reach the remote"

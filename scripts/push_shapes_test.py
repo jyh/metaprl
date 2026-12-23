@@ -24,6 +24,7 @@ exit 0 when every case reads as stated, 1 when one does not, 2 when the test its
 """
 import concurrent.futures
 import os
+import pathlib
 import shutil
 import subprocess
 import sys
@@ -96,7 +97,7 @@ class Repo:
         for f in os.listdir(os.path.join(tree, "scripts")):
             if f.startswith("check_") or f.endswith(".tsv") or f == "lane_identity.py":
                 shutil.copy2(os.path.join(tree, "scripts", f), os.path.join(self.W, "scripts", f))
-        with open(os.path.join(self.W, ".git", "info", "exclude"), "a", encoding="utf-8") as fh:
+        with open(os.path.join(self.W, ".git", "info", "exclude"), "a", encoding="utf-8", newline="") as fh:
             fh.write(".githooks\nscripts\n")
         self.A = self.add("seed.txt", "seed")
         self.publish("main")
@@ -140,7 +141,7 @@ class Repo:
         return sha
 
     def accept(self, which, *fields):
-        with open(os.path.join(self.W, "scripts", BASE[which]), "a", encoding="utf-8") as fh:
+        with open(os.path.join(self.W, "scripts", BASE[which]), "a", encoding="utf-8", newline="") as fh:
             fh.write("\t".join(fields) + "\n")
 
     def push(self, *a):
@@ -296,7 +297,7 @@ def clean_pinned_line_put_back(r):
     with open(full, encoding="utf-8") as fh:
         text = fh.read()
     assert text.count("\nEXEMPT = [") == 1
-    with open(full, "w", encoding="utf-8") as fh:
+    with open(full, "w", encoding="utf-8", newline="") as fh:
         pin = {"repo": "o", "ref": "main", "file": "leak.txt", "sha": r.w.line_sha(line)}
         fh.write(text.replace("\nEXEMPT = [", f"\nEXEMPT = [\n    {pin},"))
     r.drop("leak.txt"); r.add("leak.txt", line)
@@ -363,7 +364,7 @@ def blind(r, say, name, text):
     full = os.path.join(r.W, name)
     with open(full, encoding="utf-8") as fh:
         old = fh.read()
-    with open(full, "w", encoding="utf-8") as fh:
+    with open(full, "w", encoding="utf-8", newline="") as fh:
         fh.write(text(old))
     return r.add("a.txt"), ("origin", "HEAD:main"), say
 
@@ -388,7 +389,7 @@ def alone(gate, leak):
         wrong = []
         for what, want, before in [("a clean message", 0, "\n".join(MARKS)), ("a leak", 1, "")] + [(f"a leak behind {m!a}", 1, m) for m in MARKS]:
             r.add("a.txt", what, f"docs: x\n\n{before}\n{leak(r.w) if want else CLEAN}")
-            p = subprocess.run([sys.executable, "scripts/" + gate, "--range", "HEAD~1..HEAD"], cwd=r.W, env=ENV, capture_output=True, text=True)
+            p = subprocess.run([sys.executable, "scripts/" + gate, "--range", "HEAD~1..HEAD"], cwd=r.W, env=ENV, capture_output=True)
             if p.returncode != want:
                 wrong.append(f"{what}: exit {p.returncode}, not {want}")
         return Alone(wrong)
@@ -447,8 +448,8 @@ def clean_merge_of_two_edits_of_one_file(r):
 
 def scan_alone(r, rng):
     p = subprocess.run([sys.executable, ".githooks/gate_scan.py", "push", "--trailers-gate", "scripts/check_commit_trailers.py", "--paths-gate",
-                        "scripts/check_private_paths.py", "--infra-gate", "scripts/check_infra_names.py", rng], cwd=r.W, env=ENV, capture_output=True, text=True)
-    return p.returncode, p.stdout + p.stderr
+                        "scripts/check_private_paths.py", "--infra-gate", "scripts/check_infra_names.py", rng], cwd=r.W, env=ENV, capture_output=True)
+    return p.returncode, (p.stdout + p.stderr).decode("utf-8", "replace")
 
 
 def alone_scan_of_nothing(r):
@@ -462,6 +463,37 @@ def alone_scan_withholds_the_text(r):
     """Its words reach a public CI log: a finding in a message, in a line and in a file's name, and none of the three is printed."""
     r.add(f"notes-{r.w.name}.txt", "at " + r.w.path, f"docs: x\n\nat {r.w.path}\nthe box {r.w.name} ran it"); rc, out = scan_alone(r, "HEAD~1..HEAD")
     return Alone(([] if rc == 1 else [f"exit {rc}, not 1"]) + [f"a {k} is printed" for k, w in (("path", r.w.path), ("name", r.w.name)) if w in out])
+
+
+def alone_names_of_the_caller(r):
+    """git gives a hook GIT_DIR and GIT_INDEX_FILE, and a hook may start this file: a repository that stands under both keeps every byte."""
+    v = os.path.join(os.path.dirname(r.W), "victim")
+    shutil.copytree(r.W, v)
+
+    def held():
+        return {f: f.read_bytes() for f in pathlib.Path(v).rglob("*") if f.is_file()}
+
+    before = held()
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), "--tree", r.W, "clean_push", "tip_path"], capture_output=True,
+                       env=dict(ENV, GIT_DIR=os.path.join(v, ".git"), GIT_INDEX_FILE=os.path.join(v, ".git", "index")))
+    return Alone(([] if p.returncode == 0 else [f"exit {p.returncode}, not 0, under a caller's GIT_DIR"])
+                 + ([] if before == held() else ["the caller's repository was written to"]))
+
+
+def message_chat_url_without_its_scheme(r): return r.add("a.txt", msg="docs: x\n\nsee " + r.w.chat.split("//")[1])
+def message_windows_path_that_ends_at_a_root(r): return r.add("a.txt", msg="docs: x\n\nin ..\\" + r.w.path.split("/")[0])
+
+
+def alone_every_message_is_read(r):
+    """Each gate over two commits, with the leak in the message of the OLDER one: a reader that stops at the first message says clean."""
+    wrong = []
+    for script, leak in (("check_private_paths.py", "at " + r.w.path), ("check_commit_trailers.py", "see " + r.w.url),
+                         ("check_infra_names.py", f"the box {r.w.name} ran it"), ("check_pr_descriptions.py", f"for {r.w.lane} only")):
+        r.add("a.txt", script, "docs: x\n\n" + leak); r.add("a.txt", script + ", again")
+        p = subprocess.run([sys.executable, "scripts/" + script, "--range", "HEAD~2..HEAD"], cwd=r.W, env=ENV, capture_output=True)
+        if p.returncode != 1:
+            wrong.append(f"{script}: exit {p.returncode}, not 1")
+    return Alone(wrong)
 
 
 CASES = {k: v for k, v in list(globals().items())

@@ -29,7 +29,9 @@ ACCEPTED: a finding that a committed history baseline names for that very commit
 file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does; and
 a finding in the MESSAGE of a commit that a list of published messages names, where the gate has such a list and ORIGIN HAS THE COMMIT:
 the lists are read from the working tree, so a push could bring, or merely hold, the row that accepts its own new message. What origin has
-is what the caller's --public says (the hook asks origin), else this clone's refs/remotes/origin/*, which a purge leaves behind.
+is what the caller's --public says (the hook asks origin). With no such word it is what the default branch has, by this clone's copy of it:
+in CI the pushed branch is a ref of origin already, so "origin has it" is true of every commit that a branch brings. --default names that
+branch (the workflow knows it); with no name it is origin/main or origin/master, and a branch pushed under the other one is its own witness.
 NOT SEEN: text inside a compressed file (a PDF, an archive); the author and committer identities; a commit's signature; a second
 copy of a line inside a file that already had it; a line that a commit takes out with one file and brings in with a new one.
 
@@ -37,7 +39,8 @@ The findings name the commit, the file and the line, and withhold the text: this
 
 USAGE (the hooks are the callers; the repo root is the working directory)
     gate_scan.py message --trailers-gate T MSGFILE
-    gate_scan.py push --trailers-gate T --paths-gate P --infra-gate I [--public FILE] RANGE       FILE: `^<sha>` a line, each tip that origin has now
+    gate_scan.py push --trailers-gate T --paths-gate P --infra-gate I [--public FILE] [--default NAME] RANGE
+                                                                      FILE: `^<sha>` a line, each tip that origin has now
     gate_scan.py tag --trailers-gate T --paths-gate P --subject-gate S [--infra-gate I] TAGSHA
 exit 0 clean, 1 finding (named on stderr), 2 could not look (refuse).
 
@@ -230,9 +233,12 @@ def accepted_names(infra):
     return ask
 
 
-def at_origin(tips):
-    """commit -> does origin have it? `tips` is a file of the caller's, `^<sha>` a line; None: this clone's copy of origin's refs."""
-    have = ["--remotes=origin"]
+def at_origin(tips, name=None):
+    """commit -> did origin have it before this push? `tips` is a file of the caller's, `^<sha>` a line. None: does the default branch have
+    it, by this clone's copy of that ref? No other branch is asked, for the pushed one may be among them; no such ref: no commit is public.
+    `name` is the default branch's, where the caller knows it."""
+    default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]     # git takes each as a folder too: a branch master/x is no default branch
+    have = [f for f in git("for-each-ref", "--format=%(refname)", *default).split() if f in default] if tips is None else []
     if tips is not None:
         with open(tips, encoding="utf-8") as fh:
             have = [l.strip().lstrip("^") for l in fh if l.strip()]
@@ -260,19 +266,19 @@ def accepted_messages(paths, infra, public):
     return left
 
 
-def push_mode(trailers, paths, infra, rev_range: str, tips=None) -> int:
+def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> int:
     commits = [l.split() for l in git("rev-list", "--parents", rev_range, "--").splitlines() if l.strip()]
     # FAIL CLOSED, the gates' own rule: nothing scanned is not nothing wrong.
     if not commits:
         print(f"gate_scan: ZERO commits in '{rev_range}' -- refusing to call that clean.", file=sys.stderr)
         return 2
     objs = Objects()
-    accepted, accepted_name, in_message = accepted_paths(paths), accepted_names(infra), accepted_messages(paths, infra, at_origin(tips))
+    accepted, accepted_name, in_message = accepted_paths(paths), accepted_names(infra), accepted_messages(paths, infra, at_origin(tips, name))
     msg_bad, line_bad = [], []
     # Shapes that are asked of NEW text only, where the paths gate has any (a gate without them is said so below): a line that a
     # parent or the default branch holds already is old, and a commit that the default branch has is not this push's.
     fresh = getattr(paths, "NEW_ONLY", [])
-    public, landed = paths.mainline(rev_range) if fresh else ([], set())
+    public, landed = paths.mainline(rev_range, name) if fresh else ([], set())
     nlines = nnames = nbase = 0
 
     def place(short, path):
@@ -436,6 +442,7 @@ def main(argv) -> int:
     t.add_argument("--subject-gate", required=True)
     m.add_argument("msgfile")
     p.add_argument("--public", default=None)
+    p.add_argument("--default", default=None)
     p.add_argument("range")
     t.add_argument("tagsha")
     args = ap.parse_args(argv)
@@ -457,7 +464,7 @@ def main(argv) -> int:
         paths = gate("paths", "FORBIDDEN", "scan")
         infra = gate("infra", "FORBIDDEN", "scan", "load_hist_baseline", "_hist_line_accepted", "_hist_path_accepted",
                      "load_tree_baseline", "_line_row_accepts", "_path_row_accepts", "line_sha")
-        return 2 if paths is None or infra is None else push_mode(trailers, paths, infra, args.range, args.public)
+        return 2 if paths is None or infra is None else push_mode(trailers, paths, infra, args.range, args.public, args.default)
     paths = gate("paths", "FORBIDDEN", "scan")
     subject = gate("subject", "subject_scan", "message_rows")
     infra = gate("infra", "FORBIDDEN", "scan") if args.infra_gate else None

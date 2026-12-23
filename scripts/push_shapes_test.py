@@ -321,6 +321,11 @@ def pointer_in_a_message(r): return r.add("a.txt", msg="docs: x\n\n" + r.w.point
 def pointer_in_an_edited_line(r): r.add("a.txt", r.w.pointer); r.publish("main"); return r.add("a.txt", r.w.pointer + " and more")
 
 
+def pointer_that_a_branch_under_master_has(r):
+    """A branch whose name begins like a default branch's is one more branch: a line that it holds is new to the one that is pushed."""
+    r.branch("master/f"); r.add("a.txt", r.w.pointer); r.publish("master/f"); r.main(); r.branch("g"); return r.add("b.txt", r.w.pointer), ("origin", "g")
+
+
 def pointer_beside_a_merge(r):
     """The default branch is taken in, and the merge itself invents a line."""
     r.branch("f"); r.add("f.txt"); r.publish("f"); r.main(); r.add("m.txt"); r.publish("main"); r.g("checkout", "-q", "f")
@@ -368,10 +373,17 @@ def clean_pointer_out_and_back(r):
     return None, ("origin", "f")
 
 
-def both_arms(r, rng):
-    """What each of the two arms says to a range that holds nothing new, as CI asks them."""
-    p = subprocess.run([sys.executable, "scripts/check_private_paths.py", "--range", rng], cwd=r.W, env=ENV, capture_output=True)
-    return Alone(f"{arm}: exit {rc}, not 0" for arm, rc in (("gate_scan", scan_alone(r, rng)[0]), ("--range", p.returncode)) if rc != 0)
+def both_arms(r, rng, *more, want=0):
+    """What each of the two arms says to a range, as CI asks them: to one that holds nothing new, 0."""
+    p = subprocess.run([sys.executable, "scripts/check_private_paths.py", "--range", rng, *more], cwd=r.W, env=ENV, capture_output=True)
+    return Alone(f"{arm}{' '.join(('', *more))}: exit {rc}, not {want}" for arm, rc in (("gate_scan", scan_alone(r, rng, *more)[0]), ("--range", p.returncode)) if rc != want)
+
+
+def alone_pointer_by_the_name_of_the_default_branch(r):
+    """A branch with the other usual name has the line, and the push brings one commit more: the line is public only where that branch is the
+    default one. The caller names it."""
+    r.add("a.txt", r.w.pointer); r.publish("HEAD:master"); r.add("b.txt")
+    return Alone(w for n, want in (("main", 1), ("master", 0), ("gone", 1)) for w in both_arms(r, r.A + "..HEAD", "--default", n, want=want))
 
 
 def alone_pointer_out_and_back_on_the_mainline(r):
@@ -460,6 +472,22 @@ def alone_name_in_a_message_by_its_line(r):
 # a row that the push itself brings, or that nobody has committed: the commit it names is not public yet, so the row accepts nothing
 def alone_listed_path_not_public(r): return listed(r, "path", message_path(r), r.w.what, want=1, public=False)
 def alone_listed_name_not_public(r): return listed(r, "name", message_name(r), "BODY", want=1, public=False)
+# what CI sees after the push: origin has the commit, on the branch that brought it and nowhere else. The caller says nothing, so the default branch is asked
+def on_its_branch(r, which, find, *row, on="f", want=1): r.branch("f"); s = find(r); r.publish("HEAD:" + on); return listed(r, which, s, *row, want=want, public=False)
+def alone_listed_path_that_its_own_branch_has(r): return on_its_branch(r, "path", message_path, r.w.what)
+def alone_listed_name_that_its_own_branch_has(r): return on_its_branch(r, "name", message_name, "BODY")
+def alone_listed_path_that_a_branch_named_like_it_has(r): return on_its_branch(r, "path", message_path, r.w.what, on="old/main")
+def alone_listed_path_that_a_branch_under_master_has(r): return on_its_branch(r, "path", message_path, r.w.what, on="master/f")
+def alone_listed_path_that_a_master_has(r): return on_its_branch(r, "path", message_path, r.w.what, on="master", want=0)
+
+
+def alone_listed_path_by_the_name_of_the_default_branch(r):
+    """The caller names the default branch, as the workflow does: no other branch is a witness, a branch with the other usual name included."""
+    s = message_path(r); r.publish("HEAD:master"); r.accept("path message", s, r.w.what)
+    got = [(n, want, scan_alone(r, r.A + "..HEAD", "--default", n)[0]) for n, want in (("main", 1), ("master", 0), ("gone", 1), ("", 1))]
+    return Alone(f"the default branch is {n!r}: exit {rc}, not {want}" for n, want, rc in got if rc != want)
+
+
 def message_listed_path_of_its_own_push(r): s = message_path(r); r.accept("path message", s, r.w.what); return s
 def message_listed_name_of_its_own_push(r): s = message_name(r); r.accept("name message", s, "BODY"); return s
 

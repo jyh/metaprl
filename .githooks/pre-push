@@ -331,7 +331,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # non-zero codes refuse: a scan that could not run is not a clean scan.
   scan_rc=0
   ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" --paths-gate "$ROOT/$GATE" \
-      --infra-gate "$ROOT/$INFRA_GATE" "$RANGE" ) < /dev/null || scan_rc=$?
+      --infra-gate "$ROOT/$INFRA_GATE" --public "$PUBLIC" "$RANGE" ) < /dev/null || scan_rc=$?
   if [ "$scan_rc" -ne 0 ]; then
     if [ "$scan_rc" -eq 1 ]; then
       echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2

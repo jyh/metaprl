@@ -26,7 +26,10 @@ The message is read from the object as well: `git log` with a mark of our own be
 mark stands in its text, and git itself prints a message only as far as its first NUL.
 
 ACCEPTED: a finding that a committed history baseline names for that very commit, as CI's --history accepts it; and a line or a
-file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does.
+file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does; and
+a finding in the MESSAGE of a commit that a list of published messages names, where the gate has such a list and ORIGIN HAS THE COMMIT:
+the lists are read from the working tree, so a push could bring, or merely hold, the row that accepts its own new message. What origin has
+is what the caller's --public says (the hook asks origin), else this clone's refs/remotes/origin/*, which a purge leaves behind.
 NOT SEEN: text inside a compressed file (a PDF, an archive); the author and committer identities; a commit's signature; a second
 copy of a line inside a file that already had it; a line that a commit takes out with one file and brings in with a new one.
 
@@ -34,7 +37,7 @@ The findings name the commit, the file and the line, and withhold the text: this
 
 USAGE (the hooks are the callers; the repo root is the working directory)
     gate_scan.py message --trailers-gate T MSGFILE
-    gate_scan.py push --trailers-gate T --paths-gate P --infra-gate I RANGE
+    gate_scan.py push --trailers-gate T --paths-gate P --infra-gate I [--public FILE] RANGE       FILE: `^<sha>` a line, each tip that origin has now
     gate_scan.py tag --trailers-gate T --paths-gate P --subject-gate S [--infra-gate I] TAGSHA
 exit 0 clean, 1 finding (named on stderr), 2 could not look (refuse).
 
@@ -179,12 +182,13 @@ def introduced(objs, sha: str, parents: list):
                 yield path, i, line
 
 
-def commit_text(objs, sha: str) -> str:
-    """The commit object without its two identities, which every public commit carries, and without its signature, in which any
-    four letters can stand: the message, and any other header (a merged tag's own message stands in one). The merged tag's
-    tagger is left out too when it is one of the two."""
-    head, sep, body = text_of(objs.read(sha)).partition("\n\n")
-    lines = head.split("\n")
+def commit_text(objs, sha: str) -> tuple:
+    """(the headers, the message) of the commit object, without its two identities, which every public commit carries, and without its
+    signature, in which any four letters can stand. A header can hold text too (a merged tag's own message stands in one); the merged
+    tag's tagger is left out when it is one of the two. The two are parted in the BYTES: `text_of` takes a NUL and a byte order mark
+    away, and a header line that holds nothing else would then end the headers."""
+    head, _, body = objs.read(sha).partition(b"\n\n")
+    lines = text_of(head).split("\n")
     own = {_identity(l) for l in lines if l.startswith(("author ", "committer "))}
     kept, out = [], False
     for l in lines:
@@ -192,7 +196,7 @@ def commit_text(objs, sha: str) -> str:
             out = l.startswith(("author ", "committer ", "gpgsig"))
         if not out and not (l.startswith(" tagger ") and _identity(l.strip()) in own):
             kept.append(l)
-    return "\n".join(kept) + sep + body
+    return "\n".join(kept), text_of(body)
 
 
 def accepted_paths(paths):
@@ -226,14 +230,44 @@ def accepted_names(infra):
     return ask
 
 
-def push_mode(trailers, paths, infra, rev_range: str) -> int:
+def at_origin(tips):
+    """commit -> does origin have it? `tips` is a file of the caller's, `^<sha>` a line; None: this clone's copy of origin's refs."""
+    have = ["--remotes=origin"]
+    if tips is not None:
+        with open(tips, encoding="utf-8") as fh:
+            have = [l.strip().lstrip("^") for l in fh if l.strip()]
+    return lambda sha: not git("rev-list", "--max-count=1", sha, "--not", *have, "--").strip()
+
+
+def accepted_messages(paths, infra, public):
+    """(commit, its message) -> the findings of the two gates in that message that no list of published messages keeps, as (shape,
+    line). The paths gate names a commit, the infrastructure-name gate a commit and a part of its message: SUBJECT is the first line,
+    up to the line feed as that gate has it, BODY what follows. A gate without such a list accepts none, a list that can not be read
+    is a refusal, and a row for a commit that origin does not have accepts nothing."""
+    said = getattr(paths, "load_msg_baseline", set)() or set()
+    try:
+        named = getattr(infra, "load_message_baseline", set)()
+    except getattr(infra, "MessageBaselineError", ()) as e:
+        raise LookupError(f"the list of accepted messages of the infra gate: {e}") from e
+
+    def left(sha, message):
+        out = [] if sha in said and public(sha) else [(what, "") for _, what, _ in paths.scan([(sha, message)])]
+        subject, _, body = message.partition("\n")
+        for part, text, above in (("SUBJECT", subject, 0), ("BODY", body, 1)):
+            if not ((sha, part) in named and public(sha)):
+                out += [("an infrastructure name", n + above) for _, n, _ in infra.scan([(sha, text)])]
+        return out
+    return left
+
+
+def push_mode(trailers, paths, infra, rev_range: str, tips=None) -> int:
     commits = [l.split() for l in git("rev-list", "--parents", rev_range, "--").splitlines() if l.strip()]
     # FAIL CLOSED, the gates' own rule: nothing scanned is not nothing wrong.
     if not commits:
         print(f"gate_scan: ZERO commits in '{rev_range}' -- refusing to call that clean.", file=sys.stderr)
         return 2
     objs = Objects()
-    accepted, accepted_name = accepted_paths(paths), accepted_names(infra)
+    accepted, accepted_name, in_message = accepted_paths(paths), accepted_names(infra), accepted_messages(paths, infra, at_origin(tips))
     msg_bad, line_bad = [], []
     # Shapes that are asked of NEW text only, where the paths gate has any (a gate without them is said so below): a line that a
     # parent or the default branch holds already is old, and a commit that the default branch has is not this push's.
@@ -246,10 +280,12 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
         return f"{short} " + ("a file whose NAME is a finding" if infra.scan(named) or paths.scan(named) or trailers.scan(named) else path)
     for sha, *parents in commits:
         short = sha[:10]
-        text = [(short, commit_text(objs, sha))]
+        head, message = commit_text(objs, sha)       # no list accepts a header
+        text = [(short, head + "\n\n" + message)]
         msg_bad += [(short, what, ln) for _, what, ln in trailers.scan(text)]
-        msg_bad += [(short, what, "") for _, what, _ in paths.scan(text)]
-        msg_bad += [(short, "an infrastructure name", ln) for _, ln, _ in infra.scan(text)]
+        msg_bad += [(short, what, "") for _, what, _ in paths.scan([(short, head)])]
+        msg_bad += [(short, "an infrastructure name", ln) for _, ln, _ in infra.scan([(short, head)])]
+        msg_bad += [(short, *found) for found in in_message(sha, message)]
         ask, hits = fresh if sha not in landed else [], []
         msg_bad += [(short, what, "") for _, what, _ in paths.scan(text, ask)] if ask else []
         for path, i, line in introduced(objs, sha, parents):
@@ -399,6 +435,7 @@ def main(argv) -> int:
         q.add_argument("--infra-gate", required=q is p, default=None)
     t.add_argument("--subject-gate", required=True)
     m.add_argument("msgfile")
+    p.add_argument("--public", default=None)
     p.add_argument("range")
     t.add_argument("tagsha")
     args = ap.parse_args(argv)
@@ -420,7 +457,7 @@ def main(argv) -> int:
         paths = gate("paths", "FORBIDDEN", "scan")
         infra = gate("infra", "FORBIDDEN", "scan", "load_hist_baseline", "_hist_line_accepted", "_hist_path_accepted",
                      "load_tree_baseline", "_line_row_accepts", "_path_row_accepts", "line_sha")
-        return 2 if paths is None or infra is None else push_mode(trailers, paths, infra, args.range)
+        return 2 if paths is None or infra is None else push_mode(trailers, paths, infra, args.range, args.public)
     paths = gate("paths", "FORBIDDEN", "scan")
     subject = gate("subject", "subject_scan", "message_rows")
     infra = gate("infra", "FORBIDDEN", "scan") if args.infra_gate else None
@@ -432,8 +469,8 @@ def main(argv) -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main(sys.argv[1:]))
-    except (subprocess.CalledProcessError, LookupError, AttributeError, OSError) as e:
-        # "Could not look" must not read as a finding (1) any more than as a pass (0).
+    except (subprocess.CalledProcessError, LookupError, AttributeError, OSError, ValueError) as e:
+        # "Could not look" must not read as a finding (1) any more than as a pass (0). ValueError: a list with a byte that is not UTF-8.
         why = (e.stderr or "") if isinstance(e, subprocess.CalledProcessError) else str(e)
         why = why.decode("utf-8", "replace") if isinstance(why, bytes) else why
         print(f"gate_scan: could not look: {why.strip() or e}", file=sys.stderr)

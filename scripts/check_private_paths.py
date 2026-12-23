@@ -259,7 +259,7 @@ _CFG_SEGS = ["acc" + "ount", "ac" + "ct", _SEAT]
 #   the pattern: its words are refused whatever stands before them. KNOWN LIMITS: a segment holding a digit, a capital, `_` or `.` passes,
 #   and the cut pattern `_CUT_CFG`, in the copies that have one, still lists the account forms only. THE FOLLOW-UP (kent's #1006 read, MED-1): not after the word `anthropic`, so a
 #   public Bedrock model id (`us.anthropic.claude-<family>-...`) passes. THE WORD WHOLE: a letter, digit, `_` or `-` before it makes it another word
-#   (arms p-cfg-phil and p-cfg-hyphen; until 2026-12-21 any word that ended so passed). Other
+#   (arms p-cfg-phil, -hyphen, -digit and -underscore; until 2026-12-21 any word that ended so passed). Other
 #   ordinary names of the same shape (a third-party tool's home dir, a CSS class) are refused too: reword or except one when met,
 #   never list them in advance.
 _CFGDIR = (r"(?:(?<!(?<![A-Za-z0-9_-])anthropic)\.claude-(?!bench-)[a-z]+|\.claude-(?:" + "|".join(_CFG_SEGS) + r"))-[A-Za-z0-9_-]+")
@@ -439,10 +439,22 @@ _CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*
              rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})" + _CUT_TAIL)
 _CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?" + _CUT_TAIL
 
+class _OnlyWhere:
+    """A pattern that is asked only where a shorter one is found, which stands in every match of it. The long one begins a path again at
+    each character of a run without a space, so its time grew with the square of the run: 24 s for 64,000 characters, and a clean
+    push waited for it (scripts/push_shapes_test.py, clean_long_line). The verdict is the long one's own."""
+
+    def __init__(self, inside: str, pattern: str):
+        self._inside, self._full = re.compile(inside), re.compile(pattern)
+
+    def search(self, text: str):
+        return self._full.search(text) if self._inside.search(text) else None
+
+
 FORBIDDEN = [
     (re.compile(_INTO),
      "a path into a private-record repo"),
-    (re.compile(_END_ROOT),
+    (_OnlyWhere(rf"[/\\:](?:{_ROOT_ALT}){_END_NAME}", _END_ROOT),
      "a path ending AT a private-record root"),
     (re.compile(_CFGDIR),
      "a per-" + _SEAT + " runtime config directory"),
@@ -677,19 +689,14 @@ def finding_lines(rows) -> list[str]:
 
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
-    sep = "@@PATHCOMMIT@@"
     out = subprocess.run(
-        ["git", "log", f"--format=%H%x1f%B{sep}", rev_range],
+        ["git", "log", "--format=%H%x00%B%x00", rev_range],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
-    rows = []
-    for chunk in out.split(sep):
-        chunk = chunk.strip("\n")
-        if not chunk:
-            continue
-        sha, _, body = chunk.partition("\x1f")
-        rows.append((sha.strip(), body))
-    return rows
+    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*).
+    toks = out.split("\0")
+    return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
 
 
 def range_is_two_dot(rev_range: str) -> bool:
@@ -930,6 +937,8 @@ def _self_test_inner() -> int:
         ("p-cfg-phil", "config lives in ~/phil" + "anthropic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
         ("p-cfg-phil-listed", "config lives in ~/phil" + "anthropic.claude-" + "ac" + "count" + "-EXAMPLE/settings.json"),
         ("p-cfg-hyphen", "config lives in ~/my-anthropic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        ("p-cfg-digit", "config lives in ~/9anthropic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
+        ("p-cfg-underscore", "config lives in ~/my_anthropic.claude-" + "quar" + "tz" + "-EXAMPLE/settings.json"),
         ("p-cfg-word-listed", "config lives in ~/anthropic.claude-" + "ac" + "count" + "-EXAMPLE/settings.json"),
         ("p-cfg-word-short", "config lives in ~/anthropic.claude-" + "a" + "cct" + "-EXAMPLE/settings.json"),
         ("p-cfg-one", "config lives in ~/.claude-" + "q" + "-EXAMPLE/settings.json"),

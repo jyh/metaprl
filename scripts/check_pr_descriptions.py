@@ -305,14 +305,9 @@ def _git(args: list[str], cwd=None) -> str:
 def commits(rev: str, cwd=None) -> list[tuple[str, str, str]]:
     """(sha, subject, body) for every commit `git log <rev>` lists, merges
     included: a merge subject quotes the branch name."""
-    raw = _git(["log", "--format=%H%x1f%s%x1f%b%x1e", rev], cwd)
-    out = []
-    for rec in raw.split("\x1e"):
-        rec = rec.strip("\n")
-        if rec:
-            sha, subject, body = (rec.split("\x1f") + ["", ""])[:3]
-            out.append((sha, subject, body))
-    return out
+    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*)
+    toks = _git(["log", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
+    return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::3], toks[1::3], toks[2::3])]
 
 
 def commit_rows(recs, baseline=frozenset()) -> list[tuple[str, str, str]]:

@@ -489,7 +489,8 @@ FORBIDDEN = [
 # So this list is not part of FORBIDDEN: the tree, message and history arms would refuse the old lines, which the rule keeps.
 # `--range` and .githooks/gate_scan.py (one commit at a time) ask it, each through `only_new`; so does a new tag's message.
 # NOT SEEN: the name without a number, which is a bare filename; the name at the end of one line and the row on the next, in
-# a file; the row before the name (`row 9 of <list>`); the text of a pull request; other private files.
+# a file; the row before the name (`row 9 of <list>`); other private files. The title and body of an OPEN pull request are asked by
+# check_pr_descriptions.py, which imports this list; comments and issues are asked by nothing.
 # REFUSED ALTHOUGH IT IS OLD OR HARMLESS, and cured by one word: a line that only a branch's own old tip held, when that branch is
 # rebased, or that the default branch got and dropped after the fork; a `git revert` that quotes an old subject; a bare filename with a
 # date or a count behind it.
@@ -1928,7 +1929,7 @@ def _self_test_inner() -> int:
     #     The pushes (a line taken out again, a merge, a move) are scripts/push_shapes_test.py's cases, pointer_* and clean_pointer_*.
     q17 = _LIST + "gate"
     for text, want in ((f"({q17} row 9)", 1), (f"{q17}.md row 9", 1), (f"`{q17}`, rows 9 and 10", 1), (f"{q17} item 9", 1), (f"{q17} 978 (s4)", 1),
-                       (f"{q17}.md:12", 1), (f"see {q17} row", 1), (f"see {q17}\nrow 9", 1), (f"{q17} §9", 1),
+                       (f"{q17}.md:12", 1), (f"see {q17} row", 1), (f"see {q17}\nrow 9", 1), (f"{q17} §9", 1), (f"{q17} section 9", 1), (f"{q17}, lines 9-12", 1),
                        ("row 9", 0), (f"its own item ({q17}).", 0), (f"{q17}.md is not here", 0), (f"{q17}, 3 rows of it", 0),
                        (_LIST + "CORRECTED 9", 0), ("HTTP_" + _LIST + "code 404", 0)):
         if len(scan([("x", text)], NEW_ONLY)) != want or scan([("x", text)]):
@@ -1970,6 +1971,19 @@ def _self_test_inner() -> int:
             pass
         else:
             failures.append("only_new must RAISE when git can not read a tree it is given: that is no answer about the line")
+        # an old line is found AS IT STANDS: with signs that a pattern language reads, in a file that git calls binary, and whatever the
+        # caller's own configuration does to what `git grep` prints. A new line beside them is still new.
+        signs17 = [f"- [ **{q17} row 7** $1 a\\.b", f"beside a NUL ({q17} row 7)"]
+        commit17("signs", s=signs17[0], n="\0\n" + signs17[1])
+        for key in ("", "grep.lineNumber", "grep.column", "color.ui"):
+            if key:
+                subprocess.run(["git", "config", key, "true" if key != "color.ui" else "always"], check=True)
+            left17 = [h[2] for h in only_new([("x", "w", l) for l in (*signs17, f"new ({q17} row 7)")], ["HEAD"])]
+            if left17 != [f"new ({q17} row 7)"]:
+                failures.append(f"only_new must hold an old line as it stands and leave the new one ({key or 'no setting'}): {len(left17)} left, not 1")
+            if key:
+                subprocess.run(["git", "config", "--unset", key], check=True)
+        subprocess.run(["git", "reset", "-q", "--hard", "HEAD~1"], check=True)
         # what the default branch has already is not charged to a branch that takes it in; and the default branch's own push is asked
         commit17("branch work", c="c")
         subprocess.run(["git", "checkout", "-q", "-b", "side", "HEAD~1"], check=True)
@@ -1983,6 +1997,13 @@ def _self_test_inner() -> int:
         rc17 = range17("HEAD~1..HEAD")[0]
         if rc17 != 0:
             failures.append(f"--range over a merge that brings the default branch in must not charge its lines or messages; it exited {rc17}")
+        # the same where the default branch is called master, as in some of the repositories that carry this text
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/master", "refs/remotes/origin/main"], check=True)
+        subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/main"], check=True)
+        rc17 = range17("HEAD~1..HEAD")[0]
+        if rc17 != 0:
+            failures.append(f"--range over a merge that brings in a default branch called master must not charge it; it exited {rc17}")
+        subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/master"], check=True)
         # the default branch drops a line, a branch from before copies it, the forge merges: it was public where that branch began
         third17 = f"a third line ({q17} row 5)"
         commit17("a third line, public", d="one\n" + third17)

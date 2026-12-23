@@ -235,13 +235,23 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
     objs = Objects()
     accepted, accepted_name = accepted_paths(paths), accepted_names(infra)
     msg_bad, line_bad = [], []
+    # Shapes that are asked of NEW text only, where the paths gate has any (a gate without them is said so below): a line that a
+    # parent or the default branch holds already is old, and a commit that the default branch has is not this push's.
+    fresh = getattr(paths, "NEW_ONLY", [])
+    public, landed = paths.mainline(rev_range) if fresh else ([], set())
     nlines = nnames = nbase = 0
+
+    def place(short, path):
+        named = [(path, path)]
+        return f"{short} " + ("a file whose NAME is a finding" if infra.scan(named) or paths.scan(named) or trailers.scan(named) else path)
     for sha, *parents in commits:
         short = sha[:10]
         text = [(short, commit_text(objs, sha))]
         msg_bad += [(short, what, ln) for _, what, ln in trailers.scan(text)]
         msg_bad += [(short, what, "") for _, what, _ in paths.scan(text)]
         msg_bad += [(short, "an infrastructure name", ln) for _, ln, _ in infra.scan(text)]
+        ask, hits = fresh if sha not in landed else [], []
+        msg_bad += [(short, what, "") for _, what, _ in paths.scan(text, ask)] if ask else []
         for path, i, line in introduced(objs, sha, parents):
             nlines, nnames = nlines + (i > 0), nnames + (i == 0)
             row = [(path, line)]
@@ -257,10 +267,10 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
                 else:
                     whats.append("an infrastructure name")
             if whats:
-                named = [(path, path)]
-                hide = infra.scan(named) or paths.scan(named) or trailers.scan(named)
-                where = f"{short} " + ("a file whose NAME is a finding" if hide else path)
-                line_bad += [(where, w if i else w + ", in the file's NAME", i or "") for w in whats]
+                line_bad += [(place(short, path), w if i else w + ", in the file's NAME", i or "") for w in whats]
+            if ask and i:
+                hits += paths.scan([((path, i), line)], ask)
+        line_bad += [(place(short, path), w, i) for (path, i), w, _ in paths.only_new(hits, parents + public)] if hits else []
     if msg_bad:
         print(f"REFUSED: {len(msg_bad)} finding(s) in the commit message(s): a commit carries a shape a gate forbids.",
               file=sys.stderr)
@@ -273,8 +283,8 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
     if msg_bad or line_bad:
         return 1
     print(f"gate_scan OK: {len(commits)} commit(s) one at a time -- each commit object, {nlines} introduced line(s) and "
-          f"{nnames} new file name(s) vs {len(trailers.FORBIDDEN)} trailer shape(s), {len(paths.FORBIDDEN)} path shape(s) "
-          f"and the infra-name list" + (f"; {nbase} accepted by a committed baseline" if nbase else "") + ".")
+          f"{nnames} new file name(s) vs {len(trailers.FORBIDDEN)} trailer shape(s), {len(paths.FORBIDDEN)} path shape(s), "
+          f"{len(fresh) or 'NO'} shape(s) of new text and the infra-name list" + (f"; {nbase} accepted by a committed baseline" if nbase else "") + ".")
     return 0
 
 
@@ -351,6 +361,8 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
         raw = "\n".join(kept) + sep + body
         bad += [(short, what, ln) for _, what, ln in trailers.scan([(short, raw)])]
         bad += [(short, what, ln) for _, what, ln in paths.scan([(short, raw)])]
+        fresh = getattr(paths, "NEW_ONLY", [])      # a new tag's message is new text
+        bad += [(short, what, "") for _, what, _ in paths.scan([(short, raw)], fresh)] if fresh else []
         if infra is not None:
             bad += [(short, "an infrastructure name", f"line {ln}") for _, ln, _ in infra.scan([(short, raw)])]
         # The object carries the tag's NAME as well, and it need not be the name of the ref it is pushed to.

@@ -62,6 +62,9 @@ class Words:
         host = trailers._HOST.replace(chr(92), "")
         self.url, self.chat = f"https://{host}/code/session_0123456789abcdef", f"https://{host}/chat/0123456789abcdef"
         self.name = infra.FORBIDDEN[1]
+        # a pointer to a row of a private work list: asked of new text only, and only where the paths gate has the shape
+        self.pointer = f"see {paths._LIST}gate row 9" if hasattr(paths, "NEW_ONLY") else None
+        assert self.pointer is None or (len(paths.scan([("f", self.pointer)], paths.NEW_ONLY)) == 1 and not paths.scan([("f", self.pointer)]))
         self.what = paths.scan([("f", "at " + self.path)])[0][1]
         for g, line in ((paths, "at " + self.path), (paths, self.path), (trailers, self.url), (trailers, self.chat),
                         (trailers, self.key + ": 0"), (trailers, self.key.lower() + ": 0"), (trailers, self.key + " : 0"),
@@ -72,7 +75,7 @@ class Words:
         self.lane = next(w for w in subject.lane_words() if subject.subject_scan([("f", f"for {w} only", "body")]))
         self.infra, self.line_sha, self.keyed = infra, paths.line_sha, hasattr(paths, "history_key")
         self.path_key = (lambda sha: paths.history_key(sha, "leak.txt", "at " + self.path)) if self.keyed else (lambda sha: (sha[:12], self.what))
-        self.secret = sorted((self.path, self.key, host, self.name, self.key.lower(), self.lane), key=len, reverse=True)
+        self.secret = sorted(filter(None, (self.path, self.key, host, self.name, self.key.lower(), self.lane, self.pointer)), key=len, reverse=True)
 
     def withheld(self, text):
         for w in self.secret:
@@ -309,6 +312,102 @@ def clean_accepted_file_name_put_back(r): f = f"notes-{r.w.name}.txt"; put_back(
 def accepted_name_in_another_file(r): return put_back(r, "leak.txt", box(r), "leak.txt", r.w.infra.line_sha(box(r)), to="other.txt")
 
 
+# a pointer to a row of a private work list, in NEW text; and the same line where it was public before
+def pointer_in_a_new_line(r): r.add("a.txt", "one"); r.publish("main"); return r.add("a.txt", f"one\n{r.w.pointer}")
+def pointer_removed_later(r): s = r.add("leak.txt", r.w.pointer); r.drop("leak.txt"); return s
+def pointer_in_a_message(r): return r.add("a.txt", msg="docs: x\n\n" + r.w.pointer)
+def pointer_in_an_edited_line(r): r.add("a.txt", r.w.pointer); r.publish("main"); return r.add("a.txt", r.w.pointer + " and more")
+
+
+def pointer_beside_a_merge(r):
+    """The default branch is taken in, and the merge itself invents a line."""
+    r.branch("f"); r.add("f.txt"); r.publish("f"); r.main(); r.add("m.txt"); r.publish("main"); r.g("checkout", "-q", "f")
+    r.g("merge", "-q", "--no-edit", "--no-commit", "main"); return r.add("f.txt", r.w.pointer), ("origin", "f")
+
+
+def clean_pointer_that_moves(r):
+    """One commit takes the line out of one file and writes it, indented, into another that stood before."""
+    r.add("a.txt", f"one\n{r.w.pointer}\ntwo"); r.add("b.txt", "b"); r.publish("main")
+    with open(os.path.join(r.W, "a.txt"), "w", encoding="utf-8", newline="") as fh:
+        fh.write("one\ntwo\n")
+    r.g("add", "a.txt"); r.add("b.txt", f"b\n    {r.w.pointer}")
+
+
+def clean_pointer_beside_an_edit(r): r.add("a.txt", f"{r.w.pointer}\none"); r.publish("main"); r.add("a.txt", f"{r.w.pointer}\ntwo")
+
+
+def clean_pointer_merged_in(r):
+    r.branch("f"); r.add("f.txt"); r.publish("f"); r.main(); r.add("m.txt", r.w.pointer, "docs: x\n\n" + r.w.pointer); r.publish("main")
+    r.g("checkout", "-q", "f"); r.g("merge", "-q", "--no-edit", "main"); return None, ("origin", "f")
+
+
+def clean_pointer_that_the_mainline_has(r):
+    """A branch writes a line that the default branch got meanwhile: no commit of the branch has it, and it is public."""
+    r.branch("f"); r.add("f.txt"); r.publish("f"); r.main(); r.add("m.txt", r.w.pointer); r.publish("main"); r.g("checkout", "-q", "f")
+    r.add("n.txt", r.w.pointer); return None, ("origin", "f")
+
+
+def clean_pointer_that_moves_on_a_branch(r):
+    """An old branch holds the line and the default branch does not."""
+    r.branch("f"); r.add("a.txt", f"one\n{r.w.pointer}"); r.publish("f"); r.add("b.txt", f"{r.w.pointer}\ntwo"); return None, ("origin", "f")
+
+
+def alone_pointer_over_the_mainline(r):
+    """CI's range, from a branch's old tip to a merge that takes the default branch in, holds the default branch's own commits: they are
+    not charged. The default branch's own push is."""
+    r.branch("f"); old = r.add("f.txt"); r.main(); r.add("m.txt", "at " + r.w.pointer, "docs: x\n\n" + r.w.pointer); r.publish("main"); own = scan_alone(r, r.A + "..HEAD")[0]
+    r.drop("m.txt"); r.publish("main"); r.g("checkout", "-q", "f"); r.g("merge", "-q", "--no-edit", "main"); taken = scan_alone(r, old + "..HEAD")[0]
+    return Alone(([] if own == 1 else [f"the default branch's own push: exit {own}, not 1"]) + ([] if taken == 0 else [f"the default branch taken in: exit {taken}, not 0"]))
+
+
+def clean_pointer_out_and_back(r):
+    """One push takes the line out and puts it back. The branch's published tip holds it, and the default branch does not."""
+    r.branch("f"); r.add("a.txt", f"one\n{r.w.pointer}"); r.publish("f"); r.add("a.txt", "one"); r.add("a.txt", f"one\n{r.w.pointer}\ntwo")
+    return None, ("origin", "f")
+
+
+def both_arms(r, rng):
+    """What each of the two arms says to a range that holds nothing new, as CI asks them."""
+    p = subprocess.run([sys.executable, "scripts/check_private_paths.py", "--range", rng], cwd=r.W, env=ENV, capture_output=True)
+    return Alone(f"{arm}: exit {rc}, not 0" for arm, rc in (("gate_scan", scan_alone(r, rng)[0]), ("--range", p.returncode)) if rc != 0)
+
+
+def alone_pointer_out_and_back_on_the_mainline(r):
+    """The same, read by CI after the default branch received it: then no reference but the range's own start holds the line."""
+    old = r.add("a.txt", f"one\n{r.w.pointer}"); r.publish("main"); r.add("a.txt", "one"); r.add("a.txt", f"one\n{r.w.pointer}\ntwo"); r.publish("main")
+    return both_arms(r, old + "..HEAD")
+
+
+def alone_pointer_that_the_forge_merges(r):
+    """The default branch got the line meanwhile and a branch writes it too. The forge merges, and CI reads the default branch's own push."""
+    r.branch("f"); r.add("f.txt"); r.main(); old = r.add("m.txt", r.w.pointer); r.publish("main"); r.g("checkout", "-q", "f"); r.add("n.txt", r.w.pointer)
+    r.main(); r.g("merge", "-q", "--no-ff", "-m", "docs: a merge", "f"); r.publish("main")
+    return both_arms(r, old + "..HEAD")
+
+
+def alone_pointer_that_an_older_branch_copies(r):
+    """The default branch has dropped the line. A branch from before copies it, and the forge merges: it was public where that branch began."""
+    r.add("a.txt", f"one\n{r.w.pointer}"); r.publish("main"); r.branch("f"); r.add("b.txt", r.w.pointer); r.main(); old = r.add("a.txt", "one"); r.publish("main")
+    r.g("merge", "-q", "--no-ff", "-m", "docs: a merge", "f"); r.publish("main"); return both_arms(r, old + "..HEAD")
+
+
+def alone_pointer_that_the_mainline_dropped_later(r):
+    """A branch takes the default branch in with the line, and the default branch drops it: only the parents of the branch's next commit hold it."""
+    r.branch("f"); r.add("f.txt"); r.publish("f"); old = r.g("rev-parse", "f"); r.main(); r.add("m.txt", r.w.pointer); r.publish("main"); r.g("checkout", "-q", "f")
+    r.g("merge", "-q", "--no-edit", "main"); r.main(); r.add("m.txt", "row 9"); r.publish("main"); r.g("checkout", "-q", "f"); r.add("g.txt", r.w.pointer)
+    got = scan_alone(r, old + "..f")[0]; return Alone([] if got == 0 else [f"exit {got}, not 0"])
+
+
+def alone_pointer_in_a_tag(r):
+    """A new tag's message is new text: through the hook, beside a tag that says the bare row."""
+    wrong = []
+    for name, want, line in (("v1", 0, "see row 9"), ("v2", 1, r.w.pointer)):
+        r.g("tag", "-a", name, "-F", "-", inp=f"a release\n\n{line}\n"); rc, out = r.push("origin", name); there = name in git("-C", r.O, "tag").split()
+        if (rc != 0) != bool(want) or there == bool(want) or (want and ("pre-push REFUSED" not in out or r.w.pointer in out)):
+            wrong.append(f"the tag that {'names the list' if want else 'says the bare row'}: exit {rc}, landed {there}")
+    return Alone(wrong)
+
+
 # clean pushes: what the arm must NOT refuse
 def clean_push(r): r.add("a.txt")
 def clean_root(r): r.orphan(); r.add("ok.txt"); return None, TO_X
@@ -497,7 +596,7 @@ def alone_every_message_is_read(r):
 
 
 CASES = {k: v for k, v in list(globals().items())
-         if k.split("_")[0] in ("root", "removed", "tip", "message", "unprinted", "header", "accepted", "clean", "blind", "alone") and "_" in k
+         if k.split("_")[0] in ("root", "removed", "tip", "message", "unprinted", "header", "accepted", "pointer", "clean", "blind", "alone") and "_" in k
          and isinstance(v, types.FunctionType)}
 
 
@@ -552,7 +651,9 @@ def main(argv):
     except (AssertionError, AttributeError, OSError) as e:
         print(f"push_shapes_test: the fixtures could not be read out of the gates: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
-    names = argv or list(CASES)
+    names = argv or [n for n in CASES if words.pointer or "pointer" not in n]
+    if not words.pointer:
+        print("NOT RUN: the pointer cases (this repository's paths gate has no shape of new text)")
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 2)) as pool:
         results = list(pool.map(lambda n: run(tree, words, n), names))
     bad = 0

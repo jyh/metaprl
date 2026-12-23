@@ -439,10 +439,22 @@ _CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*
              rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})" + _CUT_TAIL)
 _CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?" + _CUT_TAIL
 
+class _OnlyWhere:
+    """A pattern that is asked only where a shorter one is found, which stands in every match of it. The long one begins a path again at
+    each character of a run without a space, so its time grew with the square of the run: 24 s for 64,000 characters, and a clean
+    push waited for it (scripts/push_shapes_test.py, clean_long_line). The verdict is the long one's own."""
+
+    def __init__(self, inside: str, pattern: str):
+        self._inside, self._full = re.compile(inside), re.compile(pattern)
+
+    def search(self, text: str):
+        return self._full.search(text) if self._inside.search(text) else None
+
+
 FORBIDDEN = [
     (re.compile(_INTO),
      "a path into a private-record repo"),
-    (re.compile(_END_ROOT),
+    (_OnlyWhere(rf"[/\\:](?:{_ROOT_ALT}){_END_NAME}", _END_ROOT),
      "a path ending AT a private-record root"),
     (re.compile(_CFGDIR),
      "a per-" + _SEAT + " runtime config directory"),
@@ -677,19 +689,14 @@ def finding_lines(rows) -> list[str]:
 
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
-    sep = "@@PATHCOMMIT@@"
     out = subprocess.run(
-        ["git", "log", f"--format=%H%x1f%B{sep}", rev_range],
+        ["git", "log", "--format=%H%x00%B%x00", rev_range],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
-    rows = []
-    for chunk in out.split(sep):
-        chunk = chunk.strip("\n")
-        if not chunk:
-            continue
-        sha, _, body = chunk.partition("\x1f")
-        rows.append((sha.strip(), body))
-    return rows
+    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*).
+    toks = out.split("\0")
+    return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
 
 
 def range_is_two_dot(rev_range: str) -> bool:

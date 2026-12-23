@@ -67,10 +67,14 @@ import sys
 _SESSION_KEY = "Claude" + "-Session"
 _HOST = r"claude\.ai"
 
+# Also the key in the middle of a line, when a session's id or address follows it, and the address of a session or a chat without its
+# scheme: both name the session as a trailer does. A sentence that names the key with its colon passes.
 FORBIDDEN = [
-    (re.compile(rf"^\s*{re.escape(_SESSION_KEY)}\s*:", re.I | re.M),
+    (re.compile(rf"^\s*{re.escape(_SESSION_KEY)}\s*:"
+                rf"|{re.escape(_SESSION_KEY)}\s*:\s*(?:https?://|{_HOST}/|[\w-]*session_\w|[0-9a-f][0-9a-f-]{{7}})", re.I | re.M),
      f"a {_SESSION_KEY} trailer"),
-    (re.compile(rf"https?://(?:[\w.-]+\.)?{_HOST}/\S+", re.I),
+    (re.compile(rf"https?://(?:[\w.-]+\.)?{_HOST}/\S+"
+                rf"|(?<![\w.-])(?:[\w-]+\.)*{_HOST}/(?:code/session_|chat/)\w+", re.I),
      "a chat-service session URL"),
 ]
 
@@ -87,21 +91,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
-    # Sentinels are passed through git's own %x-escapes rather than as literal
-    # argv bytes: a NUL in argv raises ValueError before git is ever reached.
-    sep = "@@JASCOMMIT@@"
     out = subprocess.run(
-        ["git", "log", f"--format=%H%x1f%B{sep}", rev_range], cwd=ROOT,
+        ["git", "log", "--format=%H%x00%B%x00", rev_range], cwd=ROOT,
         capture_output=True, text=True, encoding="utf-8", check=True,
     ).stdout
-    rows = []
-    for chunk in out.split(sep):
-        chunk = chunk.strip("\n")
-        if not chunk:
-            continue
-        sha, _, body = chunk.partition("\x1f")
-        rows.append((sha.strip(), body))
-    return rows
+    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*).
+    toks = out.split("\0")
+    return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
 
 
 def tracked_files() -> list[tuple[str, str]]:

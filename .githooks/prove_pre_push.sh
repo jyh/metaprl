@@ -485,7 +485,7 @@ ${shape}
 EOF
   TRAILER_SHA=$(git -C "$W" rev-parse HEAD | cut -c1-10)
   run_push 1 "red-trailer-shape-$i" origin main
-  expect_out "red-trailer-shape-$i" "commit message(s) carry a shape the trailer gate forbids"
+  expect_out "red-trailer-shape-$i" "finding(s) in the commit message(s)"
   expect_out "red-trailer-shape-$i" "$TRAILER_SHA"
   # A CRASHED scanner also exits 1, and the hook reads 1 as a finding: the
   # refusal above cannot tell them apart (desk PX, driven). The trailer gate
@@ -594,7 +594,7 @@ git -C "$W" reset -q --hard "$GOOD"; restore_remote
 #                 else's. The word must never appear in the output.
 older_arms_pass() { # <range>
   ( cd "$W" && "$PY" "$SCAN" push --trailers-gate scripts/check_commit_trailers.py \
-      --paths-gate scripts/check_private_paths.py "$1" ) >/dev/null 2>&1 \
+      --paths-gate scripts/check_private_paths.py --infra-gate scripts/check_infra_names.py "$1" ) >/dev/null 2>&1 \
   && ( cd "$W" && "$PY" scripts/check_private_paths.py --range "$1" ) >/dev/null 2>&1
 }
 subject_arm() { # <arm-no> <label> <message>

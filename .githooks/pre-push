@@ -16,14 +16,15 @@
 #   the same two questions one step earlier, where the answer is still free.
 #
 # WHAT IT CHECKS, per ref being pushed, over the commits that ref ADDS:
-#   1. .githooks/gate_scan.py push -- ONE COMMIT AT A TIME: every message
-#      against scripts/check_commit_trailers.py's own patterns, and every line
-#      each commit INTRODUCES against both gates' patterns. commit-msg sees one
-#      message at a time and only at the moment it is written; a rebase, a
-#      cherry-pick, an --amend --no-verify, or a branch made before the hook was
-#      armed all reach a push with messages commit-msg never saw. And a line one
-#      commit adds and the next removes is in no net diff, yet both blobs are
-#      pushed: census D #3, the population only CI's --history arm could see.
+#   1. .githooks/gate_scan.py push -- ONE COMMIT AT A TIME, read from git's
+#      objects and not from a diff: the commit's message, the lines its files
+#      have and no parent's have, and its new file names, against the patterns
+#      of all three gates below. commit-msg sees one message at a time and only
+#      at the moment it is written; a rebase, a cherry-pick, an --amend
+#      --no-verify, or a branch made before the hook was armed all reach a push
+#      with messages commit-msg never saw. And the arms below read ONE net diff:
+#      a line added and then removed, and a line that `git diff` does not print
+#      as added, are pushed and are not in it (scripts/push_shapes_test.py).
 #   2. scripts/check_private_paths.py --range -- the ruled firewall line at
 #      PATHS, over the net delta (messages, added lines, and the pin audit).
 #   5. scripts/check_cert_imports.py --rev -- SaltC1/Cert54/ imports Mathlib
@@ -62,8 +63,9 @@ TRAILER_GATE=scripts/check_commit_trailers.py
 SUBJECT_GATE=scripts/check_pr_descriptions.py
 INFRA_GATE=scripts/check_infra_names.py
 CERT_GATE=scripts/check_cert_imports.py
-HISTORY_BASELINE=scripts/private_paths_history_baseline.tsv
 SCAN="$(cd "$(dirname "$0")" && pwd)/gate_scan.py"
+# a local `git replace` shows every command below another object than the one that is pushed
+export GIT_NO_REPLACE_OBJECTS=1
 
 # Interpreter chosen by EXECUTION, never by `command -v` -- on Windows the Store
 # ships an app-execution-alias stub named `python3` that is on PATH, answers the
@@ -89,8 +91,6 @@ for need in "$ROOT/$GATE" "$ROOT/$TRAILER_GATE" "$ROOT/$SUBJECT_GATE" "$ROOT/$IN
     exit 1
   fi
 done
-BASELINE_ARG=
-[ -f "$ROOT/$HISTORY_BASELINE" ] && BASELINE_ARG="$ROOT/$HISTORY_BASELINE"
 
 # EVERY PUSH IS JUDGED BY ORIGIN's REFS, whichever remote it goes to. origin is the public forge, so a commit it has is public already, and
 #   sending it to another remote discloses nothing new. A push elsewhere says so in its receipt (prove_pre_push.sh ARM 26). $1, the remote's
@@ -317,7 +317,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         # contains it. Stated, never hidden: on a one-dot range the --range
         # gate's file arm cannot run (`git diff <one-dot>` compares the WORKING
         # TREE, not a delta), so arm 2 scans BY MESSAGE ONLY. Arm 1 is not
-        # limited that way: it diffs a root commit against the empty tree.
+        # limited that way: it reads each commit's own files.
         RANGE="$local_sha"
         WHY="ROOT COMMIT in the delta -- one-dot range, --range gate MESSAGE ARM ONLY; arm 1 still reads every commit's content"
       fi
@@ -330,13 +330,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # gate_scan.py exits 0 clean, 1 on a finding, 2 when it could not look. Both
   # non-zero codes refuse: a scan that could not run is not a clean scan.
   scan_rc=0
-  if [ -n "$BASELINE_ARG" ]; then
-    ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" \
-        --paths-gate "$ROOT/$GATE" --history-baseline "$BASELINE_ARG" "$RANGE" ) < /dev/null || scan_rc=$?
-  else
-    ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" \
-        --paths-gate "$ROOT/$GATE" "$RANGE" ) < /dev/null || scan_rc=$?
-  fi
+  ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" --paths-gate "$ROOT/$GATE" \
+      --infra-gate "$ROOT/$INFRA_GATE" "$RANGE" ) < /dev/null || scan_rc=$?
   if [ "$scan_rc" -ne 0 ]; then
     if [ "$scan_rc" -eq 1 ]; then
       echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
@@ -400,7 +395,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   n=$(git rev-list --count "$RANGE" 2>/dev/null) || n="?"
-  echo "pre-push OK [per-commit trailer+paths + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned.${BRNOTE}"
+  echo "pre-push OK [per-commit trailers+paths+names + private-paths --range + subject gate --range + infra-names --range + ${CERT_NOTE}]: ${local_ref:-<ref>} -> ${remote_ref:-<ref>}, range ${RANGE} (${WHY}), ${n} commit(s) scanned.${BRNOTE}"
 done < "$TMPIN"
 
 if [ "$seen" -eq 0 ]; then

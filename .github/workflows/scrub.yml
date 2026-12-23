@@ -213,6 +213,8 @@ jobs:
       #   that must not choose the range, and the two steps must agree.
       - name: drive the pushed-delta range (scripts/push_range_test.py)
         run: python scripts/push_range_test.py
+      - name: prove what a pushed commit can carry past the hook (scripts/push_shapes_test.py, real pushes to scratch remotes)
+        run: python scripts/push_shapes_test.py
       - name: scan the pushed delta
         env:
           BEFORE: ${{ github.event.before }}
@@ -301,7 +303,13 @@ jobs:
           python scripts/check_pr_descriptions.py --ref "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
           # No NEW host or account name in what this push adds (ratchet: a verbatim move of a baselined
           # line is accepted; an edited line that keeps a name is new). Council 2026-10-07 ruling 3.
-          if [ "$RANGE" != none ]; then python scripts/check_infra_names.py --range "$RANGE"; fi
+          if [ "$RANGE" != none ]; then
+            python scripts/check_infra_names.py --range "$RANGE"
+            # The same commits one at a time, read from git's objects: the scans above read one net diff, and a clone without
+            # the hook, or a push with --no-verify, brings here what a diff does not show.
+            python .githooks/gate_scan.py push --trailers-gate scripts/check_commit_trailers.py \
+              --paths-gate scripts/check_private_paths.py --infra-gate scripts/check_infra_names.py "$RANGE"
+          fi
       - name: tree ratchet -- residue the delta gate already fired on must not survive the next green
         run: |
           # A delta gate charges the commit that ADDS a private path; it cannot charge the tree for

@@ -118,10 +118,11 @@ def self_id() -> str:
 
 
 def scan_description(number, title: str, body: str):
-    """Findings for one PR's forge-side prose, via the sibling gate's scan."""
+    """Findings for one PR's forge-side prose, via the sibling gate's scan. A title or a body can be edited for as long as the PR is open, so
+    the shapes that the sibling asks of new text only, NEW_ONLY, are asked here too, by import. Merged and closed texts are not read."""
     rows = [(f"PR #{number} TITLE", title or ""),
             (f"PR #{number} BODY", body or "")]
-    return gate.scan(rows)
+    return gate.scan(rows) + gate.scan(rows, gate.NEW_ONLY)
 
 
 def scan_session(number, title: str, body: str):
@@ -1215,6 +1216,14 @@ def _self_test_inner() -> int:
     # ARM 2 — compliant prose passes; None body (forge returns null) is safe.
     if scan_description(2, "role wording: the helm's brief", None):
         failures.append("role wording must pass; a null body must not crash")
+    # ARM 2b — a pointer that names a private work list and its row (the sibling's NEW_ONLY) is caught in a TITLE and in a BODY, across a line
+    # break too, named and withheld; the bare row number passes. Through scan_description, which --open and --body-file share.
+    ptr = gate._LIST + "gate"
+    for t2, b2, want in ((f"{ptr} row 9: a change", "", 1), ("", f"text\n- D9: {ptr} row 9: a change", 1), ("", f"see {ptr}\nrow 9", 1),
+                         ("row 9: a change", "see row 9", 0), ("", f"{ptr}.md is not here", 0)):
+        hits = scan_description(9, t2, b2)
+        if len(hits) != want or any("row 9" in l for l in gate.finding_lines(hits)):
+            failures.append(f"a pointer to a row of a private work list in a PR text: want {want} finding(s), withheld; got {len(hits)}")
     # ARM 3 — ref_vs_run, every branch, both directions.
     h = "a" * 40
     if "NO RUN" not in ref_vs_run(h, None, False, 0):

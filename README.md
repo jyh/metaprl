@@ -109,6 +109,28 @@ The last tree of 2017 accepted OCaml 4.02.3 and 4.05.0. The plain-text
 [`README.WIN32`](./README.WIN32) are kept as they were then. They are older
 still: `README.MACOSX` asks for OCaml 3.08.
 
+## Authors
+
+Jason Hickey is the main author and architect of MetaPRL; Aleksey Nogin took
+over the coordination of the project in 1999. The project's own page of
+[history and people](./doc/htmlman/mp-people.html) says who did what, as of 2003.
+
+The credit lines of the source files name sixteen people: Jason Hickey, Aleksey
+Nogin, Alexei Kopylov, Yegor Bryukhov, Xin Yu, Brian Emre Aydemir, Lori Lorigo,
+Richard Eaton, Adam Granicz, Stephan Schmitt, Vladimir N. Krupski, Eli Barzilay,
+Nathaniel Gray, Limin Jia, Mark Hayden and Justin David Smith. The page also
+names Robert Constable, Sergei Artemov, Christoph Kreitz, Carl Witty and
+Cristian Tapus.
+
+Some files are the work of others, or start from it, and say so at the top:
+`mllib/sort.ml` and `mllib/sort.mli` (OCaml, INRIA), `util/ocamldep.mll` (from
+code by Xavier Leroy, INRIA), `editor/emacs/nuprl.el` (in part from GNU Emacs's
+`shell.el`, by Olin Shivers), `support/shell/inputs/md5.js` (its MD5 is by
+Joseph Myers) and `editor/java/lucidaSansUnicode.html` (Vladimir Batagelj).
+
+The 2026 refresh was written by Claude models of Anthropic under Jason Hickey's
+direction; the co-author lines of the commits name them.
+
 ## License
 
 GPL-2.0-or-later. Most source files carry a GNU General Public License header

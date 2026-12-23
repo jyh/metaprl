@@ -82,8 +82,9 @@ On every push to `master` that workflow builds the default configuration on
 OCaml 5.4.1 and runs the unit tests and its shell tests. Every week, on both
 OCaml versions, it also builds every theory in `THEORIES_ALL` and runs the
 proof census against the Linux expected file; the run of 2026-12-21 matched.
-MSVC does not build (last tried 2026-11-19): OMake does not build on OCaml 5.4.1
-there, and camlp5 does not install on 4.14.4.
+MSVC does not build (last tried 2026-12-23): OMake does not build on OCaml 5.4.1
+there, and OCaml 4.14.4 itself does not compile with the runner's MSVC 14.52
+(with 14.51 it did, and camlp5 did not install).
 
 ### Why OMake, not dune
 

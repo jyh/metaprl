@@ -115,18 +115,26 @@ Jason Hickey is the main author and architect of MetaPRL; Aleksey Nogin took
 over the coordination of the project in 1999. The project's own page of
 [history and people](./doc/htmlman/mp-people.html) says who did what, as of 2003.
 
-The credit lines of the source files name sixteen people: Jason Hickey, Aleksey
-Nogin, Alexei Kopylov, Yegor Bryukhov, Xin Yu, Brian Emre Aydemir, Lori Lorigo,
-Richard Eaton, Adam Granicz, Stephan Schmitt, Vladimir N. Krupski, Eli Barzilay,
-Nathaniel Gray, Limin Jia, Mark Hayden and Justin David Smith. The page also
-names Robert Constable, Sergei Artemov, Christoph Kreitz, Carl Witty and
-Cristian Tapus.
+The credit lines of the source files name seventeen people: Jason Hickey,
+Aleksey Nogin, Alexei Kopylov, Yegor Bryukhov, Xin Yu, Brian Emre Aydemir, Lori
+Lorigo, Richard Eaton, Adam Granicz, Stephan Schmitt, Vladimir N. Krupski, Eli
+Barzilay, Carl Witty, Nathaniel Gray, Limin Jia, Mark Hayden and Justin David
+Smith. The page also names Robert Constable, Sergei Artemov, Christoph Kreitz
+and Cristian Tapus.
 
-Some files are the work of others, or start from it, and say so at the top:
-`mllib/sort.ml` and `mllib/sort.mli` (OCaml, INRIA), `util/ocamldep.mll` (from
-code by Xavier Leroy, INRIA), `editor/emacs/nuprl.el` (in part from GNU Emacs's
-`shell.el`, by Olin Shivers), `support/shell/inputs/md5.js` (its MD5 is by
-Joseph Myers) and `editor/java/lucidaSansUnicode.html` (Vladimir Batagelj).
+Some files are the work of others, or start from it, and say so at the top.
+Among them:
+
+- `mllib/sort.ml` and `mllib/sort.mli`: OCaml, INRIA.
+- `util/ocamldep.mll`: from code by Xavier Leroy, INRIA.
+- `mllib/env_arg.ml` and `mllib/env_arg.mli`: from Ensemble.
+- `editor/emacs/nuprl.el`: in part from GNU Emacs's `shell.el`, by Olin
+  Shivers.
+- `editor/java/lucidaSansUnicode.html`: by Vladimir Batagelj.
+- In `support/shell/inputs/`: the MD5 of `md5.js` is by Joseph Myers;
+  `cookie.js` is from the 24 Hour JavaScripts Site, and names Eric Jarvies,
+  Lewis Sellers, Giuseppe Lombardo, Kurt Anderson and David Medinets;
+  `mojave.js` uses code from www.howtocreate.co.uk.
 
 The 2026 refresh was written by Claude models of Anthropic under Jason Hickey's
 direction; the co-author lines of the commits name them.

@@ -251,7 +251,7 @@ def scenario(D):
         both = takers == ["check_private_paths.py", "gate_scan.py"]
         print(f"  {'PASS' if both else 'FAIL'} [{D}] the gates that can be told the default branch's name, read from their own text: {takers}")
         fails += not both
-        print(f"push_range_test [{D}]: {len(cases) + len(moved) + 3 + 3 + 2 - fails} passed, {fails} failed")
+        print(f"push_range_test [{D}]: {len(cases) + len(moved) + 3 + 2 - fails} passed, {fails} failed")
         return 1 if fails else 0
     finally:
         shutil.rmtree(td, ignore_errors=True)

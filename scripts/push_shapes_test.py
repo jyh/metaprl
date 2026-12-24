@@ -275,19 +275,28 @@ def header_url_in_a_merged_tag(r): return tagged_merge(r, r.w.name, "see " + r.w
 def header_other_tagger(r): return tagged_merge(r, "other " + r.w.name, "release")
 
 
-# accepted for ONE commit by a committed history baseline: that commit passes, the next one with the same line does not
-def accepted_path_then_another(r):
-    s = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); r.accept("paths", *r.w.path_key(s))
-    t = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); return t
+# accepted for ONE commit by a history baseline, once origin has that commit: the hook does not read such a commit again, so the scan is asked by itself, as CI asks it
+def gone(r, which, text=None, f="leak.txt"): s = r.add(f, text or (box(r) if which == "infra" else "at " + r.w.path)); r.drop(f); return s
+def row_of(r, which, s, *row): r.accept(which, *(row or (r.w.path_key(s) if which == "paths" else (s[:12], "leak.txt", "1"))))
 
 
-def accepted_name_then_another(r):
-    s = r.add("leak.txt", f"the box {r.w.name} ran it"); r.drop("leak.txt"); r.accept("infra", s[:12], "leak.txt", "1")
-    t = r.add("leak.txt", f"the box {r.w.name} ran it"); r.drop("leak.txt"); return t
+def in_history(r, which, *wants, on="main", another=False, **leak):
+    """A leak that a later commit takes out, on origin's branch `on`: the exit of the scan without the row, then with it."""
+    r.branch("f"); s = gone(r, which, **leak); another and gone(r, which); r.publish("HEAD:" + on); got = [scan_alone(r, r.A + "..HEAD")[0]]
+    row_of(r, which, s, *([s[:12], r.w.infra.path_digest(leak["f"]), r.w.infra.PATH_KIND] if "f" in leak else [])); got.append(scan_alone(r, r.A + "..HEAD")[0])
+    return Alone([] if got == list(wants) else [f"exit {got}, not {list(wants)}"])
 
 
-def clean_accepted_path(r): s = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); r.accept("paths", *r.w.path_key(s))
-def clean_accepted_name(r): s = r.add("leak.txt", f"the box {r.w.name} ran it"); r.drop("leak.txt"); r.accept("infra", s[:12], "leak.txt", "1")
+def alone_accepted_path(r): return in_history(r, "paths", 1, 0)
+def alone_accepted_name(r): return in_history(r, "infra", 1, 0)
+def alone_accepted_file_name(r): return in_history(r, "infra", 1, 0, text=CLEAN, f=f"notes-{r.w.name}.txt")
+def alone_accepted_path_then_another(r): return in_history(r, "paths", 1, 1, another=True)
+def alone_accepted_name_then_another(r): return in_history(r, "infra", 1, 1, another=True)
+def alone_accepted_path_that_its_own_branch_has(r): return in_history(r, "paths", 1, 1, on="f")
+def alone_accepted_name_that_its_own_branch_has(r): return in_history(r, "infra", 1, 1, on="f")
+def alone_accepted_file_name_that_its_own_branch_has(r): return in_history(r, "infra", 1, 1, on="f", text=CLEAN, f=f"notes-{r.w.name}.txt")
+def accepted_path_of_its_own_push(r): s = gone(r, "paths"); row_of(r, "paths", s); return s
+def accepted_name_of_its_own_push(r): s = gone(r, "infra"); row_of(r, "infra", s); return s
 
 
 # accepted in the TREE: a line of one file, byte for byte, or a file's name; taken out and put back it is no new occurrence

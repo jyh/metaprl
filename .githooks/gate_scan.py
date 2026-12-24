@@ -25,10 +25,10 @@ no parent has. Each row goes to all three gates: session trailers, private paths
 The message is read from the object as well: `git log` with a mark of our own between two messages ends one early where the
 mark stands in its text, and git itself prints a message only as far as its first NUL.
 
-ACCEPTED: a finding that a committed history baseline names for that very commit, as CI's --history accepts it; and a line or a
-file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does; and
-a finding in the MESSAGE of a commit that a list of published messages names, where the gate has such a list and ORIGIN HAS THE COMMIT:
-the lists are read from the working tree, so a push could bring, or merely hold, the row that accepts its own new message. What origin has
+ACCEPTED: a line or a file name with an infrastructure name that the baseline of the tree holds for that file, as the gate's --range does,
+and a line that one of the paths gate's pins keeps; these two name no commit. And what a list names for one very commit, if ORIGIN HAS THAT
+COMMIT: a finding of the gates' history baselines, and a finding in a MESSAGE, where the gate has a list of published messages. Every list
+is read from the working tree, so a push could bring, or merely hold, the row that accepts what it publishes itself. What origin has
 is what the caller's --public says (the hook asks origin). With no such word it is what the default branch has, by this clone's copy of it:
 in CI the pushed branch is a ref of origin already, so "origin has it" is true of every commit that a branch brings. --default names that
 branch (the workflow knows it); with no name it is origin/main or origin/master, and a branch pushed under the other one is its own witness.
@@ -202,10 +202,10 @@ def commit_text(objs, sha: str) -> tuple:
     return "\n".join(kept), text_of(body)
 
 
-def accepted_paths(paths):
-    """(commit, path, line, shape) -> is it in the private-paths gate's own history baseline? Asked in the gate's own form:
-    (commit, file, digest of the line) where the gate has `history_key`, (commit, shape) in jyh/saltbench. Or is it a line that
-    a ruling keeps in this repository, one of the gate's pins?"""
+def accepted_paths(paths, public):
+    """(commit, path, line, shape) -> is it in the private-paths gate's own history baseline, and the commit public? Asked in the
+    gate's own form: (commit, file, digest of the line) where the gate has `history_key`, (commit, shape) in jyh/saltbench. Or is
+    it a line that a ruling keeps in this repository, one of the gate's pins?"""
     pins = paths.active_exemptions()
     if hasattr(paths, "history_key"):
         base = paths.load_history_baseline() or set()
@@ -217,19 +217,19 @@ def accepted_paths(paths):
 
         def listed(sha, path, line, what):
             return (sha[:12], what) in base
-    return lambda sha, path, line, what: listed(sha, path, line, what) or not paths.partition([(path, what, line)], pins)[0]
+    return lambda sha, path, line, what: (listed(sha, path, line, what) and public(sha)) or not paths.partition([(path, what, line)], pins)[0]
 
 
-def accepted_names(infra):
+def accepted_names(infra, public):
     """(commit, path, line; None for the file's name) -> does the infrastructure-name gate accept it? By either of its lists: the
-    residue of that very commit, or the residue of the TREE, which is a line of one file, byte for byte, or a file's name. A line
+    residue of that very commit, which has to be public, or the residue of the TREE, which is a line of one file, byte for byte, or a file's name. A line
     of that list taken out and put back is no new occurrence, and the gate's own --range says the same."""
     hist, tree = infra.load_hist_baseline(), infra.load_tree_baseline() or set()
 
     def ask(sha, path, line):
         if line is None:
-            return infra._hist_path_accepted(hist, sha[:12], path) or infra._path_row_accepts(tree, path) is not None
-        return infra._hist_line_accepted(hist, sha[:12], path) or infra._line_row_accepts(tree, path, infra.line_sha(line)) is not None
+            return (infra._hist_path_accepted(hist, sha[:12], path) and public(sha)) or infra._path_row_accepts(tree, path) is not None
+        return (infra._hist_line_accepted(hist, sha[:12], path) and public(sha)) or infra._line_row_accepts(tree, path, infra.line_sha(line)) is not None
     return ask
 
 
@@ -273,7 +273,8 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> i
         print(f"gate_scan: ZERO commits in '{rev_range}' -- refusing to call that clean.", file=sys.stderr)
         return 2
     objs = Objects()
-    accepted, accepted_name, in_message = accepted_paths(paths), accepted_names(infra), accepted_messages(paths, infra, at_origin(tips, name))
+    had = at_origin(tips, name)
+    accepted, accepted_name, in_message = accepted_paths(paths, had), accepted_names(infra, had), accepted_messages(paths, infra, had)
     msg_bad, line_bad = [], []
     # Shapes that are asked of NEW text only, where the paths gate has any (a gate without them is said so below): a line that a
     # parent or the default branch holds already is old, and a commit that the default branch has is not this push's.

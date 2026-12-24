@@ -296,7 +296,8 @@ jobs:
             # names and family references) and, forward only, bodies (lane names).
             # The tip-only fallback above can name an OLD commit; there the
             # baseline excuses the subject and never the body -- a stated limit.
-            python scripts/check_pr_descriptions.py --range "$RANGE"
+            # A row of the list accepts a subject in a commit that the default branch has, never in one that this push brings.
+            python scripts/check_pr_descriptions.py --range "$RANGE" --default "$DEF"
           fi
           # The branch name: a merge subject will quote it, and the forge
           # writes that subject where no hook runs.

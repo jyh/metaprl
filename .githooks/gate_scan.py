@@ -241,7 +241,9 @@ def at_origin(tips, name=None):
     have = [f for f in git("for-each-ref", "--format=%(refname)", *default).split() if f in default] if tips is None else []
     if tips is not None:
         with open(tips, encoding="utf-8") as fh:
-            have = [l.strip().lstrip("^") for l in fh if l.strip()]
+            have = [l.strip().removeprefix("^") for l in fh if l.strip()]
+        if not all(re.fullmatch(r"[0-9a-f]{40,64}", h) for h in have):
+            raise ValueError("a line of the --public file is not ^<commit>")      # `--all` would make every commit public
     return lambda sha: not git("rev-list", "--max-count=1", sha, "--not", *have, "--").strip()
 
 

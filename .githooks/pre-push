@@ -133,6 +133,9 @@ cat > "$TMPIN"
 TIPS=$(mktemp) && PUBLIC=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
 STALE=
 DEF=$(default_remote_branch) || DEF=
+# What the gates' lists of accepted findings go by: a row accepts a finding in a commit that origin has. When origin could not be asked they are
+#   given nothing, so that no row accepts anything: a commit that a purge took back still stands in this clone's copy of origin's refs.
+LISTS=$PUBLIC
 if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
   if [ -n "$DEF" ]; then
     DEFREF=refs/heads/${DEF#refs/remotes/origin/}
@@ -147,7 +150,8 @@ if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
   fi
 elif [ -n "$BRNOTE" ]; then
   git for-each-ref --format='%(objectname)%09%(refname)' refs/remotes/origin/ > "$TIPS"
-  BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed]"
+  BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed, and no list accepted a finding]"
+  LISTS=/dev/null
 else
   STALE="origin could not be asked what it has now"
 fi
@@ -331,7 +335,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # non-zero codes refuse: a scan that could not run is not a clean scan.
   scan_rc=0
   ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" --paths-gate "$ROOT/$GATE" \
-      --infra-gate "$ROOT/$INFRA_GATE" --public "$PUBLIC" "$RANGE" ) < /dev/null || scan_rc=$?
+      --infra-gate "$ROOT/$INFRA_GATE" --public "$LISTS" "$RANGE" ) < /dev/null || scan_rc=$?
   if [ "$scan_rc" -ne 0 ]; then
     if [ "$scan_rc" -eq 1 ]; then
       echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
@@ -357,7 +361,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   # ---- ARM 3: lane names and family references in what the push adds ------
-  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" ) < /dev/null; then
+  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" --public "$LISTS" ) < /dev/null; then
     echo "pre-push REFUSED: the subject gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit and the surface, never the word." >&2
     echo "  Reword the commit now (amend or rebase): a pushed subject stays in" >&2

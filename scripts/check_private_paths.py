@@ -445,10 +445,21 @@ _CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*
              rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})" + _CUT_TAIL)
 _CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?" + _CUT_TAIL
 
+class _OnlyWhere:
+    """A pattern that is asked only where a shorter one is found, which stands in every match of it. The long one has bounds (_END_ROOT), so
+    no line makes it slow; the short one first shortens a scan of the whole tree. The verdict is the long one's own."""
+
+    def __init__(self, inside: str, pattern: str):
+        self._inside, self._full = re.compile(inside), re.compile(pattern)
+
+    def search(self, text: str):
+        return self._full.search(text) if self._inside.search(text) else None
+
+
 FORBIDDEN = [
     (re.compile(_INTO),
      "a path into a private-record repo"),
-    (re.compile(_END_ROOT),
+    (_OnlyWhere(rf"[/\\:](?:{_ROOT_ALT}){_END_NAME}", _END_ROOT),
      "a path ending AT a private-record root"),
     (re.compile(_CFGDIR),
      "a per-" + _SEAT + " runtime config directory"),
@@ -935,7 +946,7 @@ def _self_test_inner() -> int:
     #     bound. Under a tenth of a second the ratio says nothing. A red line keeps the root to itself: this output is a public CI log.
     ref1b = re.compile(rf"(?:(?:~|\.\.?|{_PSEG}:~?)(?:{_SEP}{_PSEG})*|{_PSEG}{_SEP}{_PSEG}|(?<![A-Za-z0-9_.>~$:-])(?:{_SEP}{_PSEG})+)"
                        rf"{_SEP}(?:{_ROOT_ALT}){_END_NAME}(?!{_SEP}[A-Za-z0-9_.-])|(?<=[A-Za-z0-9>_-]):(?:{_ROOT_ALT}){_END_NAME}")
-    new1b, rnd1b = re.compile(_END_ROOT), random.Random(407)
+    new1b, rnd1b = FORBIDDEN[1][0], random.Random(407)      # the entry that a scan asks, with the quick test in front of it
     root1b = next(r for r in _ROOT_ALT.split("|") if re.fullmatch(r"[a-z0-9-]+", r))
     bits1b = ["/", "/", "/", "\\", "~", ".", "..", ":", "a", "b1", "$", ">", "-", " ", "(", "_", ",", root1b, "/" + root1b, "/" + root1b]
     said1b = [0, 0]

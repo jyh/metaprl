@@ -41,7 +41,8 @@ CLEAN = "nothing wrong with this line"
 # (one at a time: two marks in one message can undo each other)
 MARKS = ("@@PATHCOMMIT@@", "@@JASCOMMIT@@", "@@GATESCAN@@", "\x1e", "\x1f")
 BASE = {"paths": "private_paths_history_baseline.tsv", "infra": "infra_names_history_baseline.tsv", "tree": "infra_names_baseline.tsv",
-        "path message": "private_paths_message_baseline.tsv", "name message": "infra_names_message_baseline.tsv"}
+        "path message": "private_paths_message_baseline.tsv", "name message": "infra_names_message_baseline.tsv",
+        "subject": "subject_debt_baseline.tsv"}
 
 
 def gate(tree, name):
@@ -74,6 +75,8 @@ class Words:
         assert not any(g.scan([("f", "\n".join((CLEAN, *MARKS)))]) for g in (paths, trailers, infra))
         subject = gate(tree, "check_pr_descriptions.py")
         self.lane = next(w for w in subject.lane_words() if subject.subject_scan([("f", f"for {w} only", "body")]))
+        self.title = f"docs: for {self.lane} only"
+        self.subject_key = lambda sha: subject.subject_key(sha, self.title)
         self.listed = hasattr(infra, "load_message_baseline")       # a list of published messages in which a name is accepted
         self.infra, self.line_sha, self.keyed = infra, paths.line_sha, hasattr(paths, "history_key")
         self.path_key = (lambda sha: paths.history_key(sha, "leak.txt", "at " + self.path)) if self.keyed else (lambda sha: (sha[:12], self.what))
@@ -276,14 +279,25 @@ def header_other_tagger(r): return tagged_merge(r, "other " + r.w.name, "release
 
 
 # accepted for ONE commit by a history baseline, once origin has that commit: the hook does not read such a commit again, so the scan is asked by itself, as CI asks it
-def gone(r, which, text=None, f="leak.txt"): s = r.add(f, text or (box(r) if which == "infra" else "at " + r.w.path)); r.drop(f); return s
-def row_of(r, which, s, *row): r.accept(which, *(row or (r.w.path_key(s) if which == "paths" else (s[:12], "leak.txt", "1"))))
+def gone(r, which, text=None, f="leak.txt"):
+    """The leak, and a commit that takes it out; a subject stays, so there the second commit is one more."""
+    s = r.add(f, text or {"infra": box(r), "paths": "at " + r.w.path, "subject": CLEAN}[which], r.w.title if which == "subject" else "docs: a clean subject"); r.drop(f); return s
+
+
+def row_of(r, which, s, *row): r.accept(which, *(row or {"paths": r.w.path_key, "infra": lambda s: (s[:12], "leak.txt", "1"), "subject": r.w.subject_key}[which](s)))
+
+
+def asked(r, which, *more):
+    """The exit of the gate that reads this list, over the whole branch, by itself: the scan, and for a subject the subject gate."""
+    if which != "subject":
+        return scan_alone(r, r.A + "..HEAD", *more)[0]
+    return subprocess.run([sys.executable, "scripts/check_pr_descriptions.py", "--range", r.A + "..HEAD", *more], cwd=r.W, env=ENV, capture_output=True).returncode
 
 
 def in_history(r, which, *wants, on="main", another=False, **leak):
     """A leak that a later commit takes out, on origin's branch `on`: the exit of the scan without the row, then with it."""
-    r.branch("f"); s = gone(r, which, **leak); another and gone(r, which); r.publish("HEAD:" + on); got = [scan_alone(r, r.A + "..HEAD")[0]]
-    row_of(r, which, s, *([s[:12], r.w.infra.path_digest(leak["f"]), r.w.infra.PATH_KIND] if "f" in leak else [])); got.append(scan_alone(r, r.A + "..HEAD")[0])
+    r.branch("f"); s = gone(r, which, **leak); another and gone(r, which); r.publish("HEAD:" + on); got = [asked(r, which)]
+    row_of(r, which, s, *([s[:12], r.w.infra.path_digest(leak["f"]), r.w.infra.PATH_KIND] if "f" in leak else [])); got.append(asked(r, which))
     return Alone([] if got == list(wants) else [f"exit {got}, not {list(wants)}"])
 
 
@@ -297,6 +311,64 @@ def alone_accepted_name_that_its_own_branch_has(r): return in_history(r, "infra"
 def alone_accepted_file_name_that_its_own_branch_has(r): return in_history(r, "infra", 1, 1, on="f", text=CLEAN, f=f"notes-{r.w.name}.txt")
 def accepted_path_of_its_own_push(r): s = gone(r, "paths"); row_of(r, "paths", s); return s
 def accepted_name_of_its_own_push(r): s = gone(r, "infra"); row_of(r, "infra", s); return s
+
+
+# the list of accepted SUBJECTS, which the hook's third arm reads (row 468)
+SUBJECT_RED = "the subject gate RED"
+def alone_accepted_subject(r): return in_history(r, "subject", 1, 0)
+def alone_accepted_subject_then_another(r): return in_history(r, "subject", 1, 1, another=True)
+def alone_accepted_subject_that_its_own_branch_has(r): return in_history(r, "subject", 1, 1, on="f")
+def accepted_subject_of_its_own_push(r): s = gone(r, "subject"); row_of(r, "subject", s); return s, ("origin", "HEAD:main"), SUBJECT_RED
+def accepted_subject_in_a_row_that_the_push_brings(r): s = gone(r, "subject"); row_of(r, "subject", s); r.g("add", "-f", "scripts/" + BASE["subject"]); r.commit(); return s, ("origin", "HEAD:main"), SUBJECT_RED
+
+
+def alone_accepted_subject_with_the_word_in_its_body(r):
+    """The row accepts the subject of a public commit, and never its body."""
+    s = r.add("a.txt", msg=f"{r.w.title}\n\nand for {r.w.lane} again"); r.publish("HEAD:main"); row_of(r, "subject", s); rc = asked(r, "subject")
+    return Alone([] if rc == 1 else [f"exit {rc}, not 1"])
+
+
+def alone_accepted_subject_by_the_named_default_branch(r):
+    """CI names the default branch: main has the commit here, and no other name makes it public."""
+    s = gone(r, "subject"); r.publish("HEAD:main"); r.g("push", "-q", "--no-verify", "origin", r.A + ":refs/heads/master"); row_of(r, "subject", s)
+    return Alone(f"--default {n}: exit {rc}, not {want}" for n, want in (("main", 0), ("master", 1), ("gone", 1)) if (rc := asked(r, "subject", "--default", n)) != want)
+
+
+def alone_tips_that_are_no_commits(r):
+    """The caller's file of tips goes to git as arguments: a line that is an option is a scan that could not look."""
+    r.add("a.txt"); f = os.path.join(r.W, "tips"); wrong = []
+    for text, want in (("^" + r.A, (0, 0)), ("", (0, 0)), ("^" + r.A + "\n--all", (2, 1)), ("--all", (2, 1))):
+        with open(f, "w", encoding="utf-8", newline="") as fh:
+            fh.write(text + "\n")
+        got = tuple(asked(r, which, "--public", f) for which in ("paths", "subject")); wrong += [] if got == want else [f"exits {got}, not {want}, for {text[-5:]!r}"]
+    return Alone(wrong)
+
+
+# origin has the listed commit on another branch, so the push reads it again. While origin can be asked, the row accepts it; when origin
+# is out of reach and the push goes elsewhere, this clone's copy of origin's refs says so alone, and no row accepts anything (row 464)
+def another_branch_has(r, which): s = gone(r, which); r.publish("HEAD:elsewhere"); row_of(r, which, s); return s
+def clean_accepted_path_that_another_branch_has(r): another_branch_has(r, "paths")
+def clean_accepted_name_that_another_branch_has(r): another_branch_has(r, "infra")
+def clean_accepted_subject_that_another_branch_has(r): another_branch_has(r, "subject")
+
+
+def out_of_reach(r):
+    """From here on r.O is another remote, and origin's address leads nowhere."""
+    second = os.path.join(os.path.dirname(r.O), "second.git"); git("init", "-q", "--bare", second)
+    r.g("remote", "add", "second", second); r.g("remote", "set-url", "origin", os.path.join(os.path.dirname(r.O), "nowhere.git")); r.O = second
+
+
+def accepted_path_while_origin_is_out_of_reach(r): s = another_branch_has(r, "paths"); out_of_reach(r); return s, ("second", "HEAD:main")
+def accepted_name_while_origin_is_out_of_reach(r): s = another_branch_has(r, "infra"); out_of_reach(r); return s, ("second", "HEAD:main")
+def accepted_subject_while_origin_is_out_of_reach(r): s = another_branch_has(r, "subject"); out_of_reach(r); return s, ("second", "HEAD:main"), SUBJECT_RED
+def clean_push_while_origin_is_out_of_reach(r): r.add("a.txt"); out_of_reach(r); return None, ("second", "HEAD:main")
+
+
+# two refs in one push: each is read, whichever comes first, and the clean one does not go out alone
+def two_refs(r, *order): r.branch("ok"); r.add("ok.txt"); r.main(); s = r.add("leak.txt", "at " + r.w.path); return s, ("origin", *order)
+def tip_path_before_a_clean_ref(r): return two_refs(r, "main", "ok")
+def tip_path_behind_a_clean_ref(r): return two_refs(r, "ok", "main")
+def clean_two_refs(r): r.branch("ok"); r.add("ok.txt"); r.main(); r.add("m.txt"); return None, ("origin", "main", "ok")
 
 
 # accepted in the TREE: a line of one file, byte for byte, or a file's name; taken out and put back it is no new occurrence
@@ -439,6 +511,13 @@ def listed(r, which, s, *row, want, public=True):
     r.accept(which + " message", s, *row); got = scan_alone(r, r.A + "..HEAD")[0]; return Alone([] if got == want else [f"exit {got}, not {want}"])
 
 
+def linked(r, which, s, *row):
+    """The list is a link: to a file it is that file, and to nothing it is a list that is not there, which accepts nothing."""
+    f = os.path.join(r.W, "scripts", BASE[which + " message"]); os.path.exists(f) and os.replace(f, f + ".real")
+    os.symlink(f + ".real", f); wrong = listed(r, which, s, *row, want=0); os.remove(f + ".real"); got = scan_alone(r, r.A + "..HEAD")[0]
+    return Alone(wrong + ([] if got == 1 else [f"exit {got}, not 1, for a link to nothing"]))
+
+
 def alone_listed_path(r): return listed(r, "path", message_path(r), r.w.what, want=0)
 def alone_listed_path_then_another(r): s = message_path(r); r.add("b.txt", msg="docs: x\n\nat " + r.w.path); return listed(r, "path", s, r.w.what, want=1)
 def alone_listed_path_in_its_file_too(r): return listed(r, "path", r.add("leak.txt", "at " + r.w.path, "docs: x\n\nat " + r.w.path), r.w.what, want=1)
@@ -455,6 +534,12 @@ def alone_listed_name_beside_a_path(r): return listed(r, "name", r.add("a.txt", 
 def alone_listed_name_in_a_header(r): return listed(r, "name", tagged_merge(r, r.w.name, box(r)), "BODY", want=1)
 def alone_listed_name_in_a_bad_row(r): return listed(r, "name", message_name(r)[:12], "BODY", want=2)
 def alone_listed_path_by_a_short_id(r): return listed(r, "path", message_path(r)[:12], r.w.what, want=1)
+def alone_listed_path_in_a_row_of_the_id_alone(r): return listed(r, "path", message_path(r), want=0)
+def alone_listed_name_in_a_row_of_the_id_alone(r): return listed(r, "name", message_name(r), want=2)
+def alone_listed_path_twice(r): s = message_path(r); r.accept("path message", s, r.w.what); return listed(r, "path", s, r.w.what, want=0)
+def alone_listed_name_twice(r): s = message_name(r); r.accept("name message", s, "BODY"); return listed(r, "name", s, "BODY", want=0)
+def alone_listed_path_in_a_list_that_is_a_link(r): return linked(r, "path", message_path(r), r.w.what)
+def alone_listed_name_in_a_list_that_is_a_link(r): return linked(r, "name", message_name(r), "BODY")
 def alone_listed_name_on_the_second_line(r): return listed(r, "name", r.add("a.txt", msg="docs: x\n" + box(r)), "SUBJECT", want=1)
 def alone_listed_name_behind_a_carriage_return(r): return listed(r, "name", r.add("a.txt", msg=f"docs: x\r{box(r)}\n\nmore"), "SUBJECT", want=0)
 def alone_listed_name_behind_a_carriage_return_as_body(r): return listed(r, "name", r.add("a.txt", msg=f"docs: x\r{box(r)}\n\nmore"), "BODY", want=1)

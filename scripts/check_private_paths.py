@@ -807,12 +807,14 @@ def mainline(rev_range: str, name=None) -> tuple:
 
 
 def only_new(hits: list, trees: list) -> list:
-    """The hits whose line stands in no tracked file of these commits. A line that is moved, or indented anew, was public before."""
+    """The hits whose line stands in no tracked file of these commits. A line that is moved, or indented anew, was public before.
+    LIMIT: the readers of a push take the NULs out of a new line before they ask here, so a copy of an old line that holds one is
+    not found again and is charged as new: that refuses too much, never too little."""
     want = sorted({line for _, _, line in hits})
     if not want or not trees:
         return hits
     p = subprocess.run(["git", "grep", "-a", "-h", "--no-line-number", "--no-column", "--no-color", "-F", "-f", "-", *trees, "--", ":/"],
-                       input="\n".join(want) + "\n", capture_output=True, text=True, encoding="utf-8", errors="replace")
+                       input="\n".join(max(re.split("[\0\ufffd]", l), key=len) for l in want) + "\n", capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode > 1:                # 1 is "no match"; anything else is "could not look"
         raise subprocess.CalledProcessError(p.returncode, p.args, stderr=p.stderr)
     held = {l.strip() for l in p.stdout.splitlines()}
@@ -2098,6 +2100,34 @@ def _self_test_inner() -> int:
         os.chdir(here17)
         shutil.rmtree(tmp17, ignore_errors=True)
 
+    # 18. tree_rows (--tree) must scan UTF-16, NUL-bearing, and letter+NUL lines, without duplicate findings.
+    tmp18 = tempfile.mkdtemp(prefix="paths-tree-nul-")
+    here18 = os.getcwd()
+    try:
+        g18 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+        os.chdir(tmp18)
+        subprocess.run(["git", "init", "-q"], check=True)
+        bad18 = "cited at " + _SEAT + "/briefs/hidden.md"
+        with open(os.path.join(tmp18, "utf16.md"), "wb") as fh18:
+            fh18.write((bad18 + "\n").encode("utf-16"))
+        with open(os.path.join(tmp18, "nul.md"), "wb") as fh18:
+            fh18.write(("\0\n" + bad18 + "\n").encode("utf-8"))
+        with open(os.path.join(tmp18, "letter.md"), "wb") as fh18:
+            fh18.write(("abc\0" + bad18.removeprefix("cited at ") + "\n").encode("utf-8"))
+        with open(os.path.join(tmp18, "once.md"), "wb") as fh18:
+            fh18.write(("a\0 " + bad18 + "\n").encode("utf-8"))
+        subprocess.run(["git", "add", "-A"], check=True)
+        subprocess.run(g18 + ["commit", "-q", "-m", "nul tree"], check=True)
+        seen18 = {f for f, _, _ in scan(tree_rows(exclude_self=False))}
+        if not {"utf16.md", "nul.md", "letter.md"}.issubset(seen18):
+            failures.append(f"tree_rows (--tree) must scan UTF-16 and NUL-bearing files: missed {sorted({'utf16.md', 'nul.md', 'letter.md'} - seen18)}")
+        said18 = sum(f == "once.md" for f, _, _ in scan(tree_rows(exclude_self=False)))
+        if said18 != 1:
+            failures.append(f"--tree must say a finding once that stands behind a NUL and a blank, not {said18} times")
+    finally:
+        os.chdir(here18)
+        shutil.rmtree(tmp18, ignore_errors=True)
+
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
     if failures:
@@ -2197,8 +2227,19 @@ BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "private_paths_baseline.tsv")
 
 
+def _readings(path: str, line: str):
+    """(path, line) as it is read without its NULs, which stand between the letters of UTF-16; and the line as it is too, when that says
+    more: a path right behind a letter and a NUL is one word with that letter once the NUL is gone (gemini, 2026-12-25)."""
+    bare = line.replace("\0", "")
+    yield path, bare
+    if bare != line:
+        said = {w for shapes in (FORBIDDEN, NEW_ONLY) for _, w, _ in scan([(path, bare)], shapes)}
+        if any(w not in said for shapes in (FORBIDDEN, NEW_ONLY) for _, w, _ in scan([(path, line)], shapes)):
+            yield path, line
+
+
 def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
-    """(path, line) for every line of every tracked text file."""
+    """(path, line) for every line of every tracked file, one that git calls binary too (`_readings`)."""
     out = subprocess.run(["git", "ls-files", "-z"], capture_output=True,
                          check=True).stdout.decode("utf-8", "replace")
     rows: list[tuple[str, str]] = []
@@ -2217,10 +2258,8 @@ def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
                 blob = fh.read()
         except (IsADirectoryError, FileNotFoundError):
             continue
-        if b"\0" in blob[:8192]:
-            continue  # binary
         for line in blob.decode("utf-8", "replace").splitlines():
-            rows.append((path, line))
+            rows.extend(_readings(path, line))
     return rows
 
 

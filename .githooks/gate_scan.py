@@ -49,6 +49,7 @@ byte for byte. `load_gate`, `message` and `tag` began in jyh/saltworks, `push` i
 This file is 100644 on purpose: the hooks invoke it as "$PY" gate_scan.py after choosing an interpreter by execution.
 """
 import argparse
+import itertools
 import os
 import re
 import subprocess
@@ -144,6 +145,13 @@ def lines_of(data: bytes) -> list:
     return text_of(data).splitlines()
 
 
+def lines_as_they_are(data: bytes):
+    """(number, line) for each line that holds a NUL, with it: a word right behind a letter and a NUL is one word with that letter once the NUL
+    is gone, and a shape that wants the start of a word does not find it (gemini, 2026-12-25)."""
+    if b"\0" in data:
+        yield from ((i, l) for i, l in enumerate(data.decode("utf-8", "replace").splitlines(), 1) if "\0" in l)
+
+
 def changes(sha: str, parents: list) -> list:
     """(path, mode, blob, [the parents' (mode, blob)]) for every path this commit brings or changes against ALL its parents.
     The plumbing command: no attribute, diff driver, prefix or colour of the clone's configuration reaches it."""
@@ -160,9 +168,15 @@ def changes(sha: str, parents: list) -> list:
 
 
 def introduced(objs, sha: str, parents: list):
-    """(path, line number, line) for each line that no parent has at that path, and (path, 0, path) for a new name.
+    """(path, line number, line) for each line that no parent has at that path, and (path, 0, path) for a new name. A line with a NUL
+    in it comes without its NULs, and at the end of its file once more as it is, its number below zero.
     A new file is read against the files that the same commit takes away: a file that is moved brings no line."""
     rows, gone = changes(sha, parents), None
+
+    def both(blob):
+        data = objs.read(blob)
+        yield from lines_of(data)
+        yield from (l for _, l in lines_as_they_are(data))
     for path, mode, blob, olds in rows:
         if not blob.strip("0"):
             continue                       # deleted: leaving is the repair
@@ -176,11 +190,12 @@ def introduced(objs, sha: str, parents: list):
         if new and gone is None:
             gone = set()
             for o in {o for _, _, b, was in rows if not b.strip("0") for m, o in was if o.strip("0") and m != "160000"}:
-                gone.update(lines_of(objs.read(o)))
+                gone.update(both(o))
         had = set(gone) if new else set()
         for o in olds:
-            had.update(lines_of(objs.read(o)))
-        for i, line in enumerate(lines_of(objs.read(blob)), 1):
+            had.update(both(o))
+        data = objs.read(blob)
+        for i, line in itertools.chain(enumerate(lines_of(data), 1), ((-i, l) for i, l in lines_as_they_are(data))):     # one list at a time
             if line not in had:
                 yield path, i, line
 
@@ -295,10 +310,10 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> i
         msg_bad += [(short, what, "") for _, what, _ in paths.scan([(short, head)])]
         msg_bad += [(short, "an infrastructure name", ln) for _, ln, _ in infra.scan([(short, head)])]
         msg_bad += [(short, *found) for found in in_message(sha, message)]
-        ask, hits = fresh if sha not in landed else [], []
+        ask, hits, told = fresh if sha not in landed else [], [], set()
         msg_bad += [(short, what, "") for _, what, _ in paths.scan(text, ask)] if ask else []
         for path, i, line in introduced(objs, sha, parents):
-            nlines, nnames = nlines + (i > 0), nnames + (i == 0)
+            nlines, nnames, i = nlines + (i > 0), nnames + (i == 0), abs(i)
             row = [(path, line)]
             whats = [w for _, w, _ in trailers.scan(row)]
             for _, w, hit in paths.scan(row):
@@ -312,9 +327,11 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> i
                 else:
                     whats.append("an infrastructure name")
             if whats:
-                line_bad += [(place(short, path), w if i else w + ", in the file's NAME", i or "") for w in whats]
+                line_bad += [(place(short, path), w if i else w + ", in the file's NAME", i or "") for w in whats if (path, i, w) not in told]
             if ask and i:
-                hits += paths.scan([((path, i), line)], ask)
+                hits += [h for h in paths.scan([((path, i), line)], ask) if (path, i, h[1]) not in told]
+                whats += [h[1] for h in hits if h[0] == (path, i)]
+            told.update((path, i, w) for w in whats)
         line_bad += [(place(short, path), w, i) for (path, i), w, _ in paths.only_new(hits, parents + public)] if hits else []
     if msg_bad:
         print(f"REFUSED: {len(msg_bad)} finding(s) in the commit message(s): a commit carries a shape a gate forbids.",
@@ -336,7 +353,7 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> i
 def _identity(header_line: str) -> str:
     """`tagger Name <e@x> 1700000000 -0700` -> `Name <e@x>` (the date is not identity)."""
     rest = header_line.split(None, 1)[1] if " " in header_line else ""
-    return re.sub(r"\s+\d+\s+[+-]\d{4}\s*$", "", rest).strip()
+    return re.sub(r"(?<!\s)\s+\d+\s+[+-]\d{4}\s*$", "", rest).strip()
 
 
 def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:

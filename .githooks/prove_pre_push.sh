@@ -1358,6 +1358,58 @@ PATHS_GATE=$SAVEDGATE27; unset SAYS_PATH WANT_CWD
 expect_out said-27e "withheld: the gate cannot be loaded"
 if grep -qF "a planted reason" "$OUT"; then bad "said-27e: an unscanned line was printed"; fi
 
+# ── ARM 30d to 30n ── ORIGIN CAN NOT BE ASKED, AND THE PUSH GOES TO ORIGIN ITSELF UNDER ANOTHER SPELLING (saltbench #652; gemini, 2026-12-25).
+#   This clone's copy of origin's refs still holds what a purge took back, so a push by origin's URL, or through a second remote with that URL,
+#   sent it out again unread. git asks the remote before it runs a hook, so the hook is started by hand here.
+hook30() { # <expected exit> <label> <the remote's name> <its URL> <ref line>
+  want=$1; label=$2; printf '%s\n' "$5" > "$SBX/line30"
+  ( cd "$W" && sh .githooks/pre-push "$3" "$4" < "$SBX/line30" ) > "$OUT" 2>&1; rc=$?
+  if [ "$rc" -eq "$want" ]; then printf '  ok   %-22s exit=%s (expected %s)\n' "$label" "$rc" "$want"; return 0; fi
+  bad "$label: exit=$rc expected=$want"; sed 's/^/         | /' "$OUT"
+}
+G30="$SBX/gone30.git"; Z30=0000000000000000000000000000000000000000; DEAF30="origin could not be asked what it has now"; BELIEVED30="this clone's copy of its refs was believed"
+M30=$(git -C "$W" rev-parse --verify --quiet refs/remotes/origin/main) || bad "ARM 30d fixture: this clone has no copy of origin's main"
+P30=$(git -C "$W" commit-tree -p "$M30" -m "main: a clean commit that a purge took back" "$M30^{tree}")
+git -C "$W" update-ref refs/remotes/origin/main "$P30"; L30="refs/heads/x30 $P30 refs/heads/x30 $Z30"
+git -C "$W" config remote.origin.url "$G30"
+note "ARM 30e the purged commit by origin's URL, origin can not be asked expect 1"
+hook30 1 red-30e-url "$G30" "$G30" "$L30"; expect_out red-30e-url "$DEAF30"
+note "ARM 30f and origin's address, or the push's, is spelled another way  expect 1"
+n30=0
+while read -r own to; do
+  n30=$((n30 + 1)); git -C "$W" config remote.origin.url "$own"
+  hook30 1 "red-30f-spelled-$n30" second "$to" "$L30"; expect_out "red-30f-spelled-$n30" "$DEAF30"
+done <<EOF
+$G30 file://$G30/
+git@forge.invalid:o/r.git https://forge.invalid/o/r
+https://forge.invalid/o/r.git ssh://git@forge.invalid:22/o/r.git
+https://forge.invalid/o/r git@Forge.invalid:o/r/
+https://user@forge.invalid/o/r git@forge.invalid:/o/r.git
+EOF
+[ "$n30" -eq 5 ] || bad "ARM 30f: $n30 spellings were asked, not 5"
+git -C "$W" config remote.origin.url "$G30"; git -C "$W" config remote.origin.pushurl https://forge.invalid/o/push
+hook30 1 red-30f-pushurl second https://forge.invalid/o/push "$L30"; expect_out red-30f-pushurl "$DEAF30"
+git -C "$W" config --unset remote.origin.pushurl
+note "ARM 30g another place, and origin can not be asked (control)       expect 0"
+hook30 0 green-30g-elsewhere second https://forge.invalid/o/r2 "$L30"; expect_out green-30g-elsewhere "$BELIEVED30"
+note "ARM 30u this clone's one copy of origin is a branch with a slash   expect 1, elsewhere 0"
+git -C "$W" symbolic-ref -d refs/remotes/origin/HEAD 2>/dev/null; git -C "$W" for-each-ref --format='delete %(refname)' refs/remotes/origin/ | git -C "$W" update-ref --stdin
+X30=$(git -C "$W" commit-tree -m "a clean commit that a purge took back, with no history of its own" "$(git -C "$W" mktree < /dev/null)")       # nothing here is believed, so its whole history is read
+git -C "$W" update-ref refs/remotes/origin/rel/one "$X30"; L30X="refs/heads/x30 $X30 refs/heads/x30 $Z30"
+ls30=$(git -C "$W" for-each-ref --format='%(refname)' 'refs/remotes/origin/*'); [ -z "$ls30" ] || bad "ARM 30u fixture: a name stands one level below: $ls30"
+hook30 1 red-30u-slash "$G30" "$G30" "$L30X"; expect_out red-30u-slash "$DEAF30"
+hook30 0 green-30u-elsewhere second https://forge.invalid/o/r2 "$L30X"; expect_out green-30u-elsewhere "$BELIEVED30"
+note "ARM 30p no remote called origin, the one remote is origin/sub: clean, then a leak  expect 0, 1"
+git -C "$W" config --rename-section remote.origin remote.origin/sub || bad "ARM 30p fixture: the remote was not renamed"
+K30=$(git -C "$W" commit-tree -p "$X30" -m "the record is at $PRIVATE_PATH" "$X30^{tree}")
+hook30 0 green-30p-sole-sub origin/sub "$G30" "$L30X"; expect_out green-30p-sole-sub "$BELIEVED30"
+hook30 1 red-30q-sole-leak origin/sub "$G30" "refs/heads/k30 $K30 refs/heads/k30 $Z30"; expect_out red-30q-sole-leak "carries a forbidden shape"
+note "ARM 30h copies of origin's refs, and git can not say where origin is expect 1"
+git -C "$W" update-ref refs/remotes/origin/main "$P30"
+hook30 1 red-30h-no-address second "$G30" "$L30"; expect_out red-30h-no-address "$DEAF30"
+git -C "$W" config --rename-section remote.origin/sub remote.origin; git -C "$W" config remote.origin.url "$REMOTE"
+git -C "$W" fetch -q --prune origin || bad "ARM 30d to 30u: the clone's copies of origin's refs were not put back"
+
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
   || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"

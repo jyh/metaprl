@@ -114,6 +114,24 @@ default_remote_branch() {
   return 1
 }
 
+# Does this push go to origin itself under another spelling (its URL, a second remote)? Then this clone's copy of origin's refs is not believed when origin
+#   can not be asked: it holds what a purge took back. When git can not say where origin is: yes (prove_pre_push.sh ARM 30d to 30u). LIMIT: not taken for
+#   origin are a host alias of ssh, a host with a last dot, `www.`, and `/r/.git` for `/r`.
+place() { sed -E 's,^[a-z+]+://,,; s,^[^/@]*@,,; s,^([^/:]+)(:[0-9]+)?[:/]+,\1/,; s,/+$,,; s,\.git$,,' | tr '[:upper:]' '[:lower:]'; }
+#   A clone without a copy of a ref of origin has nothing to believe: every commit is read. ORIGIN's COPIES STAND ONE LEVEL BELOW refs/remotes/origin/.
+#   Where there is none, a deeper name is a branch of origin's own with a slash in it, or the branch of a remote named `origin/sub`: of the second
+#   alone when no remote `origin` is configured.
+to_origin() {
+  o=$(git for-each-ref --count=1 --format='%(refname)' 'refs/remotes/origin/*' 2>/dev/null) || return 0
+  if [ -z "$o" ]; then
+    o=$(git for-each-ref --count=1 --format='%(refname)' refs/remotes/origin/ 2>/dev/null) || return 0
+    [ -n "$o" ] || return 1
+    git config --get-regexp '^remote\.origin\.' > /dev/null 2>&1; [ $? -ne 1 ] || return 1
+  fi
+  o=$( { git remote get-url --all origin && git remote get-url --push --all origin; } 2>/dev/null ) || return 0
+  printf '%s\n' "$o" | place | grep -qxF -e "$(printf '%s\n' "$1" | place)"
+}
+
 # git feeds the ref lines on stdin. Read them ALL first: the loop below runs
 # commands that inherit this stdin, and a consumer inside the loop would eat the
 # refs it has not read yet -- silently checking fewer refs than were pushed.
@@ -148,7 +166,7 @@ if git ls-remote --heads origin < /dev/null > "$TIPS" 2>/dev/null; then
         || STALE="${DEFREF} on origin is not what this clone last fetched, and does not hold it any more (origin has ${TIP:-no such branch})"
     fi
   fi
-elif [ -n "$BRNOTE" ]; then
+elif [ -n "$BRNOTE" ] && ! to_origin "${2:-}"; then
   git for-each-ref --format='%(objectname)%09%(refname)' refs/remotes/origin/ > "$TIPS"
   BRNOTE="$BRNOTE [origin could not be asked what it has now: this clone's copy of its refs was believed, and no list accepted a finding]"
   LISTS=/dev/null

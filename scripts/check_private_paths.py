@@ -231,7 +231,7 @@ _EMPLOYER = ["lo" + "ca", "ho" + "ll", "pcc-" + "bios", "safe_" + "dav1d", "safe
 # vir ADDED 2026-10-31 (the Verification IR campaign tree, O95, born 2026-10-31 at council; local-only, no remote yet; the fleet
 #   map lists it private; scrub-roots-census UNWATCHED 8 pairs → 0). Three letters inside common words (virtual, environment)
 #   ⇒ qualified forms only, and the qualified form's trailing boundary keeps `.../claude/virtual` out.
-_LOCALONLY = ["ho" + "me", "soc" + "ial", "con" + "tent", "stu" + "dio", "jag" + "uar", "tu" + "tor"]
+_LOCALONLY = ["ho" + "me", "soc" + "ial", "con" + "tent", "stu" + "dio", "jag" + "uar", "tu" + "tor", "leo" + "pard"]
 # vir MOVED 2026-11-29 from _LOCALONLY to _BAREONLY: jyh/vir is PUBLIC since 2026-11-01 (the fleet map), so a path into its
 #   checkout is a path into a public repo (declared out of scope above), like every other public tree. Its history was
 #   rewritten for the flip and the pre-rewrite history is private, so its BARE-REPOSITORY form stays watched.
@@ -1089,6 +1089,10 @@ def _self_test_inner() -> int:
         ("ja-jaguar", "see projects/claude/" + "ja" + "guar" + "/notes/x.md"),
         ("ja-jaguar-bs", "see projects" + chr(92) + "claude" + chr(92) + "ja" + "guar" + chr(92) + "x.md"),
         ("ja-jaguar-repo", "pushed to Saltworks/" + "ja" + "guar" + ".git"),
+        # 2026-12-27: one more name, qualified forms only. Split differently from `_LOCALONLY`.
+        ("lp-name", "see projects/claude/" + "le" + "opard" + "/notes/x.md"),
+        ("lp-name-bs", "see projects" + chr(92) + "claude" + chr(92) + "le" + "opard" + chr(92) + "x.md"),
+        ("lp-name-repo", "pushed to Saltworks/" + "le" + "opard" + ".git"),
         # 2026-10-20: tutor (the coaching tree), qualified forms only. Split differently from `_LOCALONLY`.
         ("tu-tutor", "see projects/claude/" + "tut" + "or" + "/log/x.md"),
         ("tu-tutor-bs", "see projects" + chr(92) + "claude" + chr(92) + "tut" + "or" + chr(92) + "x.md"),

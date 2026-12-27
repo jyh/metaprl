@@ -146,5 +146,6 @@ GPL-2.0-or-later. Most source files carry a GNU General Public License header
 ("either version 2 of the License, or (at your option) any later version"):
 1,138 of the 1,869 OCaml and C files on 2026-12-22. Two, `mllib/sort.ml` and
 `mllib/sort.mli`, are copied from OCaml 4.07.1 under the licence in their own
-header (LGPL 2.1 with OCaml's linking exception); the others have no licence
-header. The full text of GPL version 2 is in [`COPYING`](./COPYING).
+header (LGPL 2.1 with OCaml's linking exception). The other 729 have no licence
+header; they are under GPL-2.0-or-later too. The full text of GPL version 2 is in
+[`COPYING`](./COPYING).
